@@ -108,7 +108,8 @@ const GiftScreen: React.FC<{ n: number; f: number }> = ({ n, f }) => {
         <Img src={staticFile("avvento/casa/sfondo.jpg")} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} />
         <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 46%, rgba(73,118,46,0.78) 0%, rgba(73,118,46,0.6) 45%, rgba(30,56,20,0.62) 100%)" }} />
       </AbsoluteFill>
-      <Snow count={26} loop={8} seed="casa" opacity={0.75} />
+      {/* niente neve sopra logo, «CASELLA» e numero */}
+      <AbsoluteFill style={{ WebkitMaskImage: "radial-gradient(ellipse 340px 240px at 540px 440px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 72%, #000 100%)", maskImage: "radial-gradient(ellipse 340px 240px at 540px 440px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 72%, #000 100%)" }}><Snow count={26} loop={8} seed="casa" opacity={0.75} /></AbsoluteFill>
       {TW.map(([x, y, s, c], i) => {
         const k = 0.5 + 0.5 * Math.sin(t * 6.283 * 0.25 + i * 1.7);
         return <Spark key={i} x={x} y={y} size={s} color={[C.cream, C.lime, C.azz][c]} k={0.35 + 0.65 * k} />;
