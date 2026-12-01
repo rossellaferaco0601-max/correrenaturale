@@ -247,7 +247,7 @@ export const AvventoPost: React.FC = () => {
     <AbsoluteFill style={{ background: "#0A1407", fontFamily: FONT }}>
       <Img src={staticFile("avvento/casa/casa_post.jpg")} style={{ position: "absolute", left: 0, top: 0, width: CASA.POST_W, height: CASA.POST_H }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,18,5,0.9) 0%, rgba(8,18,5,0.84) 24%, rgba(8,18,5,0) 38%)" }} />
-      <div style={{ position: "absolute", left: 0, width: CASA.POST_W, top: 48, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: 0, width: CASA.POST_W, top: 56, textAlign: "center" }}>
         <div style={{ color: C.cream, fontWeight: 900, fontSize: 102, lineHeight: 0.98, letterSpacing: -1 }}>IL CALENDARIO<br />DELL'AVVENTO</div>
         <div style={{ color: C.lime, fontWeight: 800, fontSize: 42, lineHeight: 1, letterSpacing: 8, marginTop: 16, paddingLeft: 8 }}>DI CORRERE NATURALE</div>
       </div>

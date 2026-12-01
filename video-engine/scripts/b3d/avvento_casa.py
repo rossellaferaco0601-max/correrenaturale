@@ -112,7 +112,7 @@ for i in range(5):   # bagliore caldo delle lucine su zoccolo e tavolo
 cd = bpy.data.cameras.new("cam"); cd.lens = 85; cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
 top = ZR + 3.6; mid = (top - 0.42) / 2
 if fmt == "storia": D, zc = 60.0, mid + 0.05      # casetta un filo sopra il centro: titoli sopra, testi sotto, zone sicure libere
-else: D, zc = 47.0, mid + 1.6                    # post 4:5: casetta in basso, spazio per il titolo in alto
+else: D, zc = 51.0, mid + 2.4                    # post 4:5: casetta in basso, spazio per il titolo in alto
 cam.location = (0, -D, zc); cam.rotation_euler = (math.radians(90), 0, 0)
 cd.dof.use_dof = True; cd.dof.focus_distance = D - 0.16; cd.dof.aperture_fstop = 0.036   # scena in «metri»: diaframma enorme per avere le luci a dischi
 
