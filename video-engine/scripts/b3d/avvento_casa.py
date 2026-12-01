@@ -2,7 +2,7 @@
 Una casetta di legno laccato con 24 sportellini di misure diverse (numeri in Blinker Black, pomelli lime), timpano con il logo, lucine sul
 tavolo e luci sfocate sullo sfondo. Si rende UNA volta: l'animazione (avvicinamento, sportellino che si apre, luce) si fa in Remotion
 sopra l'immagine, quindi i 24 video costano poco.
-Uso: blender -b -P scripts/b3d/avvento_casa.py -- <uscita.png> [storia|post] [larghezza] [campioni] [--mask|--matte|--sfondo]
+Uso: blender -b -P scripts/b3d/avvento_casa.py -- <uscita.png> [storia|post] [larghezza] [campioni] [--mask|--matte|--sfondo] [--bordo x0 y0 x1 y1]
   storia = 9:16 (casetta al centro, zone sicure libere);  post = 4:5 (per il post fisso);  --mask = solo i numeri bianchi su nero.
 Scrive anche <uscita>.json: rettangoli degli sportellini, dei numeri e posizioni delle lucine, in frazioni dell'immagine."""
 import bpy, json, math, os, random, sys
@@ -133,6 +133,10 @@ if MASK or MATTE:   # --mask: solo i numeri, bianchi su trasparente (per farli b
             else: o.hide_render = True
         elif o.type == "LIGHT": o.hide_render = True
     bg.inputs[1].default_value = 0; cd.dof.use_dof = False; sc.cycles.samples = 16; sc.render.film_transparent = True; sc.render.image_settings.color_mode = "RGBA"
+if "--bordo" in A:   # solo un riquadro del fotogramma (frazioni x0 y0 x1 y1, y dall'alto): per il pilota di una casella senza rendere tutto
+    bx0, by0, bx1, by1 = [float(v) for v in A[A.index("--bordo") + 1:A.index("--bordo") + 5]]
+    sc.render.use_border = True; sc.render.use_crop_to_border = True
+    sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = bx0, bx1, 1 - by1, 1 - by0
 if "--sfondo" in A:   # solo luci e tavolo, senza casetta: fondo della schermata del regalo
     for o in sc.objects:
         if o.type in ("MESH", "FONT") and not o.name.startswith(("luce", "tavolo")): o.hide_render = True

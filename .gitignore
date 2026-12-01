@@ -40,3 +40,5 @@ video-engine/public/avvento/casa/sportello_*.jpg
 video-engine/public/avvento/casa/numero_*.png
 video-engine/public/avvento/casa/veduta.jpg
 video-engine/work/avvento/
+# immagini di prova della casetta: entrano nel repo solo quelle definitive (tolte queste righe a render completo fatto)
+video-engine/public/avvento/casa/

@@ -20,7 +20,27 @@ def clean(name, blur):
     soft = im.filter(ImageFilter.GaussianBlur(blur))
     return Image.composite(im, soft, mt)
 
-if sys.argv[1] == "base":
+if sys.argv[1] == "pilota":
+    # pilota di UNA casella senza il render completo: veduta a 2160 px + il solo riquadro dello sportello ad alta definizione
+    # (render con --bordo): python3 scripts/avvento_assets.py pilota 1
+    n = sys.argv[2]; info = json.load(open(os.path.join(WK, "p_veduta.json")))
+    def cl(name, blur):
+        im = Image.open(os.path.join(WK, f"{name}.png")).convert("RGB"); mt = Image.open(os.path.join(WK, f"{name}_matte.png")).convert("RGBA").split()[3].resize(im.size, Image.BILINEAR)
+        return Image.composite(im, im.filter(ImageFilter.GaussianBlur(blur)), mt.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(4)))
+    cl("p_veduta", 5).save(os.path.join(PUB, "veduta.jpg"), quality=90, subsampling=0)
+    riq = cl("p_riq", 13); msk = Image.open(os.path.join(WK, "p_riq_mask.png")).convert("RGBA"); S = riq.size[0] / (W / TILE)
+    riq.save(os.path.join(PUB, f"riquadro_{int(n):02d}.jpg"), quality=90, subsampling=0)
+    cfg = json.load(open(os.path.join(ROOT, "src", "avvento", "casa.json"))); d = info["doors"][n]
+    x0, y0, x1, y1 = d["x0"] * W, d["y0"] * H, d["x1"] * W, d["y1"] * H
+    tx, ty = min(max((x0 + x1) / 2 - W / TILE / 2, 0), W - W / TILE), min(max((y0 + y1) / 2 - H / TILE / 2, 0), H - H / TILE)
+    box = (round((x0 - tx) * S), round((y0 - ty) * S), round((x1 - tx) * S), round((y1 - ty) * S))
+    riq.crop(box).save(os.path.join(PUB, f"sportello_{int(n):02d}.jpg"), quality=93, subsampling=0); msk.crop(box).save(os.path.join(PUB, f"numero_{int(n):02d}.png"), optimize=True)
+    cfg["doors"][n] = {"x": round(tx + box[0] / S, 2), "y": round(ty + box[1] / S, 2), "w": round((box[2] - box[0]) / S, 2), "h": round((box[3] - box[1]) / S, 2), "tx": round(tx, 2), "ty": round(ty, 2)}
+    json.dump(cfg, open(os.path.join(ROOT, "src", "avvento", "casa.json"), "w"), indent=0)
+    if os.path.exists(os.path.join(WK, "p_sfondo.png")):
+        Image.open(os.path.join(WK, "p_sfondo.png")).convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(9)).save(os.path.join(PUB, "sfondo.jpg"), quality=90)
+    print("pilota fatto:", n, riq.size, box)
+elif sys.argv[1] == "base":
     st = clean("casa_storia", 13); st.save(os.path.join(PUB, "casa_storia.jpg"), quality=91, subsampling=0)
     Image.open(os.path.join(WK, "casa_storia_mask.png")).convert("RGBA").save(os.path.join(PUB, "numeri.png"), optimize=True)
     json.dump(json.load(open(os.path.join(WK, "casa_storia.json"))), open(os.path.join(PUB, "casa_storia.json"), "w"))
