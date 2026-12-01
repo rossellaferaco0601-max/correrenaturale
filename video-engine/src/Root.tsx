@@ -9,6 +9,7 @@ import { LONGS } from "./cn/long";
 import { RSReel, rsDuration } from "./rs/RSReel";
 import rsDemo from "./rs/demo.json";
 import { AV, AvventoCalendario, AvventoGiorno } from "./avvento/Avvento";
+import { AvventoIdea } from "./avvento/Idee";
 
 const reel = FORMATS.reel;
 
@@ -16,6 +17,9 @@ export const RemotionRoot: React.FC = () => (
   <>
     {/* Calendario dell'Avvento (stories, 1/12): video di lancio + una composizione per casella */}
     <Composition id="Avvento-calendario" component={AvventoCalendario} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={AV.CAL_FRAMES} />
+    {(['carta', 'notte', 'pettorale'] as const).flatMap((st) => (['cal', 'day'] as const).map((m) => (
+      <Composition key={`idea-${st}-${m}`} id={`Avvento-idea-${st}-${m}`} component={AvventoIdea} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={1} defaultProps={{ style: st, mode: m, n: 7 }} />
+    )))}
     {Array.from({ length: 24 }).map((_, i) => (
       <Composition key={`avv${i}`} id={`Avvento-${String(i + 1).padStart(2, "0")}`} component={AvventoGiorno} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={AV.DAY_FRAMES} defaultProps={{ n: i + 1 }} />
     ))}

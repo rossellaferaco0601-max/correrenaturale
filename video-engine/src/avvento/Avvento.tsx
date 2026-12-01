@@ -20,7 +20,7 @@ const c01 = (x: number) => Math.min(1, Math.max(0, x));
 
 /* ---------- font del brand (file locali) ---------- */
 let fontsReady: Promise<unknown> | null = null;
-const useBrandFonts = () => {
+export const useBrandFonts = () => {
   const [handle] = React.useState(() => delayRender("font Blinker"));
   React.useEffect(() => {
     if (!fontsReady) {
@@ -52,7 +52,7 @@ const Flake6: React.FC<{ size: number; color: string }> = ({ size, color }) => (
     ))}
   </svg>
 );
-const Snow: React.FC<{ count: number; loop: number; seed: string; opacity?: number }> = ({ count, loop, seed, opacity = 1 }) => {
+export const Snow: React.FC<{ count: number; loop: number; seed: string; opacity?: number }> = ({ count, loop, seed, opacity = 1 }) => {
   const frame = useCurrentFrame();
   const t = frame / AV.FPS, HH = AV.H + 120;
   const out: React.ReactNode[] = [];
@@ -74,7 +74,7 @@ const Snow: React.FC<{ count: number; loop: number; seed: string; opacity?: numb
 };
 
 /* ---------- stellina a quattro punte che brilla ---------- */
-const Spark: React.FC<{ x: number; y: number; size: number; color?: string; k?: number }> = ({ x, y, size, color = C.cream, k = 1 }) => (
+export const Spark: React.FC<{ x: number; y: number; size: number; color?: string; k?: number }> = ({ x, y, size, color = C.cream, k = 1 }) => (
   <svg width={size} height={size} viewBox="-10 -10 20 20" style={{ position: "absolute", left: x - size / 2, top: y - size / 2, transform: `scale(${k})`, opacity: c01(k * 1.4) }}>
     <path d="M0 -10 C1.2 -3.2 3.2 -1.2 10 0 C3.2 1.2 1.2 3.2 0 10 C-1.2 3.2 -3.2 1.2 -10 0 C-3.2 -1.2 -1.2 -3.2 0 -10 Z" fill={color} />
   </svg>
@@ -85,7 +85,7 @@ const Twinkles: React.FC<{ pts: [number, number, number, number?][]; period: num
 };
 
 /* ---------- fiocco (nastro) piatto ---------- */
-const Bow: React.FC<{ size: number; color?: string; knot?: string }> = ({ size, color = C.lime, knot = C.green }) => (
+export const Bow: React.FC<{ size: number; color?: string; knot?: string }> = ({ size, color = C.lime, knot = C.green }) => (
   <svg width={size} height={size * 0.62} viewBox="-50 -31 100 62" style={{ display: "block" }}>
     <path d="M0 0 C-14 -30 -46 -30 -46 -6 C-46 18 -16 16 0 0 Z" fill={color} />
     <path d="M0 0 C14 -30 46 -30 46 -6 C46 18 16 16 0 0 Z" fill={color} />
