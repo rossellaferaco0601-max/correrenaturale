@@ -34,3 +34,9 @@ video-engine/work/b3d/
 video-engine/work/queue.txt
 video-engine/work/queue.stop
 video-engine/work/ytcn26_shots_xcentro.json
+# calendario dell'Avvento: i ritagli si rifanno in pochi secondi con scripts/avvento_assets.py tagli (nel repo restano solo le immagini madri)
+video-engine/public/avvento/casa/riquadro_*.jpg
+video-engine/public/avvento/casa/sportello_*.jpg
+video-engine/public/avvento/casa/numero_*.png
+video-engine/public/avvento/casa/veduta.jpg
+video-engine/work/avvento/

@@ -1,0 +1,49 @@
+"""Calendario dell'Avvento: dai render della casetta (scripts/b3d/avvento_casa.py) ai file che usa Remotion (src/avvento/Casetta.tsx).
+1) `base`: pulisce il rumore SOLO fuori dalla casetta (sfondo e tavolo sono già fuori fuoco) e salva le immagini madri in
+   public/avvento/casa/ (JPEG, nel repo: il render dura 45 minuti e non va rifatto):  casa_storia.jpg 5400x9600, casa_post.jpg, numeri.png
+2) `tagli`: da quelle ritaglia per ogni sportello il riquadro ad alta definizione (l'avvicinamento), lo sportello (che ruota) e il numero
+   (che si accende), più la veduta intera; scrive src/avvento/casa.json con le misure in pixel della storia 1080x1920.
+Uso: python3 scripts/avvento_assets.py base|tagli"""
+import json, os, sys
+from PIL import Image, ImageFilter
+Image.MAX_IMAGE_PIXELS = None
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WK, PUB = os.path.join(ROOT, "work", "avvento"), os.path.join(ROOT, "public", "avvento", "casa")
+os.makedirs(PUB, exist_ok=True)
+W, H, TILE = 1080, 1920, 2.5      # la storia; il riquadro ad alta definizione copre 1/2,5 del fotogramma
+
+def clean(name, blur):
+    """fuori dalla sagoma della casetta l'immagine è sfocata di suo: una sfocatura leggera toglie la grana del render senza toccare la casetta"""
+    im = Image.open(os.path.join(WK, f"{name}.png")).convert("RGB")
+    mt = Image.open(os.path.join(WK, f"{name}_matte.png")).convert("RGBA").split()[3].resize(im.size, Image.BILINEAR)
+    mt = mt.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(4))
+    soft = im.filter(ImageFilter.GaussianBlur(blur))
+    return Image.composite(im, soft, mt)
+
+if sys.argv[1] == "base":
+    st = clean("casa_storia", 13); st.save(os.path.join(PUB, "casa_storia.jpg"), quality=91, subsampling=0)
+    Image.open(os.path.join(WK, "casa_storia_mask.png")).convert("RGBA").save(os.path.join(PUB, "numeri.png"), optimize=True)
+    json.dump(json.load(open(os.path.join(WK, "casa_storia.json"))), open(os.path.join(PUB, "casa_storia.json"), "w"))
+    if os.path.exists(os.path.join(WK, "casa_post.png")):
+        clean("casa_post", 8).save(os.path.join(PUB, "casa_post.jpg"), quality=93, subsampling=0)
+    if os.path.exists(os.path.join(WK, "sfondo.png")):   # solo le luci, senza casetta: fondo della schermata del regalo
+        Image.open(os.path.join(WK, "sfondo.png")).convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(9)).save(os.path.join(PUB, "sfondo.jpg"), quality=90)
+    print("base fatta")
+else:
+    big = Image.open(os.path.join(PUB, "casa_storia.jpg")); num = Image.open(os.path.join(PUB, "numeri.png"))
+    info = json.load(open(os.path.join(PUB, "casa_storia.json"))); S = big.size[0] / W
+    big.resize((W * 2, H * 2), Image.LANCZOS).save(os.path.join(PUB, "veduta.jpg"), quality=90, subsampling=0)
+    out = {"W": W, "H": H, "tile": TILE, "doors": {}, "bulbs": [[round(x * W, 1), round(y * H, 1)] for x, y in info["bulbs"]],
+           "house": {k: round(v * (W if k[0] == "x" else H), 1) for k, v in info["house"].items()}}
+    tw, th = W / TILE, H / TILE
+    for n, d in info["doors"].items():
+        x0, y0, x1, y1 = d["x0"] * W, d["y0"] * H, d["x1"] * W, d["y1"] * H
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        tx, ty = min(max(cx - tw / 2, 0), W - tw), min(max(cy - th / 2, 0), H - th)
+        big.crop((round(tx * S), round(ty * S), round((tx + tw) * S), round((ty + th) * S))).save(os.path.join(PUB, f"riquadro_{int(n):02d}.jpg"), quality=90, subsampling=0)
+        box = (round(x0 * S), round(y0 * S), round(x1 * S), round(y1 * S))
+        big.crop(box).save(os.path.join(PUB, f"sportello_{int(n):02d}.jpg"), quality=93, subsampling=0)
+        num.crop(box).save(os.path.join(PUB, f"numero_{int(n):02d}.png"), optimize=True)
+        out["doors"][n] = {"x": round(box[0] / S, 2), "y": round(box[1] / S, 2), "w": round((box[2] - box[0]) / S, 2), "h": round((box[3] - box[1]) / S, 2), "tx": round(tx, 2), "ty": round(ty, 2)}
+    json.dump(out, open(os.path.join(ROOT, "src", "avvento", "casa.json"), "w"), indent=0)
+    print("tagli fatti:", len(out["doors"]), "sportelli")
