@@ -21,6 +21,11 @@ export const RemotionRoot: React.FC = () => (
     {Array.from({ length: 24 }).map((_, i) => (
       <Composition key={`avv${i}`} id={`Avvento-${String(i + 1).padStart(2, "0")}`} component={AvventoCasa} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.DAY_FRAMES} defaultProps={{ n: i + 1 }} />
     ))}
+    {/* le due metà a parte: solo l'apertura (finisce nella luce) e solo la schermata del regalo (parte dalla luce) */}
+    {Array.from({ length: 24 }).flatMap((_, i) => [
+      <Composition key={`avva${i}`} id={`Avvento-${String(i + 1).padStart(2, "0")}-apertura`} component={AvventoCasa} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.OPEN_FRAMES} defaultProps={{ n: i + 1, part: "apertura" as const }} />,
+      <Composition key={`avvr${i}`} id={`Avvento-${String(i + 1).padStart(2, "0")}-regalo`} component={AvventoCasa} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.GIFT_FRAMES} defaultProps={{ n: i + 1, part: "regalo" as const }} />,
+    ])}
     {REELS.map((r) => (
       <Composition key={r.id} id={r.id} component={CNReel} durationInFrames={reelDuration(r.props)} {...reel} defaultProps={r.props} />
     ))}

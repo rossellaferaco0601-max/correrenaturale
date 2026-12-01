@@ -16,7 +16,10 @@ type Door = { x: number; y: number; w: number; h: number; tx: number; ty: number
 const DOORS = casa.doors as Record<string, Door>;
 const BULBS = casa.bulbs as number[][];
 const { W, H, FPS } = AV;
-export const CASA = { DAY_FRAMES: 240, CAL_FRAMES: 240, POST_W: 1080, POST_H: 1350 };
+/** casella del giorno: video intero, solo l'apertura (finisce nella luce), solo la schermata del regalo (parte dalla luce, 8 s) */
+export type Parte = "tutto" | "apertura" | "regalo";
+const HOLD = 45;   // Ross 1/12: «deve durare un po' di più la parte iniziale in cui si vede la casetta intera» → 1,5 s in più prima di avvicinarsi
+export const CASA = { DAY_FRAMES: 240 + HOLD, OPEN_FRAMES: 128 + HOLD + 10, GIFT_FRAMES: 240, CAL_FRAMES: 240, POST_W: 1080, POST_H: 1350 };
 const C = { green: "#49762E", deep: "#1E3814", azz: "#B8D7EA", cream: "#F4F1E5", lime: "#95FF00", light: "#FFFBE8" };
 const FONT = "BlinkerCN, sans-serif";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -24,7 +27,7 @@ const c01 = (x: number) => Math.min(1, Math.max(0, x));
 const pad = (n: number) => String(n).padStart(2, "0");
 const mix = (a: number[], b: number[], t: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * c01(t))).join(",")})`;
 /** tempi (fotogrammi a 30 fps) della casella del giorno */
-const T = { dollyA: 8, dollyB: 72, glowA: 54, openA: 80, openB: 114, flyA: 104, flash: 128, still: 150 };
+const T = { dollyA: 8 + HOLD, dollyB: 72 + HOLD, glowA: 54 + HOLD, openA: 80 + HOLD, openB: 114 + HOLD, flyA: 104 + HOLD, flash: 128 + HOLD, still: 150 + HOLD };
 
 /* ---------- la camera: avvicinamento esponenziale (velocità percepita costante) con partenza e arrivo dolci, poi un filo di spinta
    continua e infine il tuffo nella luce. Ritorna lo zoom e il punto della veduta che sta al centro dello schermo ---------- */
@@ -93,7 +96,7 @@ const SwingDoor: React.FC<{ n: number; rect: { x: number; y: number; w: number; 
 };
 
 /* ---------- schermata del regalo: stesso mondo della casetta (luci sfocate), riquadro VUOTO e fermo ---------- */
-const TW: number[][] = [[112, 470, 34, 0], [962, 430, 40, 1], [226, 566, 22, 2], [872, 570, 24, 0], [44, 900, 30, 1], [1036, 1010, 30, 0], [44, 1300, 26, 2], [1038, 1380, 28, 1], [150, 1730, 30, 0], [930, 1716, 34, 1], [540, 1806, 26, 2]];
+const TW: number[][] = [[112, 470, 34, 0], [962, 430, 40, 1], [156, 580, 22, 2], [920, 566, 24, 0], [44, 900, 30, 1], [1036, 1010, 30, 0], [44, 1300, 26, 2], [1038, 1380, 28, 1], [150, 1730, 30, 0], [930, 1716, 34, 1], [540, 1806, 26, 2]];
 const GiftScreen: React.FC<{ n: number; f: number }> = ({ n, f }) => {
   const { fps } = useVideoConfig();
   const t = f / fps, B = GIFT_BOX, a = T.flash;
@@ -109,16 +112,17 @@ const GiftScreen: React.FC<{ n: number; f: number }> = ({ n, f }) => {
         <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 46%, rgba(73,118,46,0.78) 0%, rgba(73,118,46,0.6) 45%, rgba(30,56,20,0.62) 100%)" }} />
       </AbsoluteFill>
       {/* niente neve sopra logo, «CASELLA» e numero */}
-      <AbsoluteFill style={{ WebkitMaskImage: "radial-gradient(ellipse 340px 240px at 540px 440px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 72%, #000 100%)", maskImage: "radial-gradient(ellipse 340px 240px at 540px 440px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 72%, #000 100%)" }}><Snow count={26} loop={8} seed="casa" opacity={0.75} /></AbsoluteFill>
+      <AbsoluteFill style={{ WebkitMaskImage: "radial-gradient(ellipse 380px 260px at 540px 420px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 72%, #000 100%)", maskImage: "radial-gradient(ellipse 380px 260px at 540px 420px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 72%, #000 100%)" }}><Snow count={26} loop={8} seed="casa" opacity={0.75} /></AbsoluteFill>
       {TW.map(([x, y, s, c], i) => {
         const k = 0.5 + 0.5 * Math.sin(t * 6.283 * 0.25 + i * 1.7);
         return <Spark key={i} x={x} y={y} size={s} color={[C.cream, C.lime, C.azz][c]} k={0.35 + 0.65 * k} />;
       })}
-      <Img src={staticFile("avvento/logo-bianco.png")} style={{ position: "absolute", left: (W - 158) / 2, top: 256, width: 158, height: 70, opacity: c01((f - a) / 8) }} />
+      {/* Ross 1/12: «il logo deve essere in basso sotto il riquadro bianco e la scritta casella deve essere più grande» */}
+      <Img src={staticFile("avvento/logo-bianco.png")} style={{ position: "absolute", left: (W - 190) / 2, top: 1510, width: 190, height: 84, opacity: c01((f - a) / 8) }} />
       {/* «CASELLA» + numero */}
-      <div style={{ position: "absolute", left: 0, width: W, top: 331, height: 300, transform: `scale(${0.3 + 0.7 * num})`, transformOrigin: "50% 62%", opacity: c01((f - a - 2) / 4) }}>
-        <div style={{ position: "absolute", left: 0, width: W, top: 8, textAlign: "center", color: C.lime, fontWeight: 800, fontSize: 44, lineHeight: 1, letterSpacing: 12, paddingLeft: 12, boxSizing: "border-box" }}>CASELLA</div>
-        <div style={{ position: "absolute", left: 0, width: W, top: 14, textAlign: "center", color: C.cream, fontWeight: 900, fontSize: 280, lineHeight: 1, letterSpacing: -3, textShadow: "0 10px 0 rgba(20,40,12,0.35), 0 0 70px rgba(149,255,0,0.28)" }}>{n}</div>
+      <div style={{ position: "absolute", left: 0, width: W, top: 262, height: 340, transform: `scale(${0.3 + 0.7 * num})`, transformOrigin: "50% 62%", opacity: c01((f - a - 2) / 4) }}>
+        <div style={{ position: "absolute", left: 0, width: W, top: 0, textAlign: "center", color: C.lime, fontWeight: 900, fontSize: 88, lineHeight: 1, letterSpacing: 16, paddingLeft: 16, boxSizing: "border-box" }}>CASELLA</div>
+        <div style={{ position: "absolute", left: 0, width: W, top: 50, textAlign: "center", color: C.cream, fontWeight: 900, fontSize: 290, lineHeight: 1, letterSpacing: -3, textShadow: "0 10px 0 rgba(20,40,12,0.35), 0 0 70px rgba(149,255,0,0.28)" }}>{n}</div>
       </div>
       {/* riquadro del regalo: sopra neve e stelle, fermo dal fotogramma T.still */}
       <div style={{ position: "absolute", left: B.x, top: B.y, width: B.w, height: B.h, transform: `translateY(${(1 - card) * 150}px) scale(${0.86 + 0.14 * card})`, transformOrigin: "50% 50%", opacity: c01((f - a) / 5) }}>
@@ -140,9 +144,9 @@ const SPARKS = Array.from({ length: 18 }, (_, i) => ({ ang: random(`sa${i}`) * 6
 /* =====================================================================================================================
    B) LA CASELLA DEL GIORNO
    ===================================================================================================================== */
-export const AvventoCasa: React.FC<{ n: number }> = ({ n }) => {
+export const AvventoCasa: React.FC<{ n: number; part?: Parte }> = ({ n, part = "tutto" }) => {
   useBrandFonts();
-  const f = useCurrentFrame();
+  const f = useCurrentFrame() + (part === "regalo" ? T.flash - 2 : 0);
   const t = f / FPS, d = DOORS[String(n)];
   const cam = camera(f, d), z = cam.z;
   const sx = (x: number) => W / 2 + (x - cam.cx) * z, sy = (y: number) => H / 2 + (y - cam.cy) * z;
@@ -153,9 +157,9 @@ export const AvventoCasa: React.FC<{ n: number }> = ({ n }) => {
   const deg = open * 118 + 3 * Math.sin(c01((f - T.openB) / 14) * Math.PI) * (f > T.openB ? 1 : 0);
   const L = interpolate(f, [T.openA + 3, T.openB - 4, T.flash], [0, 0.72, 1], { ...clamp, easing: Easing.out(Easing.quad) });
   const flashGrow = interpolate(f, [T.flyA + 4, T.flash], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
-  const flash = interpolate(f, [T.flash - 5, T.flash, T.flash + 3, T.flash + 24], [0, 1, 1, 0], { ...clamp, easing: Easing.inOut(Easing.quad) });
-  const gift = f >= T.flash - 1;
-  const snow = interpolate(f, [T.dollyA, T.dollyA + 40], [0.7, 0], clamp);
+  const flash = part === "apertura" ? interpolate(f, [T.flash - 5, T.flash], [0, 1], clamp) : interpolate(f, [T.flash - 5, T.flash, T.flash + 3, T.flash + 24], [0, 1, 1, 0], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const gift = part !== "apertura" && f >= T.flash - 1;
+  const snow = interpolate(f, [T.dollyA, T.dollyA + 40], [0.8, 0], clamp);
   const R = d.w * (1.0 + 1.9 * L);
   return (
     <AbsoluteFill style={{ background: "#0A1407", overflow: "hidden" }}>
