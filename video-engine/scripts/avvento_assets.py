@@ -40,6 +40,8 @@ if sys.argv[1] == "pilota":
     if os.path.exists(os.path.join(WK, "p_sfondo.png")):
         Image.open(os.path.join(WK, "p_sfondo.png")).convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(9)).save(os.path.join(PUB, "sfondo.jpg"), quality=90)
     print("pilota fatto:", n, riq.size, box)
+elif sys.argv[1] == "post":   # solo l'immagine del post fisso (render 4:5 + sagoma)
+    clean("casa_post", 6).save(os.path.join(PUB, "casa_post.jpg"), quality=94, subsampling=0); print("post fatto")
 elif sys.argv[1] == "base":
     st = clean("casa_storia", 13); st.save(os.path.join(PUB, "casa_storia.jpg"), quality=91, subsampling=0)
     Image.open(os.path.join(WK, "casa_storia_mask.png")).convert("RGBA").save(os.path.join(PUB, "numeri.png"), optimize=True)
