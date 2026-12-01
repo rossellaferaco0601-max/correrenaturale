@@ -2,7 +2,7 @@
 Una casetta di legno laccato con 24 sportellini di misure diverse (numeri in Blinker Black, pomelli lime), timpano con il logo, lucine sul
 tavolo e luci sfocate sullo sfondo. Si rende UNA volta: l'animazione (avvicinamento, sportellino che si apre, luce) si fa in Remotion
 sopra l'immagine, quindi i 24 video costano poco.
-Uso: blender -b -P scripts/b3d/avvento_casa.py -- <uscita.png> [storia|post] [larghezza] [campioni] [--mask|--matte|--sfondo] [--bordo x0 y0 x1 y1]
+Uso: blender -b -P scripts/b3d/avvento_casa.py -- <uscita.png> [storia|post] [larghezza] [campioni] [--mask|--matte|--sfondo] [--bordo x0 y0 x1 y1] [--timpano TESTO] [--natale]
   storia = 9:16 (casetta al centro, zone sicure libere);  post = 4:5 (per il post fisso);  --mask = solo i numeri bianchi su nero.
 Scrive anche <uscita>.json: rettangoli degli sportellini, dei numeri e posizioni delle lucine, in frazioni dell'immagine."""
 import bpy, json, math, os, random, sys
@@ -13,7 +13,7 @@ from common import reset, mat, ROOT
 
 A = sys.argv[sys.argv.index("--") + 1:]
 out = A[0]; fmt = A[1] if len(A) > 1 else "storia"; RW = int(A[2]) if len(A) > 2 else 540; SMP = int(A[3]) if len(A) > 3 else 64
-MASK = "--mask" in A; MATTE = "--matte" in A
+MASK = "--mask" in A; MATTE = "--matte" in A; NATALE = "--natale" in A
 random.seed(7)
 BR = os.path.join(os.path.dirname(ROOT), "video-editing", "brand")
 lin = lambda h: tuple(((int(h[i:i + 2], 16) / 255) ** 2.2) for i in (1, 3, 5))
@@ -77,7 +77,7 @@ prism("timpano", WD / 2 + 0.35, ZR + 0.22, ZR + 3.08, -0.3, -0.18, M["gable"])
 HX, HT = WD / 2 + 1.05, 3.6; ang = math.atan2(HT, HX); L = math.hypot(HX, HT)
 for sgn in (-1, 1):   # neve sulle due falde
     bpy.ops.mesh.primitive_cube_add(size=1, location=(sgn * (HX / 2 - 0.12 * math.sin(ang)) , 1.25, ZR + HT / 2 + 0.16)); o = bpy.context.object
-    o.scale = (L + 0.5, 3.4, 0.3); o.rotation_euler = (0, sgn * ang, 0); b = o.modifiers.new("b", "BEVEL"); b.width = 0.14; b.segments = 5; o.data.materials.append(M["snow"])
+    o.scale = (L + 0.5, 3.4, 0.46 if NATALE else 0.3); o.rotation_euler = (0, sgn * ang, 0); b = o.modifiers.new("b", "BEVEL"); b.width = 0.14; b.segments = 5; o.data.materials.append(M["snow"])
 for bx, by, br, bc in ((-5.15, -1.0, 0.33, LIME), (-4.5, -1.5, 0.22, CREAM), (4.95, -1.1, 0.3, AZZ), (4.3, -1.6, 0.2, LIME), (5.5, -1.9, 0.18, CREAM)):   # palline lucide ai piedi
     bpy.ops.mesh.primitive_uv_sphere_add(radius=br, location=(bx, by, -0.42 + br), segments=48, ring_count=24); bpy.context.object.data.materials.append(mat("pallina", bc, rough=0.12, metal=0.6)); bpy.ops.object.shade_smooth()
 # logo bianco sul timpano (piano frontale: non ruotato né deformato)
@@ -112,11 +112,50 @@ sun((66, 0, -24), 2.9, (1.0, 0.94, 0.84)); sun((74, 0, 38), 0.9, (0.82, 0.95, 1.
 for i in range(5):   # bagliore caldo delle lucine su zoccolo e tavolo
     d = bpy.data.lights.new("p", "POINT"); d.energy = 22; d.color = (1.0, 0.8, 0.5); d.shadow_soft_size = 0.6; o = bpy.data.objects.new("p", d); sc.collection.objects.link(o); o.location = (-5.2 + 2.6 * i, -2.6, 0.25)
 
+# ---------- Natale (post fisso, Ross 1/12: «mancano riferimenti natalizi»): abeti innevati con stella e palline, pacchi regalo, lucine sul tetto ----------
+if NATALE:
+    FIR, SNOW = mat("abete", (0.022, 0.085, 0.02), rough=0.75), M["snow"]
+    def star(loc, r, m):
+        pts = [(math.sin(i * math.pi / 5) * (r if i % 2 == 0 else r * 0.42), 0, math.cos(i * math.pi / 5) * (r if i % 2 == 0 else r * 0.42)) for i in range(10)]
+        me = bpy.data.meshes.new("stella"); me.from_pydata(pts, [], [tuple(range(10))]); me.update(); o = bpy.data.objects.new("stella", me); sc.collection.objects.link(o)
+        o.location = loc; so = o.modifiers.new("s", "SOLIDIFY"); so.thickness = r * 0.3; so.offset = 0; o.data.materials.append(m); return o
+    def tree(x, y, h):
+        tiers = 4
+        for i in range(tiers):
+            r = h * 0.2 * (1 - i * 0.19); d = h * 0.4; zc_ = -0.42 + h * (0.2 + i * 0.2)
+            bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r, radius2=0.02, depth=d, location=(x, y, zc_)); bpy.context.object.name = "abete"; bpy.context.object.data.materials.append(FIR); bpy.ops.object.shade_smooth()
+            # neve sulla punta di ogni palco
+            bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r * 0.56, radius2=0.02, depth=d * 0.56, location=(x, y, zc_ + d * 0.225)); bpy.context.object.name = "abete_neve"; bpy.context.object.scale = (1.03, 1.03, 1.0); bpy.context.object.data.materials.append(SNOW); bpy.ops.object.shade_smooth()
+            for k in range(5 - i):   # palline sul bordo del palco, verso la camera
+                an = math.radians(-70 + 140 * (k + 0.5) / (5 - i) + (i % 2) * 12); bc = [LIME, CREAM, AZZ, WARM][(k + i) % 4]
+                bpy.ops.mesh.primitive_uv_sphere_add(radius=h * 0.021, location=(x + math.sin(an) * r * 0.93, y - math.cos(an) * r * 0.93, zc_ - d * 0.47), segments=24, ring_count=12)
+                bpy.context.object.name = "abete_pallina"; bpy.context.object.data.materials.append(mat("pallina", bc, rough=0.15, metal=0.5, emit=bc, emit_strength=1.6)); bpy.ops.object.shade_smooth()
+        star((x, y - 0.05, -0.42 + h * 1.035), h * 0.06, mat("stella", CREAM, emit=WARM, emit_strength=3.0))
+    tree(-7.25, 0.9, 7.6); tree(7.3, 1.1, 6.4)
+    def gift(x, y, w, h, col, rib, rot=0.0):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, -0.42 + h / 2)); o = bpy.context.object; o.name = "pacco"; o.scale = (w, w, h); o.rotation_euler = (0, 0, rot); bpy.ops.object.transform_apply(scale=True)
+        b = o.modifiers.new("b", "BEVEL"); b.width = 0.035; b.segments = 3; o.data.materials.append(mat("pacco", col, rough=0.45))
+        rm = mat("nastro", rib, rough=0.3)
+        for sx_, sy_ in ((0.2, 1.02), (1.02, 0.2)):
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, -0.42 + h / 2 + 0.006)); r_ = bpy.context.object; r_.name = "nastro"; r_.scale = (w * sx_, w * sy_, h * 1.012); r_.rotation_euler = (0, 0, rot); r_.data.materials.append(rm)
+        for sgn in (-1, 1):   # fiocco: due anelli
+            bpy.ops.mesh.primitive_torus_add(major_radius=w * 0.17, minor_radius=w * 0.055, location=(x + sgn * w * 0.17 * math.cos(rot), y + sgn * w * 0.17 * math.sin(rot), -0.42 + h + w * 0.13), rotation=(math.radians(90), 0, rot + sgn * 0.5))
+            bpy.context.object.name = "fiocco"; bpy.context.object.data.materials.append(rm); bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=w * 0.08, location=(x, y, -0.42 + h + w * 0.07)); bpy.context.object.name = "fiocco"; bpy.context.object.data.materials.append(rm); bpy.ops.object.shade_smooth()
+    gift(-6.75, -1.5, 1.25, 1.05, CREAM, LIME, 0.25); gift(-7.6, -0.6, 0.95, 1.35, AZZ, CREAM, -0.3); gift(6.8, -1.4, 1.1, 0.95, AZZ, CREAM, -0.2); gift(7.6, -0.5, 1.0, 1.4, CREAM, LIME, 0.35)
+    # filo di lucine lungo le due falde del tetto
+    HX_, HT_ = WD / 2 + 1.05, 3.6
+    for sgn in (-1, 1):
+        for i in range(12):
+            u = (i + 0.6) / 12.4; col = COLS[(i + (0 if sgn < 0 else 2)) % 6]
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.105, location=(sgn * HX_ * (1 - u), -0.3, ZR + HT_ * u - 0.2 - 0.05 * math.sin(i * 2.1)), segments=20, ring_count=10); o = bpy.context.object; o.name = "lucina_tetto"
+            m = mat("lucetta", col, emit=col, emit_strength=9.0); m.cycles.emission_sampling = "NONE"; o.data.materials.append(m); bpy.ops.object.shade_smooth()
+
 # ---------- camera frontale (niente inclinazione: nessuna fuga prospettica sulla facciata) ----------
 cd = bpy.data.cameras.new("cam"); cd.lens = 85; cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
 top = ZR + 3.6; mid = (top - 0.42) / 2
 if fmt == "storia": D, zc = 60.0, mid + 0.05      # casetta un filo sopra il centro: titoli sopra, testi sotto, zone sicure libere
-else: D, zc = 51.0, mid + 2.75                    # post 4:5: casetta in basso, spazio per il titolo in alto
+else: D, zc = 51.0, mid + 3.0                    # post 4:5: casetta in basso, spazio per il titolo in alto
 cam.location = (0, -D, zc); cam.rotation_euler = (math.radians(90), 0, 0)
 cd.dof.use_dof = True; cd.dof.focus_distance = D - 0.16; cd.dof.aperture_fstop = 0.036   # scena in «metri»: diaframma enorme per avere le luci a dischi
 

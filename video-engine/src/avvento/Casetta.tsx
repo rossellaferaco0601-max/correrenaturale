@@ -251,12 +251,15 @@ export const AvventoPost: React.FC<{ v?: "a" | "b" | "c" }> = ({ v = "a" }) => {
     <AbsoluteFill style={{ background: "#0A1407", fontFamily: FONT }}>
       <Img src={staticFile("avvento/casa/casa_post.jpg")} style={{ position: "absolute", left: 0, top: 0, width: PW, height: CASA.POST_H }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,18,5,0.92) 0%, rgba(8,18,5,0.86) 24%, rgba(8,18,5,0) 37%)" }} />
+      {/* neve che cade (riferimento natalizio), non sopra logo e titolo */}
+      <AbsoluteFill style={{ WebkitMaskImage: "radial-gradient(ellipse 480px 260px at 540px 210px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 78%, #000 100%)", maskImage: "radial-gradient(ellipse 480px 260px at 540px 210px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 78%, #000 100%)" }}><Snow count={30} loop={8} seed="post" opacity={0.85} /></AbsoluteFill>
       {v === "a" ? (
         <>
           {/* A · come i caroselli: maiuscole e minuscole, la parola chiave in lime */}
+          {/* Ross 1/12: scelta la A «con la scritta leggermente più in basso» (+26 px; il logo resta dov'è) */}
           {logo(190, 46)}
-          <div style={{ position: "absolute", left: 0, width: PW, top: 150, textAlign: "center", color: C.cream, fontWeight: 800, fontSize: 68, lineHeight: 1 }}>Il calendario</div>
-          <div style={{ position: "absolute", left: 0, width: PW, top: 214, textAlign: "center", color: C.cream, fontWeight: 900, fontSize: 116, lineHeight: 1, letterSpacing: -1 }}>dell'<span style={{ color: C.lime }}>Avvento</span></div>
+          <div style={{ position: "absolute", left: 0, width: PW, top: 176, textAlign: "center", color: C.cream, fontWeight: 800, fontSize: 68, lineHeight: 1 }}>Il calendario</div>
+          <div style={{ position: "absolute", left: 0, width: PW, top: 240, textAlign: "center", color: C.cream, fontWeight: 900, fontSize: 116, lineHeight: 1, letterSpacing: -1 }}>dell'<span style={{ color: C.lime }}>Avvento</span></div>
         </>
       ) : v === "b" ? (
         <>
