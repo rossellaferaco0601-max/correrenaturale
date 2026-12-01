@@ -85,7 +85,11 @@ lm = bpy.data.materials.new("logo"); lm.use_nodes = True; nt = lm.node_tree; bs 
 tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = bpy.data.images.load(os.path.join(BR, "logo", "logo-bianco.png")); tex.extension = "CLIP"
 nt.links.new(tex.outputs["Alpha"], bs.inputs["Alpha"]); bs.inputs["Base Color"].default_value = (1, 1, 1, 1); bs.inputs["Emission Color"].default_value = (1, 1, 1, 1); bs.inputs["Emission Strength"].default_value = 0.9
 lm.blend_method = "BLEND"
-LW = 3.9; bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -0.31, ZR + 1.12), rotation=(math.radians(90), 0, 0)); lp = bpy.context.object; lp.scale = (LW, LW * 398 / 900, 1); lp.data.materials.append(lm)
+if "--timpano" in A:   # post fisso (Ross 1/12: il logo va messo a parte, quello ufficiale): sul timpano una scritta in rilievo come i numeri
+    cu = bpy.data.curves.new("timpano", "FONT"); cu.body = A[A.index("--timpano") + 1]; cu.font = font; cu.size = 0.74; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = 0.022; cu.bevel_depth = 0.006; cu.space_character = 1.06
+    t = bpy.data.objects.new("scritta_timpano", cu); sc.collection.objects.link(t); t.rotation_euler = (math.radians(90), 0, 0); t.location = (0, -0.325, ZR + 0.98); t.data.materials.append(M["num"])
+else:
+    LW = 3.9; bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -0.31, ZR + 1.12), rotation=(math.radians(90), 0, 0)); lp = bpy.context.object; lp.scale = (LW, LW * 398 / 900, 1); lp.data.materials.append(lm)
 
 # ---------- tavolo, lucine, luci sfocate dello sfondo ----------
 bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 60, -0.42)); bpy.context.object.name = "tavolo"; bpy.context.object.data.materials.append(M["table"])
@@ -112,7 +116,7 @@ for i in range(5):   # bagliore caldo delle lucine su zoccolo e tavolo
 cd = bpy.data.cameras.new("cam"); cd.lens = 85; cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
 top = ZR + 3.6; mid = (top - 0.42) / 2
 if fmt == "storia": D, zc = 60.0, mid + 0.05      # casetta un filo sopra il centro: titoli sopra, testi sotto, zone sicure libere
-else: D, zc = 51.0, mid + 2.4                    # post 4:5: casetta in basso, spazio per il titolo in alto
+else: D, zc = 51.0, mid + 2.75                    # post 4:5: casetta in basso, spazio per il titolo in alto
 cam.location = (0, -D, zc); cam.rotation_euler = (math.radians(90), 0, 0)
 cd.dof.use_dof = True; cd.dof.focus_distance = D - 0.16; cd.dof.aperture_fstop = 0.036   # scena in «metri»: diaframma enorme per avere le luci a dischi
 

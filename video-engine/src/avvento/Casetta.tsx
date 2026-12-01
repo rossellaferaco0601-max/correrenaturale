@@ -241,16 +241,42 @@ export const AvventoLancio: React.FC = () => {
 /* =====================================================================================================================
    POST FISSO (1080x1350): la casetta con tutte le caselle chiuse e solo il titolo
    ===================================================================================================================== */
-export const AvventoPost: React.FC = () => {
+export const AvventoPost: React.FC<{ v?: "a" | "b" | "c" }> = ({ v = "a" }) => {
   useBrandFonts();
+  const PW = CASA.POST_W;
+  // Ross 1/12: «non mi piace la scritta e deve esserci il logo» → logo ufficiale bianco (piatto, dritto, senza ombre) e tre proposte di titolo;
+  // sul timpano della casetta c'è la data in rilievo al posto del logo. Tutto finisce almeno 70 px sopra la punta del tetto (y 410).
+  const logo = (w: number, top: number) => <Img src={staticFile("avvento/logo-bianco.png")} style={{ position: "absolute", left: (PW - w) / 2, top, width: w, height: (w * 398) / 900 }} />;
   return (
     <AbsoluteFill style={{ background: "#0A1407", fontFamily: FONT }}>
-      <Img src={staticFile("avvento/casa/casa_post.jpg")} style={{ position: "absolute", left: 0, top: 0, width: CASA.POST_W, height: CASA.POST_H }} />
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,18,5,0.9) 0%, rgba(8,18,5,0.84) 24%, rgba(8,18,5,0) 38%)" }} />
-      <div style={{ position: "absolute", left: 0, width: CASA.POST_W, top: 56, textAlign: "center" }}>
-        <div style={{ color: C.cream, fontWeight: 900, fontSize: 102, lineHeight: 0.98, letterSpacing: -1 }}>IL CALENDARIO<br />DELL'AVVENTO</div>
-        <div style={{ color: C.lime, fontWeight: 800, fontSize: 42, lineHeight: 1, letterSpacing: 8, marginTop: 16, paddingLeft: 8 }}>DI CORRERE NATURALE</div>
-      </div>
+      <Img src={staticFile("avvento/casa/casa_post.jpg")} style={{ position: "absolute", left: 0, top: 0, width: PW, height: CASA.POST_H }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,18,5,0.92) 0%, rgba(8,18,5,0.86) 24%, rgba(8,18,5,0) 37%)" }} />
+      {v === "a" ? (
+        <>
+          {/* A · come i caroselli: maiuscole e minuscole, la parola chiave in lime */}
+          {logo(190, 46)}
+          <div style={{ position: "absolute", left: 0, width: PW, top: 150, textAlign: "center", color: C.cream, fontWeight: 800, fontSize: 68, lineHeight: 1 }}>Il calendario</div>
+          <div style={{ position: "absolute", left: 0, width: PW, top: 214, textAlign: "center", color: C.cream, fontWeight: 900, fontSize: 116, lineHeight: 1, letterSpacing: -1 }}>dell'<span style={{ color: C.lime }}>Avvento</span></div>
+        </>
+      ) : v === "b" ? (
+        <>
+          {/* B · la pillola crema del video di lancio */}
+          {logo(210, 52)}
+          <div style={{ position: "absolute", left: 0, width: PW, top: 188, display: "flex", justifyContent: "center" }}>
+            <div style={{ background: C.cream, color: C.green, fontWeight: 900, fontSize: 64, lineHeight: 1, letterSpacing: 1, padding: "26px 52px 28px", borderRadius: 999, whiteSpace: "nowrap" }}>CALENDARIO DELL'AVVENTO</div>
+          </div>
+        </>
+      ) : (
+        <>
+          {/* C · il logo dentro il titolo: «Il calendario dell'Avvento di» + logo grande */}
+          <div style={{ position: "absolute", left: 0, width: PW, top: 58, textAlign: "center", color: C.azz, fontWeight: 800, fontSize: 40, lineHeight: 1, letterSpacing: 10, paddingLeft: 10, boxSizing: "border-box" }}>IL CALENDARIO</div>
+          <div style={{ position: "absolute", left: 0, width: PW, top: 104, textAlign: "center", color: C.cream, fontWeight: 900, fontSize: 104, lineHeight: 1, letterSpacing: -1 }}>dell'Avvento</div>
+          <div style={{ position: "absolute", left: 0, width: PW, top: 226, display: "flex", justifyContent: "center", alignItems: "center", gap: 26 }}>
+            <div style={{ color: C.cream, fontWeight: 800, fontSize: 52, lineHeight: 1 }}>di</div>
+            <Img src={staticFile("avvento/logo-bianco.png")} style={{ width: 262, height: (262 * 398) / 900 }} />
+          </div>
+        </>
+      )}
     </AbsoluteFill>
   );
 };

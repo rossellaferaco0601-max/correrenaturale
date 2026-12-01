@@ -17,7 +17,9 @@ export const RemotionRoot: React.FC = () => (
   <>
     {/* Calendario dell'Avvento (stories, 1/12): casetta 3D. Video di lancio, una composizione per casella, post fisso 4:5 */}
     <Composition id="Avvento-calendario" component={AvventoLancio} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.CAL_FRAMES} />
-    <Composition id="Avvento-post" component={AvventoPost} width={CASA.POST_W} height={CASA.POST_H} fps={AV.FPS} durationInFrames={1} />
+    {(["a", "b", "c"] as const).map((v) => (
+      <Composition key={`post${v}`} id={`Avvento-post-${v}`} component={AvventoPost} width={CASA.POST_W} height={CASA.POST_H} fps={AV.FPS} durationInFrames={1} defaultProps={{ v }} />
+    ))}
     {Array.from({ length: 24 }).map((_, i) => (
       <Composition key={`avv${i}`} id={`Avvento-${String(i + 1).padStart(2, "0")}`} component={AvventoCasa} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.DAY_FRAMES} defaultProps={{ n: i + 1 }} />
     ))}
