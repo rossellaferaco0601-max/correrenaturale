@@ -251,8 +251,8 @@ export const AvventoPost: React.FC<{ v?: "a" | "b" | "c" }> = ({ v = "a" }) => {
     <AbsoluteFill style={{ background: "#0A1407", fontFamily: FONT }}>
       <Img src={staticFile("avvento/casa/casa_post.jpg")} style={{ position: "absolute", left: 0, top: 0, width: PW, height: CASA.POST_H }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,18,5,0.92) 0%, rgba(8,18,5,0.86) 24%, rgba(8,18,5,0) 37%)" }} />
-      {/* neve che cade (riferimento natalizio), non sopra logo e titolo */}
-      <AbsoluteFill style={{ WebkitMaskImage: "radial-gradient(ellipse 480px 260px at 540px 210px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 78%, #000 100%)", maskImage: "radial-gradient(ellipse 480px 260px at 540px 210px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 78%, #000 100%)" }}><Snow count={30} loop={8} seed="post" opacity={0.85} /></AbsoluteFill>
+      {/* neve che cade (riferimento natalizio): mai sopra logo, titolo e casetta (i fiocchi sui numeri li sporcano) */}
+      <AbsoluteFill style={{ WebkitMaskImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1350' preserveAspectRatio='none'><path fill-rule='evenodd' d='M0 0H1080V1350H0Z M220 30H860V370H220Z M495 370H565V402H495Z M150 690L540 400L930 690L885 690L895 1300L185 1300L195 690Z'/></svg>\")", maskImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1350' preserveAspectRatio='none'><path fill-rule='evenodd' d='M0 0H1080V1350H0Z M220 30H860V370H220Z M495 370H565V402H495Z M150 690L540 400L930 690L885 690L895 1300L185 1300L195 690Z'/></svg>\")", WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }}><Snow count={44} loop={8} seed="post" opacity={0.85} /></AbsoluteFill>
       {v === "a" ? (
         <>
           {/* A · come i caroselli: maiuscole e minuscole, la parola chiave in lime */}
