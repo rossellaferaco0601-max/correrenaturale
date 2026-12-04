@@ -194,19 +194,44 @@ def _foglio(file: list[Path], uscita: Path, alt: int):
     foglio.save(uscita, quality=86)
 
 
-def ridisegna(radice: Path):
+def _contenuti(radice: Path):
+    """Tutti i contenuto.json già scritti: la serie e le consegne quotidiane."""
+    return sorted((radice / CARTELLA).glob("*/*/contenuto.json")) + sorted(radice.glob("Consegne/*/contenuto.json"))
+
+
+def evidenzia(radice: Path, config: dict):
+    """Aggiunge la frase chiave in evidenza alle citazioni dei contenuti già scritti (le parole non cambiano)."""
+    def uno(cj):
+        con = json.loads(cj.read_text(encoding="utf-8"))
+        try:
+            n = scrittura.evidenzia(con, config)
+        except Exception as e:
+            return f"{cj.parent}: non riuscito ({str(e)[:80]})"
+        cj.write_text(json.dumps(con, ensure_ascii=False, indent=1), encoding="utf-8")
+        return f"{cj.parent.parent.name}/{cj.parent.name}: {n} citazioni evidenziate"
+    with ThreadPoolExecutor(IN_PARALLELO) as ex:
+        for r in ex.map(uno, _contenuti(radice)):
+            print(r)
+
+
+def ridisegna(radice: Path, config: dict):
     """Rifà solo le grafiche (PNG, PPTX, anteprime) dai contenuto.json già scritti: serve dopo un ritocco ai modelli."""
     from ts import modelli
-    for cj in sorted((radice / CARTELLA).glob("*/*/contenuto.json")):
+    audio = {t.id for t in dati.carica(radice / "dati" / "testimonianze.csv") if t.audio}
+    for cj in _contenuti(radice):
         con = json.loads(cj.read_text(encoding="utf-8"))
-        formato, n = cj.parent.name, int(cj.parent.parent.name[:2])
-        tele = modelli.disegna(con["modello"], con, {"tema": n - 1 + (formato == "stories")})
+        in_serie = CARTELLA in str(cj)
+        formato = cj.parent.name if in_serie else ("carosello" if con["modello"].startswith("C-") else "stories")
+        tema = (int(cj.parent.parent.name[:2]) - 1 + (formato == "stories")) if in_serie else dati.leggi_data(cj.parent.name[:10]).toordinal()
+        for c in (con["elementi"][0].get("citazioni") or [])[:1]:
+            c["audio"] = c["id"] in audio
+        tele = modelli.disegna(con["modello"], con, {"tema": tema, "usa_foto": config.get("grafica", {}).get("usa_foto", True)})
         for vecchio in list(cj.parent.glob("*.png")) + list(cj.parent.glob("*.pptx")):
             vecchio.unlink()
         file = grafica.salva(tele, cj.parent, "carosello" if formato == "carosello" else "storia",
                              pptx="carosello.pptx" if formato == "carosello" else "stories.pptx")
-        _foglio(file, cj.parent.parent / f"anteprima-{formato}.jpg", 560 if formato == "carosello" else 640)
-        print("ridisegnato", cj.parent.parent.name, formato, len(file))
+        _foglio(file, (cj.parent.parent / f"anteprima-{formato}.jpg") if in_serie else (cj.parent / "anteprima.jpg"), 560 if formato == "carosello" else 640)
+        print("ridisegnato", cj.parent.parent.name if in_serie else "", cj.parent.name, len(file))
 
 
 def _indice(radice: Path, piano: list[dict], ris: list[dict], problemi: list[dict], oggi: date):
@@ -238,7 +263,7 @@ def _indice(radice: Path, piano: list[dict], ris: list[dict], problemi: list[dic
 
 def main():
     ap = argparse.ArgumentParser(description="Serie problemi")
-    ap.add_argument("comando", choices=["analisi", "genera", "ridisegna"])
+    ap.add_argument("comando", choices=["analisi", "genera", "ridisegna", "evidenzia"])
     ap.add_argument("--radice")
     ap.add_argument("--data")
     ap.add_argument("--quanti", type=int, default=10)
@@ -249,7 +274,9 @@ def main():
     config = json.loads((QUI / "config.json").read_text(encoding="utf-8"))
     oggi = dati.leggi_data(a.data) if a.data else date.today()
     if a.comando == "ridisegna":
-        return ridisegna(radice)
+        return ridisegna(radice, config)
+    if a.comando == "evidenzia":
+        return evidenzia(radice, config)
     if a.comando == "analisi":
         r = analisi(radice, config, oggi)
         print(f"Testimonianze valide {r['valide']}, con un problema raccontato {r['con_problema']}")

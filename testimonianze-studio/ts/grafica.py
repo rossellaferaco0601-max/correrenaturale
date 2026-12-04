@@ -5,9 +5,10 @@ from __future__ import annotations
 
 import io
 import re
+from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 RISORSE = Path(__file__).resolve().parent.parent / "assets"
 
@@ -40,12 +41,32 @@ def mescola(c1: str, c2: str, q: float) -> str:
     return "#" + "".join(f"{round(x + (y - x) * q):02X}" for x, y in zip(a, b))
 
 
+@lru_cache(maxsize=32)
+def bicromia(percorso: str, w: int, h: int, scuro: str = "#060A05", chiaro: str = "#8DB86A", velo: float = .22,
+             velo_alto: float = .34) -> Image.Image:
+    """Foto a tutto sfondo in due colori del brand, scurita perché il testo sopra si legga sempre.
+    velo = scurimento uniforme; velo_alto = scurimento in più nella parte alta, dove sta il titolo."""
+    k = SCALA
+    im = Image.open(percorso).convert("L")
+    r = max(w * k / im.width, h * k / im.height)
+    im = im.resize((round(im.width * r) + 1, round(im.height * r) + 1), Image.LANCZOS)
+    sx, su = (im.width - w * k) // 2, (im.height - h * k) // 2
+    im = ImageOps.autocontrast(im.crop((sx, su, sx + w * k, su + h * k)), cutoff=2)
+    im = im.point(lambda v: int(255 * (v / 255) ** .72))   # schiarisce i mezzitoni: le foto scure restano leggibili
+    col = ImageOps.colorize(im, black=scuro, white=chiaro).convert("RGB")
+    ombra = Image.linear_gradient("L").resize((w * k, h * k))            # 0 in alto → 255 in basso
+    maschera = ombra.point(lambda v: int(255 * min(1, velo + velo_alto * max(0, 1 - v / 150))))
+    col.paste(Image.new("RGB", col.size, scuro), (0, 0), maschera)
+    return col
+
+
 def _pezzi(txt: str, colore: str, enfasi: str | None):
-    """«una *parola* forte» → [(testo, colore), ...]"""
+    """«una *parola* forte» → [(testo, colore, in_evidenza), ...]"""
     out = []
     for i, p in enumerate(re.split(r"\*(.+?)\*", txt)):
         if p:
-            out.append((p, enfasi if (i % 2 and enfasi) else colore))
+            ev = bool(i % 2)
+            out.append((p, enfasi if (ev and enfasi) else colore, ev))
     return out
 
 
@@ -57,15 +78,24 @@ class Tela:
         return Tela(self.w, self.h, self.sfondo)
 
     # ── forme ────────────────────────────────────────────────────────────
-    def rett(self, x, y, w, h, colore, raggio=0, bordo=None, spessore=0):
-        self.el.append(dict(t="rett", x=x, y=y, w=w, h=h, colore=colore, raggio=raggio, bordo=bordo, spessore=spessore))
+    def foto_sfondo(self, immagine: Image.Image):
+        """Immagine già preparata (vedi bicromia) che riempie tutta la slide."""
+        self.el.append(dict(t="pil", x=0, y=0, w=self.w, h=self.h, im=immagine))
+
+    def rett(self, x, y, w, h, colore, raggio=0, bordo=None, spessore=0, ombra=0.0):
+        """ombra: 0 = nessuna; .1–.4 = intensità dell'ombra morbida sotto la forma."""
+        self.el.append(dict(t="rett", x=x, y=y, w=w, h=h, colore=colore, raggio=raggio, bordo=bordo, spessore=spessore, ombra=ombra))
 
     def cerchio(self, x, y, d, colore, bordo=None, spessore=0):
         self.el.append(dict(t="cerchio", x=x, y=y, w=d, h=d, colore=colore, bordo=bordo, spessore=spessore))
 
     def freccia(self, x, y, w, h, verso, colore):
-        """verso: giu | dx"""
+        """verso: giu | su | dx"""
         self.el.append(dict(t="freccia", x=x, y=y, w=w, h=h, verso=verso, colore=colore))
+
+    def triangolo(self, x, y, w, h, colore):
+        """Triangolo con la punta a destra (il «play»)."""
+        self.el.append(dict(t="tri", x=x, y=y, w=w, h=h, colore=colore))
 
     def immagine(self, percorso, x, y, w, h=None, raggio=0, copri=True, ancora="centro"):
         """copri=True: ritaglia per riempire il riquadro (foto). False: mantiene le proporzioni (loghi)."""
@@ -76,39 +106,38 @@ class Tela:
         return h
 
     # ── testo ────────────────────────────────────────────────────────────
-    def misura(self, w, txt, dim, peso="Regular", inter=1.16, traccia=0, maiuscolo=False):
-        return self._righe(w, txt, dim, peso, "#000000", None, inter, traccia, maiuscolo)[1]
+    def misura(self, w, txt, dim, peso="Regular", inter=1.16, traccia=0, maiuscolo=False, peso_enfasi=None):
+        return self._righe(w, txt, dim, peso, "#000000", None, inter, traccia, maiuscolo, peso_enfasi)[1]
 
-    def _righe(self, w, txt, dim, peso, colore, enfasi, inter, traccia, maiuscolo):
-        f = font(peso, dim)
+    def _righe(self, w, txt, dim, peso, colore, enfasi, inter, traccia, maiuscolo, peso_enfasi=None):
+        f, fe = font(peso, dim), font(peso_enfasi or peso, dim)
         if maiuscolo:
             txt = txt.upper()
         righe = []
         for par in str(txt).split("\n"):
-            parole = []  # (parola, colore)
-            for pezzo, col in _pezzi(par, colore, enfasi):
-                for i, wd in enumerate(re.split(r"(\s+)", pezzo)):
+            parole = []  # [parola, colore, spazio dopo, in evidenza]
+            for pezzo, col, ev in _pezzi(par, colore, enfasi):
+                for wd in re.split(r"(\s+)", pezzo):
                     if wd and not wd.isspace():
-                        parole.append([wd, col, False])
+                        parole.append([wd, col, False, ev])
                     elif wd and parole:
-                        parole[-1][2] = True  # spazio dopo
-            # i pezzi adiacenti senza spazio restano attaccati (es. *parola*,)
-            riga, larg = [], 0.0
-            i = 0
+                        parole[-1][2] = True
+            riga, larg, i = [], 0.0, 0
             while i < len(parole):
-                gruppo = [parole[i]]
+                gruppo = [parole[i]]  # i pezzi senza spazio in mezzo restano attaccati (es. *parola*,)
                 while not gruppo[-1][2] and i + 1 < len(parole):
                     i += 1
                     gruppo.append(parole[i])
                 i += 1
-                lg = sum(self._lung(f, g[0], traccia) for g in gruppo)
-                sp = self._lung(f, " ", traccia) if riga else 0
+                lg = sum(self._lung(fe if g[3] else f, g[0], traccia) for g in gruppo)
+                sp_ev = bool(riga) and riga[-1][2] and gruppo[0][3]
+                sp = self._lung(fe if sp_ev else f, " ", traccia) if riga else 0
                 if riga and larg + sp + lg > w:
                     righe.append(riga)
                     riga, larg, sp = [], 0.0, 0
                 if sp:
-                    riga.append((" ", riga[-1][1]))
-                riga += [(g[0], g[1]) for g in gruppo]
+                    riga.append((" ", riga[-1][1], sp_ev))
+                riga += [(g[0], g[1], g[3]) for g in gruppo]
                 larg += sp + lg
             righe.append(riga)
         return righe, round(len(righe) * dim * inter)
@@ -118,24 +147,26 @@ class Tela:
         return f.getlength(s) + traccia * len(s)
 
     def testo(self, x, y, w, txt, dim, colore, peso="Regular", enfasi=None, allinea="sx", inter=1.16, traccia=0,
-              maiuscolo=False) -> int:
-        """Aggiunge un blocco di testo e restituisce la sua altezza. *parola* = colore d'enfasi."""
+              maiuscolo=False, peso_enfasi=None, marca=None) -> int:
+        """Aggiunge un blocco di testo e restituisce la sua altezza.
+        *parola* = in evidenza: colore `enfasi`, peso `peso_enfasi`, e con `marca` un evidenziatore di quel colore dietro."""
         txt = str(txt or "").strip()
         if not txt:
             return 0
-        righe, h = self._righe(w, txt, dim, peso, colore, enfasi, inter, traccia, maiuscolo)
+        righe, h = self._righe(w, txt, dim, peso, colore, enfasi, inter, traccia, maiuscolo, peso_enfasi)
         self.el.append(dict(t="testo", x=x, y=y, w=w, h=h, txt=txt.upper() if maiuscolo else txt, righe=righe, dim=dim,
-                            colore=colore, enfasi=enfasi, peso=peso, allinea=allinea, inter=inter, traccia=traccia))
+                            colore=colore, enfasi=enfasi, peso=peso, allinea=allinea, inter=inter, traccia=traccia,
+                            peso_enfasi=peso_enfasi or peso, marca=marca))
         return h
 
-    def pillola(self, x, y, txt, dim, sfondo, colore, peso="Bold", pad=(30, 14), traccia=2, maiuscolo=True, centro=False):
+    def pillola(self, x, y, txt, dim, sfondo, colore, peso="Bold", pad=(30, 14), traccia=2, maiuscolo=True, centro=False, ombra=0.0):
         """Etichetta arrotondata. Con centro=True x è il centro. Restituisce (larghezza, altezza)."""
         s = txt.upper() if maiuscolo else txt
         lw = self._lung(font(peso, dim), s, traccia)
         w, h = round(lw + pad[0] * 2), round(dim * 1.16 + pad[1] * 2)
         if centro:
             x = round(x - w / 2)
-        self.rett(x, y, w, h, sfondo, raggio=h // 2)
+        self.rett(x, y, w, h, sfondo, raggio=h // 2, ombra=ombra)
         self.testo(x, y + pad[1], w, txt, dim, colore, peso=peso, allinea="centro", traccia=traccia, maiuscolo=maiuscolo)
         return w, h
 
@@ -150,6 +181,36 @@ def adatta(tela: Tela, disegna, alto: int, basso: int, centra=False, scale=None)
             break
     y0 = alto + (max(0, basso - alto - h) // 2 if centra else 0)
     return disegna(tela, s, y0)
+
+
+def _corsa(e, k=1.0):
+    """Posizione di ogni pezzo di testo: (x, alto della riga, altezza riga, testo, colore, in evidenza, font, larghezza)."""
+    f, fe = font(e["peso"], e["dim"] * k), font(e["peso_enfasi"], e["dim"] * k)
+    lh, tr, out = e["dim"] * e["inter"] * k, e["traccia"] * k, []
+    for i, riga in enumerate(e["righe"]):
+        lung = [(fe if ev else f).getlength(s) + tr * len(s) for s, _, ev in riga]
+        tot = sum(lung) - (tr if riga else 0)
+        cx = e["x"] * k + {"sx": 0, "centro": (e["w"] * k - tot) / 2, "dx": e["w"] * k - tot}[e["allinea"]]
+        for (s, col, ev), lg in zip(riga, lung):
+            out.append((cx, e["y"] * k + i * lh, lh, s, col, ev, fe if ev else f, lg))
+            cx += lg
+    return out
+
+
+def _marche(e, k=1.0):
+    """Rettangoli dell'evidenziatore: uno per ogni tratto in evidenza su una riga."""
+    out, att = [], None
+    px, py = e["dim"] * .05 * k, e["dim"] * .02 * k
+    for x, y, lh, s, col, ev, f, lg in _corsa(e, k):
+        if ev and att and att[1] == y and abs(att[0] + att[2] - x) < 1:
+            att[2] += lg
+        else:
+            if att:
+                out.append(att)
+            att = [x, y, lg, lh] if ev else None
+    if att:
+        out.append(att)
+    return [(x - px, y + lh * .06 - py, lg + px * 2, lh * .88 + py * 2) for x, y, lg, lh in out]
 
 
 # ── PNG ──────────────────────────────────────────────────────────────────────
@@ -175,8 +236,23 @@ def _punti_freccia(e, k=1.0):
     if e["verso"] == "giu":
         return [(x + w * .3, y), (x + w * .7, y), (x + w * .7, y + h * .5), (x + w, y + h * .5), (x + w / 2, y + h),
                 (x, y + h * .5), (x + w * .3, y + h * .5)]
+    if e["verso"] == "su":
+        return [(x + w / 2, y), (x + w, y + h * .5), (x + w * .7, y + h * .5), (x + w * .7, y + h), (x + w * .3, y + h),
+                (x + w * .3, y + h * .5), (x, y + h * .5)]
     return [(x, y + h * .3), (x + w * .5, y + h * .3), (x + w * .5, y), (x + w, y + h / 2), (x + w * .5, y + h),
             (x + w * .5, y + h * .7), (x, y + h * .7)]
+
+
+def _ombra(im: Image.Image, e, k):
+    """Ombra morbida sotto un rettangolo arrotondato."""
+    sfoca, giu = 26 * k, 14 * k
+    m = round(sfoca * 2.5)
+    x, y, w, h = (round(e[c] * k) for c in "xywh")
+    strato = Image.new("L", (w + m * 2, h + m * 2), 0)
+    ImageDraw.Draw(strato).rounded_rectangle((m, m, m + w, m + h), round(min(e["raggio"], e["w"] / 2, e["h"] / 2) * k),
+                                             fill=round(255 * e["ombra"]))
+    strato = strato.filter(ImageFilter.GaussianBlur(sfoca / 2))
+    im.paste(Image.new("RGB", strato.size, "#000000"), (x - m, y - m + giu), strato)
 
 
 def a_png(tela: Tela) -> Image.Image:
@@ -185,7 +261,11 @@ def a_png(tela: Tela) -> Image.Image:
     d = ImageDraw.Draw(im)
     for e in tela.el:
         x, y, w, h = (round(e[c] * k) for c in "xywh")
-        if e["t"] == "rett":
+        if e["t"] == "pil":
+            im.paste(e["im"].resize((tela.w * k, tela.h * k)) if e["im"].size != im.size else e["im"], (0, 0))
+        elif e["t"] == "rett":
+            if e.get("ombra"):
+                _ombra(im, e, k)
             kw = dict(fill=e["colore"], outline=e["bordo"], width=round(e["spessore"] * k))
             if e["raggio"]:
                 d.rounded_rectangle((x, y, x + w - 1, y + h - 1), round(min(e["raggio"], e["w"] / 2, e["h"] / 2) * k), **kw)
@@ -195,35 +275,36 @@ def a_png(tela: Tela) -> Image.Image:
             d.ellipse((x, y, x + w - 1, y + h - 1), fill=e["colore"], outline=e["bordo"], width=round(e["spessore"] * k))
         elif e["t"] == "freccia":
             d.polygon(_punti_freccia(e, k), fill=e["colore"])
+        elif e["t"] == "tri":
+            d.polygon([(x, y), (x, y + h), (x + w, y + h / 2)], fill=e["colore"])
         elif e["t"] == "img":
             pic = _prepara_img(e, k)
             im.paste(pic, (x, y), pic)
         elif e["t"] == "testo":
-            f = font(e["peso"], e["dim"] * k)
-            asc, desc = f.getmetrics()
-            lh = e["dim"] * e["inter"] * k
+            if e["marca"]:
+                for mx, my, mw, mh in _marche(e, k):
+                    d.rounded_rectangle((mx, my, mx + mw, my + mh), radius=mh * .16, fill=e["marca"])
             tr = e["traccia"] * k
-            for i, riga in enumerate(e["righe"]):
-                lung = sum(f.getlength(s) + tr * len(s) for s, _ in riga) - (tr if riga else 0)
-                cx = x + {"sx": 0, "centro": (w - lung) / 2, "dx": w - lung}[e["allinea"]]
-                cy = y + i * lh + (lh - asc - desc) / 2
-                for s, col in riga:
-                    if tr:
-                        for ch in s:
-                            d.text((cx, cy), ch, font=f, fill=col)
-                            cx += f.getlength(ch) + tr
-                    else:
-                        d.text((cx, cy), s, font=f, fill=col)
-                        cx += f.getlength(s)
+            for cx, top, lh, s, col, ev, f, lg in _corsa(e, k):
+                asc, desc = f.getmetrics()
+                cy = top + (lh - asc - desc) / 2
+                if tr:
+                    for ch in s:
+                        d.text((cx, cy), ch, font=f, fill=col)
+                        cx += f.getlength(ch) + tr
+                else:
+                    d.text((cx, cy), s, font=f, fill=col)
     return im.resize((tela.w, tela.h), Image.LANCZOS)
 
 
 # ── PPTX ─────────────────────────────────────────────────────────────────────
 def a_pptx(tele: list[Tela], percorso: Path) -> None:
+    from lxml import etree
     from pptx import Presentation
     from pptx.dml.color import RGBColor
     from pptx.enum.shapes import MSO_SHAPE
     from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
+    from pptx.oxml.ns import qn
     from pptx.util import Emu, Pt
 
     E = 9525  # EMU per pixel
@@ -232,9 +313,17 @@ def a_pptx(tele: list[Tela], percorso: Path) -> None:
     prs.slide_width, prs.slide_height = Emu(tele[0].w * E), Emu(tele[0].h * E)
     vuoto = prs.slide_layouts[6]
 
-    def forma(sl, tipo, e):
-        sh = sl.shapes.add_shape(tipo, Emu(round(e["x"] * E)), Emu(round(e["y"] * E)), Emu(round(e["w"] * E)), Emu(round(e["h"] * E)))
-        sh.shadow.inherit = False
+    def forma(sl, tipo, e, box=None):
+        x, y, w, h = box or (e["x"], e["y"], e["w"], e["h"])
+        sh = sl.shapes.add_shape(tipo, Emu(round(x * E)), Emu(round(y * E)), Emu(round(w * E)), Emu(round(h * E)))
+        if e.get("ombra"):   # ombra morbida vera, modificabile
+            sp = sh._element.spPr
+            fx = etree.SubElement(sp, qn("a:effectLst"))
+            o = etree.SubElement(fx, qn("a:outerShdw"), blurRad=str(26 * E), dist=str(14 * E), dir="5400000", algn="t", rotWithShape="0")
+            c = etree.SubElement(o, qn("a:srgbClr"), val="000000")
+            etree.SubElement(c, qn("a:alpha"), val=str(round(e["ombra"] * 100000)))
+        else:
+            sh.shadow.inherit = False
         if e.get("colore"):
             sh.fill.solid()
             sh.fill.fore_color.rgb = rgb(e["colore"])
@@ -253,7 +342,12 @@ def a_pptx(tele: list[Tela], percorso: Path) -> None:
         bg.solid()
         bg.fore_color.rgb = rgb(tela.sfondo)
         for e in tela.el:
-            if e["t"] == "rett":
+            if e["t"] == "pil":
+                buf = io.BytesIO()
+                e["im"].resize((tela.w, tela.h), Image.LANCZOS).save(buf, "JPEG", quality=88)
+                buf.seek(0)
+                sl.shapes.add_picture(buf, 0, 0, Emu(tela.w * E), Emu(tela.h * E))
+            elif e["t"] == "rett":
                 if e["raggio"]:
                     sh = forma(sl, MSO_SHAPE.ROUNDED_RECTANGLE, e)
                     sh.adjustments[0] = min(.5, e["raggio"] / max(1, min(e["w"], e["h"])))
@@ -262,13 +356,22 @@ def a_pptx(tele: list[Tela], percorso: Path) -> None:
             elif e["t"] == "cerchio":
                 forma(sl, MSO_SHAPE.OVAL, e)
             elif e["t"] == "freccia":
-                forma(sl, MSO_SHAPE.DOWN_ARROW if e["verso"] == "giu" else MSO_SHAPE.RIGHT_ARROW, e)
+                forma(sl, {"giu": MSO_SHAPE.DOWN_ARROW, "su": MSO_SHAPE.UP_ARROW}.get(e["verso"], MSO_SHAPE.RIGHT_ARROW), e)
+            elif e["t"] == "tri":
+                # triangolo isoscele ruotato di 90°: il riquadro va scambiato perché la rotazione lo riporta in posizione
+                cx, cy = e["x"] + e["w"] / 2, e["y"] + e["h"] / 2
+                sh = forma(sl, MSO_SHAPE.ISOSCELES_TRIANGLE, e, box=(cx - e["h"] / 2, cy - e["w"] / 2, e["h"], e["w"]))
+                sh.rotation = 90
             elif e["t"] == "img":
                 buf = io.BytesIO()
                 _prepara_img(e, 2).save(buf, "PNG")
                 buf.seek(0)
                 sl.shapes.add_picture(buf, Emu(round(e["x"] * E)), Emu(round(e["y"] * E)), Emu(round(e["w"] * E)), Emu(round(e["h"] * E)))
             elif e["t"] == "testo":
+                if e["marca"]:
+                    for mx, my, mw, mh in _marche(e, 1):
+                        sh = forma(sl, MSO_SHAPE.ROUNDED_RECTANGLE, dict(colore=e["marca"]), box=(mx, my, mw, mh))
+                        sh.adjustments[0] = .16
                 # qualche pixel in più di larghezza: PowerPoint e Canva vanno a capo un filo prima di Pillow
                 agg = round(e["dim"] * .25)
                 dx = {"sx": 0, "centro": -agg / 2, "dx": -agg}[e["allinea"]]
@@ -278,12 +381,12 @@ def a_pptx(tele: list[Tela], percorso: Path) -> None:
                 tf.auto_size = MSO_AUTO_SIZE.NONE
                 tf.vertical_anchor = MSO_ANCHOR.TOP
                 tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
-                fam, grassetto = PESI_PPTX[e["peso"]]
                 for i, par in enumerate(e["txt"].split("\n")):
                     p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
                     p.alignment = {"sx": PP_ALIGN.LEFT, "centro": PP_ALIGN.CENTER, "dx": PP_ALIGN.RIGHT}[e["allinea"]]
                     p.line_spacing = Pt(round(e["dim"] * e["inter"] * .75, 1))
-                    for pezzo, col in _pezzi(par, e["colore"], e["enfasi"]):
+                    for pezzo, col, ev in _pezzi(par, e["colore"], e["enfasi"]):
+                        fam, grassetto = PESI_PPTX[e["peso_enfasi"] if ev else e["peso"]]
                         r = p.add_run()
                         r.text = pezzo
                         r.font.name, r.font.bold, r.font.size = fam, grassetto, Pt(round(e["dim"] * .75, 1))

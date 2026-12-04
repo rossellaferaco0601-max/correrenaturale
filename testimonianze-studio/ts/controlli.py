@@ -136,18 +136,22 @@ def controlla(con: dict, formato: str, rosa: dict[str, Testimonianza], modelli_a
         if not els[0].get("titolo"):
             err.append("Il primo elemento deve avere un titolo.")
 
-    if serie and els:  # la copertina dice il problema e mostra il messaggio di chi l'ha vissuto
+    if els:  # copertina: il problema nel titolo e, sotto, il messaggio (o l'audio) di chi l'ha vissuto
         cop = els[0]
         if len(cop.get("citazioni") or []) != 1:
             err.append("La copertina (primo elemento) deve avere esattamente una citazione breve: è la schermata del messaggio sotto il titolo.")
-        elif len(cop["citazioni"][0]["testo"]) > 165:
+        elif len(cop["citazioni"][0]["testo"].replace("*", "")) > 165:
             err.append(f"La citazione di copertina è troppo lunga ({len(cop['citazioni'][0]['testo'])} caratteri, massimo 150).")
+        elif any(t.audio for t in usate) and not (rosa.get(cop["citazioni"][0].get("id")) and rosa[cop["citazioni"][0]["id"]].audio):
+            err.append("Una delle testimonianze scelte ha un audio: la citazione di copertina deve essere la sua (l'audio va in prima pagina).")
+        if cop.get("testo"):
+            err.append("In copertina il «testo» resta vuoto: solo titolo e citazione.")
+    if serie and els:
+        cop = els[0]
         if re.search(r"\d", cop.get("titolo", "")):
             err.append("Il titolo di copertina dice il PROBLEMA: niente numeri, tempi o risultati.")
         if any(t.nome and re.search(rf"(?<![\wÀ-ÿ]){re.escape(t.nome)}(?![\wÀ-ÿ])", cop.get("titolo", "")) for t in usate):
             err.append("Il titolo di copertina dice il PROBLEMA rivolto a chi legge: niente nome dell'allievo.")
-        if cop.get("testo"):
-            err.append("In copertina il «testo» resta vuoto: solo titolo e citazione.")
         if sum(1 for e in els[1:] if e.get("citazioni")) < (3 if formato == "carosello" else 2):
             err.append("Servono più schermate: almeno 3 elementi dopo la copertina con una citazione (2 per le stories).")
 

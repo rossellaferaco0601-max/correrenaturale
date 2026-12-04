@@ -145,6 +145,13 @@ class Testimonianza:
                 or "Salute" in self.profilo or bool(RE_SALUTE.search(self.testo + " " + self.risultato)))
 
     @property
+    def audio(self) -> bool:
+        """Vero se tra gli allegati c'è un audio o un video: la copertina diventa un lettore su cui montare l'originale."""
+        a = (self.riga.get("Allegati") or "").lower()
+        return (self.tipo.lower().startswith(("audio", "video", "vocale")) or self.formato_story.lower() in ("audio", "video")
+                or bool(re.search(r"\.(ogg|opus|m4a|mp3|wav|aac|mp4|mov)\b|\baudio\b|\bvocale\b", a)))
+
+    @property
     def firma(self) -> str:
         """Come compare il nome nel contenuto. Consenso confermato: nome e cognome. Altrimenti solo il nome
         di battesimo. Se «Da oscurare» è compilato: nessun nome."""

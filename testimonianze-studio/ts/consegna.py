@@ -22,13 +22,6 @@ def _svuota(cartella: Path):
             f.unlink()
 
 
-def _foto(giorno: date, config: dict):
-    if not config.get("grafica", {}).get("usa_foto", True):
-        return None
-    foto = sorted((grafica.RISORSE / "foto").glob("*.jpg")) + sorted((grafica.RISORSE / "foto").glob("*.png"))
-    return foto[giorno.toordinal() % len(foto)] if foto else None
-
-
 def scrivi(cartella: Path, giorno: date, piano: dict, con: dict, usate: list[Testimonianza], sel: dict, avvisi: list[str],
            config: dict, ctx: dict | None = None) -> list[Path]:
     _svuota(cartella)
@@ -38,7 +31,9 @@ def scrivi(cartella: Path, giorno: date, piano: dict, con: dict, usate: list[Tes
         for c in el.get("citazioni") or []:
             c["firma"] = per_id[c["id"]].firma
             c["origine"] = modelli.origine(per_id[c["id"]].tipo)
-    tele = modelli.disegna(con["modello"], con, {"foto": _foto(giorno, config), **(ctx or {})})
+    for c in (con["elementi"][0].get("citazioni") or [])[:1]:
+        c["audio"] = per_id[c["id"]].audio   # copertina con il lettore: l'audio originale si monta sopra dopo
+    tele = modelli.disegna(con["modello"], con, {"tema": giorno.toordinal(), "usa_foto": config.get("grafica", {}).get("usa_foto", True), **(ctx or {})})
     prefisso = "carosello" if formato == "carosello" else "storia"
     file = grafica.salva(tele, cartella, prefisso, pptx=("carosello.pptx" if formato == "carosello" else "stories.pptx"))
     (cartella / "caption.txt").write_text(_caption(con, formato), encoding="utf-8")
@@ -93,6 +88,11 @@ def _scheda(giorno: date, piano: dict, con: dict, usate: list[Testimonianza], se
     r += ["", "## Struttura", "", f"**Problema:** {s.get('problema', '')}", "", f"**Difficoltà:** {s.get('difficolta', '')}", "",
           f"**Soluzione:** {s.get('soluzione', '')}", "", f"**Risultato:** {s.get('risultato', '')}", "", f"**CTA:** {s.get('cta', '')}", "",
           "## Prima di pubblicare", "", f"- {_cta_riga(con, formato)}"]
+    for t in usate:
+        if t.audio:
+            in_cop = any(c.get("audio") and c["id"] == t.id for c in con["elementi"][0].get("citazioni") or [])
+            r.append(f"- **AUDIO da inserire** ({t.id}, {t.allievo}): " + ("la copertina è il lettore audio, monta sopra l'audio originale. " if in_cop else "questa testimonianza ha un audio. ")
+                     + f"Allegati: {t.riga.get('Allegati') or 'vedi Slack'}. Messaggio su Slack: {t.riga.get('Link Slack') or 'non indicato'}")
     if any(t.salute for t in usate):
         r.append("- Tema salute: rileggi che l'esperienza sia raccontata come personale, senza promesse per chi legge.")
     r += [f"- {a}" for a in avvisi + sel.get("note", [])]

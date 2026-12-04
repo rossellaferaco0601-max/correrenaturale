@@ -5,6 +5,7 @@
     python esegui.py --pianificato        come lo lancia l'Utilità di pianificazione (salta se è già fatto)
     python esegui.py --senza-scarico      usa il testimonianze.csv già presente
     python esegui.py --anteprime          rigenera le anteprime dei modelli (testi di esempio)
+    python esegui.py --id 1772532664 --formato carosello    contenuto su richiesta, su una testimonianza precisa
 """
 from __future__ import annotations
 
@@ -35,17 +36,24 @@ def log(radice: Path, msg: str):
 
 def anteprime(cartella: Path):
     from ts import esempi
-    foto = sorted((grafica.RISORSE / "foto").glob("*.jpg"))[2]
-    for m, d in modelli.MODELLI.items():
-        tele = modelli.disegna(m, esempi.per_modello(m), {"foto": foto})
+    for vecchio in cartella.glob("*"):
+        vecchio.unlink()
+    for k, (m, d) in enumerate(modelli.MODELLI.items()):
+        tele = modelli.disegna(m, esempi.per_modello(m), {"tema": k})
         grafica.foglio_contatti(tele, cartella / f"{m}.jpg", alt=620 if m[0] == "C" else 700)
         grafica.a_pptx(tele, cartella / f"{m}.pptx")
         print("anteprima", m, d["nome"], len(tele))
+    for m, k in (("C-schermo", 2), ("S-schermo", 4)):   # copertina con il lettore, per le testimonianze con un audio
+        tele = modelli.disegna(m, esempi.per_modello(m, audio=True), {"tema": k})
+        grafica.foglio_contatti(tele[:1] + tele[-1:], cartella / f"{m}-copertina-audio.jpg", alt=900)
 
 
-def esegui(giorno: date, radice: Path, config: dict, scarica: bool, csv_esterno: Path | None) -> Path:
-    cartella = radice / config["cartella_consegne"] / giorno.isoformat()
+def esegui(giorno: date, radice: Path, config: dict, scarica: bool, csv_esterno: Path | None, solo_id: str | None = None,
+           formato: str | None = None) -> Path:
+    cartella = radice / config["cartella_consegne"] / (giorno.isoformat() + (f"-{solo_id}" if solo_id else ""))
     piano = selezione.piano_del_giorno(giorno, config)
+    if formato and formato != piano["formato"]:   # su richiesta: formato diverso da quello del calendario
+        piano = dict(formato=formato, giorno=piano["giorno"], **({"taglio": "Educativo"} if formato == "carosello" else {"leva": "Obiezioni"}))
     quale = piano.get("leva") or piano.get("taglio")
     log(radice, f"Avvio per {giorno} ({piano['giorno']}): {piano['formato']} · {quale}")
 
@@ -66,6 +74,13 @@ def esegui(giorno: date, radice: Path, config: dict, scarica: bool, csv_esterno:
     # 2. scelta
     registro = selezione.Registro(radice / "dati" / "registro_utilizzi.csv")
     sel = selezione.candidati(tutte, giorno, piano, registro, config)
+    if solo_id:
+        t = next((x for x in tutte if x.id == solo_id), None)
+        motivo = "non esiste nel foglio" if t is None else selezione.motivo_esclusione(t, giorno, registro, config)
+        if motivo:
+            raise Fermo("TESTIMONIANZA NON UTILIZZABILE", f"La testimonianza {solo_id} non si può usare: {motivo}.")
+        t.extra = dict(leva=1, stagione=selezione.punti_stagione(t, giorno, config), evento=None, punti=0)
+        sel["rosa"] = [t]
     if not sel["rosa"]:
         raise Fermo("NESSUNA TESTIMONIANZA VALIDA", "Nessuna riga supera le regole di oggi.\nEscluse: "
                     + "; ".join(f"{k}: {v}" for k, v in sel["esclusi"].items()))
@@ -96,7 +111,7 @@ def esegui(giorno: date, radice: Path, config: dict, scarica: bool, csv_esterno:
     usate = [rosa[i] for i in con["ids"]]
     file = consegna.scrivi(cartella, giorno, piano, con, usate, sel, avvisi, config)
     (cartella / "contenuto.json").write_text(json.dumps(con, ensure_ascii=False, indent=1), encoding="utf-8")
-    registro.registra(giorno, usate, piano["formato"], con["modello"], quale, con["storia"], cartella)
+    registro.registra(giorno, usate, piano["formato"], con["modello"], quale, con["storia"], cartella, aggiungi=bool(solo_id))
     log(radice, f"Consegna pronta: {len(file)} grafiche in {cartella}")
     return cartella
 
@@ -109,6 +124,8 @@ def main():
     ap.add_argument("--senza-scarico", action="store_true")
     ap.add_argument("--pianificato", action="store_true")
     ap.add_argument("--anteprime", action="store_true")
+    ap.add_argument("--id", help="contenuto su richiesta: usa solo questa testimonianza (ID del foglio)")
+    ap.add_argument("--formato", choices=["carosello", "stories"], help="con --id: formato del contenuto")
     a = ap.parse_args()
     radice = Path(a.radice).resolve() if a.radice else QUI
     if a.anteprime:
@@ -122,7 +139,8 @@ def main():
         if (cartella / "scheda.md").exists():
             return  # già consegnato oggi
     try:
-        esegui(giorno, radice, config, scarica=not a.senza_scarico, csv_esterno=Path(a.csv) if a.csv else None)
+        cartella = esegui(giorno, radice, config, scarica=not a.senza_scarico, csv_esterno=Path(a.csv) if a.csv else None,
+                          solo_id=a.id, formato=a.formato)
         consegna.notifica("Testimonianze Studio: contenuto pronto", f"Consegna del {giorno:%d/%m} nella cartella Consegne.", cartella, QUI)
     except Fermo as e:
         p = consegna.scrivi_errore(cartella, *e.args)

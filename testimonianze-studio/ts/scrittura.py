@@ -51,7 +51,7 @@ def scheda_candidato(t: Testimonianza, config: dict) -> dict:
     cit = t.citazione if t.citazione and normalizza(t.citazione) in normalizza(t.testo_pulito) else ""
     return dict(id=t.id, nome=t.firma or "(anonimo: non scrivere nessun nome)", forza=t.forza, tipo=t.tipo, evento=t.evento,
                 risultato=t.risultato, obiezioni=t.obiezioni, angolo=t.angolo, profilo=t.profilo,
-                tema_salute=t.salute, hook_suggerito=_hook_pulito(t), citazione_suggerita=cit,
+                tema_salute=t.salute, ha_audio=t.audio, hook_suggerito=_hook_pulito(t), citazione_suggerita=cit,
                 sticker=leggi_sticker(t.sticker, config), in_stagione=bool(t.extra.get("stagione")),
                 evento_vicino=t.extra.get("evento") or "", testo=t.testo_pulito[:3500])
 
@@ -116,7 +116,10 @@ Problema → Difficoltà → Soluzione (il metodo e il coaching di Correre Natur
 - In tutto il contenuto, citazioni comprese, non usare mai: guarisce/guarito/guarigione, cura/curare (in senso medico), risolve/risolto/risoluzione, garantito/garanzia.
 - Non nominare la «Running School», la «Mentorship», né «tutor», «setter», «chatter», né sigle interne (CTE, RS, FS).
 - Tono Correre Naturale: caldo, concreto, mai esagerato. Dai del tu. Nessuna colpa al lettore, niente frasi motivazionali vuote, niente superlativi, niente emoji, niente punti esclamativi a raffica.
-- Nei titoli puoi evidenziare UNA parola o breve espressione con gli asterischi: *così*.
+- Nei titoli evidenzia UNA parola o breve espressione con gli asterischi: *così* (comparirà con l'evidenziatore).
+- In ogni citazione evidenzia con gli asterischi la frase chiave (2-6 parole di fila, una sola per citazione): gli asterischi non contano come modifica del testo.
+- COPERTINA (primo elemento): titolo sul problema, «testo» vuoto e UNA sola citazione breve (max 150 caratteri) in cui l'allievo dice il problema con parole sue: compare sotto il titolo come schermata del suo messaggio.
+- AUDIO: se una delle testimonianze che scegli ha «ha_audio» vero, la citazione di copertina deve essere la sua (in copertina comparirà il lettore audio al posto del messaggio).
 
 # 4. Modello grafico
 Usa il primo modello di questa lista che è adatto al contenuto (i modelli «solo per storia unita» vanno usati solo con 2+ testimonianze):
@@ -146,6 +149,28 @@ Un solo oggetto JSON con questa forma:
 # Candidati
 {rosa_json}
 """
+
+
+EVIDENZIA = """Qui sotto c'è un elenco numerato di frasi tratte da messaggi di allievi di una scuola di corsa.
+Per ognuna metti tra asterischi la frase chiave: 2-6 parole DI FILA che portano il senso (il problema, la svolta o il risultato).
+Non cambiare nient'altro: stesse parole, stessa punteggiatura, stessi puntini. Un solo tratto evidenziato per frase.
+Rispondi con un solo oggetto JSON: {"frasi": ["...", "..."]} nello stesso ordine.
+
+"""
+
+
+def evidenzia(con: dict, config: dict) -> int:
+    """Aggiunge l'evidenziazione alle citazioni di un contenuto già scritto. Le parole non cambiano: si controlla."""
+    cit = [c for el in con["elementi"] for c in el.get("citazioni") or [] if "*" not in c["testo"]]
+    if not cit:
+        return 0
+    r = chiedi_a_claude(EVIDENZIA + "\n".join(f"{i + 1}. {c['testo']}" for i, c in enumerate(cit)), config).get("frasi", [])
+    fatte = 0
+    for c, nuova in zip(cit, r if len(r) == len(cit) else []):
+        if isinstance(nuova, str) and nuova.replace("*", "") == c["testo"] and nuova.count("*") == 2:
+            c["testo"] = nuova
+            fatte += 1
+    return fatte
 
 
 def correzione(errori: list[str]) -> str:

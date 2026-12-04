@@ -52,17 +52,33 @@ Rifare lo stesso giorno sostituisce la consegna e non «consuma» altre testimon
 - `eventi.elenco`: gare con una data precisa; nei 21 giorni prima hanno la precedenza assoluta.
 - `ora_esecuzione`, `selezione` (soglie), `cta`, `grafica.usa_foto`.
 
-## Modelli grafici
+## Il formato grafico
+Un formato solo, riconoscibile, qualunque sia il modello:
+- **Copertina**: il problema nel titolo, con la parola chiave sotto l'evidenziatore, su foto in bicromia scura o su tinta del brand; sotto, la schermata del messaggio di chi l'ha vissuto.
+- **Copertina audio**: se la testimonianza scelta ha un audio o un video tra gli allegati, al posto del messaggio c'è il lettore. La grafica è pronta: l'audio originale si monta sopra dopo. `scheda.md` dice quale file serve e dà il link al messaggio su Slack. L'audio sta sempre in prima pagina.
+- **Slide interne**: barra di avanzamento in alto, tappa numerata, frase chiave delle citazioni in evidenza, freccia «continua» in basso.
+- **Chiusura**: la parola chiave dentro una barra «commento» (nelle stories «Scrivimi in DM», con lo spazio per lo sticker).
+
 | Carosello | Stories |
 |---|---|
-| `C-virgolette` Virgolette | `S-messaggio` Messaggio |
+| `C-schermo` Schermata del messaggio | `S-schermo` Schermata del messaggio |
+| `C-virgolette` Virgolette | `S-messaggio` Messaggio e risposta |
 | `C-primadopo` Prima / Dopo | `S-virgolette` Virgolette |
 | `C-percorso` Il percorso | `S-tappe` Tappe |
 | `C-voci` Voci a confronto (solo storia unita) | `S-voci` Voci a confronto (solo storia unita) |
 
+I modelli cambiano solo il modo di mostrare le citazioni nelle slide interne. Copertina e chiusura ruotano fra sei combinazioni (tre con foto, tre a tinta).
 Rotazione: mai lo stesso modello dell'ultima uscita di quel formato, mai la stessa famiglia grafica del giorno prima.
-Foto: solo quelle in `assets/foto`, sempre in una zona separata dal testo (il testo non sta mai sopra una foto).
+Foto: solo quelle in `assets/foto` (nessun volto). Per usarne altre basta sostituire i file in quella cartella; con `grafica.usa_foto: false` le copertine restano a tinta piena.
+Le schermate riportano le parole esatte dell'allievo ma sono ricomposte in stile brand: non sono gli screenshot originali.
 Le anteprime in `anteprime/` usano testi di esempio inventati: servono solo a vedere l'impaginazione.
+
+## Contenuto su richiesta
+```
+python esegui.py --id 1772532664 --formato carosello    un contenuto su una testimonianza precisa (cartella Consegne/AAAA-MM-GG-ID)
+python serie.py evidenzia     aggiunge la frase in evidenza alle citazioni dei contenuti già scritti
+python serie.py ridisegna     rifà PNG e PPTX di tutti i contenuti già scritti (serie e consegne)
+```
 
 ## Dove sta cosa
 - `esegui.py` — il flusso; `ts/dati.py` foglio e pulizia; `ts/selezione.py` regole, punteggio, registro, rotazione; `ts/scrittura.py` istruzioni per Claude; `ts/controlli.py` controlli; `ts/grafica.py` motore PNG + PPTX; `ts/modelli.py` gli 8 modelli; `ts/consegna.py` file di consegna e notifica.
@@ -82,6 +98,6 @@ python serie.py ridisegna                                 rifà solo le grafiche
 - Le schermate riportano le parole esatte dell'allievo ma sono ricomposte in stile brand: non sono gli screenshot originali.
 
 ## In prova: schermata originale e vocale (non ancora nel flusso quotidiano)
-- `ts/schermate.py` + modelli `C-schermata` / `S-schermata`: la prima slide mostra lo screenshot vero del messaggio. Prima di usarlo, nomi, numeri, email e foto profilo vengono cercati (Claude Code legge l'immagine) e coperti con rettangoli «bruciati» nei pixel. La copertura va sempre ricontrollata a occhio.
+- `ts/schermate.py`: ricerca e copertura di nomi, numeri, email e foto profilo sugli screenshot originali (Claude Code legge l'immagine, i rettangoli sono «bruciati» nei pixel). Non è collegato a nessun modello: servirà se un giorno si useranno gli screenshot veri.
 - `ts/vocale.py`: slide video (MP4) con l'audio originale, l'onda che avanza e le parole a tempo. Servono ffmpeg e `pip install -r requirements-audio.txt`. Le parole trascritte si correggono nel file `.parole.json` accanto al video.
 - Per entrare nel flusso servono: accesso alla cartella Drive degli allegati (service account come Visualizzatore, «Google Drive API» abilitata) e la decisione sul consenso per voce e schermate.

@@ -32,9 +32,10 @@ def contenuto(t, **k):
          "struttura": {}, "cta": {"parola": "CORRO", "tipo": "dm", "sticker": ""},
          "caption": "Parte dal problema. Commenta CORRO per il coaching personalizzato.",
          "elementi": [
-             {"ruolo": "hook", "titolo": "Corri e ogni volta torna il *dolore*?", "testo": "La storia di Mario."},
+             {"ruolo": "hook", "titolo": "Corri e ogni volta torna il *dolore*?", "testo": "",
+              "citazioni": [{"id": t.id, "testo": "con *dolori al ginocchio* dopo ogni uscita"}]},
              {"ruolo": "problema", "titolo": "Dolori dopo ogni uscita", "citazioni": [{"id": t.id, "testo": "Pensavo di non essere fatto per correre"}]},
-             {"ruolo": "difficolta", "titolo": "A 52 anni", "testo": "Ripartire non era scontato."},
+             {"ruolo": "difficolta", "titolo": "A 52 anni", "testo": "Per Mario ripartire non era scontato."},
              {"ruolo": "soluzione", "titolo": "Una cosa alla volta", "citazioni": [{"id": t.id, "testo": "ho cambiato appoggio e cadenza… una settimana alla volta"}]},
              {"ruolo": "risultato", "citazioni": [{"id": t.id, "testo": "ho chiuso la mia prima mezza maratona in 2.05.30 senza fermarmi"}]},
              {"ruolo": "cta", "titolo": "Ti rivedi?", "testo": "Commenta CORRO e ti scriviamo noi."}]}
@@ -168,6 +169,23 @@ class Controlli(unittest.TestCase):
         c["elementi"] = c["elementi"][:1] + c["elementi"][1:5] * 3 + c["elementi"][5:]
         self.assertTrue(any("da 6 a 9" in e for e in errori(t, c)))
 
+    def test_audio_in_prima_pagina(self):
+        t, v = riga(), riga(ID="1700000002", Allievo="Anna Bianchi", Allegati="Audio .ogg")
+        self.assertTrue(v.audio)
+        self.assertFalse(t.audio)
+        c = contenuto(t)
+        c["ids"], c["storia"] = [t.id, v.id], "unita"
+        c["elementi"][3]["citazioni"] = [{"id": v.id, "testo": "ho cambiato appoggio e cadenza"}]
+        e = controlli.controlla(c, "carosello", {t.id: t, v.id: v}, ["C-virgolette"], CONFIG)[0]
+        self.assertTrue(any("audio" in x for x in e))
+        c["elementi"][0]["citazioni"][0]["id"] = v.id
+        e = controlli.controlla(c, "carosello", {t.id: t, v.id: v}, ["C-virgolette"], CONFIG)[0]
+        self.assertFalse(any("audio" in x for x in e))
+
+    def test_evidenziatore_non_cambia_le_parole(self):
+        t = riga()
+        self.assertTrue(controlli.citazione_fedele("Pensavo di *non essere fatto* per correre", t.testo_pulito))
+
     def test_serie_copertina_con_il_problema(self):
         t = riga()
         def serie(**cop):
@@ -187,6 +205,7 @@ class Controlli(unittest.TestCase):
         c["elementi"][0]["ruolo"] = "identificazione"
         c["elementi"][1]["ruolo"] = "difficolta"
         c["elementi"] = c["elementi"][:5] + [dict(c["elementi"][4]), dict(c["elementi"][4])] + c["elementi"][5:]
+        self.assertEqual(len(c["elementi"]), 8)
         self.assertTrue(any("da 4 a 6" in e for e in errori(t, c, "stories", ["S-tappe"])))
 
 
