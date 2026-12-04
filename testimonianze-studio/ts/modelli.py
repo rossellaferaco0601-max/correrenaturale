@@ -54,7 +54,7 @@ TEMI = [
     dict(tipo="tinta", bg=VERDE, tit=BIANCO, marca=CREMA, enf=VERDE, pill=(CREMA, VERDE), scuro=True),
     dict(tipo="foto", tit=BIANCO, marca=CREMA, enf=NERO, pill=(CREMA, NERO), scuro=True),
     dict(tipo="tinta", bg=CREMA, tit=NERO, marca=VERDE, enf=BIANCO, pill=(VERDE, BIANCO), scuro=False),
-    dict(tipo="foto", tit=BIANCO, marca=VERDE, enf=BIANCO, pill=(VERDE, BIANCO), scuro=True),
+    dict(tipo="foto", tit=BIANCO, marca=BIANCO, enf=VERDE, pill=(BIANCO, VERDE), scuro=True),
     dict(tipo="tinta", bg=AZZURRO, tit=NERO, marca=VERDE, enf=BIANCO, pill=(BIANCO, VERDE), scuro=False),
 ]
 ORIGINI = (("recension", "dalla sua recensione"), ("lettera", "dalla sua lettera"), ("commento", "dal suo commento"),
