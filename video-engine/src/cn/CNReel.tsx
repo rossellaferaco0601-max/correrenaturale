@@ -19,6 +19,7 @@ import { Loop, Drain, Progress, Scale2, Stamp, Chips, Switches, Pressure, Journe
 import { Rush, Load, Trio, Hop, Coil, Spot, Gauges, Rebound } from "./Elements14";
 import { Ask, Passo, Duetto, Power, FirstStep } from "./Elements15";
 import { Slab, Tacho, Cogs, Shifter } from "./Elements16";
+import { Why, Fuel, Pulse, Ramp } from "./Elements17";
 import { Tier, XList, Miles, Pillar, StagePro, CaptionsPro, Vignette, Sfx, GRADE, tierImpacts, proShake, ProCtx } from "./Elements11";
 import { Blocks, Formula, Level } from "./Elements12";
 import { Metro, AppCard, Flip, Steady } from "./Elements13";
@@ -31,7 +32,7 @@ loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter"]);
+const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -141,6 +142,10 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "tacho": return <Tacho el={el} start={start} />;
     case "cogs": return <Cogs el={el} start={start} />;
     case "shifter": return <Shifter el={el} start={start} />;
+    case "why": return <Why el={el} start={start} />;
+    case "fuel": return <Fuel el={el} start={start} />;
+    case "pulse": return <Pulse el={el} start={start} />;
+    case "ramp": return <Ramp el={el} start={start} />;
     default: return <ElementView el={el} start={start} />;
   }
 };

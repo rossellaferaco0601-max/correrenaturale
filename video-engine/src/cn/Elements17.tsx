@@ -86,8 +86,8 @@ export const Pulse: React.FC<P<"pulse">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps), t = local / fps;
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 0.5), c1 = cueF(el, 1, fps, 2.5), l0 = local - c0, l1 = local - c1, fa = fit(el.a, 900, 100), fb = fit(el.b, 900, 100);
-  const x0 = 110, x1 = W - 110, P0 = 190, head = (t * 300) % (x1 - x0 + 200), mid = 40;
-  const ecg = (x: number) => { const p = ((x - x0) % P0) / P0; return p < 0.52 ? 0 : p < 0.58 ? -10 * Math.sin(((p - 0.52) / 0.06) * Math.PI) : p < 0.62 ? 12 : p < 0.66 ? -36 : p < 0.7 ? 20 : p < 0.82 ? -8 * Math.sin(((p - 0.7) / 0.12) * Math.PI) : 0; };
+  const x0 = 110, x1 = W - 110, P0 = 215, head = (t * 300) % (x1 - x0 + 200), mid = 46;
+  const ecg = (x: number) => { const p = ((x - x0) % P0) / P0; return p < 0.5 ? 0 : p < 0.58 ? -12 * Math.sin(((p - 0.5) / 0.08) * Math.PI) : p < 0.62 ? 16 : p < 0.67 ? -44 : p < 0.72 ? 30 : p < 0.86 ? -11 * Math.sin(((p - 0.72) / 0.14) * Math.PI) : 0; };
   const pts = Array.from({ length: Math.floor((x1 - x0) / 5) + 1 }, (_, i) => x0 + i * 5).filter((x) => x - x0 <= head).map((x) => `${x},${mid + ecg(x)}`).join(" ");
   const hx = Math.min(x1, x0 + head);
   return (
@@ -95,7 +95,7 @@ export const Pulse: React.FC<P<"pulse">> = ({ el, start }) => {
       <Head n={el.n} text={el.small} local={local} fps={fps} serif={serif} />
       <svg width={W} height={84} style={{ position: "absolute", left: 0, top: 86, overflow: "visible", filter: "drop-shadow(0 0 10px rgba(149,255,0,0.6)) drop-shadow(0 6px 8px rgba(0,0,0,0.7))", opacity: clamp01(local / 4) }}>
         {pts ? <polyline points={pts} fill="none" stroke={INK} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" /> : null}
-        {pts ? <polyline points={pts} fill="none" stroke={BRAND.lime} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" opacity={head > x1 - x0 ? Math.max(0, 1 - (head - (x1 - x0)) / 200) : 1} /> : null}
+        {pts ? <polyline points={pts} fill="none" stroke={BRAND.lime} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" opacity={head > x1 - x0 ? Math.max(0, 1 - (head - (x1 - x0)) / 200) : 1} /> : null}
         {head <= x1 - x0 ? <circle cx={hx} cy={mid + ecg(hx)} r={11} fill={BRAND.white} stroke={INK} strokeWidth={4} /> : null}
       </svg>
       <div style={{ position: "absolute", left: 0, width: W, top: 176, textAlign: "center", ...BIG(fa, l1 < 0), opacity: clamp01(l0 / 3), filter: l0 < 5 ? `blur(${Math.max(0, 1 - l0 / 5) * 10}px)` : undefined, transform: `scale(${1 + (1 - pop(l0, fps)) * 0.35})` }}>{el.a}</div>

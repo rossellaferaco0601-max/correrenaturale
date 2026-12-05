@@ -260,4 +260,35 @@ Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiam
 2. la marcia di corsa aerobica, zona 2
 3. la marcia di corsa aerobica intensiva`, COACH("Vuoi correre più veloce senza stancarti?")),
   },
+  {
+    id: "H7-perche",
+    title: "Perché allenarsi nelle marce aerobiche",
+    cover: { frame: 60, kicker: KICKER, lines: ["Perché allenarsi", "nelle marce aerobiche"], accent: "nelle marce aerobiche" },
+    props: {
+      ...base,
+      master: master("H7-perche"),
+      // «Perché utilizzare marce aerobiche? Perché allenarsi nelle marce aerobiche permette di… grazie ad un carico di allenamento graduale.»
+      segments: cut([271.3, 292.98]),
+      font2: "serif",
+      elements: [
+        { kind: "why", at: 0, dur: 2.6, y: 0.48, hideCaps: true, big: "Perché", lines: ["utilizzare", "marce aerobiche?"], onAt: [0.6] },
+        // palco tra due stacchi del girato (fotogrammi 81-199)
+        { kind: "stagepro", at: 2.7, dur: 3.9333, cut: "ytcn32/cut/H7_palco.mov", cutFrom: 2.2, kicker: "Perché allenarsi nelle", lines: ["Marce", "aerobiche"], onAt: [1.2], scale: 0.7, bg: "stripes", hardIn: true },
+        { kind: "fuel", at: 6.75, dur: 4.5, y: 0.5, n: 1, small: "Aumenta la capacità di", a: "Usare i grassi", b: "come energia", cues: ["utilizzare", "come"] },
+        { kind: "pulse", at: 11.45, dur: 4.2, y: 0.47, n: 2, small: "Permette di migliorare", a: "Efficienza del cuore", b: "Resilienza dei muscoli", cues: ["efficienza", "resilienza"] },
+        { kind: "ramp", at: 15.85, dur: 5.1, y: 0.47, n: 3, small: "Permette di ridurre", a: "Rischio infortuni", b: "Carico graduale", cues: ["ridurre", "carico"] },
+      ],
+      // un suono per grafica, tutti diversi, bassi sotto la voce
+      sfx: [
+        { at: 0.05, file: "cassa", vol: 0.13 }, { at: 2.7, file: "impatto", vol: 0.15 }, { at: 9.46, word: "come", file: "ding", vol: 0.07, off: 0.5 },
+        { at: 11.88, word: "efficienza", file: "pop", vol: 0.1 }, { at: 19.42, word: "carico", file: "swish", vol: 0.1 },
+      ],
+      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+    },
+    didascalia: CAP(`Perché utilizzare le marce aerobiche (corsa rigenerante, aerobica zona 2, aerobica intensiva)?
+
+1. Aumentano la capacità del corpo di usare i grassi come fonte di energia primaria.
+2. Migliorano l'efficienza cardiovascolare e la resilienza muscolare.
+3. Riducono il rischio di infortuni, grazie a un carico di allenamento graduale.`, COACH("Vuoi correre più veloce senza stancarti?")),
+  },
 ];

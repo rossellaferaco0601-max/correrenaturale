@@ -311,6 +311,11 @@ export const StagePro: React.FC<P<"stagepro">> = ({ el, start }) => {
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             {Array.from({ length: 5 * 9 }, (_, i) => { const cxx = 108 + (i % 5) * 216, row = Math.floor(i / 5), yy = ((row * 250 - t * 330 + (i % 5) * 60) % 2250 + 2250) % 2250 - 160; return <path key={i} d={`M${cxx - 70} ${yy + 60} L${cxx} ${yy} L${cxx + 70} ${yy + 60}`} fill="none" stroke={CREAM} strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" opacity={0.14} />; })}
           </svg>
+        ) : el.bg === "stripes" ? (
+          // fasce oblique che scorrono dietro Daniele
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            {Array.from({ length: 12 }, (_, i) => { const x = ((i * 260 + t * 150) % 3120) - 1300; return <path key={i} d={`M${x} ${H + 60} L${x + 1100} -60`} fill="none" stroke={CREAM} strokeWidth={i % 2 ? 46 : 90} opacity={i % 2 ? 0.1 : 0.07} />; })}
+          </svg>
         ) : el.bg === "bars" ? (
           // colonne che salgono e scendono dietro Daniele, a tempo (il ritmo)
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
