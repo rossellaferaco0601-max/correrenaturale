@@ -5,7 +5,7 @@ import { EDGE, FONT, INK, CREAM, clamp01, cueF, fit, stroke, out8, ProCtx, small
 import type { P } from "./Elements11";
 
 /* Serie H · grafiche del reel H8 (il 70-80 % in marce aerobiche): `kick` = due parole che arrivano dai lati e si scontrano ·
-   `donut` = anello che si riempie fino alla quota + numeri che salgono · `trend` = linea che sale piano con i punti ·
+   `donut` = anello che si riempie fino alla quota + numeri che salgono · `trend` = linea che sale piano con i punti (indizi: riga piccola, poi titolo) ·
    `listen` = onde d'ascolto che partono da un punto · `unlock` = lucchetto che si apre sulla parola · `gate` = casella che si spunta. */
 
 const GLOW = `${EDGE}, 0 0 44px rgba(149,255,0,0.4)`;
@@ -27,7 +27,7 @@ export const Kick: React.FC<P<"kick">> = ({ el, start }) => {
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 250, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <div style={{ position: "absolute", left: 0, width: W, top: 0, textAlign: "center", ...SMALL(serif), opacity: clamp01(local / 4), transform: `translateY(${(1 - clamp01(local / 5)) * 16}px)` }}>{el.small}</div>
-      <div style={{ position: "absolute", left: 0, width: W, top: 88, display: "flex", justifyContent: "center", gap: "0.22em" }}>
+      <div style={{ position: "absolute", left: 0, width: W, top: 88, display: "flex", justifyContent: "center", gap: fs * 0.24 }}>
         <span style={{ display: "inline-block", ...BIG(fs, false), opacity: clamp01(l / 2), filter: k < 1 ? `blur(${(1 - k) * 14}px)` : undefined, transform: `translateX(${(1 - k) * -620 - bump}px) scaleX(${sq})`, transformOrigin: "100% 50%" }}>{el.a}</span>
         <span style={{ display: "inline-block", ...BIG(fs, true), opacity: clamp01(l / 2), filter: k < 1 ? `blur(${(1 - k) * 14}px)` : undefined, transform: `translateX(${(1 - k) * 620 + bump}px) scaleX(${sq})`, transformOrigin: "0 50%" }}>{el.b}</span>
       </div>
@@ -70,7 +70,7 @@ export const Trend: React.FC<P<"trend">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c0 = cueF(el, 0, fps, 0.3), c1 = cueF(el, 1, fps, 0.9), l0 = local - c0, l1 = local - c1, fs = fit(el.big, 900, 104);
+  const c0 = cueF(el, 0, fps, 0.3), c1 = cueF(el, 1, fps, 0.9), l0 = local - c0, l1 = local - c1, fs = fit(el.big, 900, 120);
   const N = 6, x0 = 130, x1 = W - 150, y0 = 138, ys = [0, 14, 30, 50, 76, 110], pt = (i: number) => ({ x: x0 + ((x1 - x0) * i) / (N - 1), y: y0 - ys[i] });
   const u = interpolate(local, [3, 48], [0, N - 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }), sg = Math.min(N - 2, Math.floor(u)), p = u - sg, a = pt(sg), b = pt(sg + 1), hx = a.x + (b.x - a.x) * p, hy = a.y + (b.y - a.y) * p;
   const line = [...Array.from({ length: sg + 1 }, (_, i) => pt(i)), { x: hx, y: hy }], d = line.map((q, i) => `${i ? "L" : "M"}${q.x} ${q.y}`).join(" ");
@@ -84,8 +84,8 @@ export const Trend: React.FC<P<"trend">> = ({ el, start }) => {
         {Array.from({ length: N }, (_, i) => (u >= i ? <circle key={i} cx={pt(i).x} cy={pt(i).y} r={13 * pop(local - 3 - i * 9, fps)} fill={CREAM} stroke={INK} strokeWidth={5} /> : null))}
         <circle cx={hx} cy={hy} r={17} fill={BRAND.lime} stroke={INK} strokeWidth={5} style={{ filter: "drop-shadow(0 0 12px rgba(149,255,0,0.8))" }} />
       </svg>
-      <div style={{ position: "absolute", left: 0, width: W, top: 168, textAlign: "center", ...BIG(fs, true), ...slam(l0, fps) }}>{el.big}</div>
-      <div style={{ position: "absolute", left: 0, width: W, top: 168 + fs + 8, textAlign: "center", ...SMALL(serif), opacity: clamp01(l1 / 4), transform: `translateY(${(1 - clamp01(l1 / 5)) * 16}px)` }}>{el.small}</div>
+      <div style={{ position: "absolute", left: 0, width: W, top: 172, textAlign: "center", ...SMALL(serif), opacity: clamp01(l0 / 4), transform: `translateY(${(1 - clamp01(l0 / 5)) * 16}px)` }}>{el.small}</div>
+      <div style={{ position: "absolute", left: 0, width: W, top: 172 + 76, textAlign: "center", ...BIG(fs, true), ...slam(l1, fps) }}>{el.big}</div>
     </div>
   );
 };

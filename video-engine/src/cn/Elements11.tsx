@@ -316,6 +316,16 @@ export const StagePro: React.FC<P<"stagepro">> = ({ el, start }) => {
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             {Array.from({ length: 12 }, (_, i) => { const x = ((i * 260 + t * 150) % 3120) - 1300; return <path key={i} d={`M${x} ${H + 60} L${x + 1100} -60`} fill="none" stroke={CREAM} strokeWidth={i % 2 ? 46 : 90} opacity={i % 2 ? 0.1 : 0.07} />; })}
           </svg>
+        ) : el.bg === "bubbles" ? (
+          // cerchi che salgono piano dietro Daniele
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            {Array.from({ length: 16 }, (_, i) => { const r = 40 + ((i * 37) % 90), x = 60 + ((i * 263) % 980), y = ((((i * 331) % 2200) - t * (70 + (i % 5) * 26)) % 2200 + 2200) % 2200 - 140; return <circle key={i} cx={x + Math.sin(t * 1.3 + i) * 18} cy={y} r={r} fill="none" stroke={CREAM} strokeWidth={10} opacity={0.14} />; })}
+          </svg>
+        ) : el.bg === "orbits" ? (
+          // tre orbite che girano intorno a un centro dietro Daniele (la sinergia)
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            {[0, 1, 2].map((i) => { const an = t * 26 + i * 60, a2 = (t * (1.5 + i * 0.35) + i * 2.1), rx = 620, ry = 230; return <g key={i} transform={`translate(${W / 2} ${H * 0.6}) rotate(${an})`}><ellipse rx={rx} ry={ry} fill="none" stroke={CREAM} strokeWidth={9} opacity={0.17} /><circle cx={Math.cos(a2) * rx} cy={Math.sin(a2) * ry} r={26} fill={CREAM} opacity={0.3} /></g>; })}
+          </svg>
         ) : el.bg === "bars" ? (
           // colonne che salgono e scendono dietro Daniele, a tempo (il ritmo)
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
@@ -329,7 +339,7 @@ export const StagePro: React.FC<P<"stagepro">> = ({ el, start }) => {
         <div style={{ position: "absolute", left: 0, width: W, top: H * top, display: "flex", flexDirection: "column", alignItems: "center", textTransform: "uppercase", lineHeight: 0.92 }}>
           {el.kicker ? <div style={{ fontWeight: 800, fontSize: 66, color: CREAM, letterSpacing: 4, marginBottom: 10, ...small2(serif, 66), WebkitTextStroke: undefined, opacity: clamp01((local - 3) / 5) }}>{el.kicker}</div> : null}
           <div style={{ fontWeight: 900, fontSize: bigSize, color: BRAND.lime, textShadow: "0 8px 0 rgba(11,15,10,0.55), 0 0 60px rgba(149,255,0,0.35)", opacity: clamp01((l1 + 1) / 3), filter: l1 < 5 ? `blur(${Math.max(0, 1 - l1 / 5) * 16}px)` : undefined, transform: `scale(${1 + (1 - sp) * 0.7})`, whiteSpace: "nowrap" }}>{big}</div>
-          {el.lines.slice(1).map((ln, i) => { const l = local - (c1 + Math.round((0.55 + i * 0.4) * fps)), s2 = spring({ frame: l, fps, config: { damping: 13, stiffness: 220, mass: 0.7 } }); return <div key={i} style={{ fontWeight: 900, fontSize: fit(ln, 900, 150), color: BRAND.white, textShadow: "0 7px 0 rgba(11,15,10,0.55)", opacity: clamp01((l + 1) / 3), transform: `translateY(${(1 - s2) * 60}px)`, whiteSpace: "nowrap" }}>{ln}</div>; })}
+          {el.lines.slice(1).map((ln, i) => { const l = local - (el.lineAt?.[i] !== undefined ? Math.round(el.lineAt[i] * fps) : c1 + Math.round((0.55 + i * 0.4) * fps)), s2 = spring({ frame: l, fps, config: { damping: 13, stiffness: 220, mass: 0.7 } }); return <div key={i} style={{ fontWeight: 900, fontSize: fit(ln, 900, 150), color: BRAND.white, textShadow: "0 7px 0 rgba(11,15,10,0.55)", opacity: clamp01((l + 1) / 3), transform: `translateY(${(1 - s2) * 60}px)`, whiteSpace: "nowrap" }}>{ln}</div>; })}
         </div>
       </AbsoluteFill>
       <AbsoluteFill style={{ transform: `scale(${sc})`, transformOrigin: "50% 100%", filter: `drop-shadow(0 0 ${40 * bk}px rgba(11,15,10,0.45))` }}>

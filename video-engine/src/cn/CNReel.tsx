@@ -20,6 +20,8 @@ import { Rush, Load, Trio, Hop, Coil, Spot, Gauges, Rebound } from "./Elements14
 import { Ask, Passo, Duetto, Power, FirstStep } from "./Elements15";
 import { Slab, Tacho, Cogs, Shifter } from "./Elements16";
 import { Why, Fuel, Pulse, Ramp } from "./Elements17";
+import { Stretch, Pills3, Silos, Invest, Levels, Plus } from "./Elements19";
+import { Kick, Donut, Trend, Listen, Unlock, Gate } from "./Elements18";
 import { Tier, XList, Miles, Pillar, StagePro, CaptionsPro, Vignette, Sfx, GRADE, tierImpacts, proShake, ProCtx } from "./Elements11";
 import { Blocks, Formula, Level } from "./Elements12";
 import { Metro, AppCard, Flip, Steady } from "./Elements13";
@@ -32,7 +34,7 @@ loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp"]);
+const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -146,6 +148,18 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "fuel": return <Fuel el={el} start={start} />;
     case "pulse": return <Pulse el={el} start={start} />;
     case "ramp": return <Ramp el={el} start={start} />;
+    case "kick": return <Kick el={el} start={start} />;
+    case "donut": return <Donut el={el} start={start} />;
+    case "trend": return <Trend el={el} start={start} />;
+    case "listen": return <Listen el={el} start={start} />;
+    case "unlock": return <Unlock el={el} start={start} />;
+    case "gate": return <Gate el={el} start={start} />;
+    case "stretch": return <Stretch el={el} start={start} />;
+    case "pills3": return <Pills3 el={el} start={start} />;
+    case "silos": return <Silos el={el} start={start} />;
+    case "invest": return <Invest el={el} start={start} />;
+    case "levels": return <Levels el={el} start={start} />;
+    case "plus": return <Plus el={el} start={start} />;
     default: return <ElementView el={el} start={start} />;
   }
 };

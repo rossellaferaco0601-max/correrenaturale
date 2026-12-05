@@ -291,4 +291,59 @@ Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiam
 2. Migliorano l'efficienza cardiovascolare e la resilienza muscolare.
 3. Riducono il rischio di infortuni, grazie a un carico di allenamento graduale.`, COACH("Vuoi correre più veloce senza stancarti?")),
   },
+  {
+    id: "H8-quota",
+    title: "Il 70-80 % in marce aerobiche",
+    cover: { frame: 700, kicker: KICKER, lines: ["Dedica il 70-80 %", "alle marce aerobiche"], accent: "alle marce aerobiche" },
+    props: {
+      ...base,
+      master: master("H8-quota"),
+      // «Come fare per iniziare a lavorare a questa intensità? Dedica almeno il 70-80 %… solo se il tuo corpo è pronto a sostenerle.»
+      segments: cut([293.03, 323.8]),
+      font2: "serif",
+      elements: [
+        { kind: "kick", at: 0, dur: 3.3, y: 0.545, small: "Marce aerobiche", a: "Come", b: "iniziare?" },
+        { kind: "donut", at: 3.42, dur: 4.83, y: 0.48, min: 70, max: 80, b: "in marce aerobiche", onAt: [0.79, 3.51] },
+        // palco tra due stacchi del girato (fotogrammi 251-379): le tre marce entrano sulle parole
+        { kind: "stagepro", at: 8.3667, dur: 4.2667, cut: "ytcn32/cut/H8_palco.mov", cutFrom: 7.8667, kicker: "Quindi corsa", lines: ["Rigenerante", "Aerobica zona 2", "Aerobica intensiva"], onAt: [0.62], lineAt: [1.52, 2.82], scale: 0.7, bg: "bubbles", hardIn: true },
+        { kind: "trend", at: 12.75, dur: 3.37, y: 0.47, small: "Aumenta progressivamente", big: "Il volume", onAt: [0.5, 2.0] },
+        { kind: "listen", at: 16.25, dur: 3.15, y: 0.51, a: "Ascolta", b: "il tuo corpo", onAt: [0.05, 1.14] },
+        { kind: "unlock", at: 19.6, dur: 5.7, y: 0.49, small: "Con una solida", a: "Base aerobica", b: "Sessioni più intense", onAt: [1.41, 2.65, 3.75] },
+        { kind: "gate", at: 27.28, dur: 2.87, y: 0.48, small: "Ma solo se", a: "Il tuo corpo", b: "è pronto", onAt: [0.83, 1.77] },
+      ],
+      zooms: [{ at: 25.4, dur: 1.8, scale: 1.06 }],
+      // un suono per grafica, tutti diversi, bassi sotto la voce
+      sfx: [
+        { at: 0.38, file: "impatto", vol: 0.12 }, { at: 4.21, file: "zip", vol: 0.08 }, { at: 8.37, file: "whoosh", vol: 0.1 }, { at: 14.75, file: "blip", vol: 0.08 },
+        { at: 16.3, file: "ding", vol: 0.07 }, { at: 22.25, file: "scatto", vol: 0.11 }, { at: 29.05, file: "pop", vol: 0.1 },
+      ],
+      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+    },
+    didascalia: CAP(`Marce aerobiche: come iniziare?
+
+1. Dedica almeno il 70-80 % del tuo allenamento alle marce aerobiche: corsa rigenerante, corsa aerobica zona 2 e corsa aerobica intensiva.
+2. Aumenta progressivamente il volume delle tue uscite, ascoltando il tuo corpo.
+3. Una volta consolidata una solida base aerobica potrai introdurre sessioni più intense, a velocità più alte: ma solo se il tuo corpo è pronto a sostenerle.`, COACH("Vuoi correre più veloce senza stancarti?")),
+  },
+  {
+    id: "H9-meglio",
+    title: "Veloce vuol dire correre meglio",
+    cover: { frame: 60, kicker: KICKER, lines: ["Correre veloce", "è correre meglio"], accent: "è correre meglio" },
+    props: {
+      ...base,
+      master: master("H9-meglio"),
+      // «Migliorare la velocità nella corsa richiede pazienza, metodo e un approccio olistico… ma anche saper correre meglio.» (senza «Come hai capito,»)
+      segments: cut([324.6, 354.62]),
+      font2: "serif",
+      elements: [],
+      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+    },
+    didascalia: CAP(`Migliorare la velocità nella corsa richiede pazienza, metodo e un approccio olistico.
+
+Non si tratta di lavorare solo sulla velocità o sulla forza, ma di costruire una sinergia tra tecnica, preparazione fisica e capacità energetica.
+
+Ogni passo che fai, ogni esercizio che pratichi è un investimento per diventare un runner più veloce, più resistente e soprattutto più consapevole.
+
+Ricorda: correre velocemente non significa solo essere più veloci, ma anche saper correre meglio.`, COACH("Vuoi correre più veloce senza stancarti?")),
+  },
 ];
