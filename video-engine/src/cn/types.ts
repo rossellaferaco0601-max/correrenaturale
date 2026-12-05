@@ -18,7 +18,11 @@ export type Element = ElementBase &
     | { kind: "xlist"; y: number; title?: string; items: string[]; size?: number; strikeAfter?: number; mode?: "strike" | "check" }
     | { kind: "miles"; y: number; title?: string; items: { n: string; label: string }[] }
     | { kind: "pillar"; y: number; n: number; of: number; title: string; sub: string; icon: "chip" | "gear" | "bolt" }
-    | { kind: "stagepro"; cut: string; cutFrom: number; lines: string[]; kicker?: string; scale?: number; titleY?: number; bg?: "rays" | "rings"; hardIn?: boolean }
+    | { kind: "stagepro"; cut: string; cutFrom: number; lines: string[]; kicker?: string; scale?: number; titleY?: number; bg?: "rays" | "rings" | "bars"; hardIn?: boolean }
+    | { kind: "metro"; y: number; small: string; big: string }
+    | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
+    | { kind: "flip"; y: number; label: string; small: string; big: string }
+    | { kind: "steady"; y: number; a: string; b: string }
     | { kind: "blocks"; y: number; n: number; pick: number; small: string; big: string; small2: string; big2: string }
     | { kind: "formula"; y: number; top: string; a: string; b: string; bSub: string; top2: string }
     | { kind: "level"; y: number; big: string; sub: string }

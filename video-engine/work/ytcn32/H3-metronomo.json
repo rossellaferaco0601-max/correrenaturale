@@ -1,0 +1,20 @@
+{
+ "id": "H3-metronomo",
+ "src": "public/ytcn32/ytcn32_src.mp4",
+ "out": "public/ytcn32/masters/H3-metronomo.mp4",
+ "shots": "work/ytcn32_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.1,
+ "tailLive": 0,
+ "segments": [
+  {
+   "from": 90.16,
+   "to": 131.76
+  }
+ ],
+ "crops": {}
+}

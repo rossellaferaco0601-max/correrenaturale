@@ -112,4 +112,44 @@ Non esiste un allenamento magico che ti renda veloce da un giorno all'altro, ma 
 
 La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè il numero di passi al minuto. Per correre più veloce vanno ottimizzati entrambi, trovando un equilibrio che permetta di migliorare senza stressare inutilmente il corpo.`, COACH("Vuoi correre più veloce senza stancarti?")),
   },
+  {
+    id: "H3-metronomo",
+    title: "Il metronomo per la cadenza",
+    cover: { frame: 60, kicker: KICKER, lines: ["Migliora la cadenza", "con il metronomo"], accent: "con il metronomo" },
+    props: {
+      ...base,
+      master: master("H3-metronomo"),
+      // «…come migliorare la cadenza. Per iniziare il modo più semplice ed efficace è utilizzare un metronomo. … una cadenza più stabile e a ottimizzare il tuo movimento.» (tratto intero)
+      segments: cut([90.16, 131.75]),
+      font2: "serif",
+      elements: [
+        { kind: "tier", at: 0, dur: 1.72, y: 0.5, hideCaps: true, fx: "track", max: 190, cues: ["come"], pages: [{ small: "Come migliorare la", big: "CADENZA", lime: true }] },
+        { kind: "metro", at: 2.0, dur: 5.6, y: 0.53, small: "Il modo più semplice", big: "METRONOMO", cues: ["metronomo"] },
+        { kind: "appcard", at: 7.84, word: "Scarica", dur: 14.6, y: 0.53, of: 3, cues: ["Scarica", "imposta", "usa", "Uno"], steps: [
+          { n: 1, label: "Passo 1", lines: ["Scarica un'app", "metronomo"], dial: "icon" },
+          { n: 2, label: "Passo 2", lines: ["Imposta", "170-180 bpm"], dial: "bpm", value: "175" },
+          { n: 3, label: "Passo 3", lines: ["Usalo per", "brevi intervalli"], dial: "bpm", value: "175" },
+          { n: 3, label: "Passo 3", lines: ["1-3 minuti", "per sessione"], dial: "timer", value: "1-3" },
+        ] },
+        { kind: "tier", at: 23.02, word: "concentrati", dur: 4.2, y: 0.47, fx: "roll", max: 120, cues: ["concentrati", "sulla"], pages: [{ small: "Concentrati su", big: "ASCOLTO DEL RITMO", bigAt: 0.7 }, { small: "e sulla", big: "LEGGEREZZA DEL PASSO", lime: true }] },
+        { kind: "flip", at: 27.7, word: "non", dur: 4.7, y: 0.47, label: "Sempre acceso", small: "usalo come", big: "STRUMENTO EDUCATIVO", cues: ["acceso", "usarlo"] },
+        // palco tra due stacchi del girato (fotogrammi 975-1057)
+        { kind: "stagepro", at: 32.5, dur: 2.7333, cut: "ytcn32/cut/H3_palco.mov", cutFrom: 32.0, kicker: "Allena la tua", lines: ["Percezione", "del ritmo"], onAt: [0.05], scale: 0.7, bg: "bars", hardIn: true },
+        { kind: "steady", at: 36.5, dur: 4.5, y: 0.49, a: "Cadenza più stabile", b: "e ottimizzi il tuo movimento", cues: ["cadenza", "ottimizzare"] },
+      ],
+      sfx: [
+        { at: 0, file: "cassa", vol: 0.14 }, { at: 6.12, word: "metronomo", file: "tick", vol: 0.1 }, { at: 7.84, word: "Scarica", file: "whoosh", vol: 0.11 },
+        { at: 10.42, word: "imposta", file: "blip", vol: 0.08 }, { at: 23.02, word: "concentrati", file: "swish", vol: 0.1 }, { at: 29.62, word: "acceso", file: "scatto", vol: 0.14 },
+        { at: 32.5, file: "impatto", vol: 0.16 }, { at: 38.48, word: "cadenza", file: "ding", vol: 0.07 },
+      ],
+      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+    },
+    didascalia: CAP(`Come migliorare la cadenza? Il modo più semplice ed efficace per iniziare è usare un metronomo.
+
+1. Scarica un'app metronomo sul telefono.
+2. Imposta un ritmo tra 170 e 180 bpm.
+3. Usalo per brevi intervalli durante i tuoi allenamenti: uno, massimo tre minuti per sessione.
+
+Concentrati sull'ascolto del ritmo e sulla leggerezza del passo. Non devi correre sempre con il metronomo acceso: è uno strumento educativo per allenare la tua percezione del ritmo, sviluppare una cadenza più stabile e ottimizzare il tuo movimento.`, COACH("Vuoi correre più veloce senza stancarti?")),
+  },
 ];

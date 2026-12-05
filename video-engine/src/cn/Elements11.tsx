@@ -296,6 +296,11 @@ export const StagePro: React.FC<P<"stagepro">> = ({ el, start }) => {
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             {Array.from({ length: 6 }, (_, i) => { const ph = (t * 3 + i) % 6, rr = 120 + ph * 230; return <circle key={i} cx={W / 2} cy={H * 0.62} r={rr} fill="none" stroke={CREAM} strokeWidth={10 - ph} opacity={0.3 * (1 - ph / 6)} />; })}
           </svg>
+        ) : el.bg === "bars" ? (
+          // colonne che salgono e scendono dietro Daniele, a tempo (il ritmo)
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            {Array.from({ length: 13 }, (_, i) => { const hh = 420 + 300 * Math.sin(t * 5.8 + i * 1.7) * Math.sin(t * 2.1 + i * 0.6) + 180 * Math.sin(i * 0.9); return <rect key={i} x={20 + i * 81} y={H - 250 - hh} width={56} height={hh + 250} rx={28} fill={CREAM} opacity={0.13} />; })}
+          </svg>
         ) : (
         <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.16 }}>
           <g transform={`translate(${W / 2} ${H * 0.42}) rotate(${t * 9})`}>{Array.from({ length: 14 }, (_, i) => <path key={i} d="M0 0 L-70 -1700 L70 -1700 Z" fill={CREAM} transform={`rotate(${(360 / 14) * i})`} />)}</g>
