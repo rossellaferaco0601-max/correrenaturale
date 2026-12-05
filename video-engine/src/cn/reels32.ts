@@ -263,7 +263,7 @@ Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiam
   {
     id: "H7-perche",
     title: "Perché allenarsi nelle marce aerobiche",
-    cover: { frame: 60, kicker: KICKER, lines: ["Perché allenarsi", "nelle marce aerobiche"], accent: "nelle marce aerobiche" },
+    cover: { frame: 350, kicker: KICKER, lines: ["Perché allenarsi", "nelle marce aerobiche"], accent: "nelle marce aerobiche" },
     props: {
       ...base,
       master: master("H7-perche"),
