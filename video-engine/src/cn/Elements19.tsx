@@ -126,7 +126,7 @@ export const Levels: React.FC<P<"levels">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const cs = el.items.map((_, i) => cueF(el, i, fps, 0.3 + i)), fs = Math.min(...el.items.map((t) => fit(t, 650, 92))), rh = 104, tw = 130 + 24 + fs * 0.6 * Math.max(...el.items.map((t) => t.length)), x0 = Math.max(70, (W - tw) / 2);
+  const cs = el.items.map((_, i) => cueF(el, i, fps, 0.3 + i)), fs = Math.min(...el.items.map((t) => fit(t, 650, 92))), rh = 100, tw = 130 + 24 + fs * 0.6 * Math.max(...el.items.map((t) => t.length)), x0 = Math.max(70, (W - tw) / 2);
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 76 + 3 * rh, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <div style={{ position: "absolute", left: 0, width: W, top: 0, textAlign: "center", ...SMALL(serif), ...rise(local) }}>{el.small}</div>

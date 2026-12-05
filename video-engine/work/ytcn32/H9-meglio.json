@@ -1,0 +1,20 @@
+{
+ "id": "H9-meglio",
+ "src": "public/ytcn32/ytcn32_src.mp4",
+ "out": "public/ytcn32/masters/H9-meglio.mp4",
+ "shots": "work/ytcn32_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.1,
+ "tailLive": 0,
+ "segments": [
+  {
+   "from": 324.6,
+   "to": 354.6333
+  }
+ ],
+ "crops": {}
+}

@@ -18,7 +18,7 @@ export type Element = ElementBase &
     | { kind: "xlist"; y: number; title?: string; items: string[]; size?: number; strikeAfter?: number; mode?: "strike" | "check" }
     | { kind: "miles"; y: number; title?: string; items: { n: string; label: string }[] }
     | { kind: "pillar"; y: number; n: number; of: number; title: string; sub: string; icon: "chip" | "gear" | "bolt" }
-    | { kind: "stagepro"; cut: string; cutFrom: number; lines: string[]; kicker?: string; scale?: number; titleY?: number; bg?: "rays" | "rings" | "bars" | "dots" | "waves" | "chevrons" | "stripes" | "bubbles" | "orbits"; hardIn?: boolean; lineAt?: number[] }
+    | { kind: "stagepro"; cut: string; cutFrom: number; lines: string[]; kicker?: string; scale?: number; titleY?: number; bg?: "rays" | "rings" | "bars" | "dots" | "waves" | "chevrons" | "stripes" | "bubbles" | "orbits"; hardIn?: boolean; lineAt?: number[]; cutW?: number; lineSize?: number }
     | { kind: "rush"; y: number; small: string; big: string; big2: string }
     | { kind: "load"; y: number; small: string; big: string; mid: string; lime: string }
     | { kind: "trio"; y: number; items: { icon: "weight" | "spring" | "shield"; text: string }[] }

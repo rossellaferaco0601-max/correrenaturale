@@ -6,7 +6,7 @@ Esce una .mov ProRes 4444 con la persona su fondo trasparente, 1080x1920, 30 fps
 import subprocess, sys, time
 import numpy as np, onnxruntime as ort
 src, ss, dur, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
-W, H = 1080, 1920
+W, H = (int(sys.argv[5]) if len(sys.argv) > 5 else 1080), 1920   # quinto argomento: larghezza (palco a figura intera, scripts/h_stage.py)
 MODEL = __file__.replace("scripts/ai/cutout.py", "work/models/ai/rvm_mobilenetv3_fp32.onnx")
 so = ort.SessionOptions(); so.log_severity_level = 3
 sess = ort.InferenceSession(MODEL, so, providers=["CPUExecutionProvider"])

@@ -51,7 +51,7 @@ export const REELS32: ReelDef[] = [
         { kind: "xlist", at: 5.92, word: "Non", dur: 4.55, y: 0.495, title: "Non serve", items: ["Spingere al massimo", "Ripetute", "Allenamenti distruttivi"], cues: ["spingere", "ripetute", "allenamenti"], strikeAfter: 0.55 },
         { kind: "xlist", at: 10.9, dur: 3.85, y: 0.505, mode: "check", size: 88, items: ["Semplice", "Efficace", "Alla portata di tutti"], cues: ["semplice", "efficace", "alla"] },
         // palco: Daniele scontornato (scripts/ai/cutout.py dal master, da 16,4 s) su fondo verde, titolo dietro la testa; finisce sullo stacco di 19,33 s
-        { kind: "stagepro", at: 16.9, dur: 2.4333, cut: "ytcn32/cut/H1_palco.mov", cutFrom: 16.4, kicker: "Preparati a", lines: ["Rivoluzionare", "la tua corsa"], cues: ["rivoluzionare"], scale: 0.7 },
+        { kind: "stagepro", at: 16.9, dur: 2.4333, cut: "ytcn32/cut/H1_palco.mov", cutW: 1728, cutFrom: 16.4, kicker: "Preparati a", lines: ["Rivoluzionare", "la tua corsa"], cues: ["rivoluzionare"], scale: 0.7 },
         { kind: "tier", at: 19.5, word: "Non", dur: 3.5, y: 0.49, max: 190, cues: ["Non"], pages: [{ small: "Non esiste un allenamento", big: "MAGICO", bigAt: 1.3, strike: true, strikeAt: 2.05 }] },
         { kind: "tier", at: 23.74, word: "metodi", dur: 2.35, y: 0.49, fx: "track", max: 150, cues: ["metodi"], pages: [{ big: "METODI CONCRETI", lime: true, small: "scientificamente provati", below: true, smallAt: 1.15 }] },
         { kind: "miles", at: 27.4, dur: 6.6, y: 0.47, title: "Abbassare il tempo", items: [{ n: "5", label: "km" }, { n: "10", label: "km" }, { n: "21", label: "mezza" }, { n: "42", label: "maratona" }], cues: ["5", "10", "mezza", "ad"] },
@@ -96,7 +96,7 @@ Non esiste un allenamento magico che ti renda veloce da un giorno all'altro, ma 
         { kind: "tier", at: 0, dur: 2.65, y: 0.5, hideCaps: true, fx: "roll", max: 160, cues: ["La"], pages: [{ small: "La tecnica di corsa", big: "È LA BASE", big2: "PER LA VELOCITÀ", big2At: 1.45 }] },
         { kind: "blocks", at: 4.4, dur: 7.75, y: 0.47, n: 7, pick: 4, small: "La tecnica si basa su", big: "7 FONDAMENTA", small2: "Oggi un elemento", big2: "ESSENZIALE", cues: ["7", "elemento"] },
         // palco tra due stacchi del girato (fotogrammi 370-424): scontorno fatto sul solo tratto, con mezzo secondo di primo fotogramma ripetuto in testa
-        { kind: "stagepro", at: 12.3333, dur: 1.8, cut: "ytcn32/cut/H2_palco.mov", cutFrom: 11.8333, kicker: "L'elemento essenziale", lines: ["Cadenza", "di corsa"], onAt: [0.05], scale: 0.7, bg: "rings", hardIn: true },
+        { kind: "stagepro", at: 12.3333, dur: 1.8, cut: "ytcn32/cut/H2_palco.mov", cutW: 1728, cutFrom: 11.8333, kicker: "L'elemento essenziale", lines: ["Cadenza", "di corsa"], onAt: [0.05], scale: 0.7, bg: "rings", hardIn: true },
         { kind: "formula", at: 15.06, word: "velocità", dur: 11.55, y: 0.48, top: "Velocità", a: "Lunghezza del passo", b: "Cadenza", bSub: "passi al minuto", top2: "Ottimizza entrambi", cues: ["velocità", "lunghezza", "cadenza", "numero", "ottimizzare"] },
         { kind: "level", at: 26.9, dur: 4.6, y: 0.47, big: "Equilibrio", sub: "senza stressare il corpo", cues: ["equilibrio", "senza"] },
       ],
@@ -134,7 +134,7 @@ La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè 
         { kind: "tier", at: 23.02, word: "concentrati", dur: 4.2, y: 0.47, fx: "roll", max: 120, cues: ["concentrati", "sulla"], pages: [{ small: "Concentrati su", big: "ASCOLTO DEL RITMO", bigAt: 0.7 }, { small: "e sulla", big: "LEGGEREZZA DEL PASSO", lime: true }] },
         { kind: "flip", at: 27.7, word: "non", dur: 4.7, y: 0.47, label: "Sempre acceso", small: "usalo come", big: "STRUMENTO EDUCATIVO", cues: ["acceso", "usarlo"] },
         // palco tra due stacchi del girato (fotogrammi 975-1057)
-        { kind: "stagepro", at: 32.5, dur: 2.7333, cut: "ytcn32/cut/H3_palco.mov", cutFrom: 32.0, kicker: "Allena la tua", lines: ["Percezione", "del ritmo"], onAt: [0.05], scale: 0.7, bg: "bars", hardIn: true },
+        { kind: "stagepro", at: 32.5, dur: 2.7333, cut: "ytcn32/cut/H3_palco.mov", cutW: 1728, cutFrom: 32.0, kicker: "Allena la tua", lines: ["Percezione", "del ritmo"], onAt: [0.05], scale: 0.7, bg: "bars", hardIn: true },
         { kind: "steady", at: 36.5, dur: 4.5, y: 0.49, a: "Cadenza più stabile", b: "e ottimizzi il tuo movimento", cues: ["cadenza", "ottimizzare"] },
       ],
       sfx: [
@@ -170,7 +170,7 @@ Concentrati sull'ascolto del ritmo e sulla leggerezza del passo. Non devi correr
         { kind: "coil", at: 16.72, dur: 4.25, y: 0.53, big: "Elasticità", tags: ["Tendini", "Fascia plantare"], cues: ["elasticità", "tendini", "fasce"] },
         { kind: "spot", at: 23.08, word: "saltellando", dur: 2.95, y: 0.48, big: "Sul posto", small: "a tempo di metronomo", cues: ["sul", "utilizzando"] },
         // palco: il verde si apre a cerchio su «più sicuro» e si chiude sullo stacco del girato (fotogramma 908)
-        { kind: "stagepro", at: 27.9, dur: 2.3667, cut: "ytcn32/cut/H4_palco.mov", cutFrom: 27.4, kicker: "Tra tutti gli esercizi", lines: ["Il più sicuro", "ed efficace"], onAt: [0.5], scale: 0.7, bg: "dots" },
+        { kind: "stagepro", at: 27.9, dur: 2.3667, cut: "ytcn32/cut/H4_palco.mov", cutW: 1728, cutFrom: 27.4, kicker: "Tra tutti gli esercizi", lines: ["Il più sicuro", "ed efficace"], onAt: [0.5], scale: 0.7, bg: "dots" },
         { kind: "gauges", at: 32.4, word: "rafforzare", dur: 3.2, y: 0.48, rows: ["Più forte", "Più elastico"], big: "Tendine d'Achille", cues: ["rafforzare", "elastico", "tendine"] },
         { kind: "rebound", at: 36.3, dur: 1.87, y: 0.5, big: "Rimbalzo naturale", cues: ["rimbalzo"] },
       ],
@@ -205,7 +205,7 @@ Uno degli esercizi che consiglio sono i saltelli pliometrici con il metronomo: s
         { kind: "passo", at: 13.4, dur: 2.75, y: 0.5, n: 4, art: "heel", big: "Tallone a terra", cues: ["baciare"] },
         { kind: "duetto", at: 16.3, dur: 3.4, y: 0.48, small: "Concentrati su", a: "Leggerezza", b: "Controllo", cues: ["leggerezza", "controllo"] },
         // palco: il verde si apre a cerchio su «soprattutto» e si chiude sullo stacco del girato (fotogramma 675)
-        { kind: "stagepro", at: 19.9, dur: 2.6, cut: "ytcn32/cut/H5_palco.mov", cutFrom: 19.4, kicker: "Usa soprattutto", lines: ["L'elasticità", "dei tuoi piedi"], onAt: [0.5], scale: 0.7, bg: "waves" },
+        { kind: "stagepro", at: 19.9, dur: 2.6, cut: "ytcn32/cut/H5_palco.mov", cutW: 1728, cutFrom: 19.4, kicker: "Usa soprattutto", lines: ["L'elasticità", "dei tuoi piedi"], onAt: [0.5], scale: 0.7, bg: "waves" },
         { kind: "power", at: 23.52, word: "semplice", dur: 1.78, y: 0.47, a: "Semplice", mid: "ma", b: "Potentissimo", cues: ["semplice", "potentissimo"] },
         { kind: "firststep", at: 25.42, dur: 3.48, y: 0.47, small: "Il primo passo per un", a: "Corpo elastico", b: "Pronto alla velocità", onAt: [1.42, 2.45] },
       ],
@@ -240,7 +240,7 @@ Concentrati sulla leggerezza e sul controllo, usando soprattutto l'elasticità d
         { kind: "slab", at: 0, dur: 3.05, y: 0.52, hideCaps: true, small: "La base per sostenere", big: "La velocità", big2: "nella corsa", onAt: [1.5, 2.0] },
         { kind: "tacho", at: 3.73, word: "motore", dur: 2.25, y: 0.535, a: "Motore", b: "aerobico", lime: "potente", cues: ["potente"] },
         // palco tra due stacchi del girato (fotogrammi 317-407)
-        { kind: "stagepro", at: 10.5667, dur: 3.0, cut: "ytcn32/cut/H6_palco.mov", cutFrom: 10.0667, kicker: "Nel metodo le chiamiamo", lines: ["Marce", "di corsa"], onAt: [0.9], scale: 0.7, bg: "chevrons", hardIn: true },
+        { kind: "stagepro", at: 10.5667, dur: 3.0, cut: "ytcn32/cut/H6_palco.mov", cutW: 1728, cutFrom: 10.0667, kicker: "Nel metodo le chiamiamo", lines: ["Marce", "di corsa"], onAt: [0.9], scale: 0.7, bg: "chevrons", hardIn: true },
         { kind: "cogs", at: 13.7, dur: 3.6, y: 0.48, small: "", big: "Diverse marce", cues: ["marce"] },
         { kind: "shifter", at: 17.43, word: "Oggi", dur: 8.2, y: 0.47, small: "Oggi te ne propongo", head: "3", rows: ["Rigenerante", "Aerobica zona 2", "Aerobica intensiva"], onAt: [1.4, 1.98, 3.9, 6.34] },
       ],
@@ -273,7 +273,7 @@ Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiam
       elements: [
         { kind: "why", at: 0, dur: 2.6, y: 0.48, hideCaps: true, big: "Perché", lines: ["utilizzare", "marce aerobiche?"], onAt: [0.6] },
         // palco tra due stacchi del girato (fotogrammi 81-199)
-        { kind: "stagepro", at: 2.7, dur: 3.9333, cut: "ytcn32/cut/H7_palco.mov", cutFrom: 2.2, kicker: "Perché allenarsi nelle", lines: ["Marce", "aerobiche"], onAt: [1.2], scale: 0.7, bg: "stripes", hardIn: true },
+        { kind: "stagepro", at: 2.7, dur: 3.9333, cut: "ytcn32/cut/H7_palco.mov", cutW: 1728, cutFrom: 2.2, kicker: "Perché allenarsi nelle", lines: ["Marce", "aerobiche"], onAt: [1.2], scale: 0.7, bg: "stripes", hardIn: true },
         { kind: "fuel", at: 6.75, dur: 4.5, y: 0.5, n: 1, small: "Aumenta la capacità di", a: "Usare i grassi", b: "come energia", cues: ["utilizzare", "come"] },
         { kind: "pulse", at: 11.45, dur: 4.2, y: 0.47, n: 2, small: "Permette di migliorare", a: "Efficienza del cuore", b: "Resilienza dei muscoli", cues: ["efficienza", "resilienza"] },
         { kind: "ramp", at: 15.85, dur: 5.1, y: 0.47, n: 3, small: "Permette di ridurre", a: "Rischio infortuni", b: "Carico graduale", cues: ["ridurre", "carico"] },
@@ -305,7 +305,7 @@ Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiam
         { kind: "kick", at: 0, dur: 3.3, y: 0.545, small: "Marce aerobiche", a: "Come", b: "iniziare?" },
         { kind: "donut", at: 3.42, dur: 4.83, y: 0.48, min: 70, max: 80, b: "in marce aerobiche", onAt: [0.79, 3.51] },
         // palco tra due stacchi del girato (fotogrammi 251-379): le tre marce entrano sulle parole
-        { kind: "stagepro", at: 8.3667, dur: 4.2667, cut: "ytcn32/cut/H8_palco.mov", cutFrom: 7.8667, kicker: "Quindi corsa", lines: ["Rigenerante", "Aerobica zona 2", "Aerobica intensiva"], onAt: [0.62], lineAt: [1.52, 2.82], scale: 0.7, bg: "bubbles", hardIn: true },
+        { kind: "stagepro", at: 8.3667, dur: 4.2667, cut: "ytcn32/cut/H8_palco.mov", cutW: 1728, cutFrom: 7.8667, kicker: "Quindi corsa", lines: ["Rigenerante", "Aerobica zona 2", "Aerobica intensiva"], onAt: [0.62], lineAt: [1.52, 2.82], scale: 0.7, bg: "bubbles", hardIn: true },
         { kind: "trend", at: 12.75, dur: 3.37, y: 0.47, small: "Aumenta progressivamente", big: "Il volume", onAt: [0.5, 2.0] },
         { kind: "listen", at: 16.25, dur: 3.15, y: 0.51, a: "Ascolta", b: "il tuo corpo", onAt: [0.05, 1.14] },
         { kind: "unlock", at: 19.6, dur: 5.7, y: 0.49, small: "Con una solida", a: "Base aerobica", b: "Sessioni più intense", onAt: [1.41, 2.65, 3.75] },
@@ -335,7 +335,21 @@ Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiam
       // «Migliorare la velocità nella corsa richiede pazienza, metodo e un approccio olistico… ma anche saper correre meglio.» (senza «Come hai capito,»)
       segments: cut([324.6, 354.62]),
       font2: "serif",
-      elements: [],
+      elements: [
+        { kind: "stretch", at: 0, dur: 2.27, y: 0.48, hideCaps: true, small: "Migliorare", big: "La velocità", tail: "nella corsa richiede", onAt: [0.2, 1.25] },
+        { kind: "pills3", at: 2.38, dur: 3.4, y: 0.47, items: ["Pazienza", "Metodo", "Approccio olistico"], onAt: [0.02, 1.14, 2.04] },
+        { kind: "silos", at: 5.9, dur: 3.15, y: 0.49, small: "Non si tratta solo di", a: "Velocità", b: "Forza", onAt: [1.26, 1.6] },
+        // palco tra due stacchi del girato (fotogrammi 275-444), scontorno a figura intera: le tre voci entrano sulle parole
+        { kind: "stagepro", at: 9.1667, dur: 5.6333, cut: "ytcn32/cut/H9_palco.mov", cutW: 1728, cutFrom: 8.6667, kicker: "Costruire una", lines: ["Sinergia", "Tecnica", "Preparazione fisica", "Capacità energetica"], onAt: [1.15], lineAt: [2.13, 2.91, 4.19], lineSize: 78, titleY: 0.09, scale: 0.64, bg: "orbits", hardIn: true },
+        { kind: "invest", at: 14.9, dur: 4.05, y: 0.47, a: "Ogni passo", b: "Ogni esercizio", big: "Un investimento", onAt: [0.1, 0.86, 2.42] },
+        { kind: "levels", at: 19.08, dur: 4.4, y: 0.48, small: "Per diventare un runner", items: ["Più veloce", "Più resistente", "Più consapevole"], onAt: [0.22, 1.04, 3.38] },
+        { kind: "plus", at: 23.62, dur: 5.8, y: 0.455, small: "Correre velocemente", a: "Non solo più veloci", b: "Correre meglio", onAt: [1.62, 4.08, 4.72] },
+      ],
+      // un suono per grafica (non tutte), tutti diversi, bassi sotto la voce
+      sfx: [
+        { at: 0.2, file: "swish", vol: 0.1 }, { at: 2.36, file: "tick", vol: 0.09 }, { at: 9.17, file: "cassa", vol: 0.13 },
+        { at: 17.32, file: "ding", vol: 0.07 }, { at: 22.46, file: "blip", vol: 0.08 }, { at: 28.34, file: "pop", vol: 0.1 },
+      ],
       cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
     },
     didascalia: CAP(`Migliorare la velocità nella corsa richiede pazienza, metodo e un approccio olistico.

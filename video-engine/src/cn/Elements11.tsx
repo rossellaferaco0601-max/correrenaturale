@@ -339,13 +339,13 @@ export const StagePro: React.FC<P<"stagepro">> = ({ el, start }) => {
         <div style={{ position: "absolute", left: 0, width: W, top: H * top, display: "flex", flexDirection: "column", alignItems: "center", textTransform: "uppercase", lineHeight: 0.92 }}>
           {el.kicker ? <div style={{ fontWeight: 800, fontSize: 66, color: CREAM, letterSpacing: 4, marginBottom: 10, ...small2(serif, 66), WebkitTextStroke: undefined, opacity: clamp01((local - 3) / 5) }}>{el.kicker}</div> : null}
           <div style={{ fontWeight: 900, fontSize: bigSize, color: BRAND.lime, textShadow: "0 8px 0 rgba(11,15,10,0.55), 0 0 60px rgba(149,255,0,0.35)", opacity: clamp01((l1 + 1) / 3), filter: l1 < 5 ? `blur(${Math.max(0, 1 - l1 / 5) * 16}px)` : undefined, transform: `scale(${1 + (1 - sp) * 0.7})`, whiteSpace: "nowrap" }}>{big}</div>
-          {el.lines.slice(1).map((ln, i) => { const l = local - (el.lineAt?.[i] !== undefined ? Math.round(el.lineAt[i] * fps) : c1 + Math.round((0.55 + i * 0.4) * fps)), s2 = spring({ frame: l, fps, config: { damping: 13, stiffness: 220, mass: 0.7 } }); return <div key={i} style={{ fontWeight: 900, fontSize: fit(ln, 900, 150), color: BRAND.white, textShadow: "0 7px 0 rgba(11,15,10,0.55)", opacity: clamp01((l + 1) / 3), transform: `translateY(${(1 - s2) * 60}px)`, whiteSpace: "nowrap" }}>{ln}</div>; })}
+          {el.lines.slice(1).map((ln, i) => { const l = local - (el.lineAt?.[i] !== undefined ? Math.round(el.lineAt[i] * fps) : c1 + Math.round((0.55 + i * 0.4) * fps)), s2 = spring({ frame: l, fps, config: { damping: 13, stiffness: 220, mass: 0.7 } }); return <div key={i} style={{ fontWeight: 900, fontSize: fit(ln, 900, el.lineSize ?? 150), color: BRAND.white, textShadow: "0 7px 0 rgba(11,15,10,0.55)", opacity: clamp01((l + 1) / 3), transform: `translateY(${(1 - s2) * 60}px)`, whiteSpace: "nowrap" }}>{ln}</div>; })}
         </div>
       </AbsoluteFill>
       <AbsoluteFill style={{ transform: `scale(${sc})`, transformOrigin: "50% 100%", filter: `drop-shadow(0 0 ${40 * bk}px rgba(11,15,10,0.45))` }}>
-        {/* lo scontorno parte a `cutFrom` (secondi del master): corre nel tempo del reel, fotogramma per fotogramma come il video sotto */}
+        {/* `cutW`: scontorno più largo del quadro (figura intera, scripts/h_stage.py): centrato, così al rientro spalle e braccia non sono tagliate. Lo scontorno parte a `cutFrom` (secondi del master): corre nel tempo del reel, fotogramma per fotogramma come il video sotto */}
         <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
-          <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} />
+          <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: (W - (el.cutW ?? W)) / 2, top: 0, width: el.cutW ?? W, height: H }} />
         </Sequence>
       </AbsoluteFill>
     </AbsoluteFill>
