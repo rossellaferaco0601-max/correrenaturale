@@ -187,4 +187,43 @@ Concentrati sull'ascolto del ritmo e sulla leggerezza del passo. Non devi correr
 
 Uno degli esercizi che consiglio sono i saltelli pliometrici con il metronomo: saltelli sul posto, a ritmo. Nel metodo Correre Naturale® servono ad allenare l'elasticità e ad adattare tendini e fascia plantare. È l'esercizio più sicuro ed efficace per tutti i livelli: rafforza e rende più elastico il tendine d'Achille e sviluppa il rimbalzo naturale del corpo.`, COACH("Vuoi correre più veloce senza stancarti?")),
   },
+  {
+    id: "H5-eseguirli",
+    title: "Come si fanno i saltelli",
+    cover: { frame: 278, kicker: KICKER, lines: ["Saltelli con il metronomo:", "come si fanno"], accent: "come si fanno" },
+    props: {
+      ...base,
+      master: master("H5-eseguirli"),
+      // «Come eseguirli? Posizionati in piedi… un corpo elastico e pronto alla velocità.» (tratto intero, prima della parte promozionale)
+      segments: cut([176.3, 205.8]),
+      font2: "serif",
+      elements: [
+        { kind: "ask", at: 0, dur: 1.1, y: 0.47, hideCaps: true, small: "Saltelli con il metronomo", big: "Come eseguirli?" },
+        { kind: "passo", at: 1.2, dur: 3.2, y: 0.49, n: 1, art: "feet", big: "Larghezza spalle", cues: ["con", "larghezza"] },
+        { kind: "passo", at: 4.7, word: "imposta", dur: 4.3, y: 0.49, n: 2, art: "bpm", value: "175", big: "Metronomo", cues: ["metronomo", "175"] },
+        { kind: "passo", at: 9.5, word: "salta", dur: 3.7, y: 0.49, n: 3, art: "beat", big: "Salta a ritmo", cues: ["salta", "salta"] },
+        { kind: "passo", at: 13.4, dur: 2.75, y: 0.5, n: 4, art: "heel", big: "Tallone a terra", cues: ["baciare"] },
+        { kind: "duetto", at: 16.3, dur: 3.4, y: 0.48, small: "Concentrati su", a: "Leggerezza", b: "Controllo", cues: ["leggerezza", "controllo"] },
+        // palco: il verde si apre a cerchio su «soprattutto» e si chiude sullo stacco del girato (fotogramma 675)
+        { kind: "stagepro", at: 19.9, dur: 2.6, cut: "ytcn32/cut/H5_palco.mov", cutFrom: 19.4, kicker: "Usa soprattutto", lines: ["L'elasticità", "dei tuoi piedi"], onAt: [0.5], scale: 0.7, bg: "waves" },
+        { kind: "power", at: 23.52, word: "semplice", dur: 1.78, y: 0.47, a: "Semplice", mid: "ma", b: "Potentissimo", cues: ["semplice", "potentissimo"] },
+        { kind: "firststep", at: 25.42, dur: 3.48, y: 0.47, small: "Il primo passo per un", a: "Corpo elastico", b: "Pronto alla velocità", onAt: [1.42, 2.45] },
+      ],
+      // un suono per grafica (non su tutte), tutti diversi, bassi sotto la voce
+      sfx: [
+        { at: 0.05, file: "whoosh", vol: 0.11 }, { at: 3.36, word: "larghezza", file: "pop", vol: 0.1 }, { at: 6.38, word: "175", file: "tick", vol: 0.1 },
+        { at: 17.32, word: "leggerezza", file: "swish", vol: 0.1 }, { at: 19.9, file: "impatto", vol: 0.15 }, { at: 24.24, word: "potentissimo", file: "cassa", vol: 0.14 },
+        { at: 27.87, file: "zip", vol: 0.09 },
+      ],
+      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+    },
+    didascalia: CAP(`Saltelli con il metronomo: come si fanno?
+
+1. Mettiti in piedi, con i piedi alla larghezza delle spalle.
+2. Imposta un metronomo a 175 bpm.
+3. Salta sul posto mantenendo il ritmo del metronomo.
+4. A ogni salto bacia terra con il tallone.
+
+Concentrati sulla leggerezza e sul controllo, usando soprattutto l'elasticità dei tuoi piedi. È un esercizio semplice ma potentissimo: il primo passo per sviluppare un corpo elastico e pronto alla velocità.`, COACH("Vuoi correre più veloce senza stancarti?")),
+  },
 ];

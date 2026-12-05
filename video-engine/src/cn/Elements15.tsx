@@ -113,7 +113,7 @@ export const Passo: React.FC<P<"passo">> = ({ el, start }) => {
         {el.art === "feet" ? <Feet k={soft(l1, fps)} /> : el.art === "bpm" ? <Bpm l={l1} t={t} value={el.value ?? "175"} /> : el.art === "beat" ? <BeatLine t={t} /> : <Heel t={t} />}
       </div>
       <div style={{ position: "absolute", left: 0, width: W, top: 176, display: "flex", justifyContent: "center", alignItems: "center", gap: 22 }}>
-        <div style={{ width: 92, height: 92, borderRadius: 46, background: `linear-gradient(180deg, #C8FF6E, ${BRAND.lime} 50%, #5FA800)`, border: `5px solid ${INK}`, boxSizing: "border-box", boxShadow: "0 0 22px rgba(149,255,0,0.5), 0 8px 16px rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 66, color: INK, transform: `scale(${pop(local, fps)}) rotate(${(1 - inK) * -90}deg)` }}>{el.n}</div>
+        <div style={{ width: 92, height: 92, borderRadius: 46, background: `linear-gradient(180deg, #C8FF6E, ${BRAND.lime} 50%, #5FA800)`, border: `5px solid ${INK}`, boxSizing: "border-box", boxShadow: "0 0 22px rgba(149,255,0,0.5), 0 8px 16px rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 66, color: INK, opacity: clamp01(l0 / 2), transform: `scale(${sb}) rotate(${(1 - sb) * -90}deg)` }}>{el.n}</div>
         <div style={{ fontWeight: 900, fontSize: fs, lineHeight: 1, color: BRAND.white, textShadow: EDGE, ...stroke(Math.max(6, fs * 0.05)), whiteSpace: "nowrap", opacity: clamp01(l0 / 3), filter: l0 < 5 ? `blur(${Math.max(0, 1 - l0 / 5) * 12}px)` : undefined, transform: `translateX(${(1 - sb) * 60}px)` }}>{el.big}</div>
       </div>
     </div>
@@ -150,7 +150,7 @@ export const Power: React.FC<P<"power">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c0 = cueF(el, 0, fps, 0.6), c1 = cueF(el, 1, fps, 1.4), l0 = local - c0, l1 = local - c1, fb = fit(el.b, 960, 150), sb = spring({ frame: l1, fps, config: { damping: 9, stiffness: 300, mass: 0.7 } });
+  const c0 = cueF(el, 0, fps, 0.6), c1 = cueF(el, 1, fps, 1.4), l0 = local - c0, l1 = local - c1, fb = fit(el.b, 900, 150), sb = spring({ frame: l1, fps, config: { damping: 12, stiffness: 300, mass: 0.7 } });
   const cy = 108 + fb / 2, burst = interpolate(l1, [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 300, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
@@ -159,7 +159,7 @@ export const Power: React.FC<P<"power">> = ({ el, start }) => {
         <span style={{ ...SMALL(serif), opacity: clamp01((l1 + 4) / 4), display: "inline-block" }}>{el.mid}</span>
       </div>
       {l1 >= 0 && burst < 1 ? <svg width={W} height={300} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-        {Array.from({ length: 14 }, (_, i) => { const an = (i / 14) * Math.PI * 2, rx = 430 + burst * 120, ry = fb * 0.62 + burst * 46, x = W / 2 + Math.cos(an) * rx, y = cy + Math.sin(an) * ry, x2 = W / 2 + Math.cos(an) * (rx + 46), y2 = cy + Math.sin(an) * (ry + 20); return y < 4 ? null : <line key={i} x1={x} y1={y} x2={x2} y2={Math.max(4, y2)} stroke={BRAND.lime} strokeWidth={9} strokeLinecap="round" opacity={1 - burst} />; })}
+        {Array.from({ length: 14 }, (_, i) => { const an = (i / 14) * Math.PI * 2, rx = 400 + burst * 110, ry = fb * 0.62 + burst * 46, x = W / 2 + Math.cos(an) * rx, y = cy + Math.sin(an) * ry, x2 = W / 2 + Math.cos(an) * (rx + 46), y2 = cy + Math.sin(an) * (ry + 20); return y < 4 ? null : <line key={i} x1={x} y1={y} x2={x2} y2={Math.max(4, y2)} stroke={BRAND.lime} strokeWidth={9} strokeLinecap="round" opacity={1 - burst} />; })}
       </svg> : null}
       <div style={{ position: "absolute", left: 0, width: W, top: 108, textAlign: "center", fontWeight: 900, fontSize: fb, lineHeight: 1, color: BRAND.lime, textShadow: `${EDGE}, 0 0 ${44 + 40 * (1 - burst)}px rgba(149,255,0,${0.4 + 0.4 * (1 - burst)})`, ...stroke(Math.max(6, fb * 0.05)), whiteSpace: "nowrap", opacity: clamp01(l1 / 2), filter: l1 < 4 ? `blur(${Math.max(0, 1 - l1 / 4) * 14}px)` : undefined, transform: `scale(${0.5 + 0.5 * sb})` }}>{el.b}</div>
     </div>
