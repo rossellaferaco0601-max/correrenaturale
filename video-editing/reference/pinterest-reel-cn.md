@@ -2,6 +2,7 @@
 
 Link: https://pin.it/eOMEhn17v → `pinterest.com/rossellaferaco/reel-cn/` (44 pin). Da qui senza accesso se ne vedono 25
 (17 video, 8 immagini): gli altri 19 stanno dietro la richiesta di login, vanno chiesti a Ross se servono.
+Aggiornamento 5/12 sera: i pin sono 48; senza accesso si vedono sempre i 25 più recenti (pagina e feed `…/reel-cn.rss`, che arriva fino all'ultimo pin aggiunto). Da rileggere prima di ogni nuova serie (regola in REGOLE-MONTAGGIO.md).
 Host aggiunti all'ambiente: pin.it, api.pinterest.com, www.pinterest.com, i.pinimg.com, v1.pinimg.com, s.pinimg.com.
 I video si scaricano dall'HTML della bacheca (`…/videos/iht/expMp4/…_720w.mp4`); sono reference da GUARDARE, mai da inserire nei reel.
 
