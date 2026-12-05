@@ -6,7 +6,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."; mkdir -p out/ytcn22
 for item in "$@"; do
-  ID="${item%%:*}"; V="${item##*:}"; case "$ID" in G*) Y=ytcn26;; *) Y=ytcn22;; esac; mkdir -p "out/$Y"   # serie F = YTCN 22, serie G = YTCN 26
+  ID="${item%%:*}"; V="${item##*:}"; case "$ID" in G*) Y=ytcn26;; H*) Y=ytcn32;; *) Y=ytcn22;; esac; mkdir -p "out/$Y"   # serie F = YTCN 22, serie G = YTCN 26, serie H = YTCN 32
   echo "=== START $ID $V $(date +%H:%M)"
   [ -f "public/$Y/masters/${ID}_sorriso.json" ] || ../.claude/skills/effects/.venv/bin/python scripts/cn_smile.py "public/$Y/masters/$ID.mp4" 2>/dev/null | head -1
   rm -f "out/$Y/${ID}_${V}_raw.mp4"

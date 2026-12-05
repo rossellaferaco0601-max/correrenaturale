@@ -16,6 +16,7 @@ import { Flow, Renew, Versus, Grid4, Plan, Lights, Cycle, Beat } from "./Element
 import { TopWord, Counter, BigPointer, Wall, Side, SIDE, sideK } from "./Elements8";
 import { Fog, Layers, HangTag, Gust, Rings, Duel, Gem, WinHeader, Kin, Dose, Ticks, Takeaway, Banner, Ambient, Intro } from "./Elements10";
 import { Loop, Drain, Progress, Scale2, Stamp, Chips, Switches, Pressure, Journey, Receipt, Bill, Quad, Rise } from "./Elements9";
+import { Tier, XList, Miles, Pillar, StagePro, CaptionsPro, Vignette, Sfx, GRADE, tierImpacts, proShake } from "./Elements11";
 import { Title, Mouth, Runner, Lungs, Horizon, Chat, BigStrike, Stack, Guide, Question, NameTag } from "./Elements4";
 
 loadFont("normal", { weights: ["600", "700", "800", "900"], subsets: ["latin"] });
@@ -23,7 +24,7 @@ loadFont("normal", { weights: ["600", "700", "800", "900"], subsets: ["latin"] }
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient"]);
+const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -104,16 +105,21 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "gust": return <Gust el={el} start={start} />;
     case "rings": return <Rings el={el} start={start} />;
     case "duel": return <Duel el={el} start={start} />;
+    case "tier": return <Tier el={el} start={start} />;
+    case "xlist": return <XList el={el} start={start} />;
+    case "miles": return <Miles el={el} start={start} />;
+    case "pillar": return <Pillar el={el} start={start} />;
+    case "stagepro": return <StagePro el={el} start={start} />;
     default: return <ElementView el={el} start={start} />;
   }
 };
 
 /** Il master (già montato con FFmpeg) scorre continuo: niente seek tra i tagli, niente lampi. */
-const Master: React.FC<{ src: string; total: number; fade?: number }> = ({ src, total, fade }) => {
+const Master: React.FC<{ src: string; total: number; fade?: number; grade?: string }> = ({ src, total, fade, grade }) => {
   const frame = useCurrentFrame();
   const tail = fade ?? secToFrames(0.5);
   const volume = interpolate(frame, [total - tail, total], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return <OffthreadVideo src={staticFile(src)} volume={volume} style={{ width: "100%", height: "100%" }} />;
+  return <OffthreadVideo src={staticFile(src)} volume={volume} style={{ width: "100%", height: "100%", filter: grade }} />;
 };
 
 export const CNReel: React.FC<CNReelProps> = (p) => {
@@ -150,6 +156,11 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
   let shake = { dx: 0, dy: 0, sc: 1 };
   p.elements.forEach((el, i) => { if (el.kind === "slam") { const sh = slamShake(frame, slamImpact({ ...el, onAt: resolveCues(el, starts[i], words) } as Extract<Element, { kind: "slam" }>, starts[i], fps)); if (sh.sc !== 1) shake = sh; } });
 
+  // stile «pro»: scossa sull'urto delle parole grandi (`tier` a schianto)
+  const pro = p.look === "pro";
+  if (pro) { const hits = p.elements.flatMap((el, i) => (el.kind === "tier" ? tierImpacts({ ...el, onAt: resolveCues(el, starts[i], words) } as Extract<Element, { kind: "tier" }>, starts[i], fps) : [])); const sh = proShake(frame, hits); if (sh.sc !== 1) shake = sh; }
+  const sfx = useMemo(() => (p.sfx ?? []).map((s) => ({ frame: resolveStart({ at: s.at, word: s.word, dur: 1, kind: "pill", text: "" } as Element, words) + Math.round((s.off ?? 0) * fps), file: s.file, vol: s.vol })), [p.sfx, words, fps]);
+
   // orbita: il video continua a scorrere ma arretra (ancorato in basso), su fondo brand
   let orb = 0, orbBack = 0.72;
   p.elements.forEach((el, i) => { if (el.kind === "orbit") { const z = orbitCam(el, starts[i], frame, fps); if (z > orb) { orb = z; orbBack = el.back ?? 0.72; } } });
@@ -175,12 +186,14 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
         <AbsoluteFill style={{ transform: `translate(${sd * SIDE.x}px, ${sd * SIDE.y}px) scale(${1 - (1 - SIDE.scale) * sd})`, transformOrigin: "0 0", borderRadius: sd > 0 ? 60 * sd : 0, overflow: sd > 0 ? "hidden" : "visible" }}>
         <AbsoluteFill style={{ transform: `scale(${orbScale})`, transformOrigin: "50% 100%", borderRadius: 44 * orb, overflow: "hidden", boxShadow: orb > 0 ? "0 -20px 80px rgba(0,0,0,0.6)" : "none" }}>
         <AbsoluteFill style={{ opacity: videoFade, transform: `translate(${shake.dx}px, ${camShift + shake.dy}px) scale(${hookZoom * shake.sc * tailPush * zoom})`, transformOrigin: "50% 30%" }}>
-          {only("video") ? <Master src={p.master} total={total} fade={lead >= 0 ? Math.min(tailF, 15) : undefined} /> : null}
+          {only("video") ? <Master src={p.master} total={total} fade={lead >= 0 ? Math.min(tailF, 15) : undefined} grade={pro ? GRADE : undefined} /> : null}
         </AbsoluteFill>
         </AbsoluteFill>
         </AbsoluteFill>
         {/* reel a finestra: i bordi del video sfumano nel verde del fondo (niente riga netta tra video e fasce) */}
         {p.winFeather && only("video") ? [0, 1].map((b) => { const h = b ? p.winFeather! : p.winFeatherTop ?? p.winFeather!; return <div key={b} style={{ position: "absolute", left: 0, width: 1080, top: b ? 1380 - h : 580, height: h, background: `linear-gradient(${b ? 0 : 180}deg, #49762E 0%, rgba(73,118,46,0.75) 30%, rgba(73,118,46,0) 100%)` }} />; }) : null}
+        {pro && only("video") ? <Vignette /> : null}
+        {pro && only("video") ? <Sfx list={sfx} /> : null}
         {p.hook ? <Hook hook={p.hook} /> : null}
         <AbsoluteFill style={{ transform: `translateY(${p.gfxShift ?? 0}px) scale(${p.gfxScale ?? 1})`, transformOrigin: `50% ${H * 0.44}px` }}>
           {/* l'intestazione sparisce 1,3 s prima della fine del parlato e non torna per pochi fotogrammi dopo l'ultima grafica */}
@@ -197,7 +210,7 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
         ) : null))}
         {capHidden || !only("caps") ? null : (
           <AbsoluteFill style={{ transform: `translateY(${p.capShift ?? 0}px)` }}>
-            <Captions words={words} size={p.capSize} endFrame={total - 4} startFrame={Math.round((p.capFrom ?? 0) * fps)} />
+            {pro ? <CaptionsPro words={words} size={p.capSize} endFrame={total - 4} startFrame={Math.round((p.capFrom ?? 0) * fps)} /> : <Captions words={words} size={p.capSize} endFrame={total - 4} startFrame={Math.round((p.capFrom ?? 0) * fps)} />}
           </AbsoluteFill>
         )}
         {p.banner && only("banner") ? <Banner {...p.banner} /> : null}

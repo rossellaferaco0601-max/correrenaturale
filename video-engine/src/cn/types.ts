@@ -14,6 +14,11 @@ export type ElementBase = { at: number; dur: number; word?: string; cues?: strin
 export type Element = ElementBase &
   (
     | { kind: "kinetic"; words: string[]; accentIndex?: number }
+    | { kind: "tier"; y: number; pages: { small?: string; big: string; lime?: boolean; strike?: boolean; strikeAt?: number; check?: boolean; below?: boolean; smallAt?: number; bigAt?: number }[]; fx?: "slam" | "roll" | "track"; w?: number; max?: number; small?: number }
+    | { kind: "xlist"; y: number; title?: string; items: string[]; size?: number; strikeAfter?: number; mode?: "strike" | "check" }
+    | { kind: "miles"; y: number; title?: string; items: { n: string; label: string }[] }
+    | { kind: "pillar"; y: number; n: number; of: number; title: string; sub: string; icon: "chip" | "gear" | "bolt" }
+    | { kind: "stagepro"; cut: string; cutFrom: number; lines: string[]; kicker?: string; scale?: number; titleY?: number }
     | { kind: "widget"; title: string; lines: string[] }
     | { kind: "stat"; value: string; label: string }
     | { kind: "pill"; text: string }
@@ -166,6 +171,11 @@ export type CNReelProps = {
   gfxShift?: number;
   gfxScale?: number;
   capShift?: number;
+  /** stile «pro» (reference Pinterest di Ross, 5/12): sottotitoli cinetici a due pesi senza scatola, colore e vignetta sul video */
+  look?: "pro";
+  /** suoni dello stile «pro» (public/rs/assets/sfx/NOME.mp3; niente musica): `at` secondi del reel, con `word` si aggancia alla parola detta
+   *  più vicina come le grafiche; `off` = secondi di anticipo/ritardo dopo l'aggancio */
+  sfx?: { at: number; word?: string; file: string; vol?: number; off?: number }[];
 };
 
 export const BRAND = {

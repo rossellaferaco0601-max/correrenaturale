@@ -18,6 +18,7 @@ import wordsLongevita from "./wordsLongevita.json";
 import type { CNReelProps, Seg } from "./types";
 import { REELS22 } from "./reels22";
 import { REELS26 } from "./reels26";
+import { REELS32 } from "./reels32";
 import { layout } from "./timeline";
 
 const SRC = "ytcn51/ytcn51_src.mp4";
@@ -1490,3 +1491,5 @@ REELS.push(...REELS22);
 
 // YTCN 26 · «Correre al freddo» (20/11): serie G, definita in reels26.ts
 REELS.push(...REELS26);
+// YTCN 32 «Il segreto per correre più veloce» (serie H, 5/12): stile nuovo dalle reference Pinterest
+REELS.push(...REELS32);

@@ -5,6 +5,32 @@ Un capitolo per ogni girato: YTCN 22, YTCN 51, YTCN 38, Longevità, evento di Vi
 
 ---
 
+## Trascrizione integrale · YTCN 32 («Il segreto per correre più veloce senza stancarti», 5:55)
+
+Fonte: faster-whisper large-v3-turbo su ytcn32_src.mp4, parole riallineate (wav2vec2) e corrette a mano («pronte», «base aerobica»); tempi in [mm:ss] a inizio capoverso.
+
+[00:00] Vuoi sapere il segreto per correre più veloce senza stancarti? No, no, non è quello che pensi. Non serve spingere al massimo né fare ripetute o allenamenti distruttivi. È un approccio semplice, efficace e soprattutto alla portata di tutti. Preparati perché sto per mostrarti come rivoluzionare la tua corsa. Non esiste un allenamento magico che ti renda veloce da un giorno all'altro, ma ci sono metodi concreti e scientificamente provati per migliorare. Che tu voglia abbassare il tuo tempo sui 5 km, sui 10 km o puntare una mezza maratona o ad una maratona più veloce, devi concentrarti su tre pilastri fondamentali.
+
+[00:37] Innanzitutto la tecnica di corsa, quello che in Correre Naturale chiamiamo software. Poi sul tuo sistema corpo, il tuo hardware, ovvero quanto le tue strutture fisiche sono pronte a sostenere la corsa. E infine il tuo sistema energetico, cioè come il tuo corpo produce e gestisce l'energia per correre. Vediamolo insieme, partendo dal software. La tecnica di corsa, che è la base per la velocità. Nel metodo Correre Naturale la tecnica si basa su 7 fondamenta, ma oggi voglio concentrarmi su un elemento essenziale per migliorare la velocità, la cadenza di corsa.
+
+[01:11] Infatti la velocità dipende da due fattori principali, la lunghezza del passo e la cadenza, ovvero il numero di passi al minuto. Per correre più velocemente è necessario ottimizzare entrambi, trovando un equilibrio che permetta di migliorare senza stressare inutilmente il corpo. E quindi andiamo a vedere come migliorare la cadenza. Per iniziare il modo più semplice ed efficace è utilizzare un metronomo. Ecco come fare. Scarica un'app metronomo sul tuo telefono, imposta un ritmo di 170-180 bpm che stia all'interno di questo range e usa il metronomo per brevi intervalli durante i tuoi allenamenti.
+
+[01:50] Uno, massimo tre minuti per sessione. E poi concentrati sull'ascolto del ritmo e sulla leggerezza del passo. Ricorda, non devi correre sempre con il metronomo acceso, ma devi usarlo come strumento educativo per allenare la tua percezione del ritmo. Questo esercizio, molto semplice, ti aiuterà a sviluppare una cadenza più stabile e a ottimizzare il tuo movimento. Poi abbiamo il sistema corpo, cioè dobbiamo preparare le nostre strutture per la velocità. Per correre più velocemente senza stancarti, le tue strutture fisiche devono essere pronte a sostenere il carico.
+
+[02:23] Questo significa lavorare su forza, elasticità e resilienza fisica. Uno degli esercizi che ti consiglio di fare sono i saltelli pliometrici con il metronomo. Nel metodo Correre Naturale, per allenare elasticità ed adattare tendini e fascia plantare, consiglio proprio questo esercizio, saltellando sul posto utilizzando un metronomo. Tra tutti, questo è l'esercizio più sicuro ed efficace per tutti i livelli, ideale per rafforzare e rendere più elastico il tendine d'Achille e per sviluppare il rimbalzo naturale del corpo.
+
+[02:56] Come eseguirli? Posizionati in piedi, con i piedi alla larghezza delle spalle, imposta un metronomo a 175 bpm e poi salta sul posto mantenendo il ritmo del metronomo e assicurandoti di baciare a terra con il tallone. Concentrati sulla leggerezza e sul controllo, utilizzando soprattutto l'elasticità dei tuoi piedi. Questo esercizio semplice ma potentissimo è il primo passo per sviluppare un corpo elastico e pronto alla velocità. E se vuoi scoprire le altre fondamenta della tecnica di corsa, capire quali sono gli errori che commetti, come evitarli e come esercitarti per imparare a correre correttamente, ti lascio sia qui che nel link in descrizione il manuale «Come correre bene», dove oltre ad imparare le sette fondamenta della corsa, scoprire i tuoi errori, troverai anche cinque bonus esclusivi con esercizi pratici, strumenti e consigli per correre bene e rafforzare il tuo corpo a farlo sempre al meglio.
+
+[03:59] E ora torniamo al video. E poi c'è il sistema energetico. Qui dobbiamo costruire il motore aerobico. La base per sostenere la velocità nella corsa è proprio un motore aerobico potente. Questo significa lavorare principalmente in quelle che nel metodo Correre Naturale definiamo come marce di corsa. Diverse sono le marce che utilizziamo nel metodo Correre Naturale. Oggi voglio proportene tre. La marcia di corsa rigenerante, la marcia di corsa aerobica zona 2 e la marcia di corsa aerobica intensiva. Perché utilizzare marce aerobiche?
+
+[04:34] Perché allenarsi nelle marce aerobiche permette di aumentare la capacità del corpo di utilizzare i grassi come fonte di energia primaria, permette di migliorare l'efficienza cardiovascolare e la resilienza muscolare, permette di ridurre il rischio di infortuni grazie ad un carico di allenamento graduale. Come fare per iniziare a lavorare a questa intensità? Dedica almeno il 70-80 % del tuo allenamento a marce aerobiche. Quindi corsa rigenerante, corsa aerobica zona 2 e corsa aerobica intensiva. E poi aumenta progressivamente il volume delle tue uscite ascoltando il tuo corpo, mi raccomando.
+
+[05:12] E una volta consolidata una solida base aerobica potrai introdurre sessioni più intense lavorando magari a velocità più alte, ma questo solo se il tuo corpo è pronto a sostenerle. Come hai capito, migliorare la velocità nella corsa richiede pazienza, metodo e un approccio olistico. Non si tratta di lavorare solo sulla velocità o sulla forza, ma di costruire una sinergia tra tecnica, preparazione fisica e capacità energetica. Ogni passo che fai, ogni esercizio che pratichi è un investimento per diventare un runner più veloce, più resistente e soprattutto più consapevole.
+
+[05:48] Ricorda, correre velocemente non significa solo essere più veloci, ma anche saper correre meglio.
+
+---
+
 ## Trascrizione integrale · YTCN 26 («Correre al freddo», 11:15)
 
 Fonte: faster-whisper large-v3-turbo su «YTCN26 NO SCRITTE.mp4» (Drive), parole allineate all'audio; tempi in [mm:00] a inizio minuto. Dal minuto 3:55 al 6:44 Daniele è in casa e mostra il circuito; da 11:04 scheda finale di YouTube senza parlato.
