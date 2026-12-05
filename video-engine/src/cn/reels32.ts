@@ -38,7 +38,7 @@ export const REELS32: ReelDef[] = [
   {
     id: "H1-segreto",
     title: "Il segreto per correre più veloce",
-    cover: { frame: 60, kicker: KICKER, lines: ["Più veloce", "senza stancarti"], accent: "senza stancarti" },
+    cover: { frame: 104, kicker: KICKER, lines: ["Più veloce", "senza stancarti"], accent: "senza stancarti" },
     props: {
       ...base,
       master: master("H1-segreto"),
