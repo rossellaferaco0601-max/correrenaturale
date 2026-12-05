@@ -47,7 +47,7 @@ export const Pills3: React.FC<P<"pills3">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const cs = el.items.map((_, i) => cueF(el, i, fps, 0.1 + i * 1.1)), fs = Math.min(...el.items.map((t) => fit(t, 640, 84))), ph = 106;
+  const cs = el.items.map((_, i) => cueF(el, i, fps, 0.1 + i * 1.1)), fs = Math.min(...el.items.map((t) => fit(t, 760, 84))), ph = 106;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 3 * (ph + 14), fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       {el.items.map((t, i) => {
@@ -82,7 +82,7 @@ export const Silos: React.FC<P<"silos">> = ({ el, start }) => {
           <rect x={3} y={3} width={bw - 6} height={bh - 6} rx={26} fill="rgba(11,15,10,0.72)" opacity={dr} />
           <rect x={3} y={3} width={bw - 6} height={bh - 6} rx={26} fill="none" stroke={CREAM} strokeWidth={7} strokeDasharray={dr < 1 ? `${per * dr} ${per}` : "26 16"} strokeDashoffset={dr < 1 ? 0 : -local * 1.6 * (i ? -1 : 1)} strokeLinecap="round" />
         </svg>
-        <div style={{ position: "absolute", left: 0, width: bw, top: (bh - fs) / 2 - 2, textAlign: "center", fontWeight: 900, fontSize: fs, lineHeight: 1, color: BRAND.white, whiteSpace: "nowrap", opacity: clamp01((l - 3) / 3), transform: `translateY(${(1 - pop(l - 3, fps)) * -70}px)` }}>{text}</div>
+        <div style={{ position: "absolute", left: 0, width: bw, top: (bh - fs) / 2 - 2, textAlign: "center", fontWeight: 900, fontSize: fs, lineHeight: 1, color: BRAND.white, whiteSpace: "nowrap", opacity: clamp01((l - 3) / 3), transform: `translateY(${(1 - pop(l - 3, fps)) * -34}px)` }}>{text}</div>
       </div>
     );
   };

@@ -340,7 +340,7 @@ Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiam
         { kind: "pills3", at: 2.38, dur: 3.4, y: 0.47, items: ["Pazienza", "Metodo", "Approccio olistico"], onAt: [0.02, 1.14, 2.04] },
         { kind: "silos", at: 5.9, dur: 3.15, y: 0.49, small: "Non si tratta solo di", a: "Velocità", b: "Forza", onAt: [1.26, 1.6] },
         // palco tra due stacchi del girato (fotogrammi 275-444), scontorno a figura intera: le tre voci entrano sulle parole
-        { kind: "stagepro", at: 9.1667, dur: 5.6333, cut: "ytcn32/cut/H9_palco.mov", cutW: 1728, cutFrom: 8.6667, kicker: "Costruire una", lines: ["Sinergia", "Tecnica", "Preparazione fisica", "Capacità energetica"], onAt: [1.15], lineAt: [2.13, 2.91, 4.19], lineSize: 78, titleY: 0.09, scale: 0.64, bg: "orbits", hardIn: true },
+        { kind: "stagepro", at: 9.1667, dur: 5.6333, cut: "ytcn32/cut/H9_palco.mov", cutW: 1728, cutFrom: 8.6667, kicker: "Costruire una", lines: ["Sinergia", "Tecnica", "Preparazione fisica", "Capacità energetica"], onAt: [1.15], lineAt: [2.13, 2.91, 4.19], lineSize: 96, titleY: 0.09, scale: 0.64, bg: "orbits", hardIn: true },
         { kind: "invest", at: 14.9, dur: 4.05, y: 0.47, a: "Ogni passo", b: "Ogni esercizio", big: "Un investimento", onAt: [0.1, 0.86, 2.42] },
         { kind: "levels", at: 19.08, dur: 4.4, y: 0.48, small: "Per diventare un runner", items: ["Più veloce", "Più resistente", "Più consapevole"], onAt: [0.22, 1.04, 3.38] },
         { kind: "plus", at: 23.62, dur: 5.8, y: 0.455, small: "Correre velocemente", a: "Non solo più veloci", b: "Correre meglio", onAt: [1.62, 4.08, 4.72] },

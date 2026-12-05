@@ -9,22 +9,22 @@ Primo dei tre video lunghi mandati da Ross il 5/12 (poi YTCN 30 e YTCN 27), mont
 **H1 il segreto per correre più veloce · Martedì Educativo · CTA VELOCE** (v3, 5/12: v2 suoni più bassi e vari, v3 palco a figura intera)
 Il problema: chi vuole correre più veloce pensa che serva spingere al massimo, fare ripetute o allenamenti distruttivi. La risposta: non è quello che pensi; non esiste un allenamento magico che renda veloci da un giorno all'altro, ma ci sono metodi concreti e scientificamente provati, alla portata di tutti, che valgono per i 5 km, i 10 km, la mezza e la maratona. Chiusura: i pilastri su cui concentrarsi sono tre, la tecnica di corsa (il «software»), il sistema corpo (l'«hardware», cioè quanto le strutture fisiche sono pronte a sostenere la corsa) e il sistema energetico (come il corpo produce e gestisce l'energia per correre).
 
-**H2 la velocità dipende da due fattori · Martedì Educativo · CTA VELOCE** (v1, 5/12)
+**H2 la velocità dipende da due fattori · Martedì Educativo · CTA VELOCE** (v2, 5/12: palco a figura intera)
 Il tema: la base per la velocità è la tecnica di corsa. La spiegazione: nel metodo Correre Naturale la tecnica si basa su 7 fondamenta, ma per migliorare la velocità ce n'è una essenziale, la cadenza di corsa; la velocità dipende infatti da due fattori, la lunghezza del passo e la cadenza, cioè il numero di passi al minuto. Chiusura: per correre più velocemente vanno ottimizzati entrambi, trovando un equilibrio che permetta di migliorare senza stressare inutilmente il corpo.
 
-**H3 il metronomo per la cadenza · Giovedì Pratico · CTA VELOCE** (v1, 5/12)
+**H3 il metronomo per la cadenza · Giovedì Pratico · CTA VELOCE** (v2, 5/12: palco a figura intera)
 Il problema: come si migliora la cadenza di corsa? La risposta: il modo più semplice ed efficace per iniziare è un metronomo: si scarica un'app sul telefono, si imposta un ritmo tra 170 e 180 bpm e lo si usa per brevi intervalli durante gli allenamenti, uno, massimo tre minuti per sessione, concentrandosi sull'ascolto del ritmo e sulla leggerezza del passo. Chiusura: non si corre sempre con il metronomo acceso, è uno strumento educativo per allenare la percezione del ritmo; l'esercizio aiuta a sviluppare una cadenza più stabile e a ottimizzare il movimento.
 
-**H4 perché i saltelli con il metronomo · Mercoledì Problem/Solution · CTA VELOCE** (v1, 5/12)
+**H4 perché i saltelli con il metronomo · Mercoledì Problem/Solution · CTA VELOCE** (v2, 5/12: palco a figura intera)
 Il problema: per correre più velocemente senza stancarsi le strutture fisiche devono essere pronte a sostenere il carico, cioè bisogna lavorare su forza, elasticità e resilienza fisica. La risposta: uno degli esercizi consigliati nel metodo Correre Naturale sono i saltelli pliometrici con il metronomo, saltellando sul posto a tempo, per allenare l'elasticità e adattare tendini e fascia plantare. Chiusura: tra tutti è l'esercizio più sicuro ed efficace per tutti i livelli, ideale per rafforzare e rendere più elastico il tendine d'Achille e per sviluppare il rimbalzo naturale del corpo.
 
-**H5 come si fanno i saltelli con il metronomo · Giovedì Pratico · CTA VELOCE** (v1, 5/12)
+**H5 come si fanno i saltelli con il metronomo · Giovedì Pratico · CTA VELOCE** (v2, 5/12: palco a figura intera)
 Il tema: come si eseguono i saltelli con il metronomo. I passi: in piedi, con i piedi alla larghezza delle spalle; si imposta un metronomo a 175 bpm; si salta sul posto mantenendo il ritmo del metronomo; a ogni salto si bacia terra con il tallone. Chiusura: ci si concentra sulla leggerezza e sul controllo, usando soprattutto l'elasticità dei piedi; è un esercizio semplice ma potentissimo, il primo passo per sviluppare un corpo elastico e pronto alla velocità.
 
-**H6 il motore aerobico e le tre marce · Martedì Educativo · CTA VELOCE** (v1, 5/12)
+**H6 il motore aerobico e le tre marce · Martedì Educativo · CTA VELOCE** (v2, 5/12: palco a figura intera)
 Il tema: la base per sostenere la velocità nella corsa è un motore aerobico potente. La spiegazione: vuol dire lavorare principalmente in quelle che nel metodo Correre Naturale si chiamano marce di corsa; le marce usate nel metodo sono diverse. Chiusura: qui Daniele ne propone tre, la marcia di corsa rigenerante, la marcia di corsa aerobica zona 2 e la marcia di corsa aerobica intensiva.
 
-**H7 perché allenarsi nelle marce aerobiche · Martedì Educativo · CTA VELOCE** (v1, 5/12)
+**H7 perché allenarsi nelle marce aerobiche · Martedì Educativo · CTA VELOCE** (v2, 5/12: palco a figura intera)
 La domanda: perché utilizzare le marce aerobiche? Le tre risposte: aumentano la capacità del corpo di utilizzare i grassi come fonte di energia primaria; migliorano l'efficienza cardiovascolare e la resilienza muscolare; riducono il rischio di infortuni grazie a un carico di allenamento graduale. Nota: è il reel più «fisiologico» della serie, ma nel video non si citano studi: resta Educativo, non Lunedì Scientifico (come per YTCN 22).
 
 **H8 il 70-80 % in marce aerobiche · Giovedì Pratico · CTA VELOCE** (v1, 5/12)
