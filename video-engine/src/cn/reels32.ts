@@ -115,7 +115,7 @@ La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè 
   {
     id: "H3-metronomo",
     title: "Il metronomo per la cadenza",
-    cover: { frame: 60, kicker: KICKER, lines: ["Migliora la cadenza", "con il metronomo"], accent: "con il metronomo" },
+    cover: { frame: 1160, kicker: KICKER, lines: ["Migliora la cadenza", "con il metronomo"], accent: "con il metronomo" },
     props: {
       ...base,
       master: master("H3-metronomo"),
