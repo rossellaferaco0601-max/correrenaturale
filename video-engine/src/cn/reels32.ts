@@ -85,7 +85,7 @@ Non esiste un allenamento magico che ti renda veloce da un giorno all'altro, ma 
   {
     id: "H2-cadenza",
     title: "La velocità dipende da due fattori",
-    cover: { frame: 60, kicker: KICKER, lines: ["La velocità dipende", "da due fattori"], accent: "da due fattori" },
+    cover: { frame: 394, kicker: KICKER, lines: ["La velocità dipende", "da due fattori"], accent: "da due fattori" },
     props: {
       ...base,
       master: master("H2-cadenza"),
