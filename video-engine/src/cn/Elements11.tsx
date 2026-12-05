@@ -13,21 +13,26 @@ import GLYPHS from "./blinker900.json";
    `tier` = pagine a due livelli agganciate alle parole · `xlist` = righe che arrivano e vengono cancellate · `miles` = traguardi su una linea
    · `pillar` = carta numerata con icona · `stagepro` = palco. */
 
-const FONT = "Blinker, sans-serif";
-const INK = "#0B0F0A";
-const CREAM = "#F4F1E5";
-const CORAL = "#FF6B4A";
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-type P<K extends Element["kind"]> = { el: Extract<Element, { kind: K }>; start: number };
-const cueF = (el: Element, i: number, fps: number, def: number) => Math.round((el.onAt?.[i] ?? def) * fps);
+export const FONT = "Blinker, sans-serif";
+export const INK = "#0B0F0A";
+export const CREAM = "#F4F1E5";
+export const CORAL = "#FF6B4A";
+export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+export type P<K extends Element["kind"]> = { el: Extract<Element, { kind: K }>; start: number };
+export const cueF = (el: Element, i: number, fps: number, def: number) => Math.round((el.onAt?.[i] ?? def) * fps);
 const glyph = GLYPHS as unknown as Record<string, number>;
 /** larghezza (em) di una scritta in Blinker 900 maiuscolo */
-const em = (t: string) => [...t.toUpperCase()].reduce((a, c) => a + (glyph[c] ?? 0.56), 0);
-const fit = (t: string, w: number, max: number) => Math.min(max, Math.floor(w / Math.max(0.1, em(t))));
+export const em = (t: string) => [...t.toUpperCase()].reduce((a, c) => a + (glyph[c] ?? 0.56), 0);
+export const fit = (t: string, w: number, max: number) => Math.min(max, Math.floor(w / Math.max(0.1, em(t))));
 /** contorno scuro + ombra: leggibile su prato, maglia e cielo senza nessuna scatola */
 export const EDGE = "0 0 14px rgba(11,15,10,0.55), 0 5px 0 rgba(11,15,10,0.9), 0 12px 30px rgba(0,0,0,0.75)";
-const stroke = (px: number): React.CSSProperties => ({ WebkitTextStroke: `${px}px ${INK}`, paintOrder: "stroke fill" });
-const out8 = (local: number, durF: number) => interpolate(local, [durF - 7, durF], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+export const stroke = (px: number): React.CSSProperties => ({ WebkitTextStroke: `${px}px ${INK}`, paintOrder: "stroke fill" });
+export const out8 = (local: number, durF: number) => interpolate(local, [durF - 7, durF], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+
+/** secondo carattere (Ross 5/12: «un altro carattere che sta bene con Blinker», Blinker resta il principale): Instrument Serif corsivo,
+ *  solo sulle righe piccole di accompagnamento. `serif` arriva dal reel (`font2: "serif"`). */
+export const ProCtx = React.createContext<{ serif: boolean }>({ serif: false });
+export const small2 = (serif: boolean, size: number): React.CSSProperties => (serif ? { fontFamily: "'Instrument Serif', serif", fontStyle: "italic", fontWeight: 400, textTransform: "none", letterSpacing: 0, fontSize: Math.round(size * 1.3), WebkitTextStroke: `4px ${INK}`, lineHeight: 1 } : {});
 
 /* ───────── sottotitoli «pro»: senza scatola, parola per parola, a due pesi (paroline piccole e leggere, parole piene grandi) ───────── */
 const STOP = new Set("a ad al alla alle allo ai agli e ed o il lo la i gli le un una uno di del della dei delle dello da dal dalla in nel nella con su sul sulla sui per tra fra che se non ho ha hai mi ti si ci vi è ma più né cioè".split(" "));
@@ -80,7 +85,7 @@ export const Sfx: React.FC<{ list: { frame: number; file: string; vol?: number }
 );
 
 /* ───────── tier: pagine a due livelli. Riga piccola (crema) + parola GRANDE; ogni pagina entra sulla sua parola e sostituisce la precedente ───────── */
-const Check: React.FC<{ k: number; size: number }> = ({ k, size }) => (
+export const Check: React.FC<{ k: number; size: number }> = ({ k, size }) => (
   <svg width={size} height={size} viewBox="0 0 100 100" style={{ flex: "none", filter: "drop-shadow(0 6px 10px rgba(0,0,0,0.6))" }}>
     <circle cx={50} cy={50} r={46} fill={BRAND.lime} transform={`translate(50 50) scale(${Math.min(1, k * 1.4)}) translate(-50 -50)`} />
     <path d="M27 52 L44 68 L74 34" fill="none" stroke={INK} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - clamp01((k - 0.35) / 0.65)} />
@@ -95,6 +100,7 @@ export const proShake = (frame: number, hits: number[]) => {
 export const Tier: React.FC<P<"tier">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const cues = el.pages.map((_, i) => cueF(el, i, fps, i * 1.2));
@@ -109,7 +115,7 @@ export const Tier: React.FC<P<"tier">> = ({ el, start }) => {
   const strikeK = pg.strike ? clamp01((l0 - (pg.strikeAt !== undefined ? Math.round(pg.strikeAt * fps) : 14)) / 6) : 0;
   const checkK = pg.check ? clamp01((l - 5) / 9) : 0;
   const sm = pg.small ? (
-    <div style={{ fontWeight: 700, fontSize: small, color: CREAM, letterSpacing: 1, textShadow: EDGE, ...stroke(5), opacity: clamp01((l0 - Math.round((pg.smallAt ?? 0) * fps)) / 4), transform: `translateY(${(1 - clamp01((l0 - Math.round((pg.smallAt ?? 0) * fps)) / 5)) * 18}px)` }}>{pg.small}</div>
+    <div style={{ fontWeight: 700, fontSize: small, color: CREAM, letterSpacing: 1, textShadow: EDGE, ...stroke(5), ...small2(serif, small), opacity: clamp01((l0 - Math.round((pg.smallAt ?? 0) * fps)) / 4), transform: `translateY(${(1 - clamp01((l0 - Math.round((pg.smallAt ?? 0) * fps)) / 5)) * 18}px)` }}>{pg.small}</div>
   ) : null;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, fontFamily: FONT, textTransform: "uppercase", lineHeight: 0.98, opacity: out8(local, durF) }}>
@@ -121,6 +127,9 @@ export const Tier: React.FC<P<"tier">> = ({ el, start }) => {
           {pg.strike ? <div style={{ position: "absolute", left: "-3%", top: "46%", height: Math.max(12, big * 0.11), width: `${106 * strikeK}%`, background: CORAL, borderRadius: 8, boxShadow: "0 4px 10px rgba(0,0,0,0.6)", transform: "rotate(-3deg)", transformOrigin: "0 50%" }} /> : null}
         </div>
       </div>
+      {pg.big2 ? (() => { const l2 = l0 - Math.round((pg.big2At ?? 0) * fps), s2 = spring({ frame: l2, fps, config: { damping: 13, stiffness: 240, mass: 0.7 } }), b2 = fit(pg.big2, maxW, el.max ?? 190); return (
+        <div style={{ fontWeight: 900, fontSize: b2, color: BRAND.lime, textShadow: `${EDGE}, 0 0 44px rgba(149,255,0,0.4)`, ...stroke(Math.max(6, b2 * 0.05)), whiteSpace: "nowrap", opacity: clamp01(l2 / 3), filter: l2 < 5 ? `blur(${Math.max(0, 1 - l2 / 5) * 12}px)` : undefined, transform: `translateY(${(1 - s2) * b2 * 0.7}px)` }}>{pg.big2}</div>
+      ); })() : null}
       {pg.below ? sm : null}
     </div>
   );
@@ -271,8 +280,9 @@ export const StagePro: React.FC<P<"stagepro">> = ({ el, start }) => {
   const t = local / fps;
   // prima si apre il cerchio verde (lo scontorno combacia con il video sotto: nessun doppio), poi Daniele arretra; si chiude con uno
   // stacco netto sul cambio di inquadratura del girato (niente animazione di uscita)
-  const k = interpolate(local, [0, 8], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const bk = interpolate(local, [5, 17], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const { serif } = React.useContext(ProCtx);
+  const k = el.hardIn ? 1 : interpolate(local, [0, 8], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const bk = interpolate(local, el.hardIn ? [0, 11] : [5, 17], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const back = el.scale ?? 0.8, sc = 1 - (1 - back) * bk - 0.01 * t * bk;
   const c1 = cueF(el, 0, fps, 0.25), l1 = local - c1;
   const sp = spring({ frame: l1, fps, config: { damping: 12, stiffness: 260, mass: 0.7 } });
@@ -281,11 +291,18 @@ export const StagePro: React.FC<P<"stagepro">> = ({ el, start }) => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <AbsoluteFill style={{ clipPath: `circle(${k * 135}% at 50% 42%)`, background: "radial-gradient(90% 60% at 50% 38%, #6BA640 0%, #49762E 46%, #2F4D1E 100%)" }}>
         {/* raggi lenti dietro la testa: il fondo non resta fermo */}
+{el.bg === "rings" ? (
+          // anelli che partono da dietro Daniele a 180 battiti al minuto (la cadenza)
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            {Array.from({ length: 6 }, (_, i) => { const ph = (t * 3 + i) % 6, rr = 120 + ph * 230; return <circle key={i} cx={W / 2} cy={H * 0.62} r={rr} fill="none" stroke={CREAM} strokeWidth={10 - ph} opacity={0.3 * (1 - ph / 6)} />; })}
+          </svg>
+        ) : (
         <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.16 }}>
           <g transform={`translate(${W / 2} ${H * 0.42}) rotate(${t * 9})`}>{Array.from({ length: 14 }, (_, i) => <path key={i} d="M0 0 L-70 -1700 L70 -1700 Z" fill={CREAM} transform={`rotate(${(360 / 14) * i})`} />)}</g>
         </svg>
+        )}
         <div style={{ position: "absolute", left: 0, width: W, top: H * top, display: "flex", flexDirection: "column", alignItems: "center", textTransform: "uppercase", lineHeight: 0.92 }}>
-          {el.kicker ? <div style={{ fontWeight: 800, fontSize: 66, color: CREAM, letterSpacing: 4, marginBottom: 10, opacity: clamp01((local - 3) / 5) }}>{el.kicker}</div> : null}
+          {el.kicker ? <div style={{ fontWeight: 800, fontSize: 66, color: CREAM, letterSpacing: 4, marginBottom: 10, ...small2(serif, 66), WebkitTextStroke: undefined, opacity: clamp01((local - 3) / 5) }}>{el.kicker}</div> : null}
           <div style={{ fontWeight: 900, fontSize: bigSize, color: BRAND.lime, textShadow: "0 8px 0 rgba(11,15,10,0.55), 0 0 60px rgba(149,255,0,0.35)", opacity: clamp01((l1 + 1) / 3), filter: l1 < 5 ? `blur(${Math.max(0, 1 - l1 / 5) * 16}px)` : undefined, transform: `scale(${1 + (1 - sp) * 0.7})`, whiteSpace: "nowrap" }}>{big}</div>
           {el.lines.slice(1).map((ln, i) => { const l = local - (c1 + Math.round((0.55 + i * 0.4) * fps)), s2 = spring({ frame: l, fps, config: { damping: 13, stiffness: 220, mass: 0.7 } }); return <div key={i} style={{ fontWeight: 900, fontSize: fit(ln, 900, 150), color: BRAND.white, textShadow: "0 7px 0 rgba(11,15,10,0.55)", opacity: clamp01((l + 1) / 3), transform: `translateY(${(1 - s2) * 60}px)`, whiteSpace: "nowrap" }}>{ln}</div>; })}
         </div>

@@ -14,11 +14,14 @@ export type ElementBase = { at: number; dur: number; word?: string; cues?: strin
 export type Element = ElementBase &
   (
     | { kind: "kinetic"; words: string[]; accentIndex?: number }
-    | { kind: "tier"; y: number; pages: { small?: string; big: string; lime?: boolean; strike?: boolean; strikeAt?: number; check?: boolean; below?: boolean; smallAt?: number; bigAt?: number }[]; fx?: "slam" | "roll" | "track"; w?: number; max?: number; small?: number }
+    | { kind: "tier"; y: number; pages: { small?: string; big: string; lime?: boolean; strike?: boolean; strikeAt?: number; check?: boolean; below?: boolean; smallAt?: number; bigAt?: number; big2?: string; big2At?: number }[]; fx?: "slam" | "roll" | "track"; w?: number; max?: number; small?: number }
     | { kind: "xlist"; y: number; title?: string; items: string[]; size?: number; strikeAfter?: number; mode?: "strike" | "check" }
     | { kind: "miles"; y: number; title?: string; items: { n: string; label: string }[] }
     | { kind: "pillar"; y: number; n: number; of: number; title: string; sub: string; icon: "chip" | "gear" | "bolt" }
-    | { kind: "stagepro"; cut: string; cutFrom: number; lines: string[]; kicker?: string; scale?: number; titleY?: number }
+    | { kind: "stagepro"; cut: string; cutFrom: number; lines: string[]; kicker?: string; scale?: number; titleY?: number; bg?: "rays" | "rings"; hardIn?: boolean }
+    | { kind: "blocks"; y: number; n: number; pick: number; small: string; big: string; small2: string; big2: string }
+    | { kind: "formula"; y: number; top: string; a: string; b: string; bSub: string; top2: string }
+    | { kind: "level"; y: number; big: string; sub: string }
     | { kind: "widget"; title: string; lines: string[] }
     | { kind: "stat"; value: string; label: string }
     | { kind: "pill"; text: string }
@@ -173,6 +176,8 @@ export type CNReelProps = {
   capShift?: number;
   /** stile «pro» (reference Pinterest di Ross, 5/12): sottotitoli cinetici a due pesi senza scatola, colore e vignetta sul video */
   look?: "pro";
+  /** secondo carattere dello stile «pro» (Instrument Serif corsivo) sulle righe piccole di accompagnamento; Blinker resta il principale */
+  font2?: "serif";
   /** suoni dello stile «pro» (public/rs/assets/sfx/NOME.mp3; niente musica): `at` secondi del reel, con `word` si aggancia alla parola detta
    *  più vicina come le grafiche; `off` = secondi di anticipo/ritardo dopo l'aggancio */
   sfx?: { at: number; word?: string; file: string; vol?: number; off?: number }[];

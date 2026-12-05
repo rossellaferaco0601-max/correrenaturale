@@ -91,7 +91,21 @@ Non esiste un allenamento magico che ti renda veloce da un giorno all'altro, ma 
       master: master("H2-cadenza"),
       // «La tecnica di corsa, che è la base per la velocità. … trovando un equilibrio che permetta di migliorare senza stressare inutilmente il corpo.» (tratto intero)
       segments: cut([56.8, 88.87]),
-      elements: [],
+      font2: "serif",
+      elements: [
+        { kind: "tier", at: 0, dur: 2.65, y: 0.5, hideCaps: true, fx: "roll", max: 160, cues: ["La"], pages: [{ small: "La tecnica di corsa", big: "È LA BASE", big2: "PER LA VELOCITÀ", big2At: 1.45 }] },
+        { kind: "blocks", at: 4.4, dur: 7.75, y: 0.47, n: 7, pick: 4, small: "La tecnica si basa su", big: "7 FONDAMENTA", small2: "Oggi un elemento", big2: "ESSENZIALE", cues: ["7", "elemento"] },
+        // palco tra due stacchi del girato (fotogrammi 370-424): scontorno fatto sul solo tratto, con mezzo secondo di primo fotogramma ripetuto in testa
+        { kind: "stagepro", at: 12.3333, dur: 1.8, cut: "ytcn32/cut/H2_palco.mov", cutFrom: 11.8333, kicker: "L'elemento essenziale", lines: ["Cadenza", "di corsa"], onAt: [0.05], scale: 0.7, bg: "rings", hardIn: true },
+        { kind: "formula", at: 15.06, word: "velocità", dur: 11.55, y: 0.48, top: "Velocità", a: "Lunghezza del passo", b: "Cadenza", bSub: "passi al minuto", top2: "Ottimizza entrambi", cues: ["velocità", "lunghezza", "cadenza", "numero", "ottimizzare"] },
+        { kind: "level", at: 26.9, dur: 4.6, y: 0.47, big: "Equilibrio", sub: "senza stressare il corpo", cues: ["equilibrio", "senza"] },
+      ],
+      zooms: [{ at: 2.85, dur: 1.5, scale: 1.05 }],
+      sfx: [
+        { at: 0, file: "cassa", vol: 0.14 }, { at: 5.72, word: "7", file: "pop", vol: 0.1 }, { at: 9.44, word: "elemento", file: "whoosh-veloce", vol: 0.1 },
+        { at: 12.3333, file: "impatto", vol: 0.16 }, { at: 15.06, word: "velocità", file: "swish", vol: 0.11 },
+        { at: 24.96, word: "ottimizzare", file: "ding", vol: 0.07 }, { at: 27.38, word: "equilibrio", off: 1.3, file: "tick", vol: 0.1 },
+      ],
       cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
     },
     didascalia: CAP(`La base per la velocità è la tecnica di corsa. Nel metodo Correre Naturale® la tecnica si basa su 7 fondamenta, ma per migliorare la velocità ce n'è una essenziale: la cadenza.

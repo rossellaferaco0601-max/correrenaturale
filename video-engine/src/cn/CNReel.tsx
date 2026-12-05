@@ -16,15 +16,18 @@ import { Flow, Renew, Versus, Grid4, Plan, Lights, Cycle, Beat } from "./Element
 import { TopWord, Counter, BigPointer, Wall, Side, SIDE, sideK } from "./Elements8";
 import { Fog, Layers, HangTag, Gust, Rings, Duel, Gem, WinHeader, Kin, Dose, Ticks, Takeaway, Banner, Ambient, Intro } from "./Elements10";
 import { Loop, Drain, Progress, Scale2, Stamp, Chips, Switches, Pressure, Journey, Receipt, Bill, Quad, Rise } from "./Elements9";
-import { Tier, XList, Miles, Pillar, StagePro, CaptionsPro, Vignette, Sfx, GRADE, tierImpacts, proShake } from "./Elements11";
+import { Tier, XList, Miles, Pillar, StagePro, CaptionsPro, Vignette, Sfx, GRADE, tierImpacts, proShake, ProCtx } from "./Elements11";
+import { Blocks, Formula, Level } from "./Elements12";
+import { loadFont as loadSerif } from "@remotion/google-fonts/InstrumentSerif";
 import { Title, Mouth, Runner, Lungs, Horizon, Chat, BigStrike, Stack, Guide, Question, NameTag } from "./Elements4";
 
 loadFont("normal", { weights: ["600", "700", "800", "900"], subsets: ["latin"] });
+loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro"]);
+const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -110,6 +113,9 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "miles": return <Miles el={el} start={start} />;
     case "pillar": return <Pillar el={el} start={start} />;
     case "stagepro": return <StagePro el={el} start={start} />;
+    case "blocks": return <Blocks el={el} start={start} />;
+    case "formula": return <Formula el={el} start={start} />;
+    case "level": return <Level el={el} start={start} />;
     default: return <ElementView el={el} start={start} />;
   }
 };
@@ -179,6 +185,7 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
   // export a livelli (CapCut): fondo trasparente, niente video, solo il livello chiesto
   const L = p.layer, only = (k: number | string) => L === undefined || L === k;
   return (
+    <ProCtx.Provider value={{ serif: p.font2 === "serif" }}>
     <AbsoluteFill style={{ background: L === undefined || L === "video" ? "#2F4D1E" : "transparent", fontFamily: "Blinker, sans-serif" }}>
       <Sequence from={introF} durationInFrames={total} layout="none">
         {cam > 0 ? <AbsoluteFill style={{ background: "#E9E4D2", opacity: cam }} /> : null}
@@ -223,6 +230,7 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
       ) : null}
       {p.intro && only("intro") ? <Intro frames={introF} kicker={p.intro.kicker} lines={p.intro.lines} accent={p.intro.accent} /> : null}
     </AbsoluteFill>
+    </ProCtx.Provider>
   );
 };
 
