@@ -296,6 +296,16 @@ export const StagePro: React.FC<P<"stagepro">> = ({ el, start }) => {
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             {Array.from({ length: 6 }, (_, i) => { const ph = (t * 3 + i) % 6, rr = 120 + ph * 230; return <circle key={i} cx={W / 2} cy={H * 0.62} r={rr} fill="none" stroke={CREAM} strokeWidth={10 - ph} opacity={0.3 * (1 - ph / 6)} />; })}
           </svg>
+        ) : el.bg === "dots" ? (
+          // griglia di punti con un'onda che parte da dietro Daniele (il rimbalzo)
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            {Array.from({ length: 9 * 15 }, (_, i) => { const x = 60 + (i % 9) * 120, y = 70 + Math.floor(i / 9) * 124, d = Math.hypot(x - W / 2, y - H * 0.62), w = Math.sin(t * 6.5 - d * 0.011); return <circle key={i} cx={x} cy={y - Math.max(0, w) * 16} r={9 + 7 * Math.max(0, w)} fill={CREAM} opacity={0.12 + 0.16 * Math.max(0, w)} />; })}
+          </svg>
+        ) : el.bg === "waves" ? (
+          // onde orizzontali che scorrono dietro Daniele (l'elasticità)
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            {Array.from({ length: 11 }, (_, i) => { const y0 = 150 + i * 170, d = Array.from({ length: 28 }, (_, j) => `${j ? "L" : "M"}${j * 40} ${y0 + Math.sin(j * 0.55 + t * 4.2 + i * 0.9) * (26 + 10 * Math.sin(t * 2 + i))}`).join(" "); return <path key={i} d={d} fill="none" stroke={CREAM} strokeWidth={9} strokeLinecap="round" opacity={0.16} />; })}
+          </svg>
         ) : el.bg === "bars" ? (
           // colonne che salgono e scendono dietro Daniele, a tempo (il ritmo)
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>

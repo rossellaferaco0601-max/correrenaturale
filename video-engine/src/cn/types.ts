@@ -18,7 +18,20 @@ export type Element = ElementBase &
     | { kind: "xlist"; y: number; title?: string; items: string[]; size?: number; strikeAfter?: number; mode?: "strike" | "check" }
     | { kind: "miles"; y: number; title?: string; items: { n: string; label: string }[] }
     | { kind: "pillar"; y: number; n: number; of: number; title: string; sub: string; icon: "chip" | "gear" | "bolt" }
-    | { kind: "stagepro"; cut: string; cutFrom: number; lines: string[]; kicker?: string; scale?: number; titleY?: number; bg?: "rays" | "rings" | "bars"; hardIn?: boolean }
+    | { kind: "stagepro"; cut: string; cutFrom: number; lines: string[]; kicker?: string; scale?: number; titleY?: number; bg?: "rays" | "rings" | "bars" | "dots" | "waves"; hardIn?: boolean }
+    | { kind: "rush"; y: number; small: string; big: string; big2: string }
+    | { kind: "load"; y: number; small: string; big: string; mid: string; lime: string }
+    | { kind: "trio"; y: number; items: { icon: "weight" | "spring" | "shield"; text: string }[] }
+    | { kind: "hop"; y: number; big: string; big2: string; small: string }
+    | { kind: "coil"; y: number; big: string; tags: string[] }
+    | { kind: "spot"; y: number; big: string; small: string }
+    | { kind: "gauges"; y: number; rows: string[]; big: string }
+    | { kind: "rebound"; y: number; big: string }
+    | { kind: "ask"; y: number; small: string; big: string }
+    | { kind: "step"; y: number; n: number; art: "feet" | "bpm" | "beat" | "heel"; big: string; value?: string }
+    | { kind: "duo"; y: number; small: string; a: string; b: string }
+    | { kind: "power"; y: number; a: string; mid: string; b: string }
+    | { kind: "firststep"; y: number; small: string; a: string; b: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }

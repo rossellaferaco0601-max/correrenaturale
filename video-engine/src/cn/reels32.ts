@@ -152,4 +152,39 @@ La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè 
 
 Concentrati sull'ascolto del ritmo e sulla leggerezza del passo. Non devi correre sempre con il metronomo acceso: è uno strumento educativo per allenare la tua percezione del ritmo, sviluppare una cadenza più stabile e ottimizzare il tuo movimento.`, COACH("Vuoi correre più veloce senza stancarti?")),
   },
+  {
+    id: "H4-saltelli",
+    title: "I saltelli con il metronomo",
+    cover: { frame: 60, kicker: KICKER, lines: ["L'esercizio per", "il tendine d'Achille"], accent: "il tendine d'Achille" },
+    props: {
+      ...base,
+      master: master("H4-saltelli"),
+      // «Per correre più velocemente senza stancarti, le tue strutture fisiche devono essere pronte… il rimbalzo naturale del corpo.» (tratto intero)
+      segments: cut([137.56, 176.24]),
+      font2: "serif",
+      elements: [
+        { kind: "rush", at: 0, dur: 2.5, y: 0.47, hideCaps: true, small: "Per correre", big: "Più velocemente", big2: "senza stancarti", cues: ["più", "senza"] },
+        { kind: "load", at: 2.66, word: "strutture", dur: 4.4, y: 0.53, small: "Le tue strutture fisiche", big: "Pronte", mid: "al", lime: "carico", cues: ["pronte", "carico"] },
+        { kind: "trio", at: 7.3, dur: 3.2, y: 0.49, cues: ["forza", "elasticità", "resilienza"], items: [{ icon: "weight", text: "Forza" }, { icon: "spring", text: "Elasticità" }, { icon: "shield", text: "Resilienza" }] },
+        { kind: "hop", at: 12.56, word: "saltelli", dur: 3.14, y: 0.52, big: "Saltelli", big2: "pliometrici", small: "con il metronomo", cues: ["pliometrici", "con"] },
+        { kind: "coil", at: 16.72, dur: 4.25, y: 0.53, big: "Elasticità", tags: ["Tendini", "Fascia plantare"], cues: ["elasticità", "tendini", "fasce"] },
+        { kind: "spot", at: 23.08, word: "saltellando", dur: 2.95, y: 0.48, big: "Sul posto", small: "a tempo di metronomo", cues: ["sul", "utilizzando"] },
+        // palco: il verde si apre a cerchio su «più sicuro» e si chiude sullo stacco del girato (fotogramma 908)
+        { kind: "stagepro", at: 27.9, dur: 2.3667, cut: "ytcn32/cut/H4_palco.mov", cutFrom: 27.4, kicker: "Tra tutti gli esercizi", lines: ["Il più sicuro", "ed efficace"], onAt: [0.5], scale: 0.7, bg: "dots" },
+        { kind: "gauges", at: 32.4, word: "rafforzare", dur: 3.2, y: 0.48, rows: ["Più forte", "Più elastico"], big: "Tendine d'Achille", cues: ["rafforzare", "elastico", "tendine"] },
+        { kind: "rebound", at: 36.3, dur: 1.87, y: 0.5, big: "Rimbalzo naturale", cues: ["rimbalzo"] },
+      ],
+      zooms: [{ at: 10.2, dur: 2.2, scale: 1.06 }, { at: 21.0, dur: 2.0, scale: 1.06 }],
+      // un suono per grafica, tutti diversi, bassi sotto la voce
+      sfx: [
+        { at: 0.5, word: "più", file: "whoosh-veloce", vol: 0.12 }, { at: 5.4, word: "carico", file: "impatto", vol: 0.13 }, { at: 7.48, word: "forza", file: "pop", vol: 0.1 },
+        { at: 12.56, word: "saltelli", file: "zip", vol: 0.1 }, { at: 17.48, word: "elasticità", file: "swish", vol: 0.1 }, { at: 23.82, word: "sul", file: "tick", vol: 0.1 },
+        { at: 27.9, file: "cassa", vol: 0.15 }, { at: 32.4, word: "rafforzare", file: "blip", vol: 0.08 }, { at: 36.82, word: "rimbalzo", file: "ding", vol: 0.07 },
+      ],
+      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+    },
+    didascalia: CAP(`Per correre più veloce senza stancarti, le tue strutture fisiche devono essere pronte a sostenere il carico: vuol dire lavorare su forza, elasticità e resilienza.
+
+Uno degli esercizi che consiglio sono i saltelli pliometrici con il metronomo: saltelli sul posto, a ritmo. Nel metodo Correre Naturale® servono ad allenare l'elasticità e ad adattare tendini e fascia plantare. È l'esercizio più sicuro ed efficace per tutti i livelli: rafforza e rende più elastico il tendine d'Achille e sviluppa il rimbalzo naturale del corpo.`, COACH("Vuoi correre più veloce senza stancarti?")),
+  },
 ];

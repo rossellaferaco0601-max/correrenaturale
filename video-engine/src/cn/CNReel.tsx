@@ -16,6 +16,8 @@ import { Flow, Renew, Versus, Grid4, Plan, Lights, Cycle, Beat } from "./Element
 import { TopWord, Counter, BigPointer, Wall, Side, SIDE, sideK } from "./Elements8";
 import { Fog, Layers, HangTag, Gust, Rings, Duel, Gem, WinHeader, Kin, Dose, Ticks, Takeaway, Banner, Ambient, Intro } from "./Elements10";
 import { Loop, Drain, Progress, Scale2, Stamp, Chips, Switches, Pressure, Journey, Receipt, Bill, Quad, Rise } from "./Elements9";
+import { Rush, Load, Trio, Hop, Coil, Spot, Gauges, Rebound } from "./Elements14";
+import { Ask, Step, Duo, Power, FirstStep } from "./Elements15";
 import { Tier, XList, Miles, Pillar, StagePro, CaptionsPro, Vignette, Sfx, GRADE, tierImpacts, proShake, ProCtx } from "./Elements11";
 import { Blocks, Formula, Level } from "./Elements12";
 import { Metro, AppCard, Flip, Steady } from "./Elements13";
@@ -28,7 +30,7 @@ loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady"]);
+const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "step", "duo", "power", "firststep"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -121,6 +123,19 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "appcard": return <AppCard el={el} start={start} />;
     case "flip": return <Flip el={el} start={start} />;
     case "steady": return <Steady el={el} start={start} />;
+    case "rush": return <Rush el={el} start={start} />;
+    case "load": return <Load el={el} start={start} />;
+    case "trio": return <Trio el={el} start={start} />;
+    case "hop": return <Hop el={el} start={start} />;
+    case "coil": return <Coil el={el} start={start} />;
+    case "spot": return <Spot el={el} start={start} />;
+    case "gauges": return <Gauges el={el} start={start} />;
+    case "rebound": return <Rebound el={el} start={start} />;
+    case "ask": return <Ask el={el} start={start} />;
+    case "step": return <Step el={el} start={start} />;
+    case "duo": return <Duo el={el} start={start} />;
+    case "power": return <Power el={el} start={start} />;
+    case "firststep": return <FirstStep el={el} start={start} />;
     default: return <ElementView el={el} start={start} />;
   }
 };
