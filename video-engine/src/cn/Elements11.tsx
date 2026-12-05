@@ -306,6 +306,11 @@ export const StagePro: React.FC<P<"stagepro">> = ({ el, start }) => {
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             {Array.from({ length: 11 }, (_, i) => { const y0 = 150 + i * 170, d = Array.from({ length: 28 }, (_, j) => `${j ? "L" : "M"}${j * 40} ${y0 + Math.sin(j * 0.55 + t * 4.2 + i * 0.9) * (26 + 10 * Math.sin(t * 2 + i))}`).join(" "); return <path key={i} d={d} fill="none" stroke={CREAM} strokeWidth={9} strokeLinecap="round" opacity={0.16} />; })}
           </svg>
+        ) : el.bg === "chevrons" ? (
+          // frecce che salgono in colonna dietro Daniele (le marce che si innestano)
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            {Array.from({ length: 5 * 9 }, (_, i) => { const cxx = 108 + (i % 5) * 216, row = Math.floor(i / 5), yy = ((row * 250 - t * 330 + (i % 5) * 60) % 2250 + 2250) % 2250 - 160; return <path key={i} d={`M${cxx - 70} ${yy + 60} L${cxx} ${yy} L${cxx + 70} ${yy + 60}`} fill="none" stroke={CREAM} strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" opacity={0.14} />; })}
+          </svg>
         ) : el.bg === "bars" ? (
           // colonne che salgono e scendono dietro Daniele, a tempo (il ritmo)
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>

@@ -21,14 +21,14 @@ export const Slab: React.FC<P<"slab">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 0.7), c1 = cueF(el, 1, fps, 1.6), l0 = local - c0, l1 = local - c1;
-  const fa = fit(el.big, 900, 136), fb = fit(el.big2, 880, 96), base = interpolate(local, [0, 9], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const fa = fit(el.big, 900, 124), fb = fit(el.big2, 880, 90), base = interpolate(local, [0, 9], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const drop = (l: number) => spring({ frame: l, fps, config: { damping: 11, stiffness: 240, mass: 0.8 } });
-  const thud = (l: number) => (l >= 3 ? Math.sin((l - 3) / 1.8) * Math.exp(-(l - 3) / 5) * 9 : 0), dip = thud(l0) + thud(l1), yb = 84 + fa + fb + 14;
+  const thud = (l: number) => (l >= 3 ? Math.sin((l - 3) / 1.8) * Math.exp(-(l - 3) / 5) * 9 : 0), dip = thud(l0) + thud(l1), yb = 100 + fa + fb + 14;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: yb + 40, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <div style={{ position: "absolute", left: 0, width: W, top: 0, textAlign: "center", ...SMALL(serif), opacity: clamp01((local - 1) / 4), transform: `translateY(${(1 - clamp01((local - 1) / 5)) * 16}px)` }}>{el.small}</div>
-      <div style={{ position: "absolute", left: 0, width: W, top: 84, textAlign: "center", fontWeight: 900, fontSize: fa, lineHeight: 1, color: BRAND.lime, textShadow: GLOW, ...stroke(Math.max(6, fa * 0.05)), whiteSpace: "nowrap", opacity: clamp01(l0 / 2), transform: `translateY(${(1 - drop(l0)) * -90 + (l1 >= 0 ? thud(l1) : 0) + (l1 < 0 ? fb * (1 - clamp01((l1 + 8) / 8)) : 0)}px)` }}>{el.big}</div>
-      <div style={{ position: "absolute", left: 0, width: W, top: 84 + fa, textAlign: "center", fontWeight: 900, fontSize: fb, lineHeight: 1.06, color: BRAND.white, textShadow: EDGE, ...stroke(6), whiteSpace: "nowrap", opacity: clamp01(l1 / 2), transform: `translateY(${(1 - drop(l1)) * -80 + thud(l1)}px)` }}>{el.big2}</div>
+      <div style={{ position: "absolute", left: 0, width: W, top: 100, textAlign: "center", fontWeight: 900, fontSize: fa, lineHeight: 1, color: BRAND.lime, textShadow: GLOW, ...stroke(Math.max(6, fa * 0.05)), whiteSpace: "nowrap", opacity: clamp01(l0 / 2), transform: `translateY(${(1 - drop(l0)) * -90 + (l1 >= 0 ? thud(l1) : 0) + (l1 < 0 ? fb * (1 - clamp01((l1 + 8) / 8)) : 0)}px)` }}>{el.big}</div>
+      <div style={{ position: "absolute", left: 0, width: W, top: 100 + fa, textAlign: "center", fontWeight: 900, fontSize: fb, lineHeight: 1.06, color: BRAND.white, textShadow: EDGE, ...stroke(6), whiteSpace: "nowrap", opacity: clamp01(l1 / 2), transform: `translateY(${(1 - drop(l1)) * -80 + thud(l1)}px)` }}>{el.big2}</div>
       <div style={{ position: "absolute", left: W / 2 - 440 * base, width: 880 * base, top: yb + dip, height: 26, borderRadius: 13, background: `linear-gradient(180deg, #C8FF6E, ${BRAND.lime} 45%, #5FA800)`, border: `4px solid ${INK}`, boxSizing: "border-box", boxShadow: "0 0 26px rgba(149,255,0,0.5), 0 10px 18px rgba(0,0,0,0.6)" }} />
     </div>
   );
@@ -43,10 +43,10 @@ export const Tacho: React.FC<P<"tacho">> = ({ el, start }) => {
   const c0 = cueF(el, 0, fps, 1.1), l0 = local - c0, inK = soft(local, fps), rev = spring({ frame: l0, fps, config: { damping: 9, stiffness: 150, mass: 0.9 } }), sb = pop(l0, fps);
   const ang = -78 + Math.sin(t * 9) * 3 + rev * 150 + (l0 > 12 ? Math.sin(t * 38) * 1.6 : 0), R = 132, cx = 170, cy = 168;
   const arc = (a0: number, a1: number) => { const p = (a: number) => `${cx + R * Math.sin((a * Math.PI) / 180)} ${cy - R * Math.cos((a * Math.PI) / 180)}`; return `M${p(a0)} A${R} ${R} 0 0 1 ${p(a1)}`; };
-  const fs = Math.min(fit(el.a, 560, 104), fit(el.b, 560, 104)), fl = fit(el.lime, 560, 112);
+  const fs = Math.min(fit(el.a, 560, 90), fit(el.b, 560, 90)), fl = fit(el.lime, 560, 100);
   return (
-    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 310, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
-      <svg width={340} height={230} style={{ position: "absolute", left: 76, top: 30, overflow: "visible", filter: "drop-shadow(0 10px 12px rgba(0,0,0,0.65))", opacity: clamp01(local / 3), transform: `scale(${0.6 + 0.4 * inK})`, transformOrigin: `${cx}px ${cy}px` }}>
+    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 285, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
+      <svg width={340} height={230} style={{ position: "absolute", left: 76, top: 24, overflow: "visible", filter: "drop-shadow(0 10px 12px rgba(0,0,0,0.65))", opacity: clamp01(local / 3), transform: `scale(${0.6 + 0.4 * inK})`, transformOrigin: `${cx}px ${cy}px` }}>
         <path d={arc(-90, 90)} fill="none" stroke={INK} strokeWidth={30} strokeLinecap="round" />
         <path d={arc(-90, 90)} fill="none" stroke={CREAM} strokeWidth={18} strokeLinecap="round" />
         <path d={arc(34, 90)} fill="none" stroke={BRAND.lime} strokeWidth={18} strokeLinecap="round" style={{ filter: l0 > 8 ? "drop-shadow(0 0 10px rgba(149,255,0,0.9))" : undefined }} />
@@ -71,19 +71,19 @@ export const Cogs: React.FC<P<"cogs">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps), t = local / fps;
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 0.7), l0 = local - c0, sb = pop(l0, fps), fs = fit(el.big, 900, 116), w = t * 70;
-  const G = [{ x: W / 2 - 158, y: 96, n: 12, r: 84, fill: BRAND.lime, dir: 1 }, { x: W / 2 + 6, y: 70, n: 9, r: 63, fill: CREAM, dir: -1 }, { x: W / 2 + 132, y: 112, n: 7, r: 49, fill: "#5C9439", dir: 1 }];
+  const G = [{ x: W / 2 - 86, y: 114, n: 12, r: 88, fill: BRAND.lime, dir: 1 }, { x: W / 2 + 43, y: 67, n: 9, r: 64, fill: CREAM, dir: -1 }, { x: W / 2 + 124, y: 124, n: 7, r: 50, fill: BRAND.lime, dir: 1 }];
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 330, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
-      <svg width={W} height={190} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: "drop-shadow(0 10px 12px rgba(0,0,0,0.65))" }}>
+      <svg width={W} height={210} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: "drop-shadow(0 10px 12px rgba(0,0,0,0.65))" }}>
         {G.map((g, i) => { const s = spring({ frame: local - i * 3, fps, config: { damping: 12, stiffness: 200, mass: 0.7 } }); return (
-          <g key={i} transform={`translate(${g.x} ${g.y}) scale(${s}) rotate(${g.dir * w * (84 / g.r) + (i === 1 ? 14 : i === 2 ? 4 : 0)})`}>
+          <g key={i} transform={`translate(${g.x} ${g.y}) scale(${s}) rotate(${g.dir * w * (88 / g.r) + (i === 1 ? 14 : i === 2 ? 4 : 0)})`}>
             <path d={gear(g.n, g.r, g.r - 17)} fill={g.fill} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
             <circle r={g.r * 0.32} fill="#17240F" stroke={INK} strokeWidth={5} />
           </g>
         ); })}
       </svg>
-      <div style={{ position: "absolute", right: W / 2 + 250, top: 62, ...SMALL(serif), opacity: clamp01((local - 4) / 4) }}>{el.small}</div>
-      <div style={{ position: "absolute", left: 0, width: W, top: 196, textAlign: "center", fontWeight: 900, fontSize: fs, lineHeight: 1, color: BRAND.lime, textShadow: GLOW, ...stroke(Math.max(6, fs * 0.05)), whiteSpace: "nowrap", opacity: clamp01(l0 / 3), filter: l0 < 5 ? `blur(${Math.max(0, 1 - l0 / 5) * 12}px)` : undefined, transform: `scale(${1 + (1 - sb) * 0.4})` }}>{el.big}</div>
+      {el.small ? <div style={{ position: "absolute", right: W / 2 + 250, top: 62, ...SMALL(serif), opacity: clamp01((local - 4) / 4) }}>{el.small}</div> : null}
+      <div style={{ position: "absolute", left: 0, width: W, top: 214, textAlign: "center", fontWeight: 900, fontSize: fs, lineHeight: 1, color: BRAND.lime, textShadow: GLOW, ...stroke(Math.max(6, fs * 0.05)), whiteSpace: "nowrap", opacity: clamp01(l0 / 3), filter: l0 < 5 ? `blur(${Math.max(0, 1 - l0 / 5) * 12}px)` : undefined, transform: `scale(${1 + (1 - sb) * 0.4})` }}>{el.big}</div>
     </div>
   );
 };

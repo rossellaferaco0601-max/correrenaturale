@@ -226,4 +226,38 @@ Uno degli esercizi che consiglio sono i saltelli pliometrici con il metronomo: s
 
 Concentrati sulla leggerezza e sul controllo, usando soprattutto l'elasticità dei tuoi piedi. È un esercizio semplice ma potentissimo: il primo passo per sviluppare un corpo elastico e pronto alla velocità.`, COACH("Vuoi correre più veloce senza stancarti?")),
   },
+  {
+    id: "H6-motore",
+    title: "Il motore aerobico e le tre marce",
+    cover: { frame: 312, kicker: KICKER, lines: ["Il motore aerobico:", "le tre marce di corsa"], accent: "le tre marce di corsa" },
+    props: {
+      ...base,
+      master: master("H6-motore"),
+      // «La base per sostenere la velocità nella corsa è proprio un motore aerobico potente. … e la marcia di corsa aerobica intensiva.»
+      segments: cut([244.93, 271.22]),
+      font2: "serif",
+      elements: [
+        { kind: "slab", at: 0, dur: 3.05, y: 0.52, hideCaps: true, small: "La base per sostenere", big: "La velocità", big2: "nella corsa", onAt: [1.5, 2.0] },
+        { kind: "tacho", at: 3.73, word: "motore", dur: 2.25, y: 0.535, a: "Motore", b: "aerobico", lime: "potente", cues: ["potente"] },
+        // palco tra due stacchi del girato (fotogrammi 317-407)
+        { kind: "stagepro", at: 10.5667, dur: 3.0, cut: "ytcn32/cut/H6_palco.mov", cutFrom: 10.0667, kicker: "Nel metodo le chiamiamo", lines: ["Marce", "di corsa"], onAt: [0.9], scale: 0.7, bg: "chevrons", hardIn: true },
+        { kind: "cogs", at: 13.7, dur: 3.6, y: 0.48, small: "", big: "Diverse marce", cues: ["marce"] },
+        { kind: "shifter", at: 17.43, word: "Oggi", dur: 8.2, y: 0.47, small: "Oggi te ne propongo", head: "3", rows: ["Rigenerante", "Aerobica zona 2", "Aerobica intensiva"], onAt: [1.4, 1.98, 3.9, 6.34] },
+      ],
+      zooms: [{ at: 6.1, dur: 4.3, scale: 1.06 }],
+      // un suono per grafica, tutti diversi, bassi sotto la voce
+      sfx: [
+        { at: 1.5, file: "cassa", vol: 0.13 }, { at: 4.81, word: "potente", file: "whoosh-veloce", vol: 0.11 }, { at: 10.5667, file: "impatto", vol: 0.15 },
+        { at: 14.47, word: "marce", file: "scatto", vol: 0.1 }, { at: 19.41, file: "tick", vol: 0.1 },
+      ],
+      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+    },
+    didascalia: CAP(`La base per sostenere la velocità nella corsa è un motore aerobico potente.
+
+Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiamiamo marce di corsa. Le marce sono diverse, oggi te ne propongo tre:
+
+1. la marcia di corsa rigenerante
+2. la marcia di corsa aerobica, zona 2
+3. la marcia di corsa aerobica intensiva`, COACH("Vuoi correre più veloce senza stancarti?")),
+  },
 ];
