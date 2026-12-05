@@ -42,3 +42,7 @@ video-engine/public/avvento/casa/veduta.jpg
 video-engine/work/avvento/
 # immagini di prova della casetta: entrano nel repo solo quelle definitive (tolte queste righe a render completo fatto)
 video-engine/public/avvento/casa/
+# sorgenti dei tre video lunghi del 5/12 (dal Drive, non nel repo)
+video-engine/public/ytcn32/
+video-engine/public/ytcn30/
+video-engine/public/ytcn27/
