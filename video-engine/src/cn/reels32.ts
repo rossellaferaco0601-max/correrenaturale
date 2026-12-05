@@ -328,7 +328,7 @@ Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiam
   {
     id: "H9-meglio",
     title: "Veloce vuol dire correre meglio",
-    cover: { frame: 60, kicker: KICKER, lines: ["Correre veloce", "è correre meglio"], accent: "è correre meglio" },
+    cover: { frame: 840, kicker: KICKER, lines: ["Correre veloce", "è correre meglio"], accent: "è correre meglio" },
     props: {
       ...base,
       master: master("H9-meglio"),
