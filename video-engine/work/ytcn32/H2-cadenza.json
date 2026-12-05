@@ -1,0 +1,20 @@
+{
+ "id": "H2-cadenza",
+ "src": "public/ytcn32/ytcn32_src.mp4",
+ "out": "public/ytcn32/masters/H2-cadenza.mp4",
+ "shots": "work/ytcn32_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.1,
+ "tailLive": 0,
+ "segments": [
+  {
+   "from": 56.8,
+   "to": 88.8667
+  }
+ ],
+ "crops": {}
+}

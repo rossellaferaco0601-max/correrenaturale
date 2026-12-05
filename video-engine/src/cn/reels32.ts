@@ -82,4 +82,20 @@ export const REELS32: ReelDef[] = [
 
 Non esiste un allenamento magico che ti renda veloce da un giorno all'altro, ma ci sono metodi concreti e scientificamente provati per migliorare. Che tu voglia abbassare il tempo sui 5 o sui 10 km, o puntare a una mezza o a una maratona più veloce, i pilastri sono tre: la tecnica di corsa (il tuo software), il sistema corpo (il tuo hardware, cioè quanto le tue strutture sono pronte a sostenere la corsa) e il sistema energetico, cioè come il corpo produce e gestisce l'energia.`, COACH("Vuoi correre più veloce senza stancarti?")),
   },
+  {
+    id: "H2-cadenza",
+    title: "La velocità dipende da due fattori",
+    cover: { frame: 60, kicker: KICKER, lines: ["La velocità dipende", "da due fattori"], accent: "da due fattori" },
+    props: {
+      ...base,
+      master: master("H2-cadenza"),
+      // «La tecnica di corsa, che è la base per la velocità. … trovando un equilibrio che permetta di migliorare senza stressare inutilmente il corpo.» (tratto intero)
+      segments: cut([56.8, 88.87]),
+      elements: [],
+      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+    },
+    didascalia: CAP(`La base per la velocità è la tecnica di corsa. Nel metodo Correre Naturale® la tecnica si basa su 7 fondamenta, ma per migliorare la velocità ce n'è una essenziale: la cadenza.
+
+La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè il numero di passi al minuto. Per correre più veloce vanno ottimizzati entrambi, trovando un equilibrio che permetta di migliorare senza stressare inutilmente il corpo.`, COACH("Vuoi correre più veloce senza stancarti?")),
+  },
 ];
