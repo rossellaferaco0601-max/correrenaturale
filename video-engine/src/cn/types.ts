@@ -28,8 +28,8 @@ export type Element = ElementBase &
     | { kind: "gauges"; y: number; rows: string[]; big: string }
     | { kind: "rebound"; y: number; big: string }
     | { kind: "ask"; y: number; small: string; big: string }
-    | { kind: "step"; y: number; n: number; art: "feet" | "bpm" | "beat" | "heel"; big: string; value?: string }
-    | { kind: "duo"; y: number; small: string; a: string; b: string }
+    | { kind: "passo"; y: number; n: number; art: "feet" | "bpm" | "beat" | "heel"; big: string; value?: string }
+    | { kind: "duetto"; y: number; small: string; a: string; b: string }
     | { kind: "power"; y: number; a: string; mid: string; b: string }
     | { kind: "firststep"; y: number; small: string; a: string; b: string }
     | { kind: "metro"; y: number; small: string; big: string }

@@ -4,9 +4,9 @@ import { BRAND, W, H } from "./types";
 import { EDGE, FONT, INK, CREAM, clamp01, cueF, fit, stroke, out8, ProCtx, small2 } from "./Elements11";
 import type { P } from "./Elements11";
 
-/* Serie H · grafiche del reel H5 (come si fanno i saltelli): `ask` = domanda che si ribalta in avanti · `step` = passo numerato con il suo
+/* Serie H · grafiche del reel H5 (come si fanno i saltelli): `ask` = domanda che si ribalta in avanti · `passo` = passo numerato con il suo
    disegno di oggetti (suole che si allargano, contatore dei bpm, palla sui battiti, scarpa che bacia terra con il tallone) ·
-   `duo` = una parola leggera che galleggia e una ferma tra quattro angoli · `power` = parola semplice, poi quella potente che esplode ·
+   `duetto` = una parola leggera che galleggia e una ferma tra quattro angoli · `power` = parola semplice, poi quella potente che esplode ·
    `firststep` = tre righe a gradini con la freccia che parte. */
 
 const BEAT = 175 / 60;
@@ -34,7 +34,7 @@ export const Ask: React.FC<P<"ask">> = ({ el, start }) => {
   );
 };
 
-/* ───────── step: in alto il disegno del passo, sotto il numero nel cerchio e il titolo. Indizi: [titolo, disegno] ───────── */
+/* ───────── passo: in alto il disegno del passo, sotto il numero nel cerchio e il titolo. Indizi: [titolo, disegno] ───────── */
 const Feet: React.FC<{ k: number }> = ({ k }) => {
   const d = 52 + k * 132, sole = (x: number, rot: number) => (
     <g transform={`translate(${x} 80) rotate(${rot})`}>
@@ -101,7 +101,7 @@ const Heel: React.FC<{ t: number }> = ({ t }) => {
     </svg>
   );
 };
-export const Step: React.FC<P<"step">> = ({ el, start }) => {
+export const Passo: React.FC<P<"passo">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps), t = local / fps;
@@ -120,8 +120,8 @@ export const Step: React.FC<P<"step">> = ({ el, start }) => {
   );
 };
 
-/* ───────── duo: la prima parola è leggera (lettere larghe che galleggiano), la seconda è ferma, chiusa tra quattro angoli ───────── */
-export const Duo: React.FC<P<"duo">> = ({ el, start }) => {
+/* ───────── duetto: la prima parola è leggera (lettere larghe che galleggiano), la seconda è ferma, chiusa tra quattro angoli ───────── */
+export const Duetto: React.FC<P<"duetto">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { serif } = React.useContext(ProCtx);
