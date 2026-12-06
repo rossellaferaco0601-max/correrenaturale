@@ -311,7 +311,7 @@ Non serve essere esperti di medicina orientale per apprezzarne i benefici: è af
   {
     id: "K8-avanti",
     title: "Perché serve a chi corre in avanti",
-    cover: { frame: 300, kicker: KICKER, lines: ["Perché serve a chi", "corre in avanti"], accent: "corre in avanti" },
+    cover: { frame: 598, kicker: KICKER, lines: ["Perché serve a chi", "corre in avanti"], accent: "corre in avanti" },
     props: {
       ...base,
       master: master("K8-avanti"),
@@ -321,11 +321,11 @@ Non serve essere esperti di medicina orientale per apprezzarne i benefici: è af
       font2: "serif",
       elements: [
         // DIETRO Daniele due polaroid che cadono (reference n. 2) con gli spezzoni veri della camminata e della corsa all'indietro
-        { kind: "polaroids", at: 0, dur: 3.0667, cut: "ytcn27/cut/K8_polaroid.mov", cutFrom: 0, clips: ["ytcn27/cut/K4_scheda1.mp4", "ytcn27/cut/K4_scheda2.mp4"], labels: ["Camminare", "Correre"], y: 0.5, small: "ma perché", big: "All'indietro", hardOut: true, cues: ["camminare", "correre", "all'indietro"] },
+        { kind: "polaroids", at: 0, dur: 3.0667, cut: "ytcn27/cut/K8_polaroid.mov", cutFrom: 0, clips: ["ytcn27/cut/K4_scheda1.mp4", "ytcn27/cut/K4_scheda2.mp4"], labels: ["Cammina", "Corri"], cxs: [0.165, 0.875], y: 0.5, small: "ma perché", big: "All'indietro", hardOut: true, cues: ["camminare", "correre", "all'indietro"] },
         { kind: "askarrow", at: 3.17, dur: 2.1, y: 0.5, small: "è utile per chi corre", big: "In avanti?", hiAt: 1.24, hardOut: true },
         // pagina di agenda (reference n. 9): le tre voci si spuntano
-        { kind: "planner", at: 6.7, dur: 5.3, y: 0.46, title: "Una corsa più", items: ["Efficiente", "Consapevole", "Performante"], hardOut: true, cues: ["fondamenta", "efficiente", "consapevole", "performante"] },
-        { kind: "tagcloud", at: 12.9, dur: 4.3, y: 0.46, small: "a partire dal", big: "Rafforzamento", items: ["Muscoli", "Tendini", "Articolazioni"], cues: ["rafforzamento", "muscoli", "tendini", "articolazioni"] },
+        { kind: "planner", at: 6.7, dur: 5.3, y: 0.425, title: "Una corsa più", items: ["Efficiente", "Consapevole", "Performante"], hardOut: true, cues: ["fondamenta", "efficiente", "consapevole", "performante"] },
+        { kind: "tagcloud", at: 12.9, dur: 4.3, y: 0.425, small: "a partire dal", big: "Rafforzamento", items: ["Muscoli", "Tendini", "Articolazioni"], cues: ["rafforzamento", "muscoli", "tendini", "articolazioni"] },
         { kind: "swap3", at: 20.3, dur: 3.56, y: 0.5, items: ["Si rafforzano", "Si adattano", "Si attivano meglio"], cues: ["rafforzano", "adattano", "nell'attivazione"] },
       ],
       sfx: [

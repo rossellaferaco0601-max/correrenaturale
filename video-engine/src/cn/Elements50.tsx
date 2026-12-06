@@ -25,7 +25,7 @@ export const Polaroids: React.FC<P<"polaroids">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const k = Math.min(clamp01((local + 2) / 6), el.hardOut ? 1 : clamp01((durF - local) / 8)), l2 = local - cueF(el, 2, fps, 1.6), fs = fit(el.big, 900, 128), PW = 348, PH = 470, SLOT = [{ cx: 0.172, rot: -6 }, { cx: 0.828, rot: 5 }];
+  const k = Math.min(clamp01((local + 2) / 6), el.hardOut ? 1 : clamp01((durF - local) / 8)), l2 = local - cueF(el, 2, fps, 1.6), fs = fit(el.big, 900, 128), PW = 300, PH = 410, SLOT = [{ cx: el.cxs?.[0] ?? 0.165, rot: -6 }, { cx: el.cxs?.[1] ?? 0.835, rot: 5 }];
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,10,6,0.62) 0%, rgba(6,10,6,0.46) 55%, rgba(6,10,6,0.26) 100%)", opacity: k }} />
