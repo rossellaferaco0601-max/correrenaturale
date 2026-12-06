@@ -41,7 +41,7 @@ export const REELS27: ReelDef[] = [
   {
     id: "K1-passo",
     title: "Un passo indietro per andare avanti",
-    cover: { frame: 300, kicker: KICKER, lines: ["Un passo indietro", "per andare avanti"], accent: "Un passo indietro" },
+    cover: { frame: 580, kicker: KICKER, lines: ["Un passo indietro", "per andare avanti"], accent: "Un passo indietro" },
     props: {
       ...base,
       master: master("K1-passo"),
