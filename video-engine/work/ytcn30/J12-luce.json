@@ -1,0 +1,20 @@
+{
+ "id": "J12-luce",
+ "src": "public/ytcn30/ytcn30_src.mp4",
+ "out": "public/ytcn30/masters/J12-luce.mp4",
+ "shots": "work/ytcn30_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.1,
+ "tailLive": 0,
+ "segments": [
+  {
+   "from": 458.25,
+   "to": 473.4833
+  }
+ ],
+ "crops": {}
+}
