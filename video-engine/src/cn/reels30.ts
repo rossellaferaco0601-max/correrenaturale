@@ -499,5 +499,67 @@ Dopo una giornata di lavoro o di studio potresti sentirti stanco o mentalmente s
 Poi c'è la difficoltà a pianificare: la sera spesso coincide con impegni sociali, cene o altri obblighi familiari, ed è più difficile ritagliarsi del tempo. E gli imprevisti dell'ultimo minuto possono interferire con la tua routine.
 
 Nonostante questi svantaggi, molte persone riescono ad allenarsi con successo la sera, adattandosi alle proprie esigenze e trovando una routine che funziona per loro.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J12-luce",
+    title: "Corri solo di sera? Occhio alla vitamina D",
+    cover: { frame: 60, kicker: KICKER, lines: ["Corri solo di sera?", "Occhio alla", "vitamina D"], accent: "vitamina D" },
+    props: {
+      ...base,
+      master: master("J12-luce"),
+      // «Correre esclusivamente di sera riduce l'esposizione alla luce solare … durante il giorno.»
+      segments: cut([458.25, 473.48]),
+      font2: "serif",
+      elements: [
+        { kind: "raysdown", at: 0.05, dur: 4.85, y: 0.55, lead: "Solo di sera", small: "meno esposizione alla", big: "Luce solare", cues: ["correre", "riduce"] },
+        // fasci di luce e gettoni «D» DIETRO Daniele (scontorno dal master, alla sua grandezza): attraversa lo stacco
+        { kind: "sunbeams", at: 5.0333, dur: 4.5, y: 0.55, bx: 0.92, cut: "ytcn30/cut/J12_luce.mov", cutFrom: 5.0333, small: "produzione naturale di", big: "Vitamina D", cues: ["produzione", "vitamina"] },
+        { kind: "blinds", at: 10.4, dur: 4.1, y: 0.55, lead: "Un problema", big: "Poca luce solare", small: "durante il giorno", cues: ["problema", "espone"] },
+      ],
+      zooms: [],
+      sfx: [
+        { at: 0.09, word: "correre", file: "swish", vol: 0.07 },
+        { at: 2.49, word: "riduce", file: "zip", vol: 0.07 },
+        { at: 7.71, word: "vitamina", file: "ding", vol: 0.07 },
+        { at: 10.57, word: "problema", file: "impatto", vol: 0.09 },
+        { at: 11.81, word: "espone", file: "scatto", vol: 0.07 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Correre esclusivamente di sera riduce l'esposizione alla luce solare, importante per la produzione naturale di vitamina D.
+
+Può essere un problema per chi non si espone abbastanza alla luce del sole durante il giorno.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J13-scelta",
+    title: "Mattina o sera? La scelta è personale",
+    cover: { frame: 60, kicker: KICKER, lines: ["Mattina o sera?", "La scelta", "è personale"], accent: "è personale" },
+    props: {
+      ...base,
+      master: master("J13-scelta"),
+      // «C'è davvero un momento migliore per correre? E tu preferisci correre la sera o al mattino?» + «Come tutte le cose, troviamo dei pro e dei contro … stile di vita personale.»
+      segments: cut([0, 6.46], [484.24, 498.3]),
+      font2: "serif",
+      elements: [
+        { kind: "crownq", at: 0, dur: 3.2, y: 0.55, small: "c'è davvero un", big: "Momento migliore", hardOut: true, cues: ["c'è", "momento", "correre"], lightFrom: 2 },
+        { kind: "poll2", at: 3.35, dur: 3.1, y: 0.55, small: "e tu preferisci?", a: "Sera", b: "Mattino", hardOut: true, cues: ["preferisci", "sera", "mattino"], lightFrom: 1 },
+        { kind: "proscons2", at: 7.5, dur: 4.0, y: 0.55, a: "Mattina", b: "Sera", cues: ["pro", "contro", "entrambi"] },
+        { kind: "tags4", at: 15.2, dur: 4.7, y: 0.55, items: ["Personale", "Strategica", "Stagione", "Stile di vita"], cues: ["personale", "strategica", "stagione", "allo"] },
+      ],
+      zooms: [{ at: 11.75, dur: 2.4, scale: 1.06 }],
+      sfx: [
+        { at: 1.14, word: "momento", file: "impatto", vol: 0.09 },
+        { at: 5.02, word: "sera", file: "blip", vol: 0.07 },
+        { at: 5.94, word: "mattino", file: "tick", vol: 0.07 },
+        { at: 8.24, word: "pro", file: "pop", vol: 0.08 },
+        { at: 8.92, word: "contro", file: "click", vol: 0.07 },
+        { at: 15.4, word: "personale", file: "swish", vol: 0.07 },
+        { at: 18.06, word: "stagione", file: "whoosh-veloce", vol: 0.07 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`C'è davvero un momento migliore per correre? E tu preferisci correre la sera o al mattino?
+
+Come tutte le cose, ci sono dei pro e dei contro in entrambi i momenti della giornata.
+
+La scelta se allenarsi la sera o la mattina diventa puramente personale, strategica e relativa alla stagione e al tuo stile di vita.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];
