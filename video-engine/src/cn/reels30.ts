@@ -377,7 +377,7 @@ In più, durante il giorno hai più tempo per prepararti fisicamente e mentalmen
   },  {
     id: "J9-tensioni",
     title: "Corri la sera e dormi meglio",
-    cover: { frame: 60, kicker: KICKER, lines: ["Corri la sera", "e dormi", "meglio"], accent: "meglio" },
+    cover: { frame: 290, kicker: KICKER, lines: ["Corri la sera", "e dormi", "meglio"], accent: "meglio" },
     props: {
       ...base,
       master: master("J9-tensioni"),
@@ -416,5 +416,43 @@ Può migliorare l'umore, ridurre l'ansia e aiutarti a rilassarti mentalmente pri
 E ci sono molti benefici per il sonno: contrariamente a quanto si crede, l'esercizio serale può migliorare la qualità del sonno e favorire un sonno più profondo e riposante.
 
 Questo vale per gli allenamenti aerobici a media e bassa intensità.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J10-tardi",
+    title: "Correre troppo tardi disturba il sonno",
+    cover: { frame: 60, kicker: KICKER, lines: ["Correre", "troppo tardi", "disturba il sonno"], accent: "troppo tardi" },
+    props: {
+      ...base,
+      master: master("J10-tardi"),
+      // «Se abbiamo detto che correre la sera aiuta a migliorare il sonno, attenzione a come lo fai … dopo una corsa serale intensa.»
+      segments: cut([390.79, 415.05]),
+      font2: "serif",
+      elements: [
+        // prima la promessa (due righe), poi su «attenzione» cade il triangolo corallo
+        { kind: "caution", at: 0.1, dur: 5.4, y: 0.55, lead: "Correre la sera", a: "Migliora il sonno", b: "Attenzione", tail: "a come lo fai", cues: ["correre", "migliorare", "attenzione", "come"] },
+        { kind: "swap", at: 5.75, dur: 1.55, y: 0.55, big: "Anche il contrario", cues: ["anche"] },
+        { kind: "lagword", at: 7.85, dur: 3.0, y: 0.55, a: "Troppo", b: "tardi", small: "con sessioni intense", cues: ["troppo", "tardi", "sessioni"] },
+        // battito che accelera, calore e scintille DIETRO Daniele (scontorno dal master, alla sua grandezza); esce sullo stacco
+        { kind: "surge", at: 11.0, dur: 7.3667, y: 0.55, ey: 0.36, cut: "ytcn30/cut/J10_battito.mov", cutFrom: 11.0, big: "Disturba il sonno", items: ["Ritmo cardiaco", "Temperatura", "Adrenalina"], hardOut: true, cues: ["disturbare", "ritmo", "temperatura", "adrenalina"], lightFrom: 2 },
+        { kind: "buffer", at: 18.7, dur: 3.6, y: 0.55, small: "difficoltà ad", big: "Addormentarti", cues: ["difficoltà", "addormentarti"] },
+      ],
+      zooms: [{ at: 22.45, dur: 1.2, scale: 1.05 }],
+      sfx: [
+        { at: 2.09, word: "migliorare", file: "pop", vol: 0.08 },
+        { at: 3.37, word: "attenzione", file: "impatto", vol: 0.09 },
+        { at: 5.93, word: "anche", file: "swish", vol: 0.07 },
+        { at: 8.25, word: "tardi", file: "whoosh-veloce", vol: 0.08 },
+        { at: 11.11, word: "disturbare", file: "cassa", vol: 0.1 },
+        { at: 14.19, word: "ritmo", file: "tick", vol: 0.07 },
+        { at: 15.41, word: "temperatura", file: "blip", vol: 0.07 },
+        { at: 17.55, word: "adrenalina", file: "zip", vol: 0.07 },
+        { at: 20.39, word: "addormentarti", file: "scatto", vol: 0.07 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Correre la sera aiuta a migliorare il sonno, ma attenzione a come lo fai: è vero anche il contrario.
+
+Correre troppo tardi, specialmente con sessioni intense, può disturbare il sonno: aumentano il ritmo cardiaco, la temperatura corporea e i livelli di adrenalina.
+
+Così potresti avere difficoltà ad addormentarti o a rilassarti dopo una corsa serale intensa.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];

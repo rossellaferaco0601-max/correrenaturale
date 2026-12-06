@@ -120,7 +120,7 @@ export type Element = ElementBase &
     | { kind: "stars5"; y: number; big: string }
     | { kind: "deep"; y: number; a: string; b: string }
     | { kind: "zones3"; y: number; big: string; items: string[]; on: number[] }
-    | { kind: "caution"; y: number; small: string; a: string; b: string; tail: string }
+    | { kind: "caution"; y: number; lead: string; a: string; b: string; tail: string }
     | { kind: "swap"; y: number; big: string }
     | { kind: "lagword"; y: number; a: string; b: string; small: string }
     | { kind: "surge"; y: number; cut: string; cutFrom: number; big: string; items: string[]; ey?: number; hardOut?: boolean }

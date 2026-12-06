@@ -27,14 +27,14 @@ export const Caution: React.FC<P<"caution">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 0.9), c2 = cueF(el, 2, fps, 2.2), l2 = local - c2, l3 = local - cueF(el, 3, fps, 3), fa = fit(el.a, 900, 108), TW = 112, fb = fit(el.b, 900 - TW - 22, 116), tw = em(el.b) * fb, x0 = (W - (TW + 22 + tw)) / 2;
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 0.9), c2 = cueF(el, 2, fps, 2.2), l2 = local - c2, l3 = local - cueF(el, 3, fps, 3), f0 = fit(el.lead, 900, 92), fa = fit(el.a, 900, 108), TW = 112, fb = fit(el.b, 900 - TW - 22, 116), tw = em(el.b) * fb, x0 = (W - (TW + 22 + tw)) / 2;
   const drop = pop(l2, fps), wob = l2 >= 0 && l2 < 16 ? Math.sin(l2 * 0.9) * 9 * (1 - l2 / 16) : 0, blink = 0.8 + 0.2 * Math.sin(local / 2.2);
   return (
     <div key={l2 >= 0 ? 1 : 0} style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 230, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       {l2 < 0 ? (
         <div style={{ textAlign: "center" }}>
-          <div style={{ ...SMALL(serif), ...rise(l0) }}>{el.small}</div>
-          <div style={{ marginTop: 12, ...BIG(fa, true), ...slam(l1, fps, 0.35) }}>{el.a}</div>
+          <div style={{ ...BIG(f0, false), ...slam(l0, fps, 0.35) }}>{el.lead}</div>
+          <div style={{ marginTop: 10, ...BIG(fa, true), ...slam(l1, fps, 0.35) }}>{el.a}</div>
         </div>
       ) : (
         <>
