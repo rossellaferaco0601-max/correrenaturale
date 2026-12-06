@@ -60,18 +60,19 @@ export const SunBeams: React.FC<P<"sunbeams">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const k = Math.min(clamp01((local + 1) / 8), el.hardOut ? 1 : clamp01((durF - local) / 8)), l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), fs = fit(el.big, 900, 120), ox = W * (el.bx ?? 0.92), oy = -H * 0.03, grow = interpolate(local, [0, 16], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) });
+  const k = Math.min(clamp01((local + 1) / 8), el.hardOut ? 1 : clamp01((durF - local) / 8)), l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), fs = fit(el.big, 900, 108), ox = W * (el.bx ?? 0.92), oy = -H * 0.03, grow = interpolate(local, [0, 16], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) });
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <AbsoluteFill style={{ background: "linear-gradient(200deg, rgba(40,30,6,0.28) 0%, rgba(10,12,8,0.5) 70%)", opacity: k }} />
       <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: k }}>
         <g style={{ filter: "blur(7px)" }}>
-          {Array.from({ length: 7 }, (_, i) => { const a = (96 + i * 14 + Math.sin(local / 26 + i) * 3.5) * Math.PI / 180, hw = (3.4 + (i % 2) * 1.6) * Math.PI / 180, L = 2300 * grow; return <path key={i} d={`M${ox} ${oy} L${ox + Math.cos(a - hw) * L} ${oy + Math.sin(a - hw) * L} L${ox + Math.cos(a + hw) * L} ${oy + Math.sin(a + hw) * L} Z`} fill="#FFE28A" opacity={0.2 + 0.1 * Math.sin(local / 11 + i * 1.9)} />; })}
+          {Array.from({ length: 7 }, (_, i) => { const a = (96 + i * 14 + Math.sin(local / 26 + i) * 3.5) * Math.PI / 180, hw = (3.4 + (i % 2) * 1.6) * Math.PI / 180, L = 2300 * grow; return <path key={i} d={`M${ox} ${oy} L${ox + Math.cos(a - hw) * L} ${oy + Math.sin(a - hw) * L} L${ox + Math.cos(a + hw) * L} ${oy + Math.sin(a + hw) * L} Z`} fill="#FFE28A" opacity={0.36 + 0.12 * Math.sin(local / 11 + i * 1.9)} />; })}
         </g>
         <circle cx={ox} cy={oy} r={210} fill="#FFE28A" stroke={INK} strokeWidth={10} />
-        {Array.from({ length: 9 }, (_, i) => { const up = ((local * (2.2 + rnd(i, 2) * 2.4) + rnd(i, 3) * 700) % 760), x = W * (0.05 + rnd(i, 1) * 0.9) + Math.sin(local / 17 + i) * 18, y = H * 0.56 - up, r = 34 + rnd(i, 4) * 20; return (
-          <g key={i} transform={`translate(${x} ${y})`} opacity={clamp01(local / 8) * clamp01(up / 60) * clamp01((760 - up) / 160) * 0.9}>
-            <circle r={r} fill="rgba(11,15,10,0.7)" stroke={BRAND.lime} strokeWidth={6} /><text x={0} y={r * 0.36} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={r * 1.05} fill={BRAND.lime}>D</text>
+        {/* gettoni grandi e soprattutto ai LATI: in un primo piano la testa copre il centro dello sfondo */}
+        {Array.from({ length: 12 }, (_, i) => { const up = ((local * (2.6 + rnd(i, 2) * 2.6) + rnd(i, 3) * 900) % 900), bx = i % 3 === 0 ? 0.2 + rnd(i, 1) * 0.6 : i % 2 ? 0.02 + rnd(i, 1) * 0.14 : 0.84 + rnd(i, 1) * 0.14, x = W * bx + Math.sin(local / 17 + i) * 14, y = H * 0.6 - up, r = 46 + rnd(i, 4) * 26; return (
+          <g key={i} transform={`translate(${x} ${y})`} opacity={clamp01(local / 8) * clamp01(up / 60) * clamp01((900 - up) / 160) * 0.95}>
+            <circle r={r} fill="rgba(11,15,10,0.75)" stroke={BRAND.lime} strokeWidth={8} /><text x={0} y={r * 0.36} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={r * 1.05} fill={BRAND.lime}>D</text>
           </g>
         ); })}
       </svg>

@@ -511,10 +511,10 @@ Nonostante questi svantaggi, molte persone riescono ad allenarsi con successo la
       segments: cut([458.25, 473.48]),
       font2: "serif",
       elements: [
-        { kind: "raysdown", at: 0.05, dur: 4.85, y: 0.55, lead: "Solo di sera", small: "meno esposizione alla", big: "Luce solare", cues: ["correre", "riduce"] },
+        { kind: "raysdown", at: 0.05, dur: 4.85, y: 0.455, lead: "Solo di sera", small: "meno esposizione alla", big: "Luce solare", cues: ["correre", "riduce"] },
         // fasci di luce e gettoni «D» DIETRO Daniele (scontorno dal master, alla sua grandezza): attraversa lo stacco
-        { kind: "sunbeams", at: 5.0333, dur: 4.5, y: 0.55, bx: 0.92, cut: "ytcn30/cut/J12_luce.mov", cutFrom: 5.0333, small: "produzione naturale di", big: "Vitamina D", cues: ["produzione", "vitamina"] },
-        { kind: "blinds", at: 10.4, dur: 4.1, y: 0.55, lead: "Un problema", big: "Poca luce solare", small: "durante il giorno", cues: ["problema", "espone"] },
+        { kind: "sunbeams", at: 5.0333, dur: 4.5, y: 0.6, bx: 0.92, cut: "ytcn30/cut/J12_luce.mov", cutFrom: 5.0333, small: "produzione naturale di", big: "Vitamina D", cues: ["produzione", "vitamina"] },
+        { kind: "blinds", at: 10.4, dur: 4.1, y: 0.505, lead: "Un problema", big: "Poca luce solare", small: "durante il giorno", cues: ["problema", "espone"] },
       ],
       zooms: [],
       sfx: [
