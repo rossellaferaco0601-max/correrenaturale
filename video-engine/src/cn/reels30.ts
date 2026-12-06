@@ -226,7 +226,7 @@ Se ne hai la possibilità, scegli un orario e cerca di rispettarlo.`, COACH("Vuo
       ...base,
       master: master("J5-contro"),
       // «I contro di correre al mattino. Innanzitutto la rigidità muscolare e articolare … soprattutto se si ricercano intensità elevate.»
-      segments: cut([211.19, 258.0]),
+      segments: cut([211.19, 257.93]),   // fine prima dello stacco di 257,97 (con la coda al rallentatore un fotogramma dell'inquadratura dopo si vedrebbe)
       font2: "serif",
       elements: [
         { kind: "contro", at: 0, dur: 1.8167, y: 0.58, pre: "I", big: "Contro", small: "di correre al mattino", cues: ["contro", "di"], hideCaps: true },
