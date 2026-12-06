@@ -35,7 +35,7 @@ Cinque accorgimenti pratici per chi decide di correre al mattino: fare un riscal
 **J8 i pro di correre la sera · Martedì Educativo · CTA ROUTINE** (v2, 6/12: l'inquadratura segue Daniele)
 Perché correre la sera ha dei vantaggi: nella seconda parte della giornata la temperatura corporea è al suo picco naturale, e questo migliora la flessibilità muscolare, la potenza e la velocità di reazione; per questo le prestazioni sono migliori rispetto alla mattina, soprattutto nelle sessioni più intense. In più durante il giorno c'è più tempo per prepararsi fisicamente e mentalmente all'allenamento e per arrivarci ben idratati e ben nutriti.
 
-**J9 corri la sera e dormi meglio · Martedì Educativo · CTA ROUTINE** (v1, 6/12)
+**J9 corri la sera e dormi meglio · Martedì Educativo · CTA ROUTINE** (v2, 6/12: l'inquadratura segue Daniele)
 Correre la sera è un ottimo modo per scaricare le tensioni accumulate durante la giornata: può migliorare l'umore, ridurre l'ansia e aiutare a rilassarsi mentalmente prima di andare a dormire. E fa bene anche al sonno: contrariamente a quanto si crede, l'esercizio serale può migliorare la qualità del sonno e favorire un sonno più profondo e riposante, a patto che siano allenamenti aerobici a media e bassa intensità.
 
 **J10 correre troppo tardi disturba il sonno · Mercoledì Problem/Solution · CTA ROUTINE** (v1, 6/12)
