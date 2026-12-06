@@ -1,0 +1,25 @@
+{
+ "id": "K9-vasto",
+ "src": "public/ytcn27/ytcn27_src.mp4",
+ "out": "public/ytcn27/masters/K9-vasto.mp4",
+ "shots": "work/ytcn27_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 205.25,
+   "to": 210.3167
+  },
+  {
+   "from": 229.27,
+   "to": 246.8367
+  }
+ ],
+ "crops": {}
+}

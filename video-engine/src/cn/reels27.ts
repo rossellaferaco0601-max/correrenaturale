@@ -341,4 +341,37 @@ Non serve essere esperti di medicina orientale per apprezzarne i benefici: è af
 
 Si parte dal rafforzamento: muscoli, tendini e articolazioni fondamentali per la corsa in avanti si rafforzano, si adattano e si attivano meglio.`, COACH("Vuoi imparare a correre bene?")),
   },
+  {
+    id: "K9-vasto",
+    title: "Il muscolo che protegge il ginocchio",
+    cover: { frame: 546, kicker: KICKER, lines: ["Il muscolo che", "protegge il ginocchio"], accent: "protegge il ginocchio" },
+    props: {
+      ...base,
+      master: master("K9-vasto"),
+      // apre la domanda che nomina l'argomento (regola del 6/12), poi l'esempio: «Ma perché camminare o correre all'indietro è utile per chi
+      // corre in avanti? Un esempio è il muscolo vasto mediale obliquo, un muscolo del quadricipite adibito a stabilizzare l'articolazione del
+      // ginocchio e a prevenire infortuni. Studi dimostrano come la camminata all'indietro permette di migliorare l'attivazione di questo
+      // muscolo nella camminata e nella corsa in avanti.»
+      segments: cut([205.25, 210.3], [229.27, 246.85]),
+      font2: "serif",
+      elements: [
+        // barra di ricerca che si scrive da sola, con il suggerimento sotto
+        { kind: "searchbar", at: 0.15, dur: 4.75, y: 0.5, text: "Correre all'indietro", sub: "È utile in avanti?", hi: "in avanti?", subAt: 2.92, hiAt: 4.18, cps: 11 },
+        // DIETRO Daniele una lente con le gambe VERE della corsa all'indietro (spezzone della dimostrazione)
+        { kind: "lensclip", at: 5.0667, dur: 3, cut: "ytcn27/cut/K9_lente.mov", cutFrom: 5.0667, clip: "ytcn27/cut/K9_gambe.mp4", cx: 0.82, cy: 0.2, r: 185, y: 0.485, small: "un esempio", big: "Vasto mediale|obliquo", hardOut: true, cues: ["vasto"] },
+        { kind: "settle2", at: 8.2, dur: 6.15, y: 0.47, small: "muscolo del quadricipite", a: "Stabilizza|il ginocchio", b: "Previene|gli infortuni", cues: ["quadricipite", "stabilizzare", "prevenire"] },
+        { kind: "emg", at: 14.7, dur: 7.2, y: 0.46, small: "studi dimostrano", big: "Più attivazione", tag: "anche in avanti", tagAt: 5.84, cues: ["migliorare"] },
+      ],
+      sfx: [
+        { at: 0.35, word: "perché", file: "click", vol: 0.08 },
+        { at: 6.6, word: "vasto", file: "zip", vol: 0.08 },
+        { at: 10.2, word: "stabilizzare", file: "scatto", vol: 0.08 },
+        { at: 17.64, word: "migliorare", file: "blip", vol: 0.08 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Perché camminare o correre all'indietro è utile per chi corre in avanti? Un esempio: il vasto mediale obliquo, il muscolo del quadricipite che stabilizza il ginocchio e aiuta a prevenire gli infortuni.
+
+Gli studi mostrano che la camminata all'indietro ne migliora l'attivazione, anche quando poi cammini e corri in avanti.`, COACH("Vuoi imparare a correre bene?")),
+  },
 ];

@@ -196,6 +196,10 @@ export type Element = ElementBase &
     | { kind: "planner"; y: number; title: string; items: string[]; hardOut?: boolean }
     | { kind: "tagcloud"; y: number; small: string; big: string; items: string[] }
     | { kind: "swap3"; y: number; items: string[] }
+    | { kind: "searchbar"; y: number; text: string; sub: string; hi: string; subAt: number; hiAt: number; cps?: number; hardOut?: boolean }
+    | { kind: "lensclip"; cut: string; cutFrom: number; clip: string; cx: number; cy: number; r: number; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "settle2"; y: number; small: string; a: string; b: string }
+    | { kind: "emg"; y: number; small: string; big: string; tag: string; tagAt: number }
     | { kind: "typeback"; y: number; text: string; rev?: boolean; hiAt?: number; cps?: number; hardOut?: boolean }
     | { kind: "chatpair"; y: number; small: string; a: string; b: string }
     | { kind: "covertitle"; cut: string; cutFrom: number; ty: number; title: string; y: number; b: string; bAt: number; hardOut?: boolean }
