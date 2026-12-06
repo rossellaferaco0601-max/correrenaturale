@@ -525,6 +525,144 @@ Si parte dal rafforzamento: muscoli, tendini e articolazioni fondamentali per la
 Poi c'è la consapevolezza: impari a sentire meglio il tuo corpo. E la prevenzione: rafforzando tendini e legamenti in modo mirato riduci il rischio di infortuni nella corsa in avanti.`, COACH("Vuoi imparare a correre bene?")),
 };
 
+// ───────── Seconda metà del video (da 5:14): la parte pratica, i due accorgimenti e la conclusione. Tre reel nuovi, ognuno con l'argomento
+// detto all'inizio (Ross 6/12) e con grafiche che gli altri reel della serie non usano.
+const base2 = { ...base, capShift: 75, font2: "serif" as const };
+
+// K11 · come inserirla negli allenamenti: riscaldamento, dentro l'allenamento, defaticamento (una sola ripresa di 42 s, Daniele cammina
+// all'indietro verso la camera che lo segue)
+const SEG11 = cut([11.4, 14.6], [314.56, 366.36]);
+const s11 = (src: number) => fromSrc(src, SEG11);
+const K11: ReelDef = {
+  id: "K11-pratica",
+  title: "Tre modi per inserirla nei tuoi allenamenti",
+  cover: { frame: 300, kicker: KICKER, lines: ["Come inserirla", "nei tuoi allenamenti"], accent: "Come inserirla" },
+  props: {
+    ...base2,
+    master: master("K11-pratica"),
+    segments: SEG11,
+    elements: [
+      // apertura che nomina l'argomento: la base lime si stende e le due righe ci cadono sopra
+      { kind: "slab", at: 0.2, dur: 1.65, y: 0.5, small: "stiamo parlando di", big: "Camminata e corsa", big2: "all'indietro", onAt: [0.25, 0.7] },
+      { kind: "plus", at: s11(316.36), dur: 4.5, y: 0.47, small: "nei tuoi allenamenti", a: "Semplice", b: "Efficace", cues: ["semplice", "e", "incredibilmente"] },
+      { kind: "hook5", at: s11(321.3), dur: 2.35, y: 0.5, num: 3, big: "Modi pratici", cues: ["ti"] },
+      // i tre modi: stessa intestazione a passi, il pallino salta e il numero gira
+      { kind: "stepn", at: s11(324.3), dur: 7.3, y: 0.47, n: 1, of: 3, lines: ["Riscaldamento", "1-2 minuti"], cues: ["inserisci", "uno"] },
+      { kind: "warm", at: s11(332.2), dur: 3.75, y: 0.5, small: "per scaldare", big: "Fasce e tendini", cues: ["fasce"] },
+      { kind: "route", at: s11(336.2), dur: 2.2, y: 0.5, small: "e avviare", big: "Il movimento", lime: "movimento", cues: ["movimento"] },
+      { kind: "stepn", at: s11(340.36), dur: 5.5, y: 0.47, n: 2, of: 3, lines: ["Corsa all'indietro", "in allenamento"], cues: ["inserisci", "all'interno"] },
+      { kind: "levels", at: s11(346.06), dur: 4.9, y: 0.47, small: "ogni tanto bastano", items: ["10 secondi", "20 secondi", "30 secondi"], cues: ["10", "20", "30"] },
+      { kind: "capped", at: s11(351.14), dur: 2.2, y: 0.5, big: "Non esagerare", small: "", cues: ["raccomando", "non"] },
+      { kind: "stepn", at: s11(353.56), dur: 6.45, y: 0.47, n: 3, of: 3, lines: ["Defaticamento", "a fine allenamento"], cues: ["utilizzo", "finito"] },
+      { kind: "link2", at: s11(360.26), dur: 5.5, y: 0.5, a: "1-2 minuti di camminata", b: "Qualche secondo di corsa", cues: ["uno", "qualche"] },
+    ],
+    sfx: [
+      { at: s11(318.88), word: "incredibilmente", file: "pop", vol: 0.09 },
+      { at: s11(324.36), file: "whoosh-veloce", vol: 0.07 },
+      { at: s11(334.2), word: "fasce", file: "riser", vol: 0.07 },
+      { at: s11(340.42), file: "swish", vol: 0.08 },
+      { at: s11(346.7), word: "10", file: "tick", vol: 0.09 },
+      { at: s11(352.22), word: "non", file: "impatto", vol: 0.08 },
+      { at: s11(353.62), file: "zip", vol: 0.07 },
+      { at: s11(363.22), word: "qualche", file: "ding", vol: 0.08 },
+    ],
+    cta: { word: "QUESTO REEL", title: "Vuoi provarla al prossimo allenamento?", sub: "Così la ritrovi", offer: ["quando esci a correre"], label: "Salva", typed: "Corsa all'indietro: 3 modi", save: true, dm: "Lo ritrovi tra i tuoi salvati" },
+  },
+  didascalia: CAP(`Come si inseriscono la camminata e la corsa all'indietro negli allenamenti? È semplice e incredibilmente efficace. Tre modi pratici:
+
+1. Nel riscaldamento: uno o due minuti di camminata all'indietro proprio quando inizi a correre. Scaldi fasce plantari e tendine d'Achille e avvii il movimento nel migliore dei modi.
+
+2. Dentro l'allenamento: bastano 10, 20 o 30 secondi di corsa all'indietro ogni tanto. Mi raccomando, non esagerare.
+
+3. Nel defaticamento: finito l'allenamento, uno o due minuti di camminata all'indietro e qualche secondo di corsetta all'indietro.`, "Salva il reel: ti servirà al prossimo allenamento."),
+};
+
+// K12 · i due accorgimenti. Apertura: «La camminata e la corsa all'indietro sono due attività semplici e accessibili a tutti,» + «ma come tutte
+// le cose semplici bisogna fare attenzione a non cadere in alcuni errori.» Dentro ci sono le due riprese a figura intera (grafiche a lato).
+const SEG12 = cut([66.82, 72.06], [370.6, 423.2]);
+const s12 = (src: number) => fromSrc(src, SEG12);
+const K12: ReelDef = {
+  id: "K12-errori",
+  title: "Due errori da evitare",
+  cover: { frame: 60, kicker: KICKER, lines: ["Due errori", "da evitare"], accent: "Due errori" },
+  props: {
+    ...base2,
+    master: master("K12-errori"),
+    segments: SEG12,
+    elements: [
+      { kind: "halves", at: 0.1, dur: 4.95, y: 0.56, small: "due attività semplici", a: "Camminata", b: "Corsa", cues: ["la", "camminata", "corsa"] },
+      { kind: "caution", at: s12(370.72), dur: 4.7, y: 0.48, lead: "Le cose semplici", a: "Attenzione", b: "Agli errori", tail: "", cues: ["cose", "attenzione", "non"] },
+      { kind: "pulse", at: s12(375.7), dur: 7.35, y: 0.47, n: 1, small: "primo accorgimento", a: "Fai attenzione", b: "a dove metti i piedi", cues: ["attenzione", "dove"] },
+      // ripresa a figura intera: Daniele cammina all'indietro nel terzo destro, l'elenco sta a sinistra
+      { kind: "sidelist", at: s12(385.5), dur: 9.2, y: 0.4, small: "meglio farlo con", items: ["Strade sicure", "Fondo regolare", "Occhio ai veicoli"], cues: ["strade", "superfici", "veicoli"] },
+      { kind: "minus2", at: s12(395.95), dur: 3.45, y: 0.5, items: ["Non cadere", "Non farti investire"], cues: ["cadere", "farvi"] },
+      { kind: "resize", at: s12(399.76), dur: 3.9, y: 0.5, small: "secondo accorgimento", big: "Non esagerare", tail: "con la corsa all'indietro", cues: ["secondo", "esagerare", "corsa"] },
+      { kind: "swap", at: s12(403.8), dur: 4.1, y: 0.5, big: "Muscoli diversi", cues: ["muscolatura"] },
+      { kind: "flip", at: s12(408.32), dur: 3.45, y: 0.47, label: "Strumento benefico", small: "può diventare", big: "Un veleno", cues: ["trasformare", "benefico"] },
+      { kind: "dial", at: s12(412.02), dur: 3.0, y: 0.5, a: "È la dose", b: "Che fa il veleno", cues: ["dose", "che"] },
+      // corsa all'indietro a figura intera: i gradini salgono uno alla volta
+      { kind: "sidesteps", at: s12(415.36), dur: 7.25, y: 0.38, small: "non subito:", big: "Mano a mano", tail: "Il corpo si adatta", cues: ["mano", "adattarsi"] },
+    ],
+    sfx: [
+      { at: s12(373.26), word: "attenzione", file: "impatto", vol: 0.08 },
+      { at: s12(375.76), file: "blip", vol: 0.08 },
+      { at: s12(386.2), word: "strade", file: "tick", vol: 0.09 },
+      { at: s12(396.7), word: "cadere", file: "scatto", vol: 0.08 },
+      { at: s12(401.62), word: "esagerare", file: "zip", vol: 0.07 },
+      { at: s12(405.24), word: "muscolatura", file: "swish", vol: 0.08 },
+      { at: s12(408.8), word: "trasformare", file: "click", vol: 0.1 },
+      { at: s12(417.92), word: "mano", file: "pop", vol: 0.09 },
+    ],
+    cta: CTA,
+  },
+  didascalia: CAP(`La camminata e la corsa all'indietro sono due attività semplici e accessibili a tutti. Ma, come tutte le cose semplici, bisogna fare attenzione a non cadere in alcuni errori.
+
+Primo accorgimento: fai attenzione a dove metti i piedi e all'ambiente circostante. Meglio strade o percorsi non a rischio, con superfici prevedibili e non accidentate, e occhio ai veicoli.
+
+Secondo accorgimento: non esagerare. Usi una muscolatura diversa dal solito: è la dose che fa il veleno. Inserisci la corsa all'indietro mano a mano, così il corpo si adatta positivamente.`, COACH("Vuoi imparare a correre bene?")),
+};
+
+// K13 · la conclusione del video: perché funzionano e «ora tocca a te» (Daniele chiede di raccontarlo nei commenti: la CTA fa lo stesso)
+const SEG13 = cut([11.4, 14.6], [423.36, 460.8]);
+const s13 = (src: number) => fromSrc(src, SEG13);
+const K13: ReelDef = {
+  id: "K13-tocca",
+  title: "Perché funzionano: ora tocca a te",
+  cover: { frame: 300, kicker: KICKER, lines: ["Perché funziona", "davvero"], accent: "Perché funziona" },
+  props: {
+    ...base2,
+    master: master("K13-tocca"),
+    segments: SEG13,
+    elements: [
+      { kind: "circled", at: 0.2, dur: 1.65, y: 0.5, small: "camminata e corsa", big: "All'indietro", ring: "All'indietro", onAt: [0.5] },
+      { kind: "kin3", at: s13(423.46), dur: 4.1, y: 0.5, small: "due pratiche", items: ["Potenti", "Utili", "Per tutti"], cues: ["potenti", "utili", "applicabili"] },
+      { kind: "pills3", at: s13(428.22), dur: 4.7, y: 0.47, items: ["Concentrazione", "Equilibrio", "Forza"], cues: ["concentrazione", "equilibrio", "forza"] },
+      { kind: "stars5", at: s13(433.04), dur: 1.2, y: 0.5, big: "Così efficaci", onAt: [0.05, 0.15] },
+      { kind: "unlock", at: s13(434.92), dur: 4.8, y: 0.49, small: "esci dalla", a: "Zona di comfort", b: "Nuove capacità", cues: ["zona", "sviluppare", "nuove"] },
+      { kind: "route", at: s13(439.92), dur: 2.85, y: 0.5, small: "da trasferire alla", big: "Corsa in avanti", lime: "avanti", cues: ["corsa"] },
+      { kind: "firststep", at: s13(442.96), dur: 6.9, y: 0.47, small: "servono per", a: "La tua tecnica", b: "Un corpo più forte", cues: ["tecnica", "corpo"] },
+      { kind: "sync", at: s13(450.16), dur: 5.3, y: 0.5, a: "Mente e corpo", b: "Più consapevole", cues: ["connessione", "costruisci", "corridore"] },
+      { kind: "gate", at: s13(455.76), dur: 4.2, y: 0.48, small: "ora tocca a te", a: "Cammina e corri", b: "All'indietro", cues: ["camminare", "all'indietro"] },
+    ],
+    sfx: [
+      { at: s13(424.74), word: "potenti", file: "cassa", vol: 0.08 },
+      { at: s13(429.54), word: "concentrazione", file: "tick", vol: 0.09 },
+      { at: s13(434.14), word: "efficaci", file: "ding", vol: 0.08 },
+      { at: s13(437.74), word: "sviluppare", file: "scatto", vol: 0.08 },
+      { at: s13(441.86), word: "corsa", file: "whoosh", vol: 0.07 },
+      { at: s13(448.02), word: "corpo", file: "pop", vol: 0.09 },
+      { at: s13(452.24), word: "costruisci", file: "blip", vol: 0.08 },
+    ],
+    cta: { word: "NEI COMMENTI", title: "Come sta andando la tua corsa all'indietro?", sub: "", offer: ["Faccelo sapere"], label: "Raccontacelo", typed: "La sto provando e…", dm: "Grazie, ti leggiamo!" },
+  },
+  didascalia: CAP(`Camminata e corsa all'indietro: due pratiche potenti, utili e applicabili per tutti fin da subito.
+
+Richiedono concentrazione, equilibrio e forza, ed è proprio questo a renderle così efficaci: ti costringono a uscire dalla tua zona di comfort e a sviluppare nuove capacità, che poi trasferisci alla corsa in avanti.
+
+Servono per migliorare la tecnica di corsa e per costruire un corpo più forte e preparato. E la connessione mente-corpo che costruisci ti rende un corridore più consapevole.`, "Ora tocca a te: prova a camminare e a correre all'indietro e raccontaci nei commenti come sta andando."),
+};
+const NUOVI = [K11, K12, K13];
+
 const UNITI: Record<string, ReelDef> = { "K1-passo": K1, "K2-muscoli": K2, "K6-cina": K6, "K8-avanti": K8 };
 const CONFLUITI = ["K3-ginocchia", "K4-tecnica", "K5-equilibrio", "K7-qi", "K9-vasto", "K10-caviglia"];
-export const REELS27: ReelDef[] = RAW27.filter((r) => !CONFLUITI.includes(r.id)).map((r) => UNITI[r.id] ?? r);
+export const REELS27: ReelDef[] = [...RAW27.filter((r) => !CONFLUITI.includes(r.id)).map((r) => UNITI[r.id] ?? r), ...NUOVI];

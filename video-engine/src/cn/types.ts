@@ -207,6 +207,9 @@ export type Element = ElementBase &
     /** J13 allungato: targhetta «Mattina/Sera» con il bollino più (pro) o meno (contro) + frase chiave; cue 0 = frase, cue 1 = seconda riga o riga piccola */
     | { kind: "verdict"; y: number; side: string; sign: "pro" | "contro"; big: string; big2?: string; lime?: string; small?: string; max?: number; bare?: boolean }
     | { kind: "stops3"; y: number; items: string[] }
+    /** K12: grafiche a lato per le riprese a figura intera (Daniele nel terzo destro): elenco con le caselle e gradini */
+    | { kind: "sidelist"; y: number; items: string[]; small?: string; x?: number; w?: number }
+    | { kind: "sidesteps"; y: number; small: string; big: string; tail: string; x?: number; w?: number }
     | { kind: "typeback"; y: number; text: string; rev?: boolean; hiAt?: number; cps?: number; hardOut?: boolean }
     | { kind: "chatpair"; y: number; small: string; a: string; b: string }
     | { kind: "covertitle"; cut: string; cutFrom: number; ty: number; title: string; y: number; b: string; bAt: number; hardOut?: boolean }
