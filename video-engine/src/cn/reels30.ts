@@ -298,7 +298,7 @@ E le sessioni intense? Appena svegli il corpo è meno predisposto per le attivit
   },  {
     id: "J7-accorgimenti",
     title: "Se corri al mattino, fai così",
-    cover: { frame: 60, kicker: KICKER, lines: ["Se corri", "al mattino", "fai così"], accent: "fai così" },
+    cover: { frame: 720, kicker: KICKER, lines: ["Se corri", "al mattino", "fai così"], accent: "fai così" },
     props: {
       ...base,
       master: master("J7-accorgimenti"),
