@@ -503,7 +503,7 @@ Nonostante questi svantaggi, molte persone riescono ad allenarsi con successo la
   },  {
     id: "J12-luce",
     title: "Corri solo di sera? Occhio alla vitamina D",
-    cover: { frame: 60, kicker: KICKER, lines: ["Corri solo di sera?", "Occhio alla", "vitamina D"], accent: "vitamina D" },
+    cover: { frame: 374, kicker: KICKER, lines: ["Corri solo di sera?", "Occhio alla", "vitamina D"], accent: "vitamina D" },
     props: {
       ...base,
       master: master("J12-luce"),
