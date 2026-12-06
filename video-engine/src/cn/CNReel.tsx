@@ -25,6 +25,7 @@ import { Echo, Puzzle, Circled, SCard, Icons3, Neon } from "./Elements20";
 import { Soft2, Route, Dayline, Rewrite, Alarm, Press, Halo } from "./Elements21";
 import { GOpen, NotBut, Beatline, Link2, Loop2, Balance, Study, Sync, Week } from "./Elements22";
 import { Hook5, StepN, Charge, Dial, Guard, Seal, SWave, Zzz, Bricks, Halves } from "./Elements23";
+import { Contro, Minus2, Hinge, Drop, Warm, LowBars, Tank, Plate, Downline } from "./Elements24";
 import { Kick, Donut, Trend, Listen, Unlock, Gate } from "./Elements18";
 import { Tier, XList, Miles, Pillar, StagePro, CaptionsPro, Vignette, Sfx, GRADE, tierImpacts, proShake, ProCtx } from "./Elements11";
 import { Blocks, Formula, Level } from "./Elements12";
@@ -38,7 +39,7 @@ loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves"]);
+const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves", "contro", "minus2", "hinge", "drop", "warm", "lowbars", "tank", "plate", "downline"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -194,6 +195,15 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "zzz": return <Zzz el={el} start={start} />;
     case "bricks": return <Bricks el={el} start={start} />;
     case "halves": return <Halves el={el} start={start} />;
+    case "contro": return <Contro el={el} start={start} />;
+    case "minus2": return <Minus2 el={el} start={start} />;
+    case "hinge": return <Hinge el={el} start={start} />;
+    case "drop": return <Drop el={el} start={start} />;
+    case "warm": return <Warm el={el} start={start} />;
+    case "lowbars": return <LowBars el={el} start={start} />;
+    case "tank": return <Tank el={el} start={start} />;
+    case "plate": return <Plate el={el} start={start} />;
+    case "downline": return <Downline el={el} start={start} />;
     case "sync": return <Sync el={el} start={start} />;
     case "week": return <Week el={el} start={start} />;
     default: return <ElementView el={el} start={start} />;

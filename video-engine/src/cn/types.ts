@@ -84,6 +84,15 @@ export type Element = ElementBase &
     | { kind: "zzz"; y: number; a: string; b: string }
     | { kind: "bricks"; y: number; small?: string; a: string; b: string }
     | { kind: "halves"; y: number; small: string; a: string; b: string }
+    | { kind: "contro"; y: number; pre: string; big: string; small: string }
+    | { kind: "minus2"; y: number; items: string[] }
+    | { kind: "hinge"; y: number; a: string; b: string }
+    | { kind: "drop"; y: number; small: string; big: string }
+    | { kind: "warm"; y: number; small: string; big: string; cut?: string; cutFrom?: number; hardOut?: boolean }
+    | { kind: "lowbars"; y: number; big: string }
+    | { kind: "tank"; y: number; big: string; tail: string }
+    | { kind: "plate"; y: number; small?: string; big: string }
+    | { kind: "downline"; y: number; a: string; b: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }

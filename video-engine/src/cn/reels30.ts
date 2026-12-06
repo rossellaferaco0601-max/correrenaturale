@@ -169,7 +169,7 @@ Se ne hai la possibilità, scegli un orario e cerca di rispettarlo.`, COACH("Vuo
   {
     id: "J4-mattino",
     title: "5 vantaggi di correre al mattino",
-    cover: { frame: 60, kicker: KICKER, lines: ["5 vantaggi", "di correre", "al mattino"], accent: "al mattino" },
+    cover: { frame: 1200, kicker: KICKER, lines: ["5 vantaggi", "di correre", "al mattino"], accent: "al mattino" },
     props: {
       ...base,
       master: master("J4-mattino"),
@@ -216,5 +216,25 @@ Se ne hai la possibilità, scegli un orario e cerca di rispettarlo.`, COACH("Vuo
 3. Maggiore costanza: impegni imprevisti e stanchezza serale non interferiscono con l'allenamento.
 4. Ritmi circadiani regolati: ti addormenti più in fretta e dormi meglio.
 5. Più disciplina: svegliarsi presto per correre rafforza la mentalità con cui affronti le sfide, sportive e personali.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J5-contro",
+    title: "I contro di correre al mattino",
+    cover: { frame: 60, kicker: KICKER, lines: ["I contro", "di correre", "al mattino"], accent: "I contro" },
+    props: {
+      ...base,
+      master: master("J5-contro"),
+      // «I contro di correre al mattino. Innanzitutto la rigidità muscolare e articolare … soprattutto se si ricercano intensità elevate.»
+      segments: cut([211.27, 258.0]),
+      font2: "serif",
+      elements: [],
+      zooms: [],
+      sfx: [],
+      cta: CTA,
+    },
+    didascalia: CAP(`Correre al mattino ha anche dei contro.
+
+Rigidità e disidratazione: dopo una notte di riposo muscoli e articolazioni possono essere più rigidi e meno pronti, e il corpo è naturalmente più disidratato. Per questo diventa ancora più importante fare un gran bel riscaldamento.
+
+Livelli di energia più bassi: al mattino presto il corpo ha livelli di glicogeno ridotti, soprattutto se corri a digiuno. Se non ci sei abituato, puoi sentire un affaticamento precoce o avere performance inferiori, soprattutto alle intensità elevate.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];
