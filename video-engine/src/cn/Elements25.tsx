@@ -137,12 +137,14 @@ export const Flame: React.FC<P<"flame">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 0.8), c1 = cueF(el, 1, fps, 2.6), second = local >= c1, shown = local >= c0, txt = second ? el.b : el.a, l = local - (second ? c1 : c0), fs = Math.min(fit(el.a, 700, 100), fit(el.b, 700, 100)), FW = 150, FH = 190;
-  const tw = Math.max(em(el.a), em(el.b)) * fs, x0 = (W - (FW + 24 + tw)) / 2, tryUp = second ? Math.max(0, Math.sin(Math.min(Math.PI, (local - c1) / 5))) * 0.5 : 0, lvl = 0.42 + 0.06 * Math.sin(local / 2.3) + 0.04 * Math.sin(local / 1.3) + tryUp;
+  const tw = Math.max(em(el.a), em(el.b)) * fs, x0 = (W - (FW + 24 + tw)) / 2, tryUp = second ? Math.max(0, Math.sin(Math.min(Math.PI, (local - c1) / 5))) * 0.5 : 0, lvl = 0.6 + 0.035 * Math.sin(local / 2.3) + 0.025 * Math.sin(local / 1.3) + tryUp * 0.7, FLAME = "M50 6 C62 30 86 46 86 78 A36 36 0 0 1 14 78 C14 60 26 52 30 38 C38 48 44 44 50 6 Z";
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: FH, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <svg width={FW} height={FH} viewBox="0 0 100 126" style={{ position: "absolute", left: x0, top: 0, overflow: "visible", filter: SH, opacity: clamp01(local / 3) }}>
-        <g transform={`translate(50 120) scale(${0.9 + lvl * 0.25} ${lvl * 1.15}) translate(-50 -120)`}>
-          <path d="M50 6 C62 30 86 46 86 78 A36 36 0 0 1 14 78 C14 60 26 52 30 38 C38 48 44 44 50 6 Z" fill={second ? BRAND.lime : CREAM} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        {/* sagoma della fiamma piena, tratteggiata: dove NON arriva */}
+        <path d={FLAME} fill="none" stroke={INK} strokeWidth={9} strokeLinejoin="round" opacity={0.55} /><path d={FLAME} fill="none" stroke={CREAM} strokeWidth={3.5} strokeLinejoin="round" strokeDasharray="7 8" opacity={0.75} />
+        <g transform={`translate(50 114) scale(${lvl * (1 + 0.05 * Math.sin(local / 1.7))} ${lvl}) translate(-50 -114)`}>
+          <path d={FLAME} fill={second ? BRAND.lime : CREAM} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
           <path d="M50 58 C58 72 68 80 68 94 A18 18 0 0 1 32 94 C32 84 40 80 50 58 Z" fill={INK} opacity={0.8} />
         </g>
         <path d="M8 122 H92" stroke={INK} strokeWidth={16} strokeLinecap="round" /><path d="M8 122 H92" stroke={CREAM} strokeWidth={7} strokeLinecap="round" />
