@@ -99,6 +99,12 @@ export type Element = ElementBase &
     | { kind: "capped"; y: number; big: string; small: string }
     | { kind: "flame"; y: number; small: string; a: string; b: string }
     | { kind: "winter"; y: number; cut: string; cutFrom: number; a: string; b: string; c: string }
+    | { kind: "dawn"; y: number; a: string; b: string }
+    | { kind: "clockback"; y: number; cut: string; cutFrom: number; a: string; b: string; cy?: number; r?: number }
+    | { kind: "vise"; y: number; items: string[]; small: string }
+    | { kind: "resize"; y: number; small: string; big: string; tail: string }
+    | { kind: "calmline"; y: number; small?: string; a: string; b: string }
+    | { kind: "todo3"; y: number; items: string[] }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }

@@ -260,7 +260,7 @@ Livelli di energia più bassi: al mattino presto il corpo ha livelli di glicogen
   },  {
     id: "J6-sonno",
     title: "Correre presto può toglierti sonno",
-    cover: { frame: 60, kicker: KICKER, lines: ["Correre presto", "può toglierti", "sonno"], accent: "sonno" },
+    cover: { frame: 416, kicker: KICKER, lines: ["Correre presto", "può toglierti", "sonno"], accent: "sonno" },
     props: {
       ...base,
       master: master("J6-sonno"),
@@ -294,5 +294,44 @@ Livelli di energia più bassi: al mattino presto il corpo ha livelli di glicogen
 Svegliarsi troppo presto per correre potrebbe ridurre le ore totali di sonno, influendo negativamente sulla qualità del recupero fisico e mentale.
 
 E le sessioni intense? Appena svegli il corpo è meno predisposto per le attività ad alta intensità. Nei mesi più bui e freddi, fare sessioni intense al mattino diventa addirittura controproducente.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J7-accorgimenti",
+    title: "Se corri al mattino, fai così",
+    cover: { frame: 60, kicker: KICKER, lines: ["Se corri", "al mattino", "fai così"], accent: "fai così" },
+    props: {
+      ...base,
+      master: master("J7-accorgimenti"),
+      // «Se decidi di correre al mattino è importante fare un riscaldamento più lungo … e di non sacrificare troppo le ore di sonno.»
+      segments: cut([288.3, 320.05]),
+      font2: "serif",
+      elements: [
+        { kind: "dawn", at: 0, dur: 2.2, y: 0.55, a: "Correre al", b: "mattino", cues: ["correre", "mattino"] },
+        // grande cronometro DIETRO Daniele (scontorno dal master, alla sua grandezza): l'arco si allunga su «più lungo»
+        { kind: "clockback", at: 2.5, dur: 4.7, y: 0.55, cy: 0.3, cut: "ytcn30/cut/J7_crono.mov", cutFrom: 2.5, a: "Riscaldamento", b: "più lungo", cues: ["riscaldamento", "più"] },
+        { kind: "vise", at: 7.5, dur: 5.8, y: 0.55, items: ["Muscoli", "Tendini", "Articolazioni"], small: "più rigidi dopo la notte", cues: ["muscoli", "tendini", "articolazioni", "rigidi"] },
+        { kind: "resize", at: 13.9, dur: 3.4, y: 0.55, small: "adatta", big: "L'intensità", tail: "delle sessioni mattutine", cues: ["adatta", "intensità", "sessioni"] },
+        { kind: "calmline", at: 17.6, dur: 4.4, y: 0.55, small: "un'esperienza", a: "Più piacevole", b: "Meno stressante", cues: ["più", "meno"] },
+        { kind: "todo3", at: 23.3, dur: 7.7, y: 0.55, items: ["Idratati bene", "Pasto equilibrato", "Ore di sonno intatte"], cues: ["idratarti", "pasto", "sacrificare"] },
+      ],
+      zooms: [],
+      sfx: [
+        { at: 0.9, word: "correre", file: "swish", vol: 0.08 },
+        { at: 4.56, word: "più", file: "tick", vol: 0.08 },
+        { at: 11.58, word: "rigidi", file: "scatto", vol: 0.09 },
+        { at: 14.98, word: "intensità", file: "zip", vol: 0.07 },
+        { at: 19.28, word: "piacevole", file: "whoosh", vol: 0.07 },
+        { at: 23.7, word: "idratarti", file: "pop", vol: 0.08 },
+        { at: 26.54, word: "pasto", file: "click", vol: 0.07 },
+        { at: 29.56, word: "sacrificare", file: "ding", vol: 0.07 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Se decidi di correre al mattino, cinque accorgimenti.
+
+1. Fai un riscaldamento più lungo rispetto al resto della giornata: muscoli, tendini e articolazioni potrebbero essere più rigidi dopo il riposo notturno.
+2. Adatta l'intensità delle sessioni mattutine, per un'esperienza più piacevole e meno stressante per il corpo.
+3. Idratati adeguatamente.
+4. Pianifica un pasto equilibrato post allenamento.
+5. Non sacrificare troppo le ore di sonno.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];
