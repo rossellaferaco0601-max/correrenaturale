@@ -2,7 +2,7 @@
  "id": "J11-serali",
  "src": "public/ytcn30/ytcn30_src.mp4",
  "out": "public/ytcn30/masters/J11-serali.mp4",
- "shots": "work/ytcn30_shots.json",
+ "shots": "work/ytcn30/J11_shots.json",
  "srcSize": [
   1920,
   1080
@@ -24,5 +24,26 @@
    "to": 484.08
   }
  ],
- "crops": {}
+ "crops": {
+  "424.85": [
+   500,
+   28.8,
+   591.3,
+   1051.2
+  ]
+ },
+ "push": {
+  "424.40": [
+   500,
+   28.8,
+   591.3,
+   1051.2
+  ],
+  "424.85": [
+   619.4,
+   28.8,
+   591.3,
+   1051.2
+  ]
+ }
 }

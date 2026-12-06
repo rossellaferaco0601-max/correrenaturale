@@ -24,7 +24,7 @@ Il problema: correre al mattino ha anche dei contro. Dopo una notte di riposo mu
 **J6 correre presto può toglierti sonno · Mercoledì Problem/Solution · CTA ROUTINE** (v1, 6/12)
 Il problema: svegliarsi troppo presto per correre può ridurre le ore totali di sonno e peggiorare la qualità del recupero fisico e mentale; inoltre al mattino, appena svegli, il corpo è meno predisposto alle attività ad alta intensità, quindi la performance nelle sessioni intense è limitata, e nei mesi più bui e freddi farle al mattino diventa addirittura controproducente. La soluzione sta nella proposta finale: una routine di corsa costruita su misura.
 
-**J7 se corri al mattino, fai così · Giovedì Pratico · CTA ROUTINE** (v1, 6/12)
+**J7 se corri al mattino, fai così · Giovedì Pratico · CTA ROUTINE** (v2, 6/12: l'inquadratura segue Daniele)
 Cinque accorgimenti pratici per chi decide di correre al mattino: fare un riscaldamento più lungo rispetto al resto della giornata, perché muscoli, tendini e articolazioni possono essere più rigidi dopo il riposo notturno; adattare l'intensità delle sessioni mattutine, per un'esperienza più piacevole e meno stressante per il corpo; idratarsi adeguatamente; pianificare un pasto equilibrato post allenamento; non sacrificare troppo le ore di sonno.
 
 **J8 i pro di correre la sera · Martedì Educativo · CTA ROUTINE** (v1, 6/12)
