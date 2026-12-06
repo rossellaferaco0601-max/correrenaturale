@@ -373,7 +373,7 @@ const old32 = (id: string) => RAW32.find((r) => r.id === id)!;
 const stage = (file: string) => (el: Element): Element => (el.kind === "stagepro" ? { ...el, cut: `ytcn32/cut/${file}.mov` } : el);
 const frameIn = (id: string, segs: ReturnType<typeof cut>) => Math.round((remapTime((old32(id).cover?.frame ?? 0) / 30, old32(id).props.segments, segs) ?? 0) * 30);
 
-const SEG5 = cut([147.72, 205.85]);
+const SEG5 = cut([147.72, 205.8]);   // fine a 205,79: da 205,82 il sorgente passa al bianco e nero (promo), la voce finisce a 205,78
 const h5a = carry(old32("H4-saltelli"), SEG5), h5b = carry(old32("H5-eseguirli"), SEG5);
 const H5: ReelDef = {
   ...old32("H5-eseguirli"),

@@ -14,10 +14,10 @@
  "segments": [
   {
    "from": 147.72,
-   "to": 205.8533
+   "to": 205.7867
   }
  ],
  "crops": {},
- "fadeOut": 0.05,
+ "fadeOut": 0.02,
  "tailBack": true
 }
