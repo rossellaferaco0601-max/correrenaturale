@@ -138,7 +138,7 @@ for i, s in enumerate(segs):
         # Se dopo l'ultima parola il sorgente cambia inquadratura (meno di `live` fotogrammi veri), la coda è fatta con gli ultimi fotogrammi
         # del parlato percorsi all'indietro, sempre rallentati: mai un fermo immagine, mai l'inquadratura dopo.
         nt = round(TAIL * FPS); slow = f"setpts={SLOW}*(PTS-STARTPTS),framerate=fps={FPS}:interp_start=0:interp_end=255:scene=100,tpad=stop_mode=clone:stop_duration=1,trim=end_frame={nt},setpts=PTS-STARTPTS"
-        if locals().get("avail_last", live) >= live:
+        if locals().get("avail_last", live) >= live and not c.get("tailBack"):   # `tailBack`: coda SEMPRE all'indietro (H5: dopo l'ultima parola il sorgente passa al bianco e nero senza cambiare inquadratura)
             tailsrc = f"[vta]trim=start_frame={n}:end_frame={n + live},setpts=PTS-STARTPTS,{slow}[vt]"
         else:
             tailsrc = f"[vta]trim=start_frame={n - live - 1}:end_frame={n},setpts=PTS-STARTPTS,reverse,{slow}[vt]"

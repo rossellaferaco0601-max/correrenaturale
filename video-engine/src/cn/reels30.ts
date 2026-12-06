@@ -25,8 +25,10 @@ const base = {
   gfxShift: 150,
   gfxScale: 0.98,
   capShift: 40,
-  tailSeconds: 0.1,
-  ctaLead: 0.4,
+  // Ross 6/12 (sera): la CTA parte DOPO l'ultima parola e sale su una coda al rallentatore (prima partiva 0,3 s prima della fine: pannello sulla voce)
+  tailSeconds: 0.7,
+  tailSlow: 3,
+  ctaLead: -0.1,
   tailLive: 0,
   look: "pro" as const,
 };
