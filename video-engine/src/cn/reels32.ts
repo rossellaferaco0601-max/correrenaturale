@@ -6,7 +6,8 @@
 // pesi senza scatola, colore e vignetta, schede-parola a tutto schermo, carte che galleggiano attorno a Daniele, colpi di camera e suoni
 // (niente musica: la mette Ross su Edits). Grafiche in src/cn/Elements11.tsx.
 import words32 from "./words32.json";
-import type { CNReelProps } from "./types";
+import type { CNReelProps, Element } from "./types";
+import { carry, remapTime } from "./merge";
 import type { ReelDef } from "./reels51";
 
 const SRC = "ytcn32/ytcn32_src.mp4";
@@ -36,7 +37,7 @@ const PAROLA = "VELOCE";
 const CAP = (testo: string, chiusa: string) => `${testo}\n\n${chiusa}\n\n#correrenaturale #corsa #running #correrepiuveloce #tecnicadicorsa`;
 const COACH = (domanda: string) => `${domanda} Commenta ${PAROLA} e ti mando tutte le info sui percorsi di coaching personalizzato di Correre Naturale®.`;
 
-export const REELS32: ReelDef[] = [
+const RAW32: ReelDef[] = [
   {
     id: "H1-segreto",
     title: "Il segreto per correre più veloce",
@@ -363,3 +364,66 @@ Ogni passo che fai, ogni esercizio che pratichi è un investimento per diventare
 Ricorda: correre velocemente non significa solo essere più veloci, ma anche saper correre meglio.`, COACH("Vuoi correre più veloce senza stancarti?")),
   },
 ];
+
+/* ───────── Revisione di Ross (6/12 sera) ─────────
+   H5 «manca il contesto»: riparte da «Uno degli esercizi che ti consiglio di fare sono i saltelli pliometrici con il metronomo» (la parte
+   di H4 che spiega a cosa servono) e prosegue con il come si fanno. H6 + H7 diventano un video solo (le tre marce e perché usarle).
+   Le grafiche già approvate si portano nei tempi nuovi con `carry` (src/cn/merge.ts). */
+const old32 = (id: string) => RAW32.find((r) => r.id === id)!;
+const stage = (file: string) => (el: Element): Element => (el.kind === "stagepro" ? { ...el, cut: `ytcn32/cut/${file}.mov` } : el);
+const frameIn = (id: string, segs: ReturnType<typeof cut>) => Math.round((remapTime((old32(id).cover?.frame ?? 0) / 30, old32(id).props.segments, segs) ?? 0) * 30);
+
+const SEG5 = cut([147.72, 205.85]);
+const h5a = carry(old32("H4-saltelli"), SEG5), h5b = carry(old32("H5-eseguirli"), SEG5);
+const H5: ReelDef = {
+  ...old32("H5-eseguirli"),
+  title: "Saltelli con il metronomo: a cosa servono e come si fanno",
+  cover: { frame: frameIn("H5-eseguirli", SEG5), kicker: KICKER, lines: ["Saltelli con il metronomo:", "perché e come si fanno"], accent: "perché e come si fanno" },
+  props: {
+    ...old32("H5-eseguirli").props,
+    segments: SEG5,
+    elements: [
+      { kind: "slab", at: 0, dur: 2.3, y: 0.52, hideCaps: true, small: "Uno degli esercizi", big: "Che ti", big2: "consiglio", onAt: [0.9, 1.25] },
+      ...h5a.elements.map(stage("H5_palcoA")),
+      ...h5b.elements,
+    ],
+    sfx: [...h5a.sfx, ...h5b.sfx],
+    zooms: [...h5a.zooms, ...h5b.zooms],
+  },
+  didascalia: CAP(`Uno degli esercizi che consiglio sono i saltelli pliometrici con il metronomo: allenano l'elasticità e adattano tendini e fascia plantare. È l'esercizio più sicuro ed efficace per tutti i livelli: rafforza e rende più elastico il tendine d'Achille e sviluppa il rimbalzo naturale del corpo.
+
+Come si fanno?
+1. In piedi, con i piedi alla larghezza delle spalle.
+2. Metronomo a 175 bpm.
+3. Salta sul posto a ritmo.
+4. Assicurati di baciare terra con il tallone.
+
+Concentrati sulla leggerezza e sul controllo, usando soprattutto l'elasticità dei tuoi piedi.`, COACH("Vuoi correre più veloce senza stancarti?")),
+};
+
+const SEG6 = cut([244.93, 292.98]);
+const h6a = carry(old32("H6-motore"), SEG6), h6b = carry(old32("H7-perche"), SEG6);
+const H6: ReelDef = {
+  ...old32("H6-motore"),
+  title: "Il motore aerobico: le tre marce e perché usarle",
+  cover: { frame: frameIn("H6-motore", SEG6), kicker: KICKER, lines: ["Il motore aerobico:", "le tre marce di corsa"], accent: "le tre marce di corsa" },
+  props: {
+    ...old32("H6-motore").props,
+    segments: SEG6,
+    elements: [...h6a.elements, ...h6b.elements.map(stage("H6_palcoB"))],
+    sfx: [...h6a.sfx, ...h6b.sfx],
+    zooms: [...h6a.zooms, ...h6b.zooms],
+  },
+  didascalia: CAP(`La base per sostenere la velocità nella corsa è un motore aerobico potente. Nel metodo Correre Naturale® si lavora con le marce di corsa. Oggi te ne propongo tre:
+1. la marcia di corsa rigenerante
+2. la marcia di corsa aerobica zona 2
+3. la marcia di corsa aerobica intensiva
+
+Perché allenarsi nelle marce aerobiche?
+1. Aumentano la capacità del corpo di usare i grassi come fonte di energia primaria.
+2. Migliorano l'efficienza cardiovascolare e la resilienza muscolare.
+3. Riducono il rischio di infortuni, grazie a un carico di allenamento graduale.`, COACH("Vuoi correre più veloce senza stancarti?")),
+};
+
+/** serie H dopo la revisione: H5 e H6 nella versione nuova, H7 confluito in H6 */
+export const REELS32: ReelDef[] = RAW32.filter((r) => r.id !== "H7-perche").map((r) => (r.id === "H5-eseguirli" ? H5 : r.id === "H6-motore" ? H6 : r));

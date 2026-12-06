@@ -23,7 +23,7 @@ export const remapTime = (t: number, from: Seg[], to: Seg[]): number | null => {
 };
 
 /** grafiche e suoni di un reel vecchio nei tempi del reel nuovo. `keep` sceglie le grafiche da portare (indice e grafica del reel vecchio). */
-export const carry = (old: { props: Pick<CNReelProps, "segments" | "elements" | "sfx"> }, segs: Seg[], keep: (el: Element, i: number) => boolean = () => true) => {
+export const carry = (old: { props: Pick<CNReelProps, "segments" | "elements" | "sfx" | "zooms"> }, segs: Seg[], keep: (el: Element, i: number) => boolean = () => true) => {
   const els: Element[] = [], sfx: Sfx[] = [];
   old.props.elements.forEach((el, i) => {
     if (!keep(el, i)) return;
@@ -33,5 +33,6 @@ export const carry = (old: { props: Pick<CNReelProps, "segments" | "elements" | 
     els.push(e);
   });
   (old.props.sfx ?? []).forEach((s) => { const at = remapTime(s.at, old.props.segments, segs); if (at !== null) sfx.push({ ...s, at }); });
-  return { elements: els, sfx };
+  const zooms = (old.props.zooms ?? []).flatMap((z) => { const at = remapTime(z.at, old.props.segments, segs); return at === null ? [] : [{ ...z, at }]; });
+  return { elements: els, sfx, zooms };
 };
