@@ -64,3 +64,7 @@ Palco verde con Daniele scontornato che arretra e titolo dietro; sottotitoli cin
 - 4 (luce spenta + icona al neon lime sopra la testa) per i numeri e le parole chiave;
 - 6 (intestazione a passi) nei reel a elenco; 7 (cerchio a mano sul sottotitolo) per l'enfasi; 8 (widget: cursore, spunte) per i consigli pratici;
 - 5 (schede in profondità) solo dove ci sono davvero più voci da mostrare. Per ogni serie si annota qui sotto che cosa si è preso.
+
+## Prima bacheca, pin nuovo del 5/12 sera (controllato il 6/12 prima di YTCN 30)
+- **Apertura tutta in motion graphics** (video di 38 s): i primi 8-10 s senza volto, su fondo scuro «da pannello» (righe sottili, puntatore, tacche ai bordi) con le parole del parlato che compaiono piccole e fitte, una linea colorata che attraversa lo schermo, fumetti di chat dentro un cerchio; poi lampo bianco e si passa al volto con sottotitoli minuscoli stretti. Chiusura: il video si rimpicciolisce in una cornice e sotto compare «comment "2025"».
+  Da provare in YTCN 30: un hook di 2-3 s in sola grafica (verde scuro del brand, linea lime che attraversa) prima del volto, e la chiusura con il video che si rimpicciolisce sopra la CTA.
