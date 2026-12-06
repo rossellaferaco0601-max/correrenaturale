@@ -81,7 +81,7 @@ Non esiste una regola universale: conta riuscire a conciliare la corsa con la tu
   {
     id: "J2-uguali",
     title: "Non siamo tutti uguali",
-    cover: { frame: 60, kicker: KICKER, lines: ["Non siamo", "tutti uguali"], accent: "tutti uguali" },
+    cover: { frame: 454, kicker: KICKER, lines: ["Non siamo", "tutti uguali"], accent: "tutti uguali" },
     props: {
       ...base,
       master: master("J2-uguali"),
