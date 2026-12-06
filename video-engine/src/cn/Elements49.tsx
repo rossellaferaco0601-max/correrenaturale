@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig, spring } from "remotion";
 import { BRAND, W, H } from "./types";
-import { FONT, INK, clamp01, cueF, fit, em, out8 } from "./Elements11";
+import { EDGE, FONT, INK, clamp01, cueF, fit, em, stroke, out8 } from "./Elements11";
 import type { P } from "./Elements11";
 
 /* Serie K · `stickers` = adesivi che spuntano (reference n. 1 delle dieci del 6/12): fino a tre adesivi fustellati (bordo bianco spesso,
@@ -28,6 +28,24 @@ export const Stickers: React.FC<P<"stickers">> = ({ el, start }) => {
           </div>
         );
       })}
+    </div>
+  );
+};
+
+/* `typeback` = una riga grande che si scrive da sola, lettera per lettera, con il cursore lime. Con `rev` le lettere compaiono dall'ULTIMA
+   alla prima (la parola si scrive «all'indietro») e a `hiAt` secondi, quando Daniele la dice, la riga diventa lime con un colpo di scala.
+   `hardOut` = esce sullo stacco. */
+export const TypeBack: React.FC<P<"typeback">> = ({ el, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - start, durF = Math.round(el.dur * fps);
+  if (local < 0 || local >= durF) return null;
+  const l0 = local - cueF(el, 0, fps, 0.15), T = el.text.toUpperCase(), n = Math.max(0, Math.min(T.length, Math.floor(l0 * (el.cps ?? 26) / fps))), fs = fit(el.text, 900, 124), lh = el.hiAt !== undefined ? local - Math.round(el.hiAt * fps) : -1, on = lh >= 0;
+  const k = on ? 1 + (1 - spring({ frame: lh, fps, config: { damping: 12, stiffness: 260, mass: 0.6 } })) * 0.16 : 1, caret = n < T.length || Math.floor(local / 8) % 2 === 0;
+  const CAR = <span style={{ display: "inline-block", width: 12, height: fs * 0.82, margin: "0 6px", background: BRAND.lime, borderRadius: 4, verticalAlign: "-0.06em", opacity: caret && !on ? 1 : 0, boxShadow: "0 0 18px rgba(149,255,0,0.7)" }} />;
+  return (
+    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 1, whiteSpace: "nowrap", color: on ? BRAND.lime : BRAND.white, textShadow: on ? `${EDGE}, 0 0 44px rgba(149,255,0,0.4)` : EDGE, ...stroke(Math.max(6, fs * 0.05)), opacity: el.hardOut ? 1 : out8(local, durF), transform: `scale(${k})` }}>
+      {el.rev ? <><span style={{ opacity: 0 }}>{T.slice(0, T.length - n)}</span>{CAR}<span>{T.slice(T.length - n)}</span></> : <><span>{T.slice(0, n)}</span>{CAR}<span style={{ opacity: 0 }}>{T.slice(n)}</span></>}
     </div>
   );
 };

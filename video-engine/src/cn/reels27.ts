@@ -239,26 +239,31 @@ Prende consapevolezza a livello propriocettivo e si riorganizza a livello coordi
       ...base,
       master: master("K6-cina"),
       // «Un aspetto interessante è che questa pratica non è nuova … benefici su flessibilità dei tendini … contro i dolori dorsali.»
-      segments: cut([161.56, 183.9]),
+      segments: cut([11.4, 14.6], [161.56, 183.9]),
       font2: "serif",
       elements: [
+        // apertura che NOMINA l'argomento (Ross 6/12): «Stiamo parlando della camminata e della corsa all'indietro»: le righe si scrivono da sole,
+        // la seconda dall'ultima lettera alla prima (primo piano, mento a 0,56: riga sola e più bassa)
+        { kind: "typeback", at: 0.25, dur: 1.6, y: 0.52, text: "Camminata e corsa" },
+        { kind: "typeback", at: 2.0, dur: 1.2, y: 0.585, text: "All'indietro", rev: true, hiAt: 0.66, cps: 34, hardOut: true },
         // la stellina della «novità» cade e davanti entra «Non è»
-        { kind: "starfall", at: 0.05, dur: 3.25, y: 0.5, small: "un aspetto interessante", pre: "Non è", big: "Nuova", cues: ["aspetto", "pratica", "non"] },
-        { kind: "bulboff", at: 3.5, dur: 1.85, y: 0.52, big: "Non l'ho", big2: "inventata io", offAt: 1.48, cues: ["non"] },
-        { kind: "pinmap", at: 5.58, dur: 4.0, y: 0.5, a: "In Oriente", b: "Cina", cues: ["oriente", "cina"] },
+        { kind: "starfall", at: 3.3, dur: 3.2, y: 0.5, small: "un aspetto interessante", pre: "Non è", big: "Nuova", cues: ["aspetto", "pratica", "non"] },
+        { kind: "bulboff", at: 6.7, dur: 1.85, y: 0.52, big: "Non l'ho", big2: "inventata io", offAt: 1.48, cues: ["non"] },
+        { kind: "pinmap", at: 8.78, dur: 4.0, y: 0.5, a: "In Oriente", b: "Cina", cues: ["oriente", "cina"] },
         // il contatore degli anni gira all'indietro
-        { kind: "yearroll", at: 9.75, dur: 2.85, y: 0.49, big: "Da secoli", small: "una pratica benefica per la salute", cues: ["secoli", "pratica"] },
-        { kind: "paperscan", at: 12.9, dur: 3.1, y: 0.52, a: "Diversi studi", b: "Benefici accertati", cues: ["diversi", "accertato"] },
+        { kind: "yearroll", at: 12.95, dur: 2.85, y: 0.49, big: "Da secoli", small: "una pratica benefica per la salute", cues: ["secoli", "pratica"] },
+        { kind: "paperscan", at: 16.1, dur: 3.1, y: 0.52, a: "Diversi studi", b: "Benefici accertati", cues: ["diversi", "accertato"] },
         // elenco con le caselle spuntate a mano; la terza si spunta quando la dice
-        { kind: "ticklist", at: 16.15, dur: 5.45, y: 0.52, items: ["Tendini flessibili", "Muscolatura", "Dolori dorsali"], cAt: 5.13, cues: ["flessibilità", "muscolatura", "nonché"] },
+        { kind: "ticklist", at: 19.35, dur: 5.45, y: 0.52, items: ["Tendini flessibili", "Muscolatura", "Dolori dorsali"], cAt: 5.13, cues: ["flessibilità", "muscolatura", "nonché"] },
       ],
       sfx: [
-        { at: 2.1, word: "non", file: "pop", vol: 0.09 },
-        { at: 4.98, word: "io", file: "click", vol: 0.1 },
-        { at: 5.62, word: "oriente", file: "impatto", vol: 0.09 },
-        { at: 9.8, file: "zip", vol: 0.08 },
-        { at: 14.82, word: "accertato", file: "swish", vol: 0.09 },
-        { at: 16.24, word: "flessibilità", file: "tick", vol: 0.09 },
+        { at: 2.66, file: "whoosh-veloce", vol: 0.08 },
+        { at: 5.3, word: "non", file: "pop", vol: 0.09 },
+        { at: 8.18, word: "io", file: "click", vol: 0.1 },
+        { at: 8.82, word: "oriente", file: "impatto", vol: 0.09 },
+        { at: 13.0, file: "zip", vol: 0.08 },
+        { at: 18.02, word: "accertato", file: "swish", vol: 0.09 },
+        { at: 19.44, word: "flessibilità", file: "tick", vol: 0.09 },
       ],
       cta: CTA,
     },
@@ -269,7 +274,7 @@ E oggi diversi studi ne hanno accertato i benefici sulla flessibilità dei tendi
   {
     id: "K7-qi",
     title: "Il Qi: l'energia vitale",
-    cover: { frame: 517, kicker: KICKER, lines: ["Il Qi:", "l'energia vitale"], accent: "l'energia vitale" },
+    cover: { frame: 392, kicker: KICKER, lines: ["Il Qi:", "l'energia vitale"], accent: "l'energia vitale" },
     props: {
       ...base,
       master: master("K7-qi"),
@@ -282,12 +287,12 @@ E oggi diversi studi ne hanno accertato i benefici sulla flessibilità dei tendi
         // adesivi che spuntano (reference n. 1)
         { kind: "stickers", at: 1.5, dur: 5.6, y: 0.46, items: ["In Cina", "Da secoli", "Pratica benefica"], cues: ["cina", "secoli", "benefica"] },
         // l'energia DIETRO Daniele: fumo VERO che sale (Ross 6/12: niente disegni piatti dietro la persona)
-        { kind: "aura", at: 7.22, dur: 4.8, cut: "ytcn27/cut/K7_aura.mov", cutFrom: 7.22, smoke: "ytcn27/cut/K7_fumo.mp4", cx: 0.5, cy: 0.3, y: 0.5, small: "medicina tradizionale cinese", big: "Energia vitale", hardOut: true, cues: ["medicina", "l'energia"] },
+        { kind: "aura", at: 7.2333, dur: 4.7667, cut: "ytcn27/cut/K7_aura.mov", cutFrom: 7.2333, smoke: "ytcn27/cut/K7_fumo.mp4", cx: 0.5, cy: 0.3, y: 0.5, small: "medicina tradizionale cinese", big: "Energia vitale", hardOut: true, cues: ["medicina", "l'energia"] },
         { kind: "taiji", at: 12.12, dur: 4.33, y: 0.5, big: "Il Qi", a: "Corpo", b: "Mente", cues: ["famoso", "riequilibrare", "corpo", "mente"] },
-        { kind: "noexpert", at: 16.55, dur: 3.85, y: 0.5, small: "non serve essere", a: "Esperti", b: "I benefici", cues: ["non", "esperti", "apprezzarne"] },
+        { kind: "noexpert", at: 16.55, dur: 3.85, y: 0.48, small: "non serve essere", a: "Esperti", b: "I benefici", cues: ["non", "esperti", "apprezzarne"] },
         // la clessidra si capovolge quando entra la parola
-        { kind: "hourglass", at: 20.52, dur: 3.9, y: 0.5, small: "è affascinante", big: "Fin dall'antichità", cues: ["affascinante", "attività"] },
-        { kind: "lifeline", at: 24.62, dur: 2.88, y: 0.5, a: "Longevità", b: "Benessere fisico", cues: ["longevità", "benessere"] },
+        { kind: "hourglass", at: 20.52, dur: 3.9, y: 0.455, small: "è affascinante", big: "Fin dall'antichità", cues: ["affascinante", "attività"] },
+        { kind: "lifeline", at: 24.62, dur: 2.88, y: 0.47, a: "Longevità", b: "Benessere fisico", cues: ["longevità", "benessere"] },
       ],
       sfx: [
         { at: 1.86, word: "cina", file: "pop", vol: 0.08 },

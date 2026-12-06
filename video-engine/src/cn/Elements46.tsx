@@ -41,7 +41,7 @@ export const Aura: React.FC<P<"aura">> = ({ el, start }) => {
         <AbsoluteFill style={{ opacity: k * (0.55 + 0.45 * pw), overflow: "hidden" }}>
           {[1, -1].map((sx) => (
             <Sequence key={sx} from={start + (sx > 0 ? 0 : -40)} layout="none">
-              <OffthreadVideo muted src={staticFile(el.smoke as string)} style={{ position: "absolute", left: sx > 0 ? -W * 0.42 : W * 0.02, top: -H * 0.04, width: W * 1.4, height: H * 0.94, objectFit: "cover", transform: `scaleX(${sx})`, mixBlendMode: "screen", filter: "brightness(2.6) contrast(1.25) sepia(1) hue-rotate(38deg) saturate(3.4)" }} />
+              <OffthreadVideo muted src={staticFile(el.smoke as string)} style={{ position: "absolute", left: sx > 0 ? -W * 0.5 : -W * 0.1, top: sx > 0 ? H * 0.02 : H * 0.1, width: W * 1.6, height: W * 0.9, transform: `scaleX(${sx})`, mixBlendMode: "screen", filter: "contrast(1.08) brightness(2.1) sepia(1) hue-rotate(42deg) saturate(1.9)", WebkitMaskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 98%)", maskImage: "radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 98%)" }} />
             </Sequence>
           ))}
         </AbsoluteFill>
