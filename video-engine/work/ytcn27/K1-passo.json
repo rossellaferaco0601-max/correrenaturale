@@ -1,0 +1,28 @@
+{
+ "id": "K1-passo",
+ "src": "public/ytcn27/ytcn27_src.mp4",
+ "out": "public/ytcn27/masters/K1-passo.mp4",
+ "shots": "work/ytcn27_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.1,
+ "tailLive": 0,
+ "segments": [
+  {
+   "from": 50.28,
+   "to": 55.5467
+  },
+  {
+   "from": 0.1,
+   "to": 14.6667
+  },
+  {
+   "from": 66.82,
+   "to": 74.8867
+  }
+ ],
+ "crops": {}
+}
