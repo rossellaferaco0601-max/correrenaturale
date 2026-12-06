@@ -50,7 +50,7 @@ Correre esclusivamente di sera riduce l'esposizione alla luce solare, importante
 **J13 mattina o sera? la scelta è personale · Venerdì Conversione · CTA ROUTINE** (v1, 6/12)
 C'è davvero un momento migliore per correre? E tu preferisci correre la sera o al mattino? Come in tutte le cose ci sono pro e contro in entrambi i momenti della giornata: la scelta se allenarsi la sera o la mattina diventa puramente personale, strategica e legata alla stagione e al proprio stile di vita. Da qui l'invito a farsi costruire una routine su misura.
 
-**J14 mattina o sera? conta come corri · Venerdì Conversione · CTA ROUTINE** (v1, 6/12)
+**J14 mattina o sera? conta come corri · Venerdì Conversione · CTA ROUTINE** (v2, 6/12: l'inquadratura segue Daniele)
 Il momento della giornata in cui corri conta meno di quanto pensi: quello che conta davvero è saper correre bene, prendersi cura del proprio corpo e sapersi allenare correttamente. Se corri male, non hai un corpo preparato e non ti sai allenare, rischi di infortunarti a prescindere che tu corra la sera o la mattina. La cosa più importante è reimparare a correre, ascoltare il corpo e creare una routine di allenamento sostenibile: è la chiusura del video e porta dritta al coaching.
 
 ## YTCN 32 · «Il segreto per correre più veloce senza stancarti» (serie H, 9 reel, 5/12)
