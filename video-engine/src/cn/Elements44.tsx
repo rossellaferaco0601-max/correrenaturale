@@ -106,28 +106,27 @@ export const OffLoop: React.FC<P<"offloop">> = ({ el, start }) => {
   );
 };
 
-/* ───────── sonar: riga piccola (cue 0); a cue 1 la parola lime, e ai suoi due lati una sorgente (punto) che manda archi verso
-   l'esterno, a ripetizione: il corpo che «sente» ───────── */
+/* ───────── sonar: riga piccola (cue 0); a cue 1 la parola lime e, sotto, una sorgente (punto) che manda onde verso i due lati,
+   a ripetizione: il corpo che «sente» ───────── */
 export const Sonar: React.FC<P<"sonar">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), fs = fit(el.big, 900 - 230, 116), tw = em(el.big) * fs;
-  const src = (sd: number) => (
-    <svg width={110} height={fs} viewBox={`-55 ${-fs / 2} 110 ${fs}`} style={{ position: "absolute", left: W / 2 + sd * (tw / 2 + 62) - 55, top: 0, overflow: "visible", filter: SH, transform: `scaleX(${sd})`, opacity: clamp01((l1 - 3) / 3) }}>
-      <circle cx={-30} cy={0} r={13} fill={BRAND.lime} stroke={INK} strokeWidth={6} />
-      {[0, 1, 2].map((j) => { const p = (((l1 + j * 6) % 18) + 18) % 18 / 18, r = 26 + p * 52; return <g key={j} opacity={1 - p}><path d={`M${-30 + r * Math.cos(-0.75)} ${r * Math.sin(-0.75)} A${r} ${r} 0 0 1 ${-30 + r * Math.cos(0.75)} ${r * Math.sin(0.75)}`} fill="none" stroke={INK} strokeWidth={17} strokeLinecap="round" /><path d={`M${-30 + r * Math.cos(-0.75)} ${r * Math.sin(-0.75)} A${r} ${r} 0 0 1 ${-30 + r * Math.cos(0.75)} ${r * Math.sin(0.75)}`} fill="none" stroke={j % 2 ? CREAM : BRAND.lime} strokeWidth={8} strokeLinecap="round" /></g>; })}
-    </svg>
-  );
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), fs = fit(el.big, 900, 112), SW = 860, SHH = 104;
+  const wave = (sd: number, j: number) => {
+    const p = (((l1 - 3 + j * 6) % 24) + 24) % 24 / 24, x = sd * (46 + p * 350), d = `M${x} -40 Q${x + sd * 26} 0 ${x} 40`;
+    return <g key={`${sd}${j}`} opacity={clamp01(p * 6) * (1 - p) * 1.25}><path d={d} fill="none" stroke={INK} strokeWidth={24} strokeLinecap="round" /><path d={d} fill="none" stroke={j % 2 ? CREAM : BRAND.lime} strokeWidth={13} strokeLinecap="round" /></g>;
+  };
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       <div style={{ textAlign: "center", ...SMALL(serif), ...rise(l0) }}>{el.small}</div>
-      <div style={{ position: "relative", height: fs + 6, marginTop: 8 }}>
-        {l1 >= 3 ? <>{src(-1)}{src(1)}</> : null}
-        <div style={{ position: "absolute", left: 0, width: W, top: 0, textAlign: "center", ...BIG(fs, true), ...slam(l1, fps, 0.45) }}>{el.big}</div>
-      </div>
+      <div style={{ marginTop: 8, textAlign: "center", ...BIG(fs, true), ...slam(l1, fps, 0.45) }}>{el.big}</div>
+      <svg width={SW} height={SHH} viewBox={`${-SW / 2} ${-SHH / 2} ${SW} ${SHH}`} style={{ display: "block", margin: "10px auto 0", overflow: "visible", filter: SH, opacity: clamp01((l1 - 3) / 3) }}>
+        {l1 >= 3 ? <>{[0, 1, 2, 3].map((j) => wave(-1, j))}{[0, 1, 2, 3].map((j) => wave(1, j))}</> : null}
+        <circle cx={0} cy={0} r={19 + 3 * Math.sin(l1 * 0.5)} fill={BRAND.lime} stroke={INK} strokeWidth={8} />
+      </svg>
     </div>
   );
 };
@@ -141,7 +140,7 @@ export const Regrid: React.FC<P<"regrid">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1.6), l2 = local - cueF(el, 2, fps, 2.4), fs = fit(el.big, 900, 108), T = 62, gap = 16, RW = 7 * T + 6 * gap;
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1.6), l2 = local - cueF(el, 2, fps, 2.4), fs = fit(el.big, 900, 108), T = 78, gap = 16, RW = 7 * T + 6 * gap;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       <div style={{ textAlign: "center", ...BIG(fs, true), ...slam(l0, fps, 0.45) }}>{el.big}</div>
@@ -157,14 +156,14 @@ export const Regrid: React.FC<P<"regrid">> = ({ el, start }) => {
 };
 
 /* ───────── plusstack: riga piccola (cue 0); a cue 1 la prima riga: un «+» lime che entra girando e la parola; a cue 2 la seconda
-   riga allo stesso modo, e la prima torna chiara: lime solo su quella detta ───────── */
+   riga allo stesso modo (con `b2` continua a capo, allineata), e la prima torna chiara: lime solo su quella detta ───────── */
 export const PlusStack: React.FC<P<"plusstack">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), l2 = local - cueF(el, 2, fps, 2), PW = 84, fa = fit(el.a, 900 - PW - 16, 100), fb = fit(el.b, 900 - PW - 16, 100);
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), l2 = local - cueF(el, 2, fps, 2), PW = 84, fa = fit(el.a, 900 - PW - 16, 100), fb = fit(el.b, 900 - PW - 16, 100), xb = (W - em(el.b) * fb - PW - 16) / 2 + PW + 16;
   const row = (t: string, fs: number, l: number, on: boolean) => {
     const tw = em(t) * fs, e = pop(l, fps), x0 = (W - tw - PW - 16) / 2; if (l < 0) return <div style={{ height: fs + 10 }} />;
     return (
@@ -180,6 +179,7 @@ export const PlusStack: React.FC<P<"plusstack">> = ({ el, start }) => {
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       {el.small ? <div style={{ textAlign: "center", marginBottom: 10, ...SMALL(serif), ...rise(l0) }}>{el.small}</div> : null}
       {row(el.a, fa, l1, l2 < 0)}{row(el.b, fb, l2, true)}
+      {el.b2 && l2 >= 4 ? <div style={{ marginLeft: xb, ...BIG(fb, true), ...slam(l2 - 4, fps, 0.3), transformOrigin: "left center" }}>{el.b2}</div> : null}
     </div>
   );
 };
@@ -191,7 +191,7 @@ export const Steady2: React.FC<P<"steady2">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 0.9), fa = fit(el.a, 900, 116), fb = fit(el.b, 900, 96), th = 6.5 * Math.sin(l0 * 0.42) * (l1 < 0 ? 1 : Math.exp(-l1 / 6)), ok = l1 >= 10, LW = 380, LH = 60;
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 0.9), fa = fit(el.a, 900, 116), fb = fit(el.b, 900, 96), th = 6.5 * Math.sin(l0 * 0.42) * (l1 < 0 ? 1 : Math.exp(-l1 / 6)), ok = l1 >= 10, LW = 520, LH = 84;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <div style={{ transform: `rotate(${th}deg)`, transformOrigin: "50% 100%", opacity: clamp01(l0 / 3) }}>
@@ -200,8 +200,8 @@ export const Steady2: React.FC<P<"steady2">> = ({ el, start }) => {
       </div>
       <div style={{ position: "relative", height: LH, marginTop: 16, opacity: clamp01((l0 - 3) / 3) }}>
         <div style={{ position: "absolute", left: (W - LW) / 2, top: 0, width: LW, height: LH, borderRadius: LH, boxSizing: "border-box", background: "rgba(11,15,10,0.9)", border: `6px solid ${INK}`, boxShadow: `0 0 0 3px ${ok ? "rgba(149,255,0,0.95)" : "rgba(244,241,229,0.6)"}, 0 9px 14px rgba(0,0,0,0.55)` }}>
-          {[-1, 1].map((sd) => <div key={sd} style={{ position: "absolute", left: (LW - 12) / 2 + sd * 44 - 2, top: 6, width: 4, height: LH - 24, background: "rgba(244,241,229,0.75)" }} />)}
-          <div style={{ position: "absolute", left: (LW - 12) / 2 - 31 - th * 16, top: 5, width: 62, height: LH - 22, borderRadius: LH, background: ok ? BRAND.lime : CREAM, boxShadow: ok ? "0 0 16px rgba(149,255,0,0.8)" : undefined }} />
+          {[-1, 1].map((sd) => <div key={sd} style={{ position: "absolute", left: (LW - 12) / 2 + sd * 62 - 3, top: 8, width: 6, height: LH - 28, background: "rgba(244,241,229,0.75)" }} />)}
+          <div style={{ position: "absolute", left: (LW - 12) / 2 - 44 - th * 22, top: 7, width: 88, height: LH - 26, borderRadius: LH, background: ok ? BRAND.lime : CREAM, boxShadow: ok ? "0 0 16px rgba(149,255,0,0.8)" : undefined }} />
         </div>
       </div>
     </div>

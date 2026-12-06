@@ -175,7 +175,7 @@ export type Element = ElementBase &
     | { kind: "offloop"; y: number; big: string; outAt: number; hardOut?: boolean }
     | { kind: "sonar"; y: number; small: string; big: string; hardOut?: boolean }
     | { kind: "regrid"; y: number; big: string; small?: string; hardOut?: boolean }
-    | { kind: "plusstack"; y: number; small?: string; a: string; b: string; hardOut?: boolean }
+    | { kind: "plusstack"; y: number; small?: string; a: string; b: string; b2?: string; hardOut?: boolean }
     | { kind: "steady2"; y: number; a: string; b: string }
     | { kind: "starfall"; y: number; small: string; pre: string; big: string; hardOut?: boolean }
     | { kind: "bulboff"; y: number; big: string; offAt: number; hardOut?: boolean }
@@ -183,6 +183,11 @@ export type Element = ElementBase &
     | { kind: "yearroll"; y: number; big: string; small?: string; from?: number; to?: number; hardOut?: boolean }
     | { kind: "paperscan"; y: number; a: string; b: string; hardOut?: boolean }
     | { kind: "ticklist"; y: number; items: string[]; cAt: number }
+    | { kind: "aura"; cut: string; cutFrom: number; cx: number; cy: number; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "taiji"; y: number; big: string; a: string; b: string }
+    | { kind: "noexpert"; y: number; small: string; a: string; b: string }
+    | { kind: "hourglass"; y: number; small: string; big: string }
+    | { kind: "lifeline"; y: number; a: string; b: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }

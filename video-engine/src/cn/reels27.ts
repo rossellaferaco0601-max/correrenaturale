@@ -181,7 +181,7 @@ In particolare, in questo modo migliori due cose: la postura e l'appoggio del pi
   {
     id: "K5-equilibrio",
     title: "Più equilibrio e coordinazione",
-    cover: { frame: 300, kicker: KICKER, lines: ["Più equilibrio", "e coordinazione"], accent: "Più equilibrio" },
+    cover: { frame: 230, kicker: KICKER, lines: ["Più equilibrio", "e coordinazione"], accent: "Più equilibrio" },
     props: {
       ...base,
       master: master("K5-equilibrio"),
@@ -197,7 +197,7 @@ In particolare, in questo modo migliori due cose: la postura e l'appoggio del pi
         { kind: "sonar", at: 9.85, dur: 3.95, y: 0.5, small: "prende consapevolezza", big: "Propriocettivo", cues: ["prendere", "propriocettivo"] },
         // le tessere sparse si mettono in fila
         { kind: "regrid", at: 14.05, dur: 4.2, y: 0.5, big: "Si riorganizza", small: "a livello coordinativo", cues: ["riorganizzarsi", "funzionale", "livello"] },
-        { kind: "plusstack", at: 19.7, dur: 4.3, y: 0.5, small: "richiede", a: "Coordinazione", b: "Consapevolezza spaziale", cues: ["richiede", "maggiore", "migliore"] },
+        { kind: "plusstack", at: 19.7, dur: 4.3, y: 0.5, small: "richiede", a: "Coordinazione", b: "Consapevolezza", b2: "spaziale", cues: ["richiede", "maggiore", "migliore"] },
         // le parole dondolano e si fermano in piano, con la livella a bolla
         { kind: "steady2", at: 24.2, dur: 2.28, y: 0.5, a: "Equilibrio", b: "e stabilità", cues: ["migliorare", "l'equilibrio"] },
       ],
@@ -250,5 +250,37 @@ Prende consapevolezza a livello propriocettivo e si riorganizza a livello coordi
     didascalia: CAP(`Camminare all'indietro non è una pratica nuova: in Oriente, in particolare in Cina, è considerata da secoli benefica per la salute.
 
 E oggi diversi studi ne hanno accertato i benefici sulla flessibilità dei tendini delle ginocchia, sulla muscolatura e contro i dolori dorsali.`, COACH("Vuoi imparare a correre bene?")),
+  },
+  {
+    id: "K7-qi",
+    title: "Il Qi: l'energia vitale",
+    cover: { frame: 300, kicker: KICKER, lines: ["Il Qi:", "l'energia vitale"], accent: "l'energia vitale" },
+    props: {
+      ...base,
+      master: master("K7-qi"),
+      // «Secondo la medicina tradizionale cinese aiuta a stimolare l'energia vitale, il famoso Qi … fin dall'antichità.»
+      segments: cut([184.06, 205.0]),
+      font2: "serif",
+      elements: [
+        // l'energia DIETRO Daniele: anelli che si allargano e particelle che salgono
+        { kind: "aura", at: 0, dur: 4.8, cut: "ytcn27/cut/K7_aura.mov", cutFrom: 0, cx: 0.5, cy: 0.3, y: 0.5, small: "medicina tradizionale cinese", big: "Energia vitale", hardOut: true, cues: ["medicina", "l'energia"] },
+        { kind: "taiji", at: 4.9, dur: 4.33, y: 0.5, big: "Il Qi", a: "Corpo", b: "Mente", cues: ["famoso", "riequilibrare", "corpo", "mente"] },
+        { kind: "noexpert", at: 9.33, dur: 3.85, y: 0.5, small: "non serve essere", a: "Esperti", b: "I benefici", cues: ["non", "esperti", "apprezzarne"] },
+        // la clessidra si capovolge quando entra la parola
+        { kind: "hourglass", at: 13.3, dur: 3.9, y: 0.5, small: "è affascinante", big: "Fin dall'antichità", cues: ["affascinante", "attività"] },
+        { kind: "lifeline", at: 17.4, dur: 2.88, y: 0.5, a: "Longevità", b: "Benessere fisico", cues: ["longevità", "benessere"] },
+      ],
+      sfx: [
+        { at: 3.1, file: "riser", vol: 0.07 },
+        { at: 5.28, word: "qi", file: "cassa", vol: 0.09 },
+        { at: 10.34, file: "scatto", vol: 0.09 },
+        { at: 14.96, word: "attività", file: "whoosh", vol: 0.08 },
+        { at: 18.68, word: "benessere", file: "ding", vol: 0.08 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Secondo la medicina tradizionale cinese, camminare all'indietro aiuta a stimolare l'energia vitale, il famoso Qi, e a riequilibrare corpo e mente.
+
+Non serve essere esperti di medicina orientale per apprezzarne i benefici: è affascinante vedere come questa attività sia stata usata fin dall'antichità per promuovere longevità e benessere fisico.`, COACH("Vuoi imparare a correre bene?")),
   },
 ];
