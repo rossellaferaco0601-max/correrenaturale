@@ -145,7 +145,7 @@ export type Element = ElementBase &
     | { kind: "tags4"; y: number; items: string[] }
     | { kind: "deflate"; y: number; lead: string; big: string; small: string }
     | { kind: "numroll"; y: number; from: number; items: string[]; small?: string; hardOut?: boolean }
-    | { kind: "cracks"; y: number; cut: string; cutFrom: number; items: string[]; big: string; small?: string; hardOut?: boolean }
+    | { kind: "cracks"; y: number; cut: string; cutFrom: number; items: string[]; big: string; small?: string; plate?: string; hardOut?: boolean }
     | { kind: "sameboth"; y: number; small: string; a: string; b: string; hardOut?: boolean }
     | { kind: "relearn"; y: number; small: string; big: string; hardOut?: boolean }
     | { kind: "sustain"; y: number; a: string; b: string }
@@ -188,7 +188,7 @@ export type Element = ElementBase &
     | { kind: "noexpert"; y: number; small: string; a: string; b: string }
     | { kind: "hourglass"; y: number; small: string; big: string }
     | { kind: "lifeline"; y: number; a: string; b: string }
-    | { kind: "hilite"; y: number; a: string; b: string; hiAt: number; hardOut?: boolean }
+    | { kind: "hilite"; y: number; a?: string; b: string; hiAt: number; ltr?: boolean; hardOut?: boolean }
     | { kind: "notecard"; y: number; a: string; b: string; hi: string }
     | { kind: "chatpair"; y: number; small: string; a: string; b: string }
     | { kind: "covertitle"; cut: string; cutFrom: number; ty: number; title: string; y: number; b: string; bAt: number; hardOut?: boolean }

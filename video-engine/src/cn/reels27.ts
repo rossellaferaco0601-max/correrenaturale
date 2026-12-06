@@ -133,8 +133,10 @@ Quadricipiti, glutei e polpacci sono tra i muscoli coinvolti in modo più intens
       font2: "serif",
       elements: [
         // apertura: l'evidenziatore passa su «All'indietro» quando lo dice (reference «evidenziatore»)
-        { kind: "hilite", at: 1.1, dur: 2.0, y: 0.52, a: "Camminata e corsa", b: "All'indietro", hiAt: 1.56, cues: ["camminata"] },
-        { kind: "joint", at: 3.28, dur: 3.67, y: 0.5, small: "le articolazioni", big: "Ginocchia", cues: ["articolazioni", "ginocchia"] },
+        { kind: "hilite", at: 0.25, dur: 1.6, y: 0.52, b: "Camminata e corsa", hiAt: 0.8, ltr: true },
+        // primo piano (mento a 0,56): una riga sola, più in basso
+        { kind: "hilite", at: 2.0, dur: 1.2, y: 0.585, b: "All'indietro", hiAt: 0.66, hardOut: true },
+        { kind: "joint", at: 3.3, dur: 3.63, y: 0.5, small: "le articolazioni", big: "Ginocchia", cues: ["articolazioni", "ginocchia"] },
         { kind: "relief", at: 7.07, dur: 3.15, y: 0.5, big: "Meno stressate", small: "della camminata tradizionale", cues: ["meno", "stressate", "camminata"] },
         { kind: "toggle", at: 10.5, dur: 5.45, y: 0.5, small: "allo stesso tempo", big: "Lavoro funzionale", cues: ["stesso", "condizione", "funzionale"] },
         { kind: "steps3", at: 17.1, dur: 3.8, y: 0.5, items: ["Allenare", "Rafforzare", "Proteggere"], cues: ["allenare", "rafforzare", "proteggere"] },

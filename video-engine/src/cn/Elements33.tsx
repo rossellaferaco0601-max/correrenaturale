@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
+import { AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
 import { BRAND, W, H } from "./types";
 import { EDGE, FONT, INK, CREAM, CORAL, GRADE, Vignette, clamp01, cueF, fit, em, stroke, out8, ProCtx, small2 } from "./Elements11";
 import type { P } from "./Elements11";
@@ -74,6 +74,91 @@ export const NumRoll: React.FC<P<"numroll">> = ({ el, start }) => {
   );
 };
 
+/* ───────── vetro (Ross 6/12: al posto delle crepe corallo disegnate): lo sfondo dietro Daniele è una LASTRA DI VETRO. A ogni voce un colpo:
+   dal punto d'urto partono crepe sottili e chiare (raggi spezzati + anelli a ragnatela, con il riflesso e l'ombra di un vetro vero). A cue 3
+   la lastra va in frantumi: lo sfondo vero (`plate` = fotogramma del master senza la persona, scripts/ai/plate.py) si spezza in schegge che
+   volano via ruotando nello spazio e cadono; dietro resta lo stesso sfondo sfocato e scuro. Tutto funzione pura del fotogramma ───────── */
+const GC: [number, number] = [W * 0.5, H * 0.2];
+const SHARDS = (() => {
+  const R = [0, 230, 520, 900, 1400, 2150], N = 11, v = (i: number, j: number): [number, number] => {
+    if (i === 0) return GC;
+    const jj = ((j % N) + N) % N, a = ((jj + (rnd(i * 37 + jj, 5) - 0.5) * 0.36) / N) * Math.PI * 2, r = R[i] * (1 + (rnd(i * 53 + jj, 6) - 0.5) * 0.24);
+    return [GC[0] + Math.cos(a) * r, GC[1] + Math.sin(a) * r];
+  };
+  const out: { pts: [number, number][]; c: [number, number]; d: number; id: number }[] = [];
+  for (let i = 0; i < R.length - 1; i++) for (let j = 0; j < N; j++) {
+    const pts = i === 0 ? [GC, v(1, j), v(1, j + 1)] : [v(i, j), v(i, j + 1), v(i + 1, j + 1), v(i + 1, j)];
+    const c: [number, number] = [pts.reduce((a, q) => a + q[0], 0) / pts.length, pts.reduce((a, q) => a + q[1], 0) / pts.length];
+    out.push({ pts, c, d: Math.hypot(c[0] - GC[0], c[1] - GC[1]), id: i * N + j });
+  }
+  return out;
+})();
+const WEB = (g: number, o: number[]) => {
+  // raggi spezzati dal punto d'urto + corde che li uniscono a tre distanze (ragnatela); `u` = a che punto del disegno compare il tratto
+  const NR = 10, rays = Array.from({ length: NR }, (_, b) => {
+    let a = (b / NR) * Math.PI * 2 + (rnd(g * 9 + b, 1) - 0.5) * 0.4, x = o[0], y = o[1]; const len = 300 + rnd(g * 5 + b, 2) * 520, pts: [number, number][] = [[x, y]];
+    for (let q = 0; q < 7; q++) { a += (rnd(g * 31 + b * 7 + q, 3) - 0.5) * 0.34; x += Math.cos(a) * (len / 7); y += Math.sin(a) * (len / 7); pts.push([x, y]); }
+    return pts;
+  });
+  const chords: { p: [number, number]; q: [number, number]; u: number }[] = [];
+  [1, 2, 4].forEach((q, ri) => rays.forEach((r, b) => { if (rnd(g * 71 + b * 3 + ri, 4) < 0.78) chords.push({ p: r[q], q: rays[(b + 1) % NR][q], u: 0.25 + ri * 0.22 }); }));
+  return { rays, chords };
+};
+const GlassBg: React.FC<{ plate: string; local: number; cs: number[]; k: number }> = ({ plate, local, cs, k }) => {
+  const l3 = local - cs[3], ORG = [[W * 0.12, H * 0.1], [W * 0.9, H * 0.2], [W * 0.5, H * 0.03]];
+  const LINE = (d: string, key: string, len: number, w = 2.4) => (
+    <g key={key}>
+      <path d={d} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={w} strokeLinejoin="bevel" pathLength={1} strokeDasharray={`${len} 1`} transform="translate(2.5 3.5)" />
+      <path d={d} fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth={w * 3.4} strokeLinejoin="bevel" pathLength={1} strokeDasharray={`${len} 1`} style={{ filter: "blur(3px)" }} />
+      <path d={d} fill="none" stroke="rgba(255,255,255,0.95)" strokeWidth={w} strokeLinejoin="bevel" pathLength={1} strokeDasharray={`${len} 1`} />
+    </g>
+  );
+  return (
+    <>
+      {l3 >= 0 ? (
+        <>
+          <AbsoluteFill style={{ overflow: "hidden", background: "#0B0F0A" }}><Img src={staticFile(plate)} style={{ position: "absolute", left: -54, top: -96, width: W + 108, height: H + 192, filter: "blur(26px) brightness(0.34) saturate(0.75)" }} /></AbsoluteFill>
+          <AbsoluteFill style={{ perspective: 1500, perspectiveOrigin: `${GC[0]}px ${GC[1]}px` }}>
+            {SHARDS.map((sh) => {
+              const t = l3 - (sh.d / 2150) * 5; if (t > 30) return null;
+              const tt = Math.max(0, t), x0 = Math.min(...sh.pts.map((q) => q[0])), y0 = Math.min(...sh.pts.map((q) => q[1])), x1 = Math.max(...sh.pts.map((q) => q[0])), y1 = Math.max(...sh.pts.map((q) => q[1]));
+              const ux = sh.d > 1 ? (sh.c[0] - GC[0]) / sh.d : 0, uy = sh.d > 1 ? (sh.c[1] - GC[1]) / sh.d : 0, v = 13 + rnd(sh.id, 11) * 17, dx = ux * v * tt * (1 + tt * 0.03), dy = uy * v * tt * (1 + tt * 0.03) + 0.95 * tt * tt;
+              const poly = sh.pts.map((q) => `${(q[0] - x0).toFixed(1)}px ${(q[1] - y0).toFixed(1)}px`).join(", "), gl = Math.abs(Math.sin(tt * 0.33 + sh.id * 1.7));
+              return (
+                <div key={sh.id} style={{ position: "absolute", left: x0, top: y0, width: x1 - x0, height: y1 - y0, overflow: "hidden", clipPath: `polygon(${poly})`, transformOrigin: `${sh.c[0] - x0}px ${sh.c[1] - y0}px`, transform: `translate3d(${dx}px, ${dy}px, ${tt * (rnd(sh.id, 12) - 0.3) * 26}px) rotateX(${(rnd(sh.id, 13) - 0.5) * 17 * tt}deg) rotateY(${(rnd(sh.id, 14) - 0.5) * 17 * tt}deg) rotateZ(${(rnd(sh.id, 15) - 0.5) * 5 * tt}deg)`, opacity: clamp01(1 - (tt - 17) / 11) }}>
+                  <Img src={staticFile(plate)} style={{ position: "absolute", left: -x0, top: -y0, width: W, height: H, filter: `${GRADE} brightness(${1 + gl * 0.22})` }} />
+                  <div style={{ position: "absolute", inset: 0, background: `linear-gradient(${(sh.id * 47) % 360}deg, rgba(255,255,255,${0.05 + gl * 0.2}) 0%, rgba(255,255,255,0) 55%)` }} />
+                  <svg width={x1 - x0} height={y1 - y0} style={{ position: "absolute", left: 0, top: 0 }}><polygon points={sh.pts.map((q) => `${(q[0] - x0).toFixed(1)},${(q[1] - y0).toFixed(1)}`).join(" ")} fill="none" stroke={`rgba(255,255,255,${0.5 + gl * 0.4})`} strokeWidth={4} /></svg>
+                </div>
+              );
+            })}
+          </AbsoluteFill>
+        </>
+      ) : null}
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,10,10,0.56) 0%, rgba(10,10,8,0.38) 100%)", opacity: k }} />
+      {l3 < 3 ? (
+        <AbsoluteFill style={{ opacity: k * (l3 >= 0 ? 1 - l3 / 3 : 1) }}>
+          <AbsoluteFill style={{ background: "linear-gradient(118deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.09) 42%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.07) 63%, rgba(255,255,255,0) 72%)", opacity: clamp01((local - cs[0]) / 6) }} />
+          <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
+            {ORG.map((o, g) => {
+              const lg = local - cs[g]; if (lg < 0) return null;
+              const grow = interpolate(lg, [0, 7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }), web = WEB(g, o), hit = Math.max(0, 1 - lg / 5);
+              return (
+                <g key={g} transform={`translate(${hit * Math.sin(lg * 4) * 5} ${hit * Math.cos(lg * 3.1) * 4})`}>
+                  {web.rays.map((r, b) => LINE("M" + r.map((q) => `${q[0].toFixed(0)} ${q[1].toFixed(0)}`).join(" L"), `r${b}`, grow, b % 3 ? 2.2 : 3.2))}
+                  {web.chords.map((c, i) => (grow > c.u ? LINE(`M${c.p[0].toFixed(0)} ${c.p[1].toFixed(0)} L${c.q[0].toFixed(0)} ${c.q[1].toFixed(0)}`, `c${i}`, clamp01((grow - c.u) / 0.2), 1.8) : null))}
+                  <circle cx={o[0]} cy={o[1]} r={30 + hit * 26} fill="rgba(255,255,255,0.5)" style={{ filter: "blur(9px)" }} />
+                  {Array.from({ length: 14 }, (_, q) => { const a = rnd(g * 3 + q, 21) * 6.283, r0 = 6 + rnd(g + q, 22) * 16, r1 = r0 + 16 + rnd(g + q, 23) * 30; return <line key={q} x1={o[0] + Math.cos(a) * r0} y1={o[1] + Math.sin(a) * r0} x2={o[0] + Math.cos(a + 0.5) * r1} y2={o[1] + Math.sin(a + 0.5) * r1} stroke="rgba(255,255,255,0.9)" strokeWidth={1.6} />; })}
+                </g>
+              );
+            })}
+          </svg>
+        </AbsoluteFill>
+      ) : null}
+    </>
+  );
+};
+
 /* ───────── cracks: DIETRO Daniele tre gruppi di crepe corallo, uno per ognuna delle prime tre voci (cue 0-2); a cue 3 si allargano tutte con
    un lampo. Sul petto le righe con la croce corallo (una per cue), poi a cue 3 la riga piccola e la scritta lime. `hardOut` = esce sullo stacco ───────── */
 export const Cracks: React.FC<P<"cracks">> = ({ el, start }) => {
@@ -95,8 +180,12 @@ export const Cracks: React.FC<P<"cracks">> = ({ el, start }) => {
   };
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(14,8,6,0.42) 100%)", opacity: k }} />
-      <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: k, transform: `translate(${flash * Math.sin(local * 3) * 10}px, ${flash * Math.cos(local * 2.6) * 8}px)` }}>{crack(0)}{crack(1)}{crack(2)}</svg>
+      {el.plate ? <GlassBg plate={el.plate} local={local} cs={cs} k={k} /> : (
+        <>
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(14,8,6,0.42) 100%)", opacity: k }} />
+          <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: k, transform: `translate(${flash * Math.sin(local * 3) * 10}px, ${flash * Math.cos(local * 2.6) * 8}px)` }}>{crack(0)}{crack(1)}{crack(2)}</svg>
+        </>
+      )}
       <AbsoluteFill style={{ background: CREAM, opacity: k * flash * 0.4 }} />
       <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
         <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />

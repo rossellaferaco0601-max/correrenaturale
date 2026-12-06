@@ -24,17 +24,17 @@ export const Hilite: React.FC<P<"hilite">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), lh = local - Math.round(el.hiAt * fps), fa = fit(el.a, 880, 84), fb = fit(el.b, 820, 124), tw = em(el.b) * fb, PAD = 30, BW = tw + PAD * 2;
+  const l0 = local - cueF(el, 0, fps, 0.2), lh = local - Math.round(el.hiAt * fps), fa = fit(el.a || "x", 880, 84), fb = fit(el.b, el.a ? 820 : 900, 124), tw = em(el.b) * fb, PAD = 30, BW = tw + PAD * 2;
   const g = interpolate(lh, [0, 10], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }), kick = lh >= 10 ? 1 + (1 - pop(lh - 10, fps)) * 0.06 : 1;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
-      <div style={{ textAlign: "center", ...BIG(fa), color: "#F1EFE2", ...slam(l0, fps, 0.3) }}>{el.a}</div>
-      <div style={{ position: "relative", height: fb + 22, marginTop: 12, opacity: clamp01((l0 - 3) / 3), transform: `scale(${(1 + (1 - pop(l0 - 3, fps)) * 0.4) * kick})` }}>
+      {el.a ? <div style={{ textAlign: "center", marginBottom: 12, ...BIG(fa), color: "#F1EFE2", ...slam(l0, fps, 0.3) }}>{el.a}</div> : null}
+      <div style={{ position: "relative", height: fb + 22, opacity: clamp01((l0 - 3) / 3), transform: `scale(${(1 + (1 - pop(l0 - 3, fps)) * 0.4) * kick})` }}>
         <div style={{ position: "absolute", left: 0, width: W, top: 11, textAlign: "center", ...BIG(fb) }}>{el.b}</div>
         {g > 0 ? (
           <>
-            <div style={{ position: "absolute", left: (W - BW) / 2 + BW * (1 - g), width: BW * g, top: 4, height: fb + 14, background: BRAND.lime, borderRadius: "14px 26px 18px 30px / 22px 14px 26px 12px", transform: "rotate(-1.4deg)", boxShadow: "0 8px 16px rgba(0,0,0,0.45), 0 0 34px rgba(149,255,0,0.35)" }} />
-            <div style={{ position: "absolute", left: 0, width: W, top: 11, textAlign: "center", fontWeight: 900, fontSize: fb, lineHeight: 1, color: INK, whiteSpace: "nowrap", clipPath: `inset(-20px 0 -20px ${(W - BW) / 2 + BW * (1 - g)}px)` }}>{el.b}</div>
+            <div style={{ position: "absolute", left: (W - BW) / 2 + (el.ltr ? 0 : BW * (1 - g)), width: BW * g, top: 4, height: fb + 14, background: BRAND.lime, borderRadius: "14px 26px 18px 30px / 22px 14px 26px 12px", transform: "rotate(-1.4deg)", boxShadow: "0 8px 16px rgba(0,0,0,0.45), 0 0 34px rgba(149,255,0,0.35)" }} />
+            <div style={{ position: "absolute", left: 0, width: W, top: 11, textAlign: "center", fontWeight: 900, fontSize: fb, lineHeight: 1, color: INK, whiteSpace: "nowrap", clipPath: el.ltr ? `inset(-20px ${W - (W - BW) / 2 - BW * g}px -20px 0)` : `inset(-20px 0 -20px ${(W - BW) / 2 + BW * (1 - g)}px)` }}>{el.b}</div>
           </>
         ) : null}
       </div>
