@@ -652,8 +652,8 @@ const SEG13 = cut(
 );
 const s13 = (src: number) => fromSrc(src, SEG13);
 const j13 = carry(old30("J13-scelta"), SEG13);
-const V13 = (src: number, dur: number, side: string, sign: "pro" | "contro", rest: { big: string; big2?: string; lime?: string; small?: string; cues: string[]; y?: number }): Element =>
-  ({ kind: "verdict", at: s13(src), dur, y: rest.y ?? 0.53, side, sign, big: rest.big, big2: rest.big2, lime: rest.lime, small: rest.small, cues: rest.cues });
+const V13 = (src: number, dur: number, side: string, sign: "pro" | "contro", rest: { big: string; lime?: string; small?: string; cues: string[]; y: number; bare?: boolean }): Element =>
+  ({ kind: "verdict", at: s13(src), dur, y: rest.y, side, sign, big: rest.big, lime: rest.lime, small: rest.small, bare: rest.bare, cues: rest.cues });
 const J13: ReelDef = {
   ...old30("J13-scelta"),
   title: "Mattina o sera? I pro e i contro",
@@ -662,20 +662,23 @@ const J13: ReelDef = {
     ...old30("J13-scelta").props,
     segments: SEG13,
     capQuiet: true,
+    capShift: 75,
     elements: [
       ...j13.elements.slice(0, 2),
-      V13(148.17, 2.85, "Mattina", "pro", { big: "I vantaggi", lime: "vantaggi", cues: ["vantaggi"] }),
-      V13(151.33, 5.0, "Mattina", "pro", { big: "Freschezza fisica", big2: "e mentale", lime: "mentale", cues: ["freschezza", "mentale"] }),
-      V13(159.1, 7.2, "Mattina", "pro", { big: "Boost alla giornata", lime: "Boost", small: "più energico e produttivo", cues: ["boost", "energico"] }),
-      V13(211.24, 1.7, "Mattina", "contro", { big: "I contro", lime: "contro", cues: ["contro"] }),
-      V13(213.14, 4.9, "Mattina", "contro", { big: "Rigidità", big2: "e disidratazione", lime: "disidratazione", cues: ["rigidità", "nonché"] }),
-      V13(320.3, 4.9, "Sera", "pro", { big: "I pro", lime: "pro", cues: ["pro"] }),
-      V13(325.6, 3.65, "Sera", "pro", { big: "Temperatura", big2: "corporea ottimale", lime: "ottimale", cues: ["temperatura", "corporea"] }),
-      V13(341.45, 5.9, "Sera", "pro", { big: "Prestazioni migliori", lime: "migliori", small: "nelle sessioni più intense", cues: ["prestazioni", "sessioni"] }),
-      V13(359.48, 5.0, "Sera", "pro", { big: "Scarichi le tensioni", lime: "tensioni", small: "della giornata", cues: ["scaricare", "accumulate"] }),
-      V13(388.4, 2.0, "Sera", "contro", { big: "I contro", lime: "contro", cues: ["contro"] }),
-      V13(398.38, 5.6, "Sera", "contro", { big: "Troppo tardi", big2: "disturba il sonno", lime: "sonno", cues: ["tardi", "disturbare"] }),
-      V13(415.3, 4.45, "Sera", "contro", { big: "Distrazioni", big2: "e stanchezza", lime: "stanchezza", cues: ["rischio", "distrazioni"] }),
+      // `y` = appena sotto il mento di ogni inquadratura (scripts/f_facecheck.ts); dove il mento è basso la scheda è su una riga sola
+      // (o senza targhetta, `bare`) per restare ad almeno 150 px dai sottotitoli
+      V13(148.17, 2.85, "Mattina", "pro", { y: 0.5, big: "I vantaggi", lime: "vantaggi", cues: ["vantaggi"] }),
+      V13(151.33, 5.0, "Mattina", "pro", { y: 0.53, big: "Freschezza", lime: "Freschezza", small: "fisica e mentale", cues: ["freschezza", "fisica"] }),
+      V13(159.1, 7.2, "Mattina", "pro", { y: 0.51, big: "Boost alla giornata", lime: "Boost", small: "più energico e produttivo", cues: ["boost", "energico"] }),
+      V13(211.24, 1.7, "Mattina", "contro", { y: 0.56, big: "I contro", lime: "contro", cues: ["contro"] }),
+      V13(213.14, 4.9, "Mattina", "contro", { y: 0.55, big: "Rigidità e disidratazione", lime: "disidratazione", cues: ["rigidità"] }),
+      V13(320.3, 4.9, "Sera", "pro", { y: 0.5, big: "I pro", lime: "pro", cues: ["pro"] }),
+      V13(325.6, 3.65, "Sera", "pro", { y: 0.565, big: "Temperatura ottimale", lime: "ottimale", cues: ["temperatura"] }),
+      V13(341.45, 5.9, "Sera", "pro", { y: 0.55, big: "Prestazioni migliori", lime: "migliori", cues: ["prestazioni"] }),
+      V13(359.48, 5.0, "Sera", "pro", { y: 0.607, bare: true, big: "Scarichi le tensioni", lime: "tensioni", cues: ["scaricare"] }),
+      V13(388.4, 2.0, "Sera", "contro", { y: 0.5, big: "I contro", lime: "contro", cues: ["contro"] }),
+      V13(398.38, 5.6, "Sera", "contro", { y: 0.55, big: "Tardi disturba il sonno", lime: "sonno", cues: ["tardi"] }),
+      V13(415.3, 4.45, "Sera", "contro", { y: 0.56, big: "Distrazioni e stanchezza", lime: "stanchezza", cues: ["rischio"] }),
       ...j13.elements.slice(2),
     ],
     zooms: [{ at: s13(155.6), dur: 3.0, scale: 1.06 }, { at: s13(404.2), dur: 4.4, scale: 1.06 }, ...j13.zooms],
