@@ -113,7 +113,7 @@ export type Element = ElementBase &
     | { kind: "duelbars"; y: number; big: string; a: string; b: string }
     | { kind: "bolt"; y: number; a: string; b: string }
     | { kind: "hourtape"; y: number; cut: string; cutFrom: number; ty?: number; a: string; small: string; b: string; c: string; d: string }
-    | { kind: "release"; y: number; cut: string; cutFrom: number; small: string; big: string; cy?: number; hardOut?: boolean }
+    | { kind: "release"; y: number; cut: string; cutFrom: number; small: string; big: string; cx?: number; cy?: number; hardOut?: boolean }
     | { kind: "seesaw"; y: number; a: string; b: string; big: string; small: string }
     | { kind: "plusburst"; y: number; small: string; big: string }
     | { kind: "uturn"; y: number; big: string; small: string }

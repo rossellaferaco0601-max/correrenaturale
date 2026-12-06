@@ -386,15 +386,16 @@ In più, durante il giorno hai più tempo per prepararti fisicamente e mentalmen
       font2: "serif",
       elements: [
         // segni di tensione attorno a Daniele, DIETRO di lui (scontorno dal master, alla sua grandezza): su «scaricare» volano via; esce sullo stacco
-        { kind: "release", at: 0, dur: 3.8, y: 0.55, cy: 0.3, cut: "ytcn30/cut/J9_tensioni.mov", cutFrom: 0, small: "correre la sera", big: "Scarica le tensioni", hardOut: true, cues: ["correre", "scaricare"] },
-        { kind: "seesaw", at: 5.75, dur: 6.5, y: 0.55, a: "Umore", b: "Ansia", big: "Mente rilassata", small: "prima di dormire", cues: ["umore", "ansia", "rilassarsi", "prima"] },
-        { kind: "plusburst", at: 12.6, dur: 2.55, y: 0.55, small: "molti", big: "Benefici per il sonno", cues: ["molti", "benefici"] },
-        { kind: "uturn", at: 15.4, dur: 2.9, y: 0.55, big: "Contrariamente", small: "a quanto si crede", cues: ["contrariamente", "quanto"] },
-        { kind: "stars5", at: 18.6, dur: 1.8, y: 0.55, big: "Qualità del sonno", cues: ["migliorare", "qualità"], lightFrom: 1 },
-        { kind: "deep", at: 21.2, dur: 2.45, y: 0.55, a: "Più profondo", b: "e riposante", cues: ["sonno", "profondo"] },
-        { kind: "zones3", at: 24.2, dur: 4.05, y: 0.55, big: "Allenamenti aerobici", items: ["Bassa", "Media", "Alta"], on: [1, 0], cues: ["allenamenti", "media", "bassa"], lightFrom: 1 },
+        { kind: "release", at: 0, dur: 3.7667, y: 0.622, cx: 0.45, cy: 0.3, cut: "ytcn30/cut/J9_tensioni.mov", cutFrom: 0, small: "correre la sera", big: "Scarica le tensioni", hardOut: true, cues: ["correre", "scaricare"] },
+        { kind: "seesaw", at: 5.75, dur: 6.5, y: 0.548, a: "Umore", b: "Ansia", big: "Mente rilassata", small: "prima di dormire", cues: ["umore", "ansia", "rilassarsi", "prima"] },
+        { kind: "plusburst", at: 12.6, dur: 2.55, y: 0.53, small: "molti", big: "Benefici per il sonno", cues: ["molti", "benefici"] },
+        { kind: "uturn", at: 15.4, dur: 2.9, y: 0.495, big: "Contrariamente", small: "a quanto si crede", cues: ["contrariamente", "quanto"] },
+        { kind: "stars5", at: 18.6, dur: 1.8, y: 0.54, big: "Qualità del sonno", cues: ["migliorare", "qualità"], lightFrom: 1 },
+        { kind: "deep", at: 21.2, dur: 2.45, y: 0.548, a: "Più profondo", b: "e riposante", cues: ["sonno", "profondo"] },
+        // inquadratura stretta (mento fino a 0,60): scritta e fasce compatte, entrano insieme su «allenamenti»
+        { kind: "zones3", at: 25.3, dur: 2.95, y: 0.618, big: "Allenamenti aerobici", items: ["Bassa", "Media", "Alta"], on: [1, 0], cues: ["allenamenti", "media", "bassa"], lightFrom: 1 },
       ],
-      zooms: [],
+      zooms: [{ at: 3.85, dur: 1.6, scale: 1.06 }, { at: 23.9, dur: 1.3, scale: 1.05 }],
       sfx: [
         { at: 2.56, word: "scaricare", file: "whoosh", vol: 0.08 },
         { at: 6.62, word: "umore", file: "pop", vol: 0.08 },
