@@ -188,6 +188,7 @@ export type Element = ElementBase &
     | { kind: "noexpert"; y: number; small: string; a: string; b: string }
     | { kind: "hourglass"; y: number; small: string; big: string }
     | { kind: "lifeline"; y: number; a: string; b: string }
+    | { kind: "fanclips"; cut: string; cutFrom: number; clips: string[]; y: number; small: string; big: string; hardOut?: boolean }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }
@@ -325,6 +326,13 @@ export type CNReelProps = {
   /** la CTA comincia a salire questi secondi PRIMA della fine del parlato e finisce di coprire nella coda (Ross 24/11: prima della CTA non
    *  deve restare né un «parlato muto» né uno stacco netto). Con questo campo la salita è morbida (12 fotogrammi, accelera e rallenta). */
   ctaLead?: number;
+  /** coda AL RALLENTATORE (Ross 6/12: «la CTA si sovrappone mentre Daniele sta ancora parlando», «rallentare il video sugli ultimi istanti»):
+   *  nel master i fotogrammi che seguono l'ultima parola vengono rallentati di questo fattore e riempiono la coda (`tailSeconds`). Si usa con
+   *  `ctaLead` NEGATIVO (es. -0.1): il pannello parte quei secondi DOPO la fine del parlato e sale morbido sulla coda rallentata. */
+  tailSlow?: number;
+  /** stile «pro»: mentre una grafica è a schermo i sottotitoli stanno su una targhetta scura e non usano il lime (Ross 6/12: sottotitoli
+   *  troppo vicini alle grafiche e con gli stessi colori). Il lime resta solo nella grafica. */
+  capQuiet?: boolean;
   /** avvicinamenti lenti della camera sul video nei passaggi senza grafica (Ross 24/11: «non vedo nessun effetto», «poco dinamico»):
    *  da `at` (secondi del reel) per `dur` secondi il video arriva a `scale` e torna a 1 negli ultimi 14 fotogrammi; perno sul volto */
   zooms?: { at: number; dur: number; scale: number }[];

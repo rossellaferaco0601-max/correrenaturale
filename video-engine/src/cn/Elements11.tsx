@@ -37,22 +37,31 @@ export const small2 = (serif: boolean, size: number): React.CSSProperties => (se
 /* ───────── sottotitoli «pro»: senza scatola, parola per parola, a due pesi (paroline piccole e leggere, parole piene grandi) ───────── */
 const STOP = new Set("a ad al alla alle allo ai agli e ed o il lo la i gli le un una uno di del della dei delle dello da dal dalla in nel nella con su sul sulla sui per tra fra che se non ho ha hai mi ti si ci vi è ma più né cioè".split(" "));
 const isStop = (t: string) => STOP.has(t.toLowerCase().replace(/[^a-zàèéìòù']/g, ""));
-export const CaptionsPro: React.FC<{ words: RWord[]; size?: number; endFrame: number; startFrame?: number }> = ({ words, size = 64, endFrame, startFrame = 0 }) => {
+export const CaptionsPro: React.FC<{ words: RWord[]; size?: number; endFrame: number; startFrame?: number; gfx?: [number, number][] }> = ({ words, size = 64, endFrame, startFrame = 0, gfx = [] }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (frame >= endFrame || frame < startFrame) return null;
   const pages = paginate(words).filter((p) => p.start >= startFrame);
   const page = pages.find((p) => frame >= p.start && frame < p.end);
   if (!page) return null;
+  // Ross 6/12: «i sottotitoli sono troppo ravvicinati alle animazioni, che oltretutto hanno gli stessi colori». Se durante la pagina c'è una
+  // grafica a schermo, la pagina è «quieta»: targhetta scura, parola detta bianca piena, le altre più tenui, NIENTE lime (il lime resta
+  // solo nella grafica), un po' più piccola e più in basso. Si decide per pagina intera: lo stile non cambia a metà riga.
+  const quiet = gfx.some(([a, b]) => a < page.end && b > page.start), sz = quiet ? size * 0.86 : size;
   return (
-    <div style={{ position: "absolute", left: 0, width: W, top: H * ZONE.capTop, height: H * (ZONE.capBottom - ZONE.capTop), display: "flex", justifyContent: "center", alignItems: "center" }}>
+    <div style={{ position: "absolute", left: 0, width: W, top: H * ZONE.capTop + (quiet ? 16 : 0), height: H * (ZONE.capBottom - ZONE.capTop), display: "flex", justifyContent: "center", alignItems: "center" }}>
       {/* alone scuro sfumato dietro la riga: sulla maglia c'è il logo verde, il lime da solo non si leggerebbe */}
-      <div style={{ position: "absolute", left: 90, width: W - 180, top: -34, bottom: -34, background: "radial-gradient(closest-side, rgba(11,15,10,0.62) 0%, rgba(11,15,10,0.38) 55%, rgba(11,15,10,0) 100%)", opacity: clamp01((frame - page.start + 2) / 4) }} />
-      <div style={{ position: "relative", display: "flex", alignItems: "baseline", justifyContent: "center", gap: "0.34em", fontFamily: FONT, fontSize: size, lineHeight: 1, textTransform: "uppercase", whiteSpace: "nowrap" }}>
+      {quiet ? null : <div style={{ position: "absolute", left: 90, width: W - 180, top: -34, bottom: -34, background: "radial-gradient(closest-side, rgba(11,15,10,0.62) 0%, rgba(11,15,10,0.38) 55%, rgba(11,15,10,0) 100%)", opacity: clamp01((frame - page.start + 2) / 4) }} />}
+      <div style={{ position: "relative", display: "flex", alignItems: "baseline", justifyContent: "center", gap: "0.34em", fontFamily: FONT, fontSize: sz, lineHeight: 1, textTransform: "uppercase", whiteSpace: "nowrap", ...(quiet ? { padding: `${sz * 0.26}px ${sz * 0.5}px ${sz * 0.2}px`, borderRadius: sz * 0.38, background: "rgba(11,15,10,0.8)", boxShadow: "0 8px 18px rgba(0,0,0,0.4), inset 0 0 0 2px rgba(244,241,229,0.14)" } : {}) }}>
         {page.words.map((w, i) => {
           const l = frame - w.start, active = frame >= w.start && frame < w.end, small = isStop(w.text);
           // la parola arriva quando viene detta: sale di poco, da sfocata a nitida, e resta fino al cambio pagina
           const k = clamp01((l + 2) / 4), pop = active ? spring({ frame: l, fps, config: { damping: 11, stiffness: 260, mass: 0.6 } }) : 0;
+          if (quiet) return (
+            <span key={i} style={{ display: "inline-block", fontWeight: small ? 600 : 800, fontSize: small ? sz * 0.88 : sz, color: active ? BRAND.white : "rgba(244,241,229,0.74)", opacity: k, transform: `translateY(${(1 - k) * 14}px)` }}>
+              {w.text}
+            </span>
+          );
           return (
             <span key={i} style={{ display: "inline-block", fontWeight: small ? 700 : 900, fontSize: small ? size * 0.88 : size * 1.08, color: active ? BRAND.lime : small ? CREAM : BRAND.white, opacity: k, filter: k < 1 ? `blur(${(1 - k) * 8}px)` : undefined, transform: `translateY(${(1 - k) * 22}px) scale(${active ? 1.02 + 0.05 * pop : 1})`, transformOrigin: "50% 80%", textShadow: active ? `${EDGE}, 0 0 26px rgba(149,255,0,0.45)` : EDGE, ...stroke(small ? 5 : 6) }}>
               {w.text}

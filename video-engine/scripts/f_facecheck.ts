@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { ALL as REELS22, dirOf } from "./f_series";
 import { layout, remapWords, resolveStart, tailFrames } from "../src/cn/timeline";
-const FULL = new Set(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "wall", "side", "bill", "split", "stagepro", "echo", "scard", "neon", "halo", "gopen", "marquee", "qring", "nerves", "levelbar", "aura"]);
+const FULL = new Set(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "wall", "side", "bill", "split", "stagepro", "echo", "scard", "neon", "halo", "gopen", "marquee", "qring", "nerves", "levelbar", "aura", "fanclips"]);
 let bad = 0;
 for (const r of REELS22.filter((x) => !process.argv.slice(2).length || process.argv.slice(2).includes(x.id))) {
   const p = r.props, serie: [number, number][] = JSON.parse(readFileSync(`public/${p.master.replace(".mp4", "_mento.json")}`, "utf8"));

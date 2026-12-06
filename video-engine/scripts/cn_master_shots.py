@@ -14,6 +14,8 @@ config: {id, src, out, shots: "work/x_shots.json", blendFrames, tail, tailLive, 
          push: {"<inizio inquadratura>": [x1, y1, w1, h1]}   (avvicinamento lento: il ritaglio arriva a questi valori a fine inquadratura)
          soft: [inizio inquadratura, ...]   (stacchi del sorgente resi morbidi: dissolvenza di 5 fotogrammi dal fermo dell'inquadratura prima)
          vstop: {"<indice del pezzo>": t}   (il video del pezzo si ferma al tempo t del sorgente: ultimo fotogramma ripetuto fino a fine pezzo)
+         tailSlow: 3   (coda AL RALLENTATORE, Ross 6/12: i fotogrammi del sorgente che seguono l'ultima parola (tailLive = tail / tailSlow secondi)
+                 vengono rallentati di quel fattore, fusi tra loro, e riempiono la coda: niente fermo immagine e niente «parlato muto» sotto la CTA)
          ping: true   (la coda non è un fermo immagine: il video torna indietro sui suoi ultimi fotogrammi; vale anche per i fotogrammi dopo vstop)
          window: {"y": 580, "h": 800, "bg": "0x49762E"}   (video «a finestra»: l'inquadratura non si ritaglia in verticale ma si mostra a tutta
                  larghezza in una fascia alta h px che parte da y, su fondo pieno; per riprese dove il corpo è orizzontale (esercizi a terra).
@@ -31,6 +33,7 @@ MINH = 1250 * SH / 2160   # ritaglio più stretto ammesso (in pixel del sorgente
 shots = json.load(open(c["shots"]))
 blend, TAIL = c.get("blendFrames", 2), c.get("tail", 0.5)
 WIN = c.get("window")   # video a finestra (vedi sopra)
+SLOW = c.get("tailSlow")   # coda al rallentatore (vedi sopra)
 PING = bool(c.get("ping"))   # coda con andata e ritorno invece del fermo immagine
 tmp = os.path.join(os.path.dirname(c["out"]), f"tmp_{c['id']}"); os.makedirs(tmp, exist_ok=True)
 
@@ -110,6 +113,7 @@ for i, s in enumerate(segs):
             # successiva» prima della CTA). Il limite è il più vicino tra lo stacco chiesto (bcut) e la fine dell'inquadratura nel sorgente.
             bcut = min(x for x in (bcut, sh["to"] if sh["to"] - 0.001 > va else None) if x) if (bcut or sh["to"] - 0.001 > va) else None
             n_ok = min(nf, int((bcut - ss) * FPS + 1e-6)) if bcut else nf
+            if last and k == len(pieces) - 1: avail_last = max(0, n_ok - (f1 - f0))   # fotogrammi veri del sorgente dopo l'ultima parola (stessa inquadratura)
             if PING and last and k == len(pieces) - 1 and n_ok < nf:
                 short = nf - n_ok; nf = n_ok   # con `ping` i fotogrammi mancanti dopo vstop non si clonano: li dà l'andata e ritorno della coda
             hold = f",trim=end_frame={n_ok},tpad=stop_mode=clone:stop={nf - n_ok}" if n_ok < nf else ""
@@ -128,6 +132,17 @@ for i, s in enumerate(segs):
         # (niente fermo immagine prima della CTA quando il sorgente cambia inquadratura subito dopo l'ultima parola)
         kv = n + live - short; ext = nv - kv; E = max(1, min(ext, last_nf - 2))
         fc += "".join(labels) + f"concat=n={len(labels)}:v=1:a=0[vc];[vc]trim=end_frame={kv},setpts=PTS-STARTPTS,split[vm][vr];[vr]trim=start_frame={kv - E - 1},setpts=PTS-STARTPTS,reverse,trim=start_frame=1,setpts=PTS-STARTPTS[vrv];[vm][vrv]concat=n=2:v=1:a=0,tpad=stop_mode=clone:stop_duration=1,trim=end_frame={nv},setpts=PTS-STARTPTS[vo]"
+    elif last and SLOW and live > 0:
+        # coda al rallentatore: i `live` fotogrammi dopo l'ultima parola durano SLOW volte tanto, con i fotogrammi intermedi fusi (framerate).
+        # Se dopo l'ultima parola il sorgente cambia inquadratura (meno di `live` fotogrammi veri), la coda è fatta con gli ultimi fotogrammi
+        # del parlato percorsi all'indietro, sempre rallentati: mai un fermo immagine, mai l'inquadratura dopo.
+        nt = round(TAIL * FPS); slow = f"setpts={SLOW}*(PTS-STARTPTS),framerate=fps={FPS}:interp_start=0:interp_end=255:scene=100,tpad=stop_mode=clone:stop_duration=1,trim=end_frame={nt},setpts=PTS-STARTPTS"
+        if locals().get("avail_last", live) >= live:
+            tailsrc = f"[vta]trim=start_frame={n}:end_frame={n + live},setpts=PTS-STARTPTS,{slow}[vt]"
+        else:
+            tailsrc = f"[vta]trim=start_frame={n - live - 1}:end_frame={n},setpts=PTS-STARTPTS,reverse,{slow}[vt]"
+        print(f"coda al rallentatore x{SLOW}: " + ("fotogrammi dopo l'ultima parola" if "reverse" not in tailsrc else "ultimi fotogrammi all'indietro (dopo c'è uno stacco)"))
+        fc += "".join(labels) + f"concat=n={len(labels)}:v=1:a=0[vc];[vc]split[vma][vta];[vma]trim=end_frame={n},setpts=PTS-STARTPTS[vm];{tailsrc};[vm][vt]concat=n=2:v=1:a=0,trim=end_frame={nv},setpts=PTS-STARTPTS[vo]"
     else:
         fc += "".join(labels) + f"concat=n={len(labels)}:v=1:a=0[vc];[vc]" + (f"tpad=stop_mode=clone:stop_duration={TAIL}," if last else "") + f"trim=end_frame={nv},setpts=PTS-STARTPTS[vo]"
     hb = blend / 2 / FPS

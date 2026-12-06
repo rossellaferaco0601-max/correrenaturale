@@ -26,9 +26,11 @@ const base = {
   gfxShift: 150,
   gfxScale: 0.98,
   capShift: 40,
-  tailSeconds: 0.1,
-  ctaLead: 0.4,
-  tailLive: 0,
+  // Ross 6/12: la CTA parte DOPO l'ultima parola e sale su una coda al rallentatore (niente pannello sulla voce)
+  tailSeconds: 0.7,
+  tailSlow: 3,
+  ctaLead: -0.1,
+  capQuiet: true,
   look: "pro" as const,
 };
 const KICKER = "All'indietro";
@@ -158,8 +160,9 @@ Allo stesso tempo vengono messe nella condizione di lavorare in modo funzionale:
       segments: cut([118.88, 134.2]),
       font2: "serif",
       elements: [
-        // apertura: DIETRO Daniele la rete che parte dalla testa, con gli impulsi (il sistema motorio)
-        { kind: "nerves", at: 0, dur: 4.9667, cut: "ytcn27/cut/K4_rete.mov", cutFrom: 0, cx: 0.5, cy: 0.2, y: 0.5, small: "allena il", big: "Sistema motorio", hardOut: true, cues: ["allena", "sistema"] },
+        // apertura (v2, Ross 6/12: niente rete di linee, elementi VERI): dietro Daniele quattro schede con gli spezzoni veri della camminata
+        // all'indietro in pista (5:26, 5:43, 5:33, 5:56 del sorgente, ritagliati a 480x652 con ffmpeg), che si aprono a ventaglio da dietro la testa
+        { kind: "fanclips", at: 0, dur: 4.9667, cut: "ytcn27/cut/K4_rete.mov", cutFrom: 0, clips: ["ytcn27/cut/K4_scheda1.mp4", "ytcn27/cut/K4_scheda2.mp4", "ytcn27/cut/K4_scheda3.mp4", "ytcn27/cut/K4_scheda4.mp4"], y: 0.5, small: "allena il", big: "Sistema motorio", hardOut: true, cues: ["allena", "sistema"] },
         // la base e il blocco che ci cade sopra
         { kind: "foundation", at: 5.9, dur: 3.3, y: 0.49, base: "Le fondamenta", top: "Corretta tecnica", cues: ["fondamenta", "corretta"] },
         // due righe: si accende quella di cui parla

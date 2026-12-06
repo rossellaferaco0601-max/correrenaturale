@@ -29,7 +29,7 @@ for (const id of process.argv.slice(2)) {
   const introF = p.intro ? Math.round(p.intro.seconds * FPS) : 0;
   const ctaF = Math.round(p.ctaSeconds * FPS);
   const lead = p.ctaLead !== undefined ? Math.round(p.ctaLead * FPS) : -1;
-  const xfade = lead >= 0 ? tailF + lead : Math.max(9, tailF - Math.round((p.tailHold ?? 0) * FPS));
+  const xfade = p.ctaLead !== undefined ? Math.max(6, tailF + lead) : Math.max(9, tailF - Math.round((p.tailHold ?? 0) * FPS));
   const END = introF + total + ctaF - 1;   // ultimo fotogramma del reel
   const Y = p.master.split("/")[0], dir = `out/${Y}/livelli/${id}`;
   mkdirSync(dir, { recursive: true });
