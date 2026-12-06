@@ -47,7 +47,7 @@ Quali sono i contro dell'allenarsi la sera? Dopo una giornata di lavoro o di stu
 **J12 corri solo di sera? occhio alla vitamina D · Martedì Educativo · CTA ROUTINE** (v1, 6/12)
 Correre esclusivamente di sera riduce l'esposizione alla luce solare, importante per la produzione naturale di vitamina D: può essere un problema per chi non si espone abbastanza alla luce del sole durante il giorno.
 
-**J13 mattina o sera? la scelta è personale · Venerdì Conversione · CTA ROUTINE** (v1, 6/12)
+**J13 mattina o sera? la scelta è personale · Venerdì Conversione · CTA ROUTINE** (v2, 6/12: l'inquadratura segue Daniele)
 C'è davvero un momento migliore per correre? E tu preferisci correre la sera o al mattino? Come in tutte le cose ci sono pro e contro in entrambi i momenti della giornata: la scelta se allenarsi la sera o la mattina diventa puramente personale, strategica e legata alla stagione e al proprio stile di vita. Da qui l'invito a farsi costruire una routine su misura.
 
 **J14 mattina o sera? conta come corri · Venerdì Conversione · CTA ROUTINE** (v2, 6/12: l'inquadratura segue Daniele)
