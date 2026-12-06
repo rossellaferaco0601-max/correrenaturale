@@ -8,13 +8,15 @@
   1080
  ],
  "blendFrames": 0,
- "tail": 0.1,
- "tailLive": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
  "segments": [
   {
    "from": 293.03,
    "to": 323.7967
   }
  ],
- "crops": {}
+ "crops": {},
+ "fadeOut": 0.04
 }
