@@ -95,7 +95,7 @@ export const Vise: React.FC<P<"vise">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const ls = [0, 1, 2].map((i) => local - cueF(el, i, fps, 0.3 + i * 0.7)), l3 = local - cueF(el, 3, fps, 3.6), on = l3 >= 0, gap = 40;
-  const fs = Math.min(fit(`${el.items[0]}${el.items[1]}`, 720, 96), fit(el.items[2], 760, 96)), w1 = (em(el.items[0]) + em(el.items[1])) * fs + gap, w2 = em(el.items[2]) * fs, bw = Math.max(w1, w2), RH = fs * 1.08, BH = RH * 2 + 8;
+  const fs = Math.min(fit(`${el.items[0]}${el.items[1]}`, 720, 86), fit(el.items[2], 760, 86)), w1 = (em(el.items[0]) + em(el.items[1])) * fs + gap, w2 = em(el.items[2]) * fs, bw = Math.max(w1, w2), RH = fs * 1.08, BH = RH * 2 + 8;
   const grip = on ? pop(l3, fps) : 0, sq = 1 - 0.08 * grip, shake = on && l3 < 9 ? Math.sin(l3 * 2.7) * 5 * (1 - l3 / 9) : 0, JW = 40;
   const word = (i: number) => (
     <span style={{ display: "inline-block", ...BIG(fs, false), opacity: clamp01(ls[i] / 3), transform: on ? "none" : `translateY(${Math.sin(local / 7 + i * 1.9) * 6}px) rotate(${Math.sin(local / 9 + i * 2.3) * 2}deg) scale(${1 + (1 - pop(ls[i], fps)) * 0.35})` }}>{el.items[i]}</span>
@@ -129,7 +129,7 @@ export const Resize: React.FC<P<"resize">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.3), c1 = cueF(el, 1, fps, 1), l1 = local - c1, l2 = local - cueF(el, 2, fps, 2.3), F0 = fit(el.big, 860, 138), DR = 16;
+  const l0 = local - cueF(el, 0, fps, 0.3), c1 = cueF(el, 1, fps, 1), l1 = local - c1, l2 = local - cueF(el, 2, fps, 2.3), F0 = fit(el.big, 860, 120), DR = 16;
   const s = interpolate(l1, [0, DR], [1, 0.74], { ...CL, easing: Easing.inOut(Easing.cubic) }), fs = F0 * s, bw = em(el.big) * fs + 64, bh = fs + 44, BOXH = F0 + 44, done = l1 >= DR;
   // cursore: arriva sull'angolo in basso a destra, lo trascina, poi si stacca
   const cxE = W / 2 + bw / 2, cyE = BOXH / 2 + bh / 2, arr = interpolate(l1, [-9, -1], [1, 0], { ...CL, easing: Easing.out(Easing.cubic) }), away = interpolate(l1, [DR + 3, DR + 12], [0, 1], { ...CL, easing: Easing.out(Easing.quad) }), press = l1 >= -1 && l1 <= DR + 2;
@@ -147,7 +147,7 @@ export const Resize: React.FC<P<"resize">> = ({ el, start }) => {
           <path d="M6 4 L6 60 L21 47 L31 71 L42 66 L32 43 L52 43 Z" fill={BRAND.white} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
         </svg>
       </div>
-      <div style={{ marginTop: 16, ...SMALL(serif), ...rise(l2) }}>{el.tail}</div>
+      {el.tail ? <div style={{ marginTop: 16, ...SMALL(serif), ...rise(l2) }}>{el.tail}</div> : null}
     </div>
   );
 };
@@ -159,11 +159,11 @@ export const CalmLine: React.FC<P<"calmline">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c0 = cueF(el, 0, fps, 1.4), c1 = cueF(el, 1, fps, 2.7), second = local >= c1, shown = local >= c0, l = local - (second ? c1 : c0), LW = 840, LH = 132, N = 120;
-  const m = interpolate(local - c0, [0, 16], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }), flat = interpolate(local - c1, [0, 14], [1, 0.55], CL), draw = clamp01(local / 9), fs = Math.min(fit(el.a, 900, 108), fit(el.b, 900, 108));
+  const c0 = cueF(el, 0, fps, 1.4), c1 = cueF(el, 1, fps, 2.7), second = local >= c1, shown = local >= c0, l = local - (second ? c1 : c0), LW = 840, LH = 120, N = 120;
+  const m = interpolate(local - c0, [0, 16], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }), flat = interpolate(local - c1, [0, 14], [1, 0.55], CL), draw = clamp01(local / 9), fs = Math.min(fit(el.a, 900, 100), fit(el.b, 900, 100));
   const tri = (v: number) => 2 * Math.abs(v - Math.floor(v + 0.5)) * 2 - 1;
   const pts = Array.from({ length: N + 1 }, (_, i) => {
-    const x = i / N * LW, u = x - local * 5, jag = tri(u / 46) * 50 * (0.55 + 0.45 * Math.abs(Math.sin(Math.floor(u / 46 + 0.5) * 12.9898))), smooth = Math.sin(x / LW * Math.PI * 3 - local / 6) * 30 * flat;
+    const x = i / N * LW, u = x - local * 5, jag = tri(u / 46) * 46 * (0.55 + 0.45 * Math.abs(Math.sin(Math.floor(u / 46 + 0.5) * 12.9898))), smooth = Math.sin(x / LW * Math.PI * 3 - local / 6) * 30 * flat;
     return `${i ? "L" : "M"}${x.toFixed(1)} ${(LH / 2 + (1 - m) * jag + m * smooth).toFixed(1)}`;
   }).join(" ");
   return (
@@ -186,7 +186,7 @@ export const Todo3: React.FC<P<"todo3">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const cs = [0, 1, 2].map((i) => cueF(el, i, fps, 0.4 + i * 2)), IC = 100, G = 24, RG = 18, fs = Math.min(...el.items.map((t) => fit(t, 900 - IC - G, 80))), bw = IC + G + Math.max(...el.items.map(em)) * fs, x0 = (W - bw) / 2;
+  const cs = [0, 1, 2].map((i) => cueF(el, i, fps, 0.4 + i * 2)), IC = 84, G = 22, RG = 10, fs = Math.min(...el.items.map((t) => fit(t, 900 - IC - G, 80))), bw = IC + G + Math.max(...el.items.map(em)) * fs, x0 = (W - bw) / 2;
   const cur = local >= cs[2] ? 2 : local >= cs[1] ? 1 : 0;
   const icon = (i: number, l: number, hot: boolean) => {
     const col = hot ? BRAND.lime : CREAM;

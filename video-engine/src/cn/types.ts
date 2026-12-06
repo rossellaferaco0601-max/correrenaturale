@@ -102,7 +102,7 @@ export type Element = ElementBase &
     | { kind: "dawn"; y: number; a: string; b: string }
     | { kind: "clockback"; y: number; cut: string; cutFrom: number; a: string; b: string; cy?: number; r?: number }
     | { kind: "vise"; y: number; items: string[]; small: string }
-    | { kind: "resize"; y: number; small: string; big: string; tail: string }
+    | { kind: "resize"; y: number; small: string; big: string; tail?: string }
     | { kind: "calmline"; y: number; small?: string; a: string; b: string }
     | { kind: "todo3"; y: number; items: string[] }
     | { kind: "metro"; y: number; small: string; big: string }
