@@ -45,6 +45,7 @@ python3 scripts/cn_long_words.py work/x_long.json work/c3502.wav out/x_new.json 
 SUB_BOX="&H38000000" python3 scripts/cn_stories.py work/storie_t/tagli.json out/testimonianze/stories   # spezzoni per le stories (solo sottotitoli); parole nel tempo del master: npx tsx scripts/cn_words_master.ts ID
 python3 scripts/cn_facecheck_elements.py R2-naso public/ytcn51/masters/R2-naso_mento.json   # volto libero grafica per grafica (dopo cn_facecheck.py)
 ../.claude/skills/effects/.venv/bin/python scripts/cn_facecheck.py public/x/master.mp4 0.44   # il volto non si copre MAI: mento sotto il bordo grafiche
+../.claude/skills/effects/.venv/bin/python scripts/cn_sidecheck.py public/x/masters/A.mp4 [B.mp4 …]   # il volto non esce MAI di lato dal ritaglio verticale (regola del 6/12): da fare su ogni master; se segnala, il ritaglio segue il volto (sotto-inquadrature + `push`/`crops` in work/…/ID_extra.json)
 scripts/rs_render.sh progetto.json ytcn51/ytcn51_src.mp4 out/x.mp4   # render di un project.json ReelStudio
 python3 scripts/transcribe.py public/clip.mp4 --lang it --out src/captions/clip.json
 scripts/ffmpeg-presets.sh                     # elenco preset FFmpeg
