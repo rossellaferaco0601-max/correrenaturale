@@ -18,7 +18,7 @@ Il messaggio: la chiave per migliorare come runner non è l'orario in cui corri,
 **J4 5 vantaggi di correre al mattino · Martedì Educativo · CTA ROUTINE** (v1, 6/12)
 Il messaggio: correre al mattino ha cinque vantaggi. L'elenco: 1) freschezza fisica e mentale, perché hai appena dormito e il corpo è riposato e pronto a partire; 2) un boost alla giornata, perché dopo una corsa mattutina ti senti più energico e produttivo per molte ore; 3) maggiore costanza, perché impegni imprevisti e stanchezza serale non interferiscono con l'allenamento ed è più facile mantenere una routine costante; 4) ritmi circadiani regolati, con un addormentamento più rapido e un sonno di qualità; 5) più disciplina, perché svegliarsi presto per correre rafforza la mentalità con cui si affrontano le sfide, sportive e personali.
 
-**J5 i contro di correre al mattino · Mercoledì Problem/Solution · CTA ROUTINE** (v1, 6/12)
+**J5 i contro di correre al mattino · Mercoledì Problem/Solution · CTA ROUTINE** (v2, 6/12)
 Il problema: correre al mattino ha anche dei contro. Dopo una notte di riposo muscoli e articolazioni possono essere più rigidi e meno pronti e il corpo è naturalmente più disidratato; inoltre i livelli di energia sono più bassi, perché al mattino presto il glicogeno è ridotto, soprattutto se si corre a digiuno, e chi non è abituato può sentire un affaticamento precoce o avere performance inferiori alle intensità elevate. La soluzione: diventa ancora più importante fare un gran bel riscaldamento.
 
 **J6 correre presto può toglierti sonno · Mercoledì Problem/Solution · CTA ROUTINE** (v1, 6/12)
