@@ -29,7 +29,7 @@ export const Tabs: React.FC<P<"tabs">> = ({ el, start }) => {
   const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1.2), on = l1 >= 0, fb = fit(el.big, 900, 132), ft = 80, gap = 70, wa = em(el.a) * ft, wb = em(el.b) * ft, x0 = (W - (wa + gap + wb)) / 2;
   const sel = on ? soft(l1, fps) : 0, lt = local - 5;
   return (
-    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
+    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       <div style={{ ...BIG(fb, false), ...slam(l0, fps, 0.4) }}>{el.big}</div>
       <div style={{ position: "relative", height: ft + 34, marginTop: 14 }}>
         <div style={{ position: "absolute", left: x0, top: 0, ...BIG(ft, on), ...rise(lt), transformOrigin: "50% 100%" }}><span style={{ display: "inline-block", transform: `scale(${on ? 1 + (1 - pop(l1, fps)) * 0.3 : 1})` }}>{el.a}</span></div>

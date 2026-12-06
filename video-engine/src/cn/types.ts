@@ -105,7 +105,7 @@ export type Element = ElementBase &
     | { kind: "resize"; y: number; small: string; big: string; tail?: string }
     | { kind: "calmline"; y: number; small?: string; a: string; b: string }
     | { kind: "todo3"; y: number; items: string[] }
-    | { kind: "tabs"; y: number; big: string; a: string; b: string }
+    | { kind: "tabs"; y: number; big: string; a: string; b: string; hardOut?: boolean }
     | { kind: "fillword"; y: number; big: string; b: string; c: string }
     | { kind: "daycurve"; y: number; small: string; big: string }
     | { kind: "kin3"; y: number; small: string; items: string[] }
