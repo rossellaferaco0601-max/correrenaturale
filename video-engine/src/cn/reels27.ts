@@ -501,7 +501,7 @@ const K8: ReelDef = {
       ...k8a.elements,
       ...k8b.elements,
       // K10 non era mai stato montato: tempi rimessi sulle parole («spesso deboli» arriva subito dopo «piede»)
-      ...k8c.elements.map((e) => (e.kind === "stripclip" ? { ...e, dur: 6.2 } : e.kind === "weak2" ? { ...e, at: s8(254.12), dur: 3.35, cues: ["e", "preparati", "maggior"] } : e)),
+      ...k8c.elements.map((e) => (e.kind === "stripclip" ? { ...e, dur: 6.2, y: 0.445, h: 270 } : e.kind === "weak2" ? { ...e, at: s8(254.12), dur: 3.35, cues: ["e", "preparati", "maggior"] } : e)),
       // seguito nuovo · «E poi abbiamo tutta la parte di attivazione e consapevolezza: … impari a sentire meglio il tuo corpo»
       { kind: "stickers", at: s8(268.85), dur: 3.4, y: 0.47, items: ["Attivazione", "Consapevolezza"], cues: ["attivazione", "consapevolezza"] },
       { kind: "focusin", at: s8(272.45), dur: 4.55, y: 0.54, text: "Senti meglio il tuo corpo", hiAt: 2.05, cues: [] },
