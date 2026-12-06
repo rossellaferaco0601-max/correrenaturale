@@ -97,8 +97,8 @@ export const Beatline: React.FC<P<"beatline">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 0.6), c1 = cueF(el, 1, fps, 2.6), second = local >= c1, txt = second ? el.tail : el.big, l = local - (second ? c1 : c0), fs = fit(txt, 880, 126);
-  const N = 11, x0 = 150, step = 78, beat = 9, lt = Math.max(0, local - c0), n = Math.floor(lt / beat), fr = (lt % beat) / beat, pos = n % N, ty = 84 + 126 + 62;
-  const e = Easing.inOut(Easing.cubic)(fr), nx = pos === N - 1 ? x0 : x0 + (pos + 1) * step, cx = x0 + pos * step + (nx - (x0 + pos * step)) * e, cyy = ty - 52 - Math.sin(e * Math.PI) * 44;
+  const N = 11, x0 = 150, step = 78, beat = 9, lt = Math.max(0, local - c0), n = Math.floor(lt / beat), fr = (lt % beat) / beat, pos = n % N, ty = 84 + 126 + 106;
+  const e = Easing.inOut(Easing.cubic)(fr), nx = pos === N - 1 ? x0 : x0 + (pos + 1) * step, cx = x0 + pos * step + (nx - (x0 + pos * step)) * e, cyy = ty - 50 - Math.sin(e * Math.PI) * 36;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: ty + 30, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <div style={{ position: "absolute", left: 0, width: W, top: 0, textAlign: "center", ...SMALL(serif), ...rise(local) }}>{el.small}</div>
@@ -176,7 +176,7 @@ export const Balance: React.FC<P<"balance">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 1.6), l0 = local - c0, settle = interpolate(l0, [-6, 14], [1, 0], { ...CL, easing: Easing.out(Easing.cubic) });
-  const ang = Math.sin(local * 0.21) * 11 * settle, bw = 620, by = 150, fs = fit(el.big, 880, 128), ball = -Math.sin(local * 0.21) * 190 * settle;
+  const ang = Math.sin(local * 0.21) * 11 * settle, bw = 620, by = 134, fs = fit(el.big, 880, 118), ball = -Math.sin(local * 0.21) * 190 * settle;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <div style={{ textAlign: "center", ...SMALL(serif), ...rise(local) }}>{el.small}</div>
@@ -200,7 +200,7 @@ export const Study: React.FC<P<"study">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const t = local / fps, k = Math.min(clamp01((local + 1) / 6), clamp01((durF - local) / 6)), c0 = cueF(el, 0, fps, 0.6), l0 = local - c0, cw = 860, fs = fit(el.big, cw - 110, 96), inn = soft(local - 2, fps);
+  const t = local / fps, k = Math.min(clamp01((local + 1) / 6), clamp01((durF - local) / 6)), c0 = cueF(el, 0, fps, 0.6), l0 = local - c0, cw = 940, fs = fit(el.big, cw - 100, 96), inn = soft(local - 2, fps);
   const sheets = [[90, 300, 0.62, 5, -8], [800, 240, 0.74, 3, 7], [210, 760, 0.5, 7, 5], [930, 700, 0.6, 5, -6], [60, 1220, 0.86, 2, 9], [880, 1180, 0.94, 0, -10], [520, 180, 0.46, 8, 3]];
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>

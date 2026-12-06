@@ -123,18 +123,70 @@ Se correre all'alba ti sembra un'impresa impossibile, ascolta il tuo corpo: la c
   {
     id: "J3-regolarita",
     title: "La regolarità è tutto",
-    cover: { frame: 60, kicker: KICKER, lines: ["La regolarità", "è tutto"], accent: "è tutto" },
+    cover: { frame: 1004, kicker: KICKER, lines: ["La regolarità", "è tutto"], accent: "è tutto" },
     props: {
       ...base,
       master: master("J3-regolarita"),
       // «La regolarità è tutto. … Ecco, se ne hai la possibilità, scegli un orario e cerca di rispettarlo.» (con lo studio del Journal of Physiology)
       segments: cut([89.3, 141.68]),
       font2: "serif",
+      elements: [
+        // apertura in sola grafica (prima bacheca, pin del 5/12): pannello scuro, linea lime, le parole del parlato; lampo e si passa al volto
+        { kind: "gopen", at: 0, dur: 2.5, small: "la", lines: ["Regolarità", "è tutto."], cues: ["regolarità", "è"], hideCaps: true },
+        { kind: "notbut", at: 4.5, dur: 5.7, y: 0.5, small: "la chiave", a: "L'orario", b: "La costanza", cues: ["l'orario", "costanza"] },
+        { kind: "beatline", at: 12.5, dur: 3.9, y: 0.5, small: "il corpo è come un", big: "Orologio", tail: "Ritmi regolari", cues: ["orologio", "ritmi"] },
+        { kind: "link2", at: 16.6, dur: 5.15, y: 0.5, a: "Più costanti", b: "Più ci adattiamo", b2: "E miglioriamo", cues: ["più", "più", "e"] },
+        { kind: "loop2", at: 24.0, dur: 4.5, y: 0.555, small: "circolo virtuoso", a: "Allenamento", b: "Recupero", cues: ["allenamento", "recupero"] },
+        { kind: "balance", at: 28.9, dur: 3.4, y: 0.52, small: "routine coerente", big: "Equilibrio", cues: ["equilibrio"] },
+        // lo studio (bacheca 2, schema 5): fogli in profondità DIETRO Daniele (scontorno dal master, alla sua grandezza) e scheda davanti
+        { kind: "study", at: 35.1, dur: 2.85, y: 0.515, cut: "ytcn30/cut/J3_study.mov", cutFrom: 35.0, tag: "Studio", small: "pubblicato sul", big: "Journal of Physiology", cues: ["journal"] },
+        { kind: "sync", at: 38.7, dur: 4.3, y: 0.52, a: "Sempre alla stessa ora", b: "Orologio biologico", cues: ["sempre", "sincronizzare", "l'orologio"] },
+        { kind: "xlist", at: 43.4, dur: 4.3, y: 0.5, mode: "check", size: 94, items: ["Più efficacia", "Più adattamento"], cues: ["l'efficacia", "l'adattamento"] },
+        { kind: "week", at: 49.7, dur: 2.1, y: 0.5, big: "Scegli un orario", tail: "E rispettalo", cues: ["scegli", "e"] },
+      ],
+      zooms: [{ at: 10.55, dur: 0.95, scale: 1.07 }, { at: 32.4, dur: 2.5, scale: 1.06 }],
+      sfx: [
+        { at: 0.06, file: "cassa", vol: 0.12 },
+        { at: 8.68, word: "costanza", file: "ding", vol: 0.07 },
+        { at: 12.72, word: "orologio", file: "tick", vol: 0.1 },
+        { at: 16.6, file: "swish", vol: 0.09 },
+        { at: 24.0, file: "whoosh", vol: 0.09 },
+        { at: 31.16, word: "equilibrio", file: "pop", vol: 0.09 },
+        { at: 35.1, file: "zip", vol: 0.08 },
+        { at: 40.9, word: "sincronizzare", file: "scatto", vol: 0.11 },
+        { at: 49.82, word: "scegli", file: "blip", vol: 0.08 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`La regolarità è tutto.
+
+La chiave per migliorare come runner non è l'orario in cui corri, ma la costanza con cui lo fai. Il nostro corpo è come un orologio: è programmato per rispondere a ritmi regolari.
+
+Uno studio pubblicato sul Journal of Physiology ha evidenziato che allenarsi sempre alla stessa ora può sincronizzare l'orologio biologico, migliorando l'efficacia dell'allenamento e facilitando l'adattamento del corpo.
+
+Se ne hai la possibilità, scegli un orario e cerca di rispettarlo.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },
+  {
+    id: "J4-mattino",
+    title: "5 vantaggi di correre al mattino",
+    cover: { frame: 60, kicker: KICKER, lines: ["5 vantaggi", "di correre", "al mattino"], accent: "al mattino" },
+    props: {
+      ...base,
+      master: master("J4-mattino"),
+      // «Correre al mattino offre freschezza fisica e freschezza mentale … per affrontare sfide sia sportive che personali.»
+      segments: cut([151.18, 209.02]),
+      font2: "serif",
       elements: [],
       zooms: [],
       sfx: [],
       cta: CTA,
     },
-    didascalia: CAP("", ""),
+    didascalia: CAP(`Cinque vantaggi di correre al mattino.
+
+1. Freschezza fisica e mentale: hai appena dormito, il corpo è riposato ed è pronto a partire.
+2. Un boost alla tua giornata: dopo una corsa mattutina ti senti più energico e produttivo per molte ore.
+3. Maggiore costanza: impegni imprevisti e stanchezza serale non interferiscono con l'allenamento.
+4. Ritmi circadiani regolati: ti addormenti più in fretta e dormi meglio.
+5. Più disciplina: svegliarsi presto per correre rafforza la mentalità con cui affronti le sfide, sportive e personali.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];
