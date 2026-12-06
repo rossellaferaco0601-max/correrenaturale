@@ -387,7 +387,7 @@ const H5: ReelDef = {
       ...h5a.elements.map(stage("H5_palcoA")),
       ...h5b.elements,
     ],
-    sfx: [...h5a.sfx, ...h5b.sfx],
+    sfx: [{ at: 0, file: "whoosh-veloce", vol: 0.12 }, ...h5a.sfx, ...h5b.sfx],
     zooms: [...h5a.zooms, ...h5b.zooms],
   },
   didascalia: CAP(`Uno degli esercizi che consiglio sono i saltelli pliometrici con il metronomo: allenano l'elasticità e adattano tendini e fascia plantare. È l'esercizio più sicuro ed efficace per tutti i livelli: rafforza e rende più elastico il tendine d'Achille e sviluppa il rimbalzo naturale del corpo.
