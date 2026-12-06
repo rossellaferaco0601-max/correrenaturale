@@ -113,7 +113,7 @@ export type Element = ElementBase &
     | { kind: "duelbars"; y: number; big: string; a: string; b: string }
     | { kind: "bolt"; y: number; a: string; b: string }
     | { kind: "hourtape"; y: number; cut: string; cutFrom: number; ty?: number; a: string; small: string; b: string; c: string; d: string }
-    | { kind: "release"; y: number; cut: string; cutFrom: number; small: string; big: string; cx?: number; cy?: number; hardOut?: boolean }
+    | { kind: "release"; y: number; cut: string; cutFrom: number; small: string; big: string; cx?: number; cy?: number; hardOut?: boolean; /** nuvole VERE di temporale dietro la persona (clip in public/, Ross 6/12 sera: via le saette disegnate); su cue 1 si aprono e torna la scena vera */ storm?: string; /** secondi dell'elemento in cui le nuvole si illuminano da dentro (lampo: è la luminosità della ripresa che sale e ricade, niente saette disegnate) */ flashAt?: number[] }
     | { kind: "seesaw"; y: number; a: string; b: string; big: string; small: string }
     | { kind: "plusburst"; y: number; small: string; big: string }
     | { kind: "uturn"; y: number; big: string; small: string }
@@ -204,6 +204,8 @@ export type Element = ElementBase &
     | { kind: "stripclip"; y: number; clip: string; small: string; items: string[]; h?: number; hardOut?: boolean }
     | { kind: "weak2"; y: number; a: string; b: string; small: string }
     | { kind: "uparrow"; y: number; small: string; big: string; hardOut?: boolean }
+    /** J13 allungato: targhetta «Mattina/Sera» con il bollino più (pro) o meno (contro) + frase chiave; cue 0 = frase, cue 1 = seconda riga o riga piccola */
+    | { kind: "verdict"; y: number; side: string; sign: "pro" | "contro"; big: string; big2?: string; lime?: string; small?: string; max?: number }
     | { kind: "stops3"; y: number; items: string[] }
     | { kind: "typeback"; y: number; text: string; rev?: boolean; hiAt?: number; cps?: number; hardOut?: boolean }
     | { kind: "chatpair"; y: number; small: string; a: string; b: string }

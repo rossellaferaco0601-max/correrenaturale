@@ -32,9 +32,25 @@ export const Release: React.FC<P<"release">> = ({ el, start }) => {
   if (local < 0 || local >= durF) return null;
   const k = Math.min(clamp01((local + 1) / 8), el.hardOut ? 1 : clamp01((durF - local) / 8)), l0 = local - cueF(el, 0, fps, 0.2), c1 = cueF(el, 1, fps, 2), l1 = local - c1, cx = W * (el.cx ?? 0.5), cy = H * (el.cy ?? 0.3), fs = fit(el.big, 900, 96), f0 = fit(el.small, 900, 96);
   const go = interpolate(l1, [0, 20], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) });
+  // lampo dentro le nuvole: sale in due fotogrammi, ricade in dodici, con un secondo colpo più debole (come un lampo vero visto da lontano)
+  const sec = local / fps, fl = (el.flashAt ?? []).map((fa, i) => ({ d: (sec - fa) * fps, i })).filter((q) => q.d >= 0 && q.d < 16).pop();
+  const lamp = fl ? Math.max(clamp01(fl.d / 2) * Math.exp(-fl.d / 4.5), fl.d >= 6 ? 0.55 * clamp01((fl.d - 6) / 2) * Math.exp(-(fl.d - 6) / 3.5) : 0) : 0, lampX = fl ? 28 + ((fl.i * 41) % 50) : 50;
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,10,10,0.5) 0%, rgba(8,12,8,0.36) 100%)", opacity: k }} />
+      {el.storm ? (
+        <>
+          {/* la tensione = nuvole VERE di temporale dietro Daniele (Ross 6/12 sera: niente più saette disegnate); su «scaricare» si aprono
+              verso l'alto e torna la scena vera, con un velo di luce calda che passa */}
+          <AbsoluteFill style={{ opacity: k * (1 - go), transform: `translateY(${-go * 300}px) scale(${1.05 + go * 0.14})`, overflow: "hidden" }}>
+            <Sequence from={start} layout="none">
+              <OffthreadVideo muted src={staticFile(el.storm)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, objectFit: "cover", filter: `brightness(${0.66 + lamp * 0.75}) contrast(1.18) saturate(0.55)` }} />
+            </Sequence>
+            <AbsoluteFill style={{ background: `radial-gradient(60% 34% at ${lampX}% 16%, rgba(235,240,255,0.75) 0%, rgba(235,240,255,0) 70%)`, opacity: lamp, mixBlendMode: "screen" }} />
+          </AbsoluteFill>
+          <AbsoluteFill style={{ background: "radial-gradient(120% 60% at 50% 18%, rgba(255,226,170,0.5) 0%, rgba(255,226,170,0) 70%)", opacity: k * Math.sin(Math.PI * clamp01(l1 / 26)) * 0.8 }} />
+        </>
+      ) : (
       <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: k }}>
         {/* la tensione: zig-zag corallo che tremano attorno a testa e spalle */}
         {Array.from({ length: 18 }, (_, i) => {
@@ -54,6 +70,7 @@ export const Release: React.FC<P<"release">> = ({ el, start }) => {
           return <circle key={i} cx={x + Math.sin(l1 / 14 + i) * 16} cy={y0 - up} r={r} fill={BRAND.lime} opacity={clamp01((l1 - i * 0.4) / 6) * (0.45 + rnd(i, 11) * 0.5) * (1 - up / 300)} style={{ filter: "blur(2px)" }} />;
         }) : null}
       </svg>
+      )}
       <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
         <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />
       </Sequence>

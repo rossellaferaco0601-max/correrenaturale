@@ -7,7 +7,8 @@
 // pinterest-reel-cn.md) non ancora usati: parola ripetuta dietro la testa, schede a tutto schermo con un oggetto, cerchio a mano su una
 // parola, widget sul petto. Grafiche in src/cn/Elements20.tsx e seguenti. Niente musica (la mette Ross su Edits), suoni bassi e diversi.
 import words30 from "./words30.json";
-import type { CNReelProps } from "./types";
+import type { CNReelProps, Element } from "./types";
+import { carry, fromSrc } from "./merge";
 import type { ReelDef } from "./reels51";
 
 const SRC = "ytcn30/ytcn30_src.mp4";
@@ -38,7 +39,7 @@ const CAP = (testo: string, chiusa: string, tag = "correrealmattino") => `${test
 const COACH = (domanda: string) => `${domanda} Commenta ${PAROLA} e ti mando tutte le info sui percorsi di coaching personalizzato di Correre Naturale®.`;
 const CTA = { word: PAROLA, title: "Vuoi una routine di corsa su misura per te?" };
 
-export const REELS30: ReelDef[] = [
+const RAW30: ReelDef[] = [
   {
     id: "J1-momento",
     title: "Il momento migliore per correre",
@@ -91,6 +92,9 @@ Non esiste una regola universale: conta riuscire a conciliare la corsa con la tu
       segments: cut([58.9, 89.3]),
       font2: "serif",
       capFrom: 3.88,
+      // Ross 6/12 sera: «animazioni e sottotitoli sono troppo vicini e si affollano e poi hanno esattamente stessi colori e stile»:
+      // mentre c'è una grafica i sottotitoli stanno sulla targhetta scura, senza lime, e più in basso (150 px di aria sotto ogni grafica)
+      capQuiet: true,
       elements: [
         // apertura (bacheca 2, schema 3): parolone morbide in minuscolo sul petto, al posto dei sottotitoli
         { kind: "soft2", at: 0, dur: 1.7, y: 0.575, lines: ["non siamo", "tutti uguali"], lime: "uguali", cues: ["non", "tutti"], hideCaps: true },
@@ -114,13 +118,13 @@ Non esiste una regola universale: conta riuscire a conciliare la corsa con la tu
         { at: 26.54, word: "forzatura", file: "scatto", vol: 0.12 },
         { at: 27.9, file: "pop", vol: 0.09 },
       ],
-      cta: CTA,
+      cta: { word: "NEI COMMENTI", title: "E tu quando dai il meglio: mattina o sera?", sub: "", offer: ["Com'è la tua esperienza?"], label: "Raccontacelo", typed: "Io corro meglio…", dm: "Grazie, ti leggiamo!" },
     },
     didascalia: CAP(`Non siamo tutti uguali, e la corsa è un viaggio personale.
 
 C'è chi si sente pieno di energia al mattino e chi dà il meglio di sé nel pomeriggio o la sera tardi. E può cambiare da stagione a stagione, o da un periodo all'altro della vita.
 
-Se correre all'alba ti sembra un'impresa impossibile, ascolta il tuo corpo: la corsa non deve essere una forzatura, ma un momento di connessione con te stesso.`, COACH("Vuoi una routine di corsa su misura per te?")),
+Se correre all'alba ti sembra un'impresa impossibile, ascolta il tuo corpo: la corsa non deve essere una forzatura, ma un momento di connessione con te stesso.`, "E tu quando dai il meglio: mattina o sera? Com'è la tua esperienza? Raccontacelo nei commenti."),
   },
   {
     id: "J3-regolarita",
@@ -387,8 +391,9 @@ In più, durante il giorno hai più tempo per prepararti fisicamente e mentalmen
       segments: cut([359.32, 388.26]),
       font2: "serif",
       elements: [
-        // segni di tensione attorno a Daniele, DIETRO di lui (scontorno dal master, alla sua grandezza): su «scaricare» volano via; esce sullo stacco
-        { kind: "release", at: 0, dur: 3.7667, y: 0.622, cx: 0.45, cy: 0.3, cut: "ytcn30/cut/J9_tensioni.mov", cutFrom: 0, small: "correre la sera", big: "Scarica le tensioni", hardOut: true, cues: ["correre", "scaricare"] },
+        // la tensione DIETRO Daniele (scontorno dal master, alla sua grandezza) = nuvole vere di temporale (Mixkit n. 21576, licenza gratuita)
+        // che si illuminano da dentro; su «scaricare» si aprono e torna la scena vera. Ross 6/12 sera: via le saette rosse disegnate. Esce sullo stacco
+        { kind: "release", at: 0, dur: 3.7667, y: 0.622, cx: 0.45, cy: 0.3, cut: "ytcn30/cut/J9_tensioni.mov", cutFrom: 0, small: "correre la sera", big: "Scarica le tensioni", hardOut: true, cues: ["correre", "scaricare"], storm: "ytcn30/cut/J9_nubi.mp4", flashAt: [0.55, 1.75] },
         { kind: "seesaw", at: 5.75, dur: 6.5, y: 0.548, a: "Umore", b: "Ansia", big: "Mente rilassata", small: "prima di dormire", cues: ["umore", "ansia", "rilassarsi", "prima"] },
         { kind: "plusburst", at: 12.6, dur: 2.55, y: 0.53, small: "molti", big: "Benefici per il sonno", cues: ["molti", "benefici"] },
         { kind: "uturn", at: 15.4, dur: 2.9, y: 0.495, big: "Contrariamente", small: "a quanto si crede", cues: ["contrariamente", "quanto"] },
@@ -578,8 +583,9 @@ La scelta se allenarsi la sera o la mattina diventa puramente personale, strateg
         { kind: "deflate", at: 0.05, dur: 5.1, y: 0.61, lead: "Quando corri", big: "Conta meno", small: "di quanto pensi", cues: ["perché", "conta"] },
         { kind: "numroll", at: 5.4, dur: 2.5, y: 0.56, from: 1, small: "quello che conta davvero", items: ["Correre bene"], hardOut: true, cues: ["quello", "saper"] },
         { kind: "numroll", at: 8.0, dur: 4.4, y: 0.6, from: 2, items: ["Cura del corpo", "Sapersi allenare"], cues: ["prendersi", "sapersi"] },
-        // le crepe DIETRO Daniele (scontorno dal master, alla sua grandezza)
-        { kind: "cracks", at: 13.15, dur: 5.6, y: 0.525, cut: "ytcn30/cut/J14_crepe.mov", cutFrom: 13.15, items: ["Corri male", "Corpo non preparato", "Non ti sai allenare"], small: "rischi di", big: "Infortunarti", cues: ["corri", "corpo", "non", "rischi"] },
+        // DIETRO Daniele (scontorno dal master, alla sua grandezza) lo sfondo vero è una lastra di VETRO: tre colpi, tre ragnatele di crepe,
+        // poi va in frantumi (Ross 6/12: via le crepe rosse disegnate). `plate` = sfondo senza la persona (scripts/ai/plate.py)
+        { kind: "cracks", at: 13.15, dur: 5.6, y: 0.525, cut: "ytcn30/cut/J14_crepe.mov", cutFrom: 13.15, plate: "ytcn30/cut/J14_lastra.jpg", items: ["Corri male", "Corpo non preparato", "Non ti sai allenare"], small: "rischi di", big: "Infortunarti", cues: ["corri", "corpo", "non", "rischi"] },
         { kind: "sameboth", at: 18.9, dur: 3.35, y: 0.525, small: "a prescindere", a: "Sera", b: "Mattina", hardOut: true, cues: ["prescindere", "sera", "mattina"], lightFrom: 1 },
         { kind: "relearn", at: 25.65, dur: 2.95, y: 0.515, small: "la cosa più importante", big: "Reimparare a correre", cues: ["cosa", "reimparare"] },
         { kind: "sustain", at: 29.6, dur: 3.4, y: 0.545, a: "Ascolta il corpo", b: "Routine sostenibile", cues: ["corpo", "routine"] },
@@ -603,3 +609,101 @@ Quello che conta davvero è saper correre bene, prenderti cura del tuo corpo e s
 Che tu sia un corridore mattutino o serale, la cosa più importante è reimparare a correre correttamente, ascoltare il tuo corpo e creare una routine di allenamento sostenibile.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];
+
+/* ───────── Revisione di Ross (6/12 sera) ─────────
+   J6 «manca riferimento al soggetto del video, ovvero alla corsa al mattino»: in testa la frase «I contro di correre al mattino.» (211,19-213,0),
+   poi il reel com'era (grafiche e suoni portati avanti con `carry`).
+   J13 «non ha senso così: fanne un video più lungo attaccando la parte su pro e contro di allenarsi la mattina o la sera»: tra la domanda
+   d'apertura e la chiusura («la scelta è personale») entra un riassunto dei pro e dei contro, una frase per voce, con le schede `verdict`. */
+const old30 = (id: string) => RAW30.find((r) => r.id === id)!;
+
+const SEG6 = cut([211.19, 213.0], [258.79, 287.64]);
+const j6 = carry(old30("J6-sonno"), SEG6);
+const J6: ReelDef = {
+  ...old30("J6-sonno"),
+  title: "Un contro di correre al mattino: il sonno",
+  cover: { ...old30("J6-sonno").cover!, frame: Math.round(fromSrc(258.79 + 418 / 30, SEG6) * 30), lines: ["Correre al mattino", "può toglierti", "sonno"], accent: "sonno" },
+  props: {
+    ...old30("J6-sonno").props,
+    segments: SEG6,
+    elements: [
+      // apertura nuova: dice l'argomento (ripete il parlato, sottotitoli nascosti); esce prima dello stacco tra i due pezzi
+      { kind: "slab", at: 0, dur: 1.7, y: 0.56, hideCaps: true, small: "I contro di", big: "Correre", big2: "al mattino", onAt: [0.75, 1.1] },
+      ...j6.elements,
+    ],
+    sfx: [{ at: 0, file: "cassa", vol: 0.1 }, ...j6.sfx],
+    zooms: j6.zooms,
+  },
+  didascalia: old30("J6-sonno").didascalia,
+};
+
+// J13: i pezzi (inizio nel silenzio dopo lo stacco, fine nel silenzio prima dello stacco dopo)
+const SEG13 = cut(
+  [0, 6.46],            // C'è davvero un momento migliore per correre? E tu preferisci correre la sera o al mattino?
+  [148.03, 166.74],     // Iniziamo con i pro, con i vantaggi di correre la mattina … freschezza … boost alla tua giornata …
+  [211.19, 218.32],     // I contro di correre al mattino. Innanzitutto la rigidità muscolare e articolare, nonché la disidratazione.
+  [320.13, 329.5],      // Andiamo a vedere ora i pro e i contro di allenarsi la sera. Quali sono i pro? … temperatura corporea ottimale:
+  [341.32, 347.74],     // Questo favorisce prestazioni migliori rispetto alla mattina, soprattutto per le sessioni più intense.
+  [359.38, 364.8],      // Correre alla sera è inoltre un ottimo modo per scaricare le tensioni accumulate durante la giornata
+  [388.33, 390.66],     // Quali sono i contro dell'allenarsi la sera?
+  [398.27, 408.96],     // correre troppo tardi, specialmente con sessioni intense, può disturbare il sonno …
+  [415.2, 419.86],      // Altro contro è il maggior rischio di distrazioni e stanchezza.
+  [484.24, 498.3],      // Come tutte le cose, troviamo dei pro e dei contro in entrambi i momenti … la scelta … personale …
+);
+const s13 = (src: number) => fromSrc(src, SEG13);
+const j13 = carry(old30("J13-scelta"), SEG13);
+const V13 = (src: number, dur: number, side: string, sign: "pro" | "contro", rest: { big: string; big2?: string; lime?: string; small?: string; cues: string[]; y?: number }): Element =>
+  ({ kind: "verdict", at: s13(src), dur, y: rest.y ?? 0.53, side, sign, big: rest.big, big2: rest.big2, lime: rest.lime, small: rest.small, cues: rest.cues });
+const J13: ReelDef = {
+  ...old30("J13-scelta"),
+  title: "Mattina o sera? I pro e i contro",
+  cover: { ...old30("J13-scelta").cover!, frame: Math.round(s13(487.57) * 30), lines: ["Mattina o sera?", "Pro e contro"], accent: "Pro e contro" },
+  props: {
+    ...old30("J13-scelta").props,
+    segments: SEG13,
+    capQuiet: true,
+    elements: [
+      ...j13.elements.slice(0, 2),
+      V13(148.17, 2.85, "Mattina", "pro", { big: "I vantaggi", lime: "vantaggi", cues: ["vantaggi"] }),
+      V13(151.33, 5.0, "Mattina", "pro", { big: "Freschezza fisica", big2: "e mentale", lime: "mentale", cues: ["freschezza", "mentale"] }),
+      V13(159.1, 7.2, "Mattina", "pro", { big: "Boost alla giornata", lime: "Boost", small: "più energico e produttivo", cues: ["boost", "energico"] }),
+      V13(211.24, 1.7, "Mattina", "contro", { big: "I contro", lime: "contro", cues: ["contro"] }),
+      V13(213.14, 4.9, "Mattina", "contro", { big: "Rigidità", big2: "e disidratazione", lime: "disidratazione", cues: ["rigidità", "nonché"] }),
+      V13(320.3, 4.9, "Sera", "pro", { big: "I pro", lime: "pro", cues: ["pro"] }),
+      V13(325.6, 3.65, "Sera", "pro", { big: "Temperatura", big2: "corporea ottimale", lime: "ottimale", cues: ["temperatura", "corporea"] }),
+      V13(341.45, 5.9, "Sera", "pro", { big: "Prestazioni migliori", lime: "migliori", small: "nelle sessioni più intense", cues: ["prestazioni", "sessioni"] }),
+      V13(359.48, 5.0, "Sera", "pro", { big: "Scarichi le tensioni", lime: "tensioni", small: "della giornata", cues: ["scaricare", "accumulate"] }),
+      V13(388.4, 2.0, "Sera", "contro", { big: "I contro", lime: "contro", cues: ["contro"] }),
+      V13(398.38, 5.6, "Sera", "contro", { big: "Troppo tardi", big2: "disturba il sonno", lime: "sonno", cues: ["tardi", "disturbare"] }),
+      V13(415.3, 4.45, "Sera", "contro", { big: "Distrazioni", big2: "e stanchezza", lime: "stanchezza", cues: ["rischio", "distrazioni"] }),
+      ...j13.elements.slice(2),
+    ],
+    zooms: [{ at: s13(155.6), dur: 3.0, scale: 1.06 }, { at: s13(404.2), dur: 4.4, scale: 1.06 }, ...j13.zooms],
+    sfx: [
+      ...j13.sfx.filter((s) => s.at < 6.4),
+      { at: s13(148.1), file: "whoosh", vol: 0.08 },
+      { at: s13(151.9), word: "freschezza", file: "pop", vol: 0.08 },
+      { at: s13(159.6), word: "boost", file: "zip", vol: 0.08 },
+      { at: s13(211.25), file: "scatto", vol: 0.09 },
+      { at: s13(320.35), file: "whoosh", vol: 0.08 },
+      { at: s13(326.2), word: "temperatura", file: "ding", vol: 0.07 },
+      { at: s13(360.9), word: "scaricare", file: "swish", vol: 0.07 },
+      { at: s13(388.42), file: "cassa", vol: 0.1 },
+      { at: s13(399.0), word: "tardi", file: "zip", vol: 0.07 },
+      ...j13.sfx.filter((s) => s.at >= 6.4),
+    ],
+  },
+  didascalia: CAP(`C'è davvero un momento migliore per correre? Mattina o sera, ecco i pro e i contro.
+
+Mattina, i pro: freschezza fisica e mentale, e un boost alla giornata (più energico e produttivo per molte ore).
+Mattina, i contro: rigidità muscolare e articolare, e disidratazione.
+
+Sera, i pro: temperatura corporea ottimale, quindi prestazioni migliori nelle sessioni più intense, e scarichi le tensioni della giornata.
+Sera, i contro: correre troppo tardi, con sessioni intense, può disturbare il sonno; e c'è più rischio di distrazioni e stanchezza.
+
+Come tutte le cose, ci sono pro e contro in entrambi i momenti: la scelta diventa personale, strategica e relativa alla stagione e al tuo stile di vita.`, COACH("Vuoi una routine di corsa su misura per te?")),
+};
+
+/** serie J dopo la revisione */
+export const REELS30: ReelDef[] = RAW30.map((r) => (r.id === "J6-sonno" ? J6 : r.id === "J13-scelta" ? J13 : r));
+

@@ -22,6 +22,13 @@ export const remapTime = (t: number, from: Seg[], to: Seg[]): number | null => {
   return null;
 };
 
+/** secondi del SORGENTE → secondi del reel con i tagli `segs` (per scrivere le grafiche nuove di un reel a più pezzi con i tempi del sorgente) */
+export const fromSrc = (src: number, segs: Seg[]): number => {
+  let acc = 0;
+  for (const s of segs) { if (src >= s.from - 1e-6 && src < s.to + 1e-6) return r4(acc + src - s.from); acc += s.to - s.from; }
+  throw new Error(`tempo ${src} fuori dai tagli`);
+};
+
 /** grafiche e suoni di un reel vecchio nei tempi del reel nuovo. `keep` sceglie le grafiche da portare (indice e grafica del reel vecchio). */
 export const carry = (old: { props: Pick<CNReelProps, "segments" | "elements" | "sfx" | "zooms"> }, segs: Seg[], keep: (el: Element, i: number) => boolean = () => true) => {
   const els: Element[] = [], sfx: Sfx[] = [];
