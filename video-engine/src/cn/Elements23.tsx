@@ -74,9 +74,9 @@ export const StepN: React.FC<P<"stepn">> = ({ el, start }) => {
       ) : (
         <div style={{ position: "relative", marginTop: 16, height: NS }}>
           {/* il numero gira come un contachilometri: esce quello di prima, entra quello del passo */}
-          <div style={{ position: "absolute", left: x0, top: 0, width: nw, height: NS, overflow: "hidden", padding: "0 30px", marginLeft: -30 }}>
-            {el.n > 1 ? <div style={{ position: "absolute", left: 30, top: 0, ...BIG(NS, true), opacity: 1 - roll, transform: `translateY(${-roll * NS}px)` }}>{el.n - 1}</div> : null}
-            <div style={{ position: "absolute", left: 30, top: 0, ...BIG(NS, true), opacity: clamp01(roll * 1.5), transform: `translateY(${(1 - roll) * NS}px)` }}>{el.n}</div>
+          <div style={{ position: "absolute", left: x0, top: 0, width: nw, height: NS }}>
+            {el.n > 1 ? <div style={{ position: "absolute", left: 0, top: 0, ...BIG(NS, true), opacity: clamp01(1 - roll * 1.6), transform: `translateY(${-roll * NS * 0.5}px)` }}>{el.n - 1}</div> : null}
+            <div style={{ position: "absolute", left: 0, top: 0, ...BIG(NS, true), opacity: clamp01(roll * 1.6 - 0.3), transform: `translateY(${(1 - roll) * NS * 0.5}px) scale(${1 + 0.1 * Math.max(0, 1 - Math.abs(local - 12) / 6)})` }}>{el.n}</div>
           </div>
           {el.lines.map((ln, i) => { const top = (NS - th) / 2 + fss.slice(0, i).reduce((a, b) => a + b + 8, 0); return (
             <div key={i} style={{ position: "absolute", left: x0 + nw + 34, top, ...BIG(fss[i], i === limeI), color: i === limeI ? BRAND.white : CREAM, textShadow: EDGE, ...slam(local - cueF(el, i, fps, 0.3 + i * 0.6), fps, 0.3), transformOrigin: "0 50%" }}>{ln}</div>
@@ -117,7 +117,7 @@ export const Dial: React.FC<P<"dial">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 0.6), c1 = cueF(el, 1, fps, 2), second = local >= c1, txt = second ? el.b : el.a, l = local - (second ? c1 : c0), fs = fit(txt, 900, 104);
-  const lv = 0.14 + 0.5 * pop(local - c0, fps) + 0.32 * pop(local - c1, fps) + Math.sin(local / 3) * 0.008, R = 160, cxx = W / 2, cyy = R + 14, NT = 13;
+  const lv = Math.min(0.985, 0.14 + 0.46 * pop(local - c0, fps) + 0.32 * pop(local - c1, fps) + Math.sin(local / 3) * 0.008), R = 176, cxx = W / 2, cyy = R + 14, NT = 13;
   const pt = (f: number, r: number) => { const a = Math.PI * (1 - f); return [cxx + Math.cos(a) * r, cyy - Math.sin(a) * r]; };
   const [nx, ny] = pt(lv, R - 40);
   return (
@@ -130,7 +130,7 @@ export const Dial: React.FC<P<"dial">> = ({ el, start }) => {
         <path d={`M${cxx} ${cyy} L${nx} ${ny}`} stroke={BRAND.white} strokeWidth={15} strokeLinecap="round" />
         <circle cx={cxx} cy={cyy} r={24} fill={BRAND.lime} stroke={INK} strokeWidth={9} />
       </svg>
-      <div key={second ? 1 : 0} style={{ marginTop: cyy + 44, ...BIG(fs, second), ...slam(l, fps, 0.35) }}>{txt}</div>
+      <div key={second ? 1 : 0} style={{ marginTop: cyy + 30, ...BIG(fs, second), ...slam(l, fps, 0.35) }}>{txt}</div>
     </div>
   );
 };
@@ -154,7 +154,7 @@ export const Guard: React.FC<P<"guard">> = ({ el, start }) => {
         return (
           <div key={i} style={{ position: "absolute", left: x0 + S + 16, top: i * (ph + gap), width: cw, height: ph, borderRadius: ph / 2, background: "rgba(11,15,10,0.8)", border: `6px solid ${CREAM}`, boxSizing: "border-box", boxShadow: "0 12px 20px rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", whiteSpace: "nowrap", opacity: clamp01(l / 3), transform: `translateX(${dx}px) rotate(${x * (i % 2 ? -1.6 : 1.6)}deg)` }}>
             <span style={{ fontWeight: 900, fontSize: fs, lineHeight: 1, color: BRAND.white }}>{t}</span>
-            <svg width={64} height={64} viewBox="0 0 100 100" style={{ position: "absolute", right: -20, top: -22, transform: `scale(${l >= 8 ? pop(l - 8, fps) : 0})`, opacity: x, filter: "drop-shadow(0 5px 6px rgba(0,0,0,0.6))" }}><circle cx={50} cy={50} r={44} fill={CORAL} stroke={INK} strokeWidth={9} /><path d="M34 34 L66 66 M66 34 L34 66" stroke={INK} strokeWidth={13} strokeLinecap="round" /></svg>
+            <svg width={64} height={64} viewBox="0 0 100 100" style={{ position: "absolute", right: -34, top: -30, transform: `scale(${l >= 8 ? pop(l - 8, fps) : 0})`, opacity: x, filter: "drop-shadow(0 5px 6px rgba(0,0,0,0.6))" }}><circle cx={50} cy={50} r={44} fill={CORAL} stroke={INK} strokeWidth={9} /><path d="M34 34 L66 66 M66 34 L34 66" stroke={INK} strokeWidth={13} strokeLinecap="round" /></svg>
           </div>
         );
       })}
@@ -290,9 +290,9 @@ export const Halves: React.FC<P<"halves">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.3), ls = [local - cueF(el, 1, fps, 1), local - cueF(el, 2, fps, 1.8)], hw = 440, hh = 132, open = soft(l0 - 3, fps), fs = Math.min(fit(el.a, hw - 90, 78), fit(el.b, hw - 90, 78));
+  const l0 = local - cueF(el, 0, fps, 0.3), ls = [local - cueF(el, 1, fps, 1), local - cueF(el, 2, fps, 1.8)], hw = 456, hh = 136, open = soft(l0 - 3, fps), fs = Math.min(fit(el.a, hw - 64, 80), fit(el.b, hw - 64, 80));
   const half = (i: number, t: string) => { const on = ls[i] >= 0, pp = on ? pop(ls[i], fps) : 0; return (
-    <div style={{ position: "absolute", left: W / 2 + (i ? 1 : -1) * (6 + open * 12) - (i ? 0 : hw), top: 0, width: hw, height: hh, borderRadius: i ? `14px ${hh / 2}px ${hh / 2}px 14px` : `${hh / 2}px 14px 14px ${hh / 2}px`, background: on ? BRAND.lime : "rgba(11,15,10,0.78)", border: `7px solid ${on ? INK : CREAM}`, boxSizing: "border-box", boxShadow: `0 12px 20px rgba(0,0,0,0.6)${on ? ", 0 0 40px rgba(149,255,0,0.55)" : ""}`, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: fs, lineHeight: 1, color: on ? INK : BRAND.white, whiteSpace: "nowrap", transform: `scale(${on ? 0.9 + 0.1 * pp : 1})` }}>{t}</div>
+    <div style={{ position: "absolute", left: W / 2 + (i ? 1 : -1) * (3 + open * 5) - (i ? 0 : hw), top: 0, width: hw, height: hh, borderRadius: i ? `14px ${hh / 2}px ${hh / 2}px 14px` : `${hh / 2}px 14px 14px ${hh / 2}px`, background: on ? BRAND.lime : "rgba(11,15,10,0.78)", border: `7px solid ${on ? INK : CREAM}`, boxSizing: "border-box", boxShadow: `0 12px 20px rgba(0,0,0,0.6)${on ? ", 0 0 40px rgba(149,255,0,0.55)" : ""}`, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: fs, lineHeight: 1, color: on ? INK : BRAND.white, whiteSpace: "nowrap", transform: `scale(${on ? 0.9 + 0.1 * pp : 1})` }}>{t}</div>
   ); };
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 84 + hh, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>

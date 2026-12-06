@@ -182,20 +182,20 @@ Se ne hai la possibilità, scegli un orario e cerca di rispettarlo.`, COACH("Vuo
         { kind: "stepn", at: 1.85, dur: 2.25, y: 0.54, n: 1, lines: ["Freschezza", "fisica e mentale"], cues: ["freschezza", "fisica"] },
         { kind: "charge", at: 4.5, dur: 3.3, y: 0.5, a: "Corpo riposato", b: "Pronto a partire", cues: ["corpo", "pronto"] },
         { kind: "stepn", at: 7.9, dur: 2.7, y: 0.53, n: 2, lines: ["Boost", "alla tua giornata"], cues: ["boost", "alla"] },
-        { kind: "dial", at: 11.4, dur: 4.1, y: 0.53, a: "Più energico", b: "Più produttivo", cues: ["più", "produttivo"] },
+        { kind: "dial", at: 11.4, dur: 4.1, y: 0.515, a: "Più energico", b: "Più produttivo", cues: ["più", "produttivo"] },
         // inquadratura stretta (mento a 0,59): solo i pallini e una riga
         { kind: "stepn", at: 16.3, dur: 2.4, y: 0.612, n: 3, compact: true, lines: ["Maggiore costanza"], cues: ["maggiore"] },
         { kind: "guard", at: 20.2, dur: 5.6, y: 0.57, items: ["Impegni imprevisti", "Stanchezza serale"], cues: ["impegni", "stanchezza"] },
-        { kind: "seal", at: 29.3, dur: 4.1, y: 0.545, a: "Routine", b: "Costante", small: "elemento chiave", cues: ["routine", "costante", "elemento"] },
+        { kind: "seal", at: 29.3, dur: 4.1, y: 0.525, a: "Routine", b: "Costante", small: "elemento chiave", cues: ["routine", "costante", "elemento"] },
         { kind: "stepn", at: 35.85, dur: 2.6, y: 0.52, n: 4, lines: ["Ritmi", "circadiani"], cues: ["ritmi", "circadiani"] },
-        // giorno e notte DIETRO Daniele (scontorno dal master, alla sua grandezza): il sole scende, la luna sale; esce sullo stacco (fotogramma 1253)
-        { kind: "swave", at: 38.6, dur: 3.1667, y: 0.5, big: "Ritmo sonno-veglia", cut: "ytcn30/cut/J4_notte.mov", cutFrom: 38.6, cues: ["sonno-veglia"] },
+        // giorno e notte DIETRO Daniele (scontorno dal master, alla sua grandezza): il sole scende, la luna sale; esce sullo stacco (fotogramma 1252)
+        { kind: "swave", at: 38.6, dur: 3.1333, y: 0.5, big: "Ritmo sonno-veglia", cut: "ytcn30/cut/J4_notte.mov", cutFrom: 38.6, cues: ["sonno-veglia"] },
         { kind: "zzz", at: 42.4, dur: 4.2, y: 0.505, a: "Addormentamento rapido", b: "Sonno di qualità", cues: ["addormentamento", "sonno"] },
         { kind: "stepn", at: 47.1, dur: 2.9, y: 0.58, n: 5, compact: true, lines: ["Più disciplina"], cues: ["disciplina"] },
-        { kind: "bricks", at: 50.3, dur: 4.1, y: 0.54, a: "Disciplina", b: "Mentalità", cues: ["disciplina", "mentalità"] },
+        { kind: "bricks", at: 50.3, dur: 4.1, y: 0.5, a: "Disciplina", b: "Mentalità", cues: ["disciplina", "mentalità"] },
         { kind: "halves", at: 54.6, dur: 2.6, y: 0.54, small: "sfide", a: "Sportive", b: "Personali", cues: ["sfide", "sportive", "personali"] },
       ],
-      zooms: [{ at: 26.0, dur: 1.15, scale: 1.06 }, { at: 33.85, dur: 1.8, scale: 1.07 }],
+      zooms: [{ at: 25.95, dur: 1.15, scale: 1.06 }, { at: 33.8, dur: 1.85, scale: 1.07 }],
       sfx: [
         { at: 0.04, file: "cassa", vol: 0.12 },
         { at: 1.86, word: "freschezza", file: "pop", vol: 0.08 },
