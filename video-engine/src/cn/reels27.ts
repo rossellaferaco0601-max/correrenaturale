@@ -229,13 +229,13 @@ Prende consapevolezza a livello propriocettivo e si riorganizza a livello coordi
       elements: [
         // la stellina della «novità» cade e davanti entra «Non è»
         { kind: "starfall", at: 0.05, dur: 3.25, y: 0.5, small: "un aspetto interessante", pre: "Non è", big: "Nuova", cues: ["aspetto", "pratica", "non"] },
-        { kind: "bulboff", at: 3.5, dur: 1.85, y: 0.52, big: "Non l'ho inventata io", offAt: 1.48, cues: ["non"] },
+        { kind: "bulboff", at: 3.5, dur: 1.85, y: 0.52, big: "Non l'ho", big2: "inventata io", offAt: 1.48, cues: ["non"] },
         { kind: "pinmap", at: 5.58, dur: 4.0, y: 0.5, a: "In Oriente", b: "Cina", cues: ["oriente", "cina"] },
         // il contatore degli anni gira all'indietro
         { kind: "yearroll", at: 9.75, dur: 2.85, y: 0.49, big: "Da secoli", small: "una pratica benefica per la salute", cues: ["secoli", "pratica"] },
         { kind: "paperscan", at: 12.9, dur: 3.1, y: 0.52, a: "Diversi studi", b: "Benefici accertati", cues: ["diversi", "accertato"] },
         // elenco con le caselle spuntate a mano; la terza si spunta quando la dice
-        { kind: "ticklist", at: 16.15, dur: 5.45, y: 0.52, items: ["Tendini delle ginocchia", "Muscolatura", "Dolori dorsali"], cAt: 5.13, cues: ["flessibilità", "muscolatura", "nonché"] },
+        { kind: "ticklist", at: 16.15, dur: 5.45, y: 0.52, items: ["Tendini flessibili", "Muscolatura", "Dolori dorsali"], cAt: 5.13, cues: ["flessibilità", "muscolatura", "nonché"] },
       ],
       sfx: [
         { at: 2.1, word: "non", file: "pop", vol: 0.09 },

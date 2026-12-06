@@ -1,0 +1,20 @@
+{
+ "id": "K7-qi",
+ "src": "public/ytcn27/ytcn27_src.mp4",
+ "out": "public/ytcn27/masters/K7-qi.mp4",
+ "shots": "work/ytcn27_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.1,
+ "tailLive": 0,
+ "segments": [
+  {
+   "from": 184.06,
+   "to": 204.9933
+  }
+ ],
+ "crops": {}
+}

@@ -178,7 +178,7 @@ export type Element = ElementBase &
     | { kind: "plusstack"; y: number; small?: string; a: string; b: string; b2?: string; hardOut?: boolean }
     | { kind: "steady2"; y: number; a: string; b: string }
     | { kind: "starfall"; y: number; small: string; pre: string; big: string; hardOut?: boolean }
-    | { kind: "bulboff"; y: number; big: string; offAt: number; hardOut?: boolean }
+    | { kind: "bulboff"; y: number; big: string; big2?: string; offAt: number; hardOut?: boolean }
     | { kind: "pinmap"; y: number; a: string; b: string; hardOut?: boolean }
     | { kind: "yearroll"; y: number; big: string; small?: string; from?: number; to?: number; hardOut?: boolean }
     | { kind: "paperscan"; y: number; a: string; b: string; hardOut?: boolean }

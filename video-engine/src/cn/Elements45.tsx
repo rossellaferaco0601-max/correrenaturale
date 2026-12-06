@@ -55,17 +55,18 @@ export const BulbOff: React.FC<P<"bulboff">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), lo = local - Math.round(el.offAt * fps), IW = 130, fs = fit(el.big, 900 - IW - 24, 84), tw = em(el.big) * fs, x0 = (W - tw - IW - 24) / 2, e = pop(l0, fps), on = lo < 0, col = on ? BRAND.lime : "#8E9486";
+  const lines = el.big2 ? [el.big, el.big2] : [el.big], n = lines.length, fs = Math.min(...lines.map((t) => fit(t, 900 - 130 - 24, n > 1 ? 100 : 84))), tw = Math.max(...lines.map((t) => em(t) * fs));
+  const l0 = local - cueF(el, 0, fps, 0.2), lo = local - Math.round(el.offAt * fps), IW = 130, x0 = (W - tw - IW - 24) / 2, e = pop(l0, fps), on = lo < 0, col = on ? BRAND.lime : "#8E9486", BH = Math.max(150, n * fs + (n - 1) * 8), ty = (BH - n * fs - (n - 1) * 8) / 2;
   return (
-    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 150, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
+    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: BH, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       {l0 >= 0 ? (
-        <svg width={IW} height={150} viewBox="-65 -80 130 150" style={{ position: "absolute", left: x0, top: 0, overflow: "visible", filter: on ? `${SH} drop-shadow(0 0 16px rgba(149,255,0,0.8))` : SH, transform: `scale(${e}) rotate(${on ? 0 : -10 * (1 - pop(lo, fps)) - 8}deg)` }}>
+        <svg width={IW} height={150} viewBox="-65 -80 130 150" style={{ position: "absolute", left: x0, top: (BH - 150) / 2, overflow: "visible", filter: on ? `${SH} drop-shadow(0 0 16px rgba(149,255,0,0.8))` : SH, transform: `scale(${e * (n > 1 ? 1.2 : 1)}) rotate(${on ? 0 : -10 * (1 - pop(lo, fps)) - 8}deg)` }}>
           {on ? [-60, -30, 0, 30, 60].map((a) => <path key={a} d="M0 -58 L0 -74" transform={`rotate(${a} 0 -14)`} stroke={BRAND.lime} strokeWidth={9} strokeLinecap="round" opacity={0.6 + 0.4 * Math.sin(local * 0.6 + a)} />) : null}
           <path d="M0 -48 C24 -48 38 -32 38 -12 C38 6 24 12 20 28 L-20 28 C-24 12 -38 6 -38 -12 C-38 -32 -24 -48 0 -48 Z" fill={col} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
           <rect x={-17} y={32} width={34} height={22} rx={7} fill={CREAM} stroke={INK} strokeWidth={8} />
         </svg>
       ) : null}
-      <div style={{ position: "absolute", left: x0 + IW + 24, top: (150 - fs) / 2 - 6, ...BIG(fs, false), ...slam(l0 - 2, fps, 0.35), transformOrigin: "left center" }}>{el.big}</div>
+      {lines.map((t, i) => <div key={i} style={{ position: "absolute", left: x0 + IW + 24, top: ty + i * (fs + 8) - (n > 1 ? 0 : 6), ...BIG(fs, false), ...slam(l0 - 2 - i * 3, fps, 0.35), transformOrigin: "left center" }}>{t}</div>)}
     </div>
   );
 };
@@ -164,7 +165,7 @@ export const TickList: React.FC<P<"ticklist">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c = [0, 1, 2].map((i) => cueF(el, i, fps, 0.2 + i * 1.2)), tk = [c[0] + 4, c[1] + 4, Math.round(el.cAt * fps)], RH = 92, gap = 8, BX = 70, fs = Math.min(...el.items.map((t) => fit(t, 900 - BX - 26, 70)));
+  const c = [0, 1, 2].map((i) => cueF(el, i, fps, 0.2 + i * 1.2)), tk = [c[0] + 4, c[1] + 4, Math.round(el.cAt * fps)], RH = 92, gap = 8, BX = 70, fs = Math.min(...el.items.map((t) => fit(t, 900 - BX - 26, 80)));
   const wmax = Math.max(...el.items.map((t) => em(t) * fs)) + BX + 26, x0 = (W - wmax) / 2, cur = local >= tk[2] ? 2 : local >= tk[1] ? 1 : local >= tk[0] ? 0 : -1;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: 3 * RH + 2 * gap, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
