@@ -574,7 +574,7 @@ La scelta se allenarsi la sera o la mattina diventa puramente personale, strateg
       elements: [
         { kind: "deflate", at: 0.05, dur: 5.1, y: 0.55, lead: "Quando corri", big: "Conta meno", small: "di quanto pensi", cues: ["perché", "conta"] },
         { kind: "numroll", at: 5.4, dur: 2.5, y: 0.55, from: 1, small: "quello che conta davvero", items: ["Correre bene"], hardOut: true, cues: ["quello", "saper"] },
-        { kind: "numroll", at: 7.95, dur: 4.45, y: 0.55, from: 2, items: ["Cura del corpo", "Sapersi allenare"], cues: ["prendersi", "sapersi"] },
+        { kind: "numroll", at: 8.0, dur: 4.4, y: 0.55, from: 2, items: ["Cura del corpo", "Sapersi allenare"], cues: ["prendersi", "sapersi"] },
         // le crepe DIETRO Daniele (scontorno dal master, alla sua grandezza)
         { kind: "cracks", at: 13.15, dur: 5.6, y: 0.55, cut: "ytcn30/cut/J14_crepe.mov", cutFrom: 13.15, items: ["Corri male", "Corpo non preparato", "Non ti sai allenare"], small: "rischi di", big: "Infortunarti", cues: ["corri", "corpo", "non", "rischi"] },
         { kind: "sameboth", at: 18.9, dur: 3.35, y: 0.55, small: "a prescindere", a: "Sera", b: "Mattina", hardOut: true, cues: ["prescindere", "sera", "mattina"], lightFrom: 1 },
