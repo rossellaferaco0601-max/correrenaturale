@@ -532,7 +532,7 @@ Può essere un problema per chi non si espone abbastanza alla luce del sole dura
   },  {
     id: "J13-scelta",
     title: "Mattina o sera? La scelta è personale",
-    cover: { frame: 294, kicker: KICKER, lines: ["Mattina o sera?", "La scelta", "è personale"], accent: "è personale" },
+    cover: { frame: 294, kicker: KICKER, lines: ["La scelta", "è personale"], accent: "è personale" },
     props: {
       ...base,
       master: master("J13-scelta"),
@@ -565,7 +565,7 @@ La scelta se allenarsi la sera o la mattina diventa puramente personale, strateg
   },  {
     id: "J14-conta",
     title: "Mattina o sera? Conta come corri",
-    cover: { frame: 60, kicker: KICKER, lines: ["Mattina o sera?", "Conta", "come corri"], accent: "come corri" },
+    cover: { frame: 60, kicker: KICKER, lines: ["Conta", "come corri"], accent: "come corri" },
     props: {
       ...base,
       master: master("J14-conta"),
