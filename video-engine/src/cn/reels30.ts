@@ -78,4 +78,63 @@ export const REELS30: ReelDef[] = [
 
 Non esiste una regola universale: conta riuscire a conciliare la corsa con la tua vita personale e professionale. È questa regolarità che, passo dopo passo, ti fa migliorare in modo sostenibile e senza stress.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
+  {
+    id: "J2-uguali",
+    title: "Non siamo tutti uguali",
+    cover: { frame: 60, kicker: KICKER, lines: ["Non siamo", "tutti uguali"], accent: "tutti uguali" },
+    props: {
+      ...base,
+      master: master("J2-uguali"),
+      // «Non siamo tutti uguali e la corsa è un viaggio personale. … ma un momento di connessione con te stesso.» (senza «D'altronde»)
+      segments: cut([58.9, 89.3]),
+      font2: "serif",
+      capFrom: 3.88,
+      elements: [
+        // apertura (bacheca 2, schema 3): parolone morbide in minuscolo sul petto, al posto dei sottotitoli
+        { kind: "soft2", at: 0, dur: 1.7, y: 0.575, lines: ["non siamo", "tutti uguali"], lime: "uguali", cues: ["non", "tutti"], hideCaps: true },
+        { kind: "route", at: 1.8, dur: 2.07, y: 0.58, small: "la corsa è un", big: "Viaggio personale", lime: "personale", cues: ["viaggio"], hideCaps: true },
+        // schema 8: il cursore della giornata (primo piano con il mento fino a 0,56: grafica da 0,585)
+        { kind: "dayline", at: 5.5, dur: 7.6, y: 0.585, stops: [{ icon: "rise", text: "Mattino" }, { icon: "sun", text: "Pomeriggio" }, { icon: "moon", text: "Sera tardi" }], cues: ["mattino", "pomeriggio", "sera"] },
+        // schema 10: la barra passa, cancella e riscrive
+        { kind: "rewrite", at: 14.6, dur: 4.9, y: 0.535, small: "può cambiare", a: ["da stagione", "a stagione"], b: ["da periodo", "a periodo"], cues: ["da", "a", "da", "a"] },
+        { kind: "alarm", at: 20.3, dur: 2.88, y: 0.5, small: "correre", big: "all'alba", tail: "Impossibile?", cues: ["impossibile"] },
+        { kind: "press", at: 25.45, dur: 2.3, y: 0.5, small: "non deve essere una", big: "Forzatura", cues: ["forzatura"] },
+        // schema 11: fondo chiaro con il disco dietro Daniele (scontorno largo); si apre a cerchio, finisce sullo stacco (fotogramma 886)
+        { kind: "halo", at: 27.9, dur: 1.6333, cut: "ytcn30/cut/J2_halo.mov", cutW: 1728, cutFrom: 27.9, small: "un momento di", big: "Connessione", cues: ["connessione"] },
+      ],
+      zooms: [],
+      sfx: [
+        { at: 0.06, file: "whoosh", vol: 0.1 },
+        { at: 2.64, word: "viaggio", file: "zip", vol: 0.08 },
+        { at: 7.02, word: "mattino", file: "tick", vol: 0.1 },
+        { at: 17.18, word: "da", file: "swish", vol: 0.09 },
+        { at: 20.3, file: "blip", vol: 0.08 },
+        { at: 26.54, word: "forzatura", file: "scatto", vol: 0.12 },
+        { at: 27.9, file: "pop", vol: 0.09 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Non siamo tutti uguali, e la corsa è un viaggio personale.
+
+C'è chi si sente pieno di energia al mattino e chi dà il meglio di sé nel pomeriggio o la sera tardi. E può cambiare da stagione a stagione, o da un periodo all'altro della vita.
+
+Se correre all'alba ti sembra un'impresa impossibile, ascolta il tuo corpo: la corsa non deve essere una forzatura, ma un momento di connessione con te stesso.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },
+  {
+    id: "J3-regolarita",
+    title: "La regolarità è tutto",
+    cover: { frame: 60, kicker: KICKER, lines: ["La regolarità", "è tutto"], accent: "è tutto" },
+    props: {
+      ...base,
+      master: master("J3-regolarita"),
+      // «La regolarità è tutto. … Ecco, se ne hai la possibilità, scegli un orario e cerca di rispettarlo.» (con lo studio del Journal of Physiology)
+      segments: cut([89.3, 141.68]),
+      font2: "serif",
+      elements: [],
+      zooms: [],
+      sfx: [],
+      cta: CTA,
+    },
+    didascalia: CAP("", ""),
+  },
 ];

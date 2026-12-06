@@ -58,6 +58,22 @@ export type Element = ElementBase &
     | { kind: "scard"; small: string; lines: string[]; strike?: boolean }
     | { kind: "icons3"; y: number; items: { icon: "shoe" | "home" | "case"; text: string }[] }
     | { kind: "neon"; cut: string; cutFrom: number; cutW?: number; scale?: number; titles: string[]; kickers?: string[]; titleY?: number }
+    | { kind: "soft2"; y: number; lines: string[]; lime?: string; size?: number }
+    | { kind: "route"; y: number; small: string; big: string; lime?: string }
+    | { kind: "dayline"; y: number; stops: { icon: "rise" | "sun" | "moon"; text: string }[] }
+    | { kind: "rewrite"; y: number; small: string; a: string[]; b: string[] }
+    | { kind: "alarm"; y: number; small: string; big: string; tail: string }
+    | { kind: "press"; y: number; small: string; big: string }
+    | { kind: "halo"; cut: string; cutFrom: number; cutW?: number; scale?: number; small: string; big: string; titleY?: number }
+    | { kind: "gopen"; small?: string; lines: string[] }
+    | { kind: "notbut"; y: number; small: string; a: string; b: string }
+    | { kind: "beatline"; y: number; small: string; big: string; tail: string }
+    | { kind: "link2"; y: number; a: string; b: string; b2?: string }
+    | { kind: "loop2"; y: number; small: string; a: string; b: string }
+    | { kind: "balance"; y: number; small: string; big: string }
+    | { kind: "study"; y: number; cut: string; cutFrom: number; tag: string; small: string; big: string }
+    | { kind: "sync"; y: number; a: string; b: string }
+    | { kind: "week"; y: number; big: string; tail: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }
