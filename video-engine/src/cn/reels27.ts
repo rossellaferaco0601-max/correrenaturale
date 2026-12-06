@@ -374,4 +374,39 @@ Si parte dal rafforzamento: muscoli, tendini e articolazioni fondamentali per la
 
 Gli studi mostrano che la camminata all'indietro ne migliora l'attivazione, anche quando poi cammini e corri in avanti.`, COACH("Vuoi imparare a correre bene?")),
   },
+  {
+    id: "K10-caviglia",
+    title: "Caviglie, piedi e schiena più forti",
+    cover: { frame: 300, kicker: KICKER, lines: ["Caviglie, piedi", "e schiena più forti"], accent: "più forti" },
+    props: {
+      ...base,
+      master: master("K10-caviglia"),
+      // apre la frase che nomina l'argomento (regola del 6/12): «Stiamo parlando della camminata e della corsa all'indietro. Così facendo
+      // andremo a rafforzare anche i muscoli stabilizzatori della caviglia e del sistema piede, spesso deboli e non preparati nella maggior
+      // parte dei corridori. Non per ultimo, anche i muscoli della schiena vengono sollecitati per stabilizzare il movimento in modo non
+      // invasivo e quindi utile a un miglioramento.»
+      segments: cut([11.4, 14.6], [247.6, 267.3]),
+      font2: "serif",
+      elements: [
+        { kind: "focusin", at: 0.25, dur: 1.6, y: 0.52, text: "Camminata e corsa" },
+        { kind: "focusin", at: 2.0, dur: 1.2, y: 0.585, text: "All'indietro", hiAt: 0.66, hardOut: true },
+        // finestra con i piedi VERI che camminano all'indietro (spezzone della dimostrazione)
+        { kind: "stripclip", at: 3.4, dur: 6.35, y: 0.43, clip: "ytcn27/cut/K10_piedi.mp4", small: "si rafforzano anche", items: ["Caviglia", "Piede"], cues: ["caviglia", "piede"] },
+        { kind: "weak2", at: 9.85, dur: 3.25, y: 0.45, a: "Deboli", b: "Non preparati", small: "la maggior parte dei corridori", cues: ["deboli", "preparati", "maggior"] },
+        { kind: "uparrow", at: 13.35, dur: 3.35, y: 0.47, small: "non per ultimo", big: "Schiena", cues: ["schiena"] },
+        { kind: "stops3", at: 17.4, dur: 4.8, y: 0.49, items: ["Stabilizza", "Non invasivo", "Utile"], cues: ["stabilizzare", "invasivo", "quindi"] },
+      ],
+      sfx: [
+        { at: 2.66, word: "all'indietro", file: "tick", vol: 0.08 },
+        { at: 3.6, word: "facendo", file: "pop", vol: 0.08 },
+        { at: 9.9, word: "deboli", file: "blip", vol: 0.08 },
+        { at: 15.42, word: "schiena", file: "whoosh-veloce", vol: 0.08 },
+        { at: 19.74, word: "invasivo", file: "click", vol: 0.09 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Camminare e correre all'indietro rafforza anche i muscoli stabilizzatori della caviglia e del piede, che nella maggior parte dei corridori sono deboli e poco preparati.
+
+E lavora pure la schiena: stabilizza il movimento in modo non invasivo, quindi utile per migliorare.`, COACH("Vuoi imparare a correre bene?")),
+  },
 ];
