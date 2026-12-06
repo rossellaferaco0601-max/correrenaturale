@@ -32,3 +32,35 @@ per ogni reel trascrizione e scheda; **un video alla volta, un reel alla volta, 
   il corsivo con grazie delle reference è una DEROGA al manuale (font unico Blinker): da chiedere a Ross.
 - Restano le regole fisse: volto libero, sottotitoli sempre presenti, zone sicure di Instagram, niente emoji, niente musica,
   niente persone disegnate, stacco pulito prima della CTA.
+
+---
+
+# Seconda bacheca «Reel CN 2» (Ross 6/12/2026)
+
+Link: https://pin.it/F0HLKiRd1 → `www.pinterest.com/rossellaferaco/reel-cn-2/` (25 pin: 15 video, 10 immagini; con 25 pin si vedono TUTTI senza accesso).
+Il link corto porta a `pinterest.it`, che l'ambiente non raggiunge: si usa lo stesso indirizzo su `www.pinterest.com` (pagina e feed `…/reel-cn-2.rss`).
+Guardati tutti il 6/12 (dieci fotogrammi per video). Sono reference da GUARDARE, mai da inserire nei reel.
+
+## Schemi nuovi rispetto alla prima bacheca
+1. **Parola ripetuta su due righe DIETRO la testa** (motion_pet «EXPERIENCES / EXPERIENCES», «HEARTBREAK»): parola enorme color oro con alone, due volte, dietro la persona scontornata; davanti, sul petto, la parola del parlato in corsivo + un'icona-adesivo.
+2. **Schede a tutto schermo tra una frase e l'altra** («loyal» su bianco con la stretta di mano in sagoma, «your growth» con il grafico, «business tool» con l'ingranaggio, «go viral», banconote): 1 s di scheda piena con UNA parola e UN oggetto, poi si torna al volto.
+3. **Parolone morbide in minuscolo sul petto** («focus only on», «don't bother», «Fail your business»): due righe enormi semitrasparenti, colore pieno senza contorno.
+4. **Luce spenta + icona al neon sopra la testa** (enginecy): il fondo si scurisce quasi a nero, la persona si rimpicciolisce al centro e sopra la testa si accende un'icona al neon (cinepresa, ciak, frecce «1.200 %», mondo dietro la testa).
+5. **Schede-recensione che galleggiano in profondità attorno alla persona** («What our clients say about us»): tante schede su piani diversi, alcune sfocate, che scorrono verso l'alto.
+6. **Intestazione a passi «1 — 2 — 3»** con il pallino acceso sul passo in corso + numero gigante accanto al titolo; telefono in 3D che ruota.
+7. **Cerchio a mano attorno alla parola del sottotitolo** (ellisse rossa disegnata a tratto attorno a «não vão», «ele vai montar em você»).
+8. **Widget sul petto**: cursore di valutazione («Expectations level 3.2/10»), scheda con le spunte, tre cerchi con icona in fila («patience is the key»).
+9. **Parola in corsivo con grazie GRANDE di traverso sul petto** («Selection», «normal», «bastante», «ortodontista») + riga piccola in bastone.
+10. **Pendolo che cancella e riscrive** (Mesh): un oggetto appeso oscilla e a ogni passaggio cambia la scritta.
+11. **Schermo diviso** (inserto sopra, persona sotto) e **persona dentro un cerchio** su fondo chiaro.
+12. **Scritta dentro la scena** (immobiliare): parola dietro una pianta o un muro, parola «mangiata» dall'inchiostro.
+
+## Già usati nella serie H (da NON ripetere uguali)
+Palco verde con Daniele scontornato che arretra e titolo dietro; sottotitoli cinetici senza scatola; riga piccola in corsivo con grazie + parola grande; una grafica-oggetto diversa per ogni concetto (contagiri, ingranaggi, lucchetto, anello, pastiglie…).
+
+## Da usare da YTCN 30 in poi (nel brand: lime sulla parola chiave, Blinker + corsivo con grazie, volto libero, niente persone disegnate)
+- 1 (parola ripetuta dietro la testa, scontorno a figura intera) al posto del palco verde come «momento forte»;
+- 2 (scheda piena verde/crema con una parola e un oggetto 3D o disegnato) dove il parlato cambia argomento;
+- 4 (luce spenta + icona al neon lime sopra la testa) per i numeri e le parole chiave;
+- 6 (intestazione a passi) nei reel a elenco; 7 (cerchio a mano sul sottotitolo) per l'enfasi; 8 (widget: cursore, spunte) per i consigli pratici;
+- 5 (schede in profondità) solo dove ci sono davvero più voci da mostrare. Per ogni serie si annota qui sotto che cosa si è preso.
