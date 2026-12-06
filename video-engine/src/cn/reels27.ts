@@ -121,7 +121,7 @@ Quadricipiti, glutei e polpacci sono tra i muscoli coinvolti in modo più intens
   {
     id: "K3-ginocchia",
     title: "Ginocchia allenate senza stressarle",
-    cover: { frame: 300, kicker: KICKER, lines: ["Ginocchia allenate", "senza stressarle"], accent: "senza stressarle" },
+    cover: { frame: 134, kicker: KICKER, lines: ["Ginocchia allenate", "senza stressarle"], accent: "senza stressarle" },
     props: {
       ...base,
       master: master("K3-ginocchia"),
@@ -146,5 +146,36 @@ Quadricipiti, glutei e polpacci sono tra i muscoli coinvolti in modo più intens
     didascalia: CAP(`Camminando all'indietro le articolazioni, soprattutto le ginocchia, sono meno stressate rispetto alla camminata tradizionale.
 
 Allo stesso tempo vengono messe nella condizione di lavorare in modo funzionale: così le alleni, le rafforzi e le proteggi, senza stressarle.`, COACH("Vuoi imparare a correre bene?")),
+  },
+  {
+    id: "K4-tecnica",
+    title: "Rieduca la tua tecnica di corsa",
+    cover: { frame: 300, kicker: KICKER, lines: ["Rieduca la tua", "tecnica di corsa"], accent: "tecnica di corsa" },
+    props: {
+      ...base,
+      master: master("K4-tecnica"),
+      // «camminare e correre all'indietro allena il sistema motorio … migliorare la postura e l'appoggio del piede.» (senza «Non solo:»)
+      segments: cut([118.88, 134.2]),
+      font2: "serif",
+      elements: [
+        // apertura: DIETRO Daniele la rete che parte dalla testa, con gli impulsi (il sistema motorio)
+        { kind: "nerves", at: 0, dur: 4.9667, cut: "ytcn27/cut/K4_rete.mov", cutFrom: 0, cx: 0.5, cy: 0.2, y: 0.5, small: "allena il", big: "Sistema motorio", hardOut: true, cues: ["allena", "sistema"] },
+        // la base e il blocco che ci cade sopra
+        { kind: "foundation", at: 5.9, dur: 3.3, y: 0.49, base: "Le fondamenta", top: "Corretta tecnica", cues: ["fondamenta", "corretta"] },
+        // due righe: si accende quella di cui parla
+        { kind: "improve2", at: 10.45, dur: 4.1, y: 0.49, small: "in particolare migliori", a: "La postura", b: "L'appoggio del piede", aAt: 2.97, bAt: 3.81, cues: ["particolare", "migliorare"] },
+      ],
+      sfx: [
+        { at: 2.6, word: "sistema", file: "riser", vol: 0.07 },
+        { at: 6.14, word: "fondamenta", file: "impatto", vol: 0.1 },
+        { at: 7.56, word: "corretta", file: "cassa", vol: 0.09 },
+        { at: 13.42, word: "postura", file: "tick", vol: 0.09 },
+        { at: 14.26, word: "l'appoggio", file: "blip", vol: 0.08 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Camminare e correre all'indietro allena il sistema motorio e lo rieduca alle fondamenta di una corretta tecnica di corsa in avanti.
+
+In particolare, in questo modo migliori due cose: la postura e l'appoggio del piede.`, COACH("Vuoi imparare a correre bene?")),
   },
 ];
