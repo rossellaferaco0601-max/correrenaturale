@@ -9,7 +9,8 @@ export type Seg = { from: number; to: number };
  *  `hideCaps`: mentre la grafica è a schermo i sottotitoli si spengono (in basso un solo testo alla volta, Ross 12/11). */
 /** `shiftAt` / `shiftDy`: da quel secondo (dall'inizio della grafica) la grafica scende di altri `shiftDy` px (cambio di inquadratura con il volto più
  *  grande); `hideCapsFrom`: da quel secondo i sottotitoli si spengono (in basso un solo testo alla volta). */
-export type ElementBase = { at: number; dur: number; word?: string; cues?: string[]; onAt?: number[]; dy?: number; hideCaps?: boolean; shiftAt?: number; shiftDy?: number; hideCapsFrom?: number };
+/** `lightFrom`: indice del primo aggancio che NON porta una scritta nuova (accende soltanto una scritta già a schermo): il controllo del tempo di lettura si ferma lì. */
+export type ElementBase = { at: number; dur: number; word?: string; cues?: string[]; onAt?: number[]; lightFrom?: number; dy?: number; hideCaps?: boolean; shiftAt?: number; shiftDy?: number; hideCapsFrom?: number };
 
 export type Element = ElementBase &
   (

@@ -306,7 +306,7 @@ E le sessioni intense? Appena svegli il corpo è meno predisposto per le attivit
       segments: cut([288.3, 320.05]),
       font2: "serif",
       elements: [
-        { kind: "dawn", at: 0, dur: 2.2, y: 0.5, a: "Correre al", b: "mattino", cues: ["decidi", "mattino"] },
+        { kind: "dawn", at: 0, dur: 2.2, y: 0.5, a: "Correre al", b: "mattino", cues: ["decidi", "mattino"], lightFrom: 1 },
         // grande cronometro DIETRO Daniele (scontorno dal master, alla sua grandezza): l'arco si allunga su «più lungo»
         { kind: "clockback", at: 2.5, dur: 4.7, y: 0.55, cy: 0.29, cut: "ytcn30/cut/J7_crono.mov", cutFrom: 2.5, a: "Riscaldamento", b: "più lungo", cues: ["riscaldamento", "più"] },
         { kind: "vise", at: 7.5, dur: 5.8, y: 0.547, items: ["Muscoli", "Tendini", "Articolazioni"], small: "più rigidi dopo la notte", cues: ["muscoli", "tendini", "articolazioni", "rigidi"] },
@@ -346,8 +346,8 @@ E le sessioni intense? Appena svegli il corpo è meno predisposto per le attivit
       font2: "serif",
       elements: [
         // esce sullo stacco (fotogramma 54)
-        { kind: "tabs", at: 0, dur: 1.8, y: 0.49, big: "La sera", a: "Pro", b: "Contro", hardOut: true, cues: ["sera", "quali"] },
-        { kind: "fillword", at: 2.6, dur: 3.15, y: 0.585, big: "Temperatura", b: "corporea", c: "ottimale", cues: ["corporea", "ottimale"] },
+        { kind: "tabs", at: 0, dur: 1.8, y: 0.49, big: "La sera", a: "Pro", b: "Contro", hardOut: true, cues: ["sera", "quali"], lightFrom: 1 },
+        { kind: "fillword", at: 2.6, dur: 3.15, y: 0.585, big: "Temperatura", b: "corporea", c: "ottimale", cues: ["corporea", "ottimale"], lightFrom: 1 },
         { kind: "daycurve", at: 6.0, dur: 5.6, y: 0.58, small: "seconda parte della giornata", big: "Picco naturale", cues: ["seconda", "picco"] },
         { kind: "kin3", at: 11.75, dur: 5.55, y: 0.555, small: "migliora", items: ["Flessibilità", "Potenza", "Velocità di reazione"], cues: ["flessibilità", "potenza", "velocità"] },
         { kind: "duelbars", at: 17.75, dur: 3.35, y: 0.5, a: "Mattina", b: "Sera", big: "Prestazioni migliori", cues: ["prestazioni"] },
@@ -390,9 +390,9 @@ In più, durante il giorno hai più tempo per prepararti fisicamente e mentalmen
         { kind: "seesaw", at: 5.75, dur: 6.5, y: 0.55, a: "Umore", b: "Ansia", big: "Mente rilassata", small: "prima di dormire", cues: ["umore", "ansia", "rilassarsi", "prima"] },
         { kind: "plusburst", at: 12.6, dur: 2.55, y: 0.55, small: "molti", big: "Benefici per il sonno", cues: ["molti", "benefici"] },
         { kind: "uturn", at: 15.4, dur: 2.9, y: 0.55, big: "Contrariamente", small: "a quanto si crede", cues: ["contrariamente", "quanto"] },
-        { kind: "stars5", at: 18.6, dur: 1.8, y: 0.55, big: "Qualità del sonno", cues: ["migliorare", "qualità"] },
+        { kind: "stars5", at: 18.6, dur: 1.8, y: 0.55, big: "Qualità del sonno", cues: ["migliorare", "qualità"], lightFrom: 1 },
         { kind: "deep", at: 21.2, dur: 2.45, y: 0.55, a: "Più profondo", b: "e riposante", cues: ["sonno", "profondo"] },
-        { kind: "zones3", at: 24.2, dur: 4.05, y: 0.55, big: "Allenamenti aerobici", items: ["Bassa", "Media", "Alta"], on: [1, 0], cues: ["allenamenti", "media", "bassa"] },
+        { kind: "zones3", at: 24.2, dur: 4.05, y: 0.55, big: "Allenamenti aerobici", items: ["Bassa", "Media", "Alta"], on: [1, 0], cues: ["allenamenti", "media", "bassa"], lightFrom: 1 },
       ],
       zooms: [],
       sfx: [
