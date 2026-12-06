@@ -149,6 +149,14 @@ export type Element = ElementBase &
     | { kind: "sameboth"; y: number; small: string; a: string; b: string; hardOut?: boolean }
     | { kind: "relearn"; y: number; small: string; big: string; hardOut?: boolean }
     | { kind: "sustain"; y: number; a: string; b: string }
+    | { kind: "marquee"; cut: string; cutFrom: number; big: string; cy?: number; size?: number; hardOut?: boolean }
+    | { kind: "backword"; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "sparkle"; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "mirrorflip"; y: number; small: string; big: string; flipAfter?: number; hardOut?: boolean }
+    | { kind: "burst"; y: number; small: string; big: string; tail?: string; hardOut?: boolean }
+    | { kind: "rewind2"; y: number; a: string; b: string; big: string; ph?: number; hardOut?: boolean }
+    | { kind: "scribble2"; y: number; a: string; b: string }
+    | { kind: "undervalue"; y: number; small: string; big: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }

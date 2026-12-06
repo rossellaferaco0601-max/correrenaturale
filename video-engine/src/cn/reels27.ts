@@ -49,8 +49,31 @@ export const REELS27: ReelDef[] = [
       // e della corsa all'indietro.» + «La camminata e la corsa all'indietro sono due attività semplici … sottovalutate.»
       segments: cut([50.28, 55.55], [0.1, 14.65], [66.82, 74.9]),
       font2: "serif",
-      elements: [],
-      sfx: [],
+      elements: [
+        // apertura (bacheca 1, parole giganti): DIETRO Daniele la fascia di frecce e poi «AVANTI» che scorre in avanti, sempre più veloce
+        { kind: "marquee", at: 0, dur: 2.6333, cut: "ytcn27/cut/K1_avanti.mov", cutFrom: 0, big: "Avanti", cy: 0.2, hardOut: true, cues: ["avanti"] },
+        // le lettere arrivano dall'ultima alla prima e la parola arretra; resta fin dentro l'inquadratura dopo (ogni scritta almeno un secondo)
+        { kind: "backword", at: 3.6, dur: 2.35, y: 0.55, small: "qualche passo", big: "Indietro", cues: ["qualche", "indietro"] },
+        { kind: "sparkle", at: 7.15, dur: 2.05, y: 0.53, small: "qualcosa di", big: "Davvero speciale", hardOut: true, cues: ["qualcosa", "davvero"] },
+        // la parola entra a specchio e si raddrizza
+        { kind: "mirrorflip", at: 10.1, dur: 2.4333, y: 0.55, small: "può sembrare", big: "Controintuitivo", hardOut: true, cues: ["può", "controintuitivo"] },
+        { kind: "burst", at: 12.95, dur: 3.4, y: 0.5, small: "incredibilmente", big: "Potente", tail: "per la tua corsa", cues: ["incredibilmente", "potente", "migliorare"] },
+        // le due pratiche: resta attraverso lo stacco e ribatte quando le stesse parole vengono ripetute
+        { kind: "rewind2", at: 17.55, dur: 4.6, y: 0.575, a: "Camminata", b: "Corsa", big: "All'indietro", cues: ["camminata", "corsa", "all'indietro", "camminata", "corsa", "all'indietro"] },
+        { kind: "scribble2", at: 22.85, dur: 2.1, y: 0.56, a: "Semplici", b: "Accessibili a tutti", cues: ["semplici", "accessibili"] },
+        { kind: "undervalue", at: 25.15, dur: 2.08, y: 0.5, small: "spesso vengono", big: "Sottovalutate", cues: ["spesso", "davvero"] },
+      ],
+      // suoni: uno per grafica, tutti diversi, bassi
+      sfx: [
+        { at: 1.22, word: "avanti", file: "whoosh", vol: 0.1 },
+        { at: 4.62, word: "indietro", file: "zip", vol: 0.09 },
+        { at: 8.13, word: "davvero", file: "ding", vol: 0.07 },
+        { at: 11.6, file: "scatto", vol: 0.09 },
+        { at: 13.99, word: "potente", file: "impatto", vol: 0.11 },
+        { at: 17.73, word: "camminata", file: "blip", vol: 0.08 },
+        { at: 22.97, word: "semplici", file: "tick", vol: 0.09 },
+        { at: 26.21, word: "davvero", file: "cassa", vol: 0.1 },
+      ],
       cta: CTA,
     },
     didascalia: CAP(`A volte, per andare avanti più velocemente, bisogna fare qualche passo indietro.
