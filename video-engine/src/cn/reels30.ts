@@ -345,14 +345,14 @@ E le sessioni intense? Appena svegli il corpo è meno predisposto per le attivit
       segments: cut([323.69, 359.08]),
       font2: "serif",
       elements: [
-        { kind: "tabs", at: 0, dur: 1.75, y: 0.55, big: "La sera", a: "Pro", b: "Contro", cues: ["sera", "pro"] },
-        { kind: "fillword", at: 2.6, dur: 3.15, y: 0.55, big: "Temperatura", b: "corporea", c: "ottimale", cues: ["corporea", "ottimale"] },
-        { kind: "daycurve", at: 6.0, dur: 5.6, y: 0.55, small: "seconda parte della giornata", big: "Picco naturale", cues: ["seconda", "picco"] },
-        { kind: "kin3", at: 11.75, dur: 5.55, y: 0.55, small: "migliora", items: ["Flessibilità", "Potenza", "Velocità di reazione"], cues: ["flessibilità", "potenza", "velocità"] },
-        { kind: "duelbars", at: 17.75, dur: 3.35, y: 0.55, a: "Mattina", b: "Sera", big: "Prestazioni migliori", cues: ["prestazioni"] },
-        { kind: "bolt", at: 22.6, dur: 1.7, y: 0.55, a: "Sessioni", b: "più intense", cues: ["sessioni", "più"] },
+        { kind: "tabs", at: 0, dur: 1.75, y: 0.49, big: "La sera", a: "Pro", b: "Contro", cues: ["sera", "pro"] },
+        { kind: "fillword", at: 2.6, dur: 3.15, y: 0.585, big: "Temperatura", b: "corporea", c: "ottimale", cues: ["corporea", "ottimale"] },
+        { kind: "daycurve", at: 6.0, dur: 5.6, y: 0.58, small: "seconda parte della giornata", big: "Picco naturale", cues: ["seconda", "picco"] },
+        { kind: "kin3", at: 11.75, dur: 5.55, y: 0.555, small: "migliora", items: ["Flessibilità", "Potenza", "Velocità di reazione"], cues: ["flessibilità", "potenza", "velocità"] },
+        { kind: "duelbars", at: 17.75, dur: 3.35, y: 0.5, a: "Mattina", b: "Sera", big: "Prestazioni migliori", cues: ["prestazioni"] },
+        { kind: "bolt", at: 22.6, dur: 1.7, y: 0.588, a: "Sessioni", b: "più intense", cues: ["sessioni", "più"] },
         // nastro delle ore che scorre DIETRO Daniele (scontorno dal master, alla sua grandezza); sul petto le scritte, una dopo l'altra
-        { kind: "hourtape", at: 24.6, dur: 10.0, y: 0.55, ty: 0.4, cut: "ytcn30/cut/J8_ore.mov", cutFrom: 24.6, a: "Più tempo", small: "per prepararsi", b: "Fisicamente", c: "Mentalmente", d: "Idratati e nutriti", cues: ["più", "fisicamente", "mentalmente", "essere"] },
+        { kind: "hourtape", at: 24.6, dur: 10.0, y: 0.56, ty: 0.3, cut: "ytcn30/cut/J8_ore.mov", cutFrom: 24.6, a: "Più tempo", small: "per prepararsi", b: "Fisicamente", c: "Mentalmente", d: "Idratati e nutriti", cues: ["più", "fisicamente", "mentalmente", "essere"] },
       ],
       zooms: [],
       sfx: [

@@ -48,7 +48,7 @@ export const FillWord: React.FC<P<"fillword">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c1 = cueF(el, 1, fps, 2), l0 = local - cueF(el, 0, fps, 1), l1 = local - c1, fa = fit(el.big, 900, 128), fb = fit(`${el.b} ${el.c}`, 900, 100);
+  const c1 = cueF(el, 1, fps, 2), l0 = local - cueF(el, 0, fps, 1), l1 = local - c1, fa = fit(el.big, 900, 116), fb = fit(`${el.b} ${el.c}`, 900, 92);
   const lv = interpolate(local, [3, Math.max(10, c1)], [0.04, 1.08], { ...CL, easing: Easing.inOut(Easing.quad) }), full = lv >= 1.04;
   const wave = Array.from({ length: 13 }, (_, i) => `${(i / 12 * 100).toFixed(1)}% ${((1 - lv) * 100 + (full ? 0 : Math.sin(local / 3 + i * 1.1) * 4)).toFixed(1)}%`).join(", ");
   const base: React.CSSProperties = { fontWeight: 900, fontSize: fa, lineHeight: 1.08, whiteSpace: "nowrap", ...stroke(Math.max(6, fa * 0.05)) };
@@ -73,8 +73,8 @@ export const DayCurve: React.FC<P<"daycurve">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.4), c1 = cueF(el, 1, fps, 3), l1 = local - c1, SW = 860, SHh = 172, X0 = 84, X1 = SW - 84, BY = 140, PK = 0.7, fs = fit(el.big, 900, 104);
-  const yAt = (u: number) => BY - 16 - 104 * Math.exp(-(((u - PK) / 0.24) ** 2));
+  const l0 = local - cueF(el, 0, fps, 0.4), c1 = cueF(el, 1, fps, 3), l1 = local - c1, SW = 860, SHh = 140, X0 = 84, X1 = SW - 84, BY = 112, PK = 0.7, fs = fit(el.big, 900, 88);
+  const yAt = (u: number) => BY - 14 - 80 * Math.exp(-(((u - PK) / 0.24) ** 2));
   const head = l1 < 0 ? interpolate(local, [6, Math.max(12, c1)], [0, PK], { ...CL, easing: Easing.inOut(Easing.quad) }) : PK, tail = l1 < 0 ? head : interpolate(l1, [0, 18], [PK, 1], { ...CL, easing: Easing.out(Easing.quad) });
   const path = (to: number) => Array.from({ length: 61 }, (_, i) => { const u = i / 60 * to; return `${i ? "L" : "M"}${(X0 + (X1 - X0) * u).toFixed(1)} ${yAt(u).toFixed(1)}`; }).join(" ");
   const hx = X0 + (X1 - X0) * head, hy = yAt(head), half = clamp01(l0 / 8), ring = l1 >= 0 ? (l1 % 26) / 26 : 0;

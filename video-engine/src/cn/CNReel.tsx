@@ -29,6 +29,7 @@ import { Contro, Minus2, Hinge, Drop, Warm, LowBars, Tank, Plate, Downline } fro
 import { Slice, HoursBar, Rings2, Capped, Flame, Winter } from "./Elements25";
 import { Dawn, ClockBack, Vise, Resize, CalmLine, Todo3 } from "./Elements26";
 import { Tabs, FillWord, DayCurve, Kin3, DuelBars, Bolt, HourTape } from "./Elements27";
+import { Release, Seesaw, PlusBurst, UTurn, Stars5, Deep, Zones3 } from "./Elements28";
 import { Kick, Donut, Trend, Listen, Unlock, Gate } from "./Elements18";
 import { Tier, XList, Miles, Pillar, StagePro, CaptionsPro, Vignette, Sfx, GRADE, tierImpacts, proShake, ProCtx } from "./Elements11";
 import { Blocks, Formula, Level } from "./Elements12";
@@ -42,7 +43,7 @@ loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves", "contro", "minus2", "hinge", "drop", "warm", "lowbars", "tank", "plate", "downline", "slice", "hoursbar", "rings2", "capped", "flame", "winter", "dawn", "clockback", "vise", "resize", "calmline", "todo3", "tabs", "fillword", "daycurve", "kin3", "duelbars", "bolt", "hourtape"]);
+const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves", "contro", "minus2", "hinge", "drop", "warm", "lowbars", "tank", "plate", "downline", "slice", "hoursbar", "rings2", "capped", "flame", "winter", "dawn", "clockback", "vise", "resize", "calmline", "todo3", "tabs", "fillword", "daycurve", "kin3", "duelbars", "bolt", "hourtape", "release", "seesaw", "plusburst", "uturn", "stars5", "deep", "zones3"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -226,6 +227,13 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "duelbars": return <DuelBars el={el} start={start} />;
     case "bolt": return <Bolt el={el} start={start} />;
     case "hourtape": return <HourTape el={el} start={start} />;
+    case "release": return <Release el={el} start={start} />;
+    case "seesaw": return <Seesaw el={el} start={start} />;
+    case "plusburst": return <PlusBurst el={el} start={start} />;
+    case "uturn": return <UTurn el={el} start={start} />;
+    case "stars5": return <Stars5 el={el} start={start} />;
+    case "deep": return <Deep el={el} start={start} />;
+    case "zones3": return <Zones3 el={el} start={start} />;
     case "sync": return <Sync el={el} start={start} />;
     case "week": return <Week el={el} start={start} />;
     default: return <ElementView el={el} start={start} />;
