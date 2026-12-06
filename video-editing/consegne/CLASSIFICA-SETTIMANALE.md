@@ -41,7 +41,7 @@ Correre la sera è un ottimo modo per scaricare le tensioni accumulate durante l
 **J10 correre troppo tardi disturba il sonno · Mercoledì Problem/Solution · CTA ROUTINE** (v1, 6/12)
 Correre la sera aiuta a migliorare il sonno, ma attenzione a come lo fai: è vero anche il contrario. Correre troppo tardi, specialmente con sessioni intense, può disturbare il sonno perché aumentano il ritmo cardiaco, la temperatura corporea e i livelli di adrenalina; così si rischia di fare fatica ad addormentarsi o a rilassarsi dopo una corsa serale intensa.
 
-**J11 i contro di allenarsi la sera · Mercoledì Problem/Solution · CTA ROUTINE** (v1, 6/12)
+**J11 i contro di allenarsi la sera · Mercoledì Problem/Solution · CTA ROUTINE** (v2, 6/12: l'inquadratura segue Daniele)
 Quali sono i contro dell'allenarsi la sera? Dopo una giornata di lavoro o di studio puoi sentirti stanco o mentalmente svuotato, e la qualità dell'allenamento ne risente; la motivazione cala verso sera; pianificare è più difficile, perché la sera coincide con impegni sociali, cene e obblighi familiari, e gli imprevisti dell'ultimo minuto possono interferire con la routine. Nonostante questo, molte persone si allenano con successo la sera, adattandosi alle proprie esigenze e trovando una routine che funziona.
 
 **J12 corri solo di sera? occhio alla vitamina D · Martedì Educativo · CTA ROUTINE** (v1, 6/12)
