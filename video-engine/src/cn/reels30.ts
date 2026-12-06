@@ -532,7 +532,7 @@ Può essere un problema per chi non si espone abbastanza alla luce del sole dura
   },  {
     id: "J13-scelta",
     title: "Mattina o sera? La scelta è personale",
-    cover: { frame: 60, kicker: KICKER, lines: ["Mattina o sera?", "La scelta", "è personale"], accent: "è personale" },
+    cover: { frame: 294, kicker: KICKER, lines: ["Mattina o sera?", "La scelta", "è personale"], accent: "è personale" },
     props: {
       ...base,
       master: master("J13-scelta"),
