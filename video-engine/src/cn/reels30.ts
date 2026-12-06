@@ -92,6 +92,7 @@ Non esiste una regola universale: conta riuscire a conciliare la corsa con la tu
       segments: cut([58.9, 89.3]),
       font2: "serif",
       capFrom: 3.88,
+      capShift: 75,
       // Ross 6/12 sera: «animazioni e sottotitoli sono troppo vicini e si affollano e poi hanno esattamente stessi colori e stile»:
       // mentre c'è una grafica i sottotitoli stanno sulla targhetta scura, senza lime, e più in basso (150 px di aria sotto ogni grafica)
       capQuiet: true,
@@ -100,9 +101,9 @@ Non esiste una regola universale: conta riuscire a conciliare la corsa con la tu
         { kind: "soft2", at: 0, dur: 1.7, y: 0.575, lines: ["non siamo", "tutti uguali"], lime: "uguali", cues: ["non", "tutti"], hideCaps: true },
         { kind: "route", at: 1.8, dur: 2.07, y: 0.58, small: "la corsa è un", big: "Viaggio personale", lime: "personale", cues: ["viaggio"], hideCaps: true },
         // schema 8: il cursore della giornata (primo piano con il mento fino a 0,56: grafica da 0,585)
-        { kind: "dayline", at: 5.5, dur: 7.6, y: 0.585, stops: [{ icon: "rise", text: "Mattino" }, { icon: "sun", text: "Pomeriggio" }, { icon: "moon", text: "Sera tardi" }], cues: ["mattino", "pomeriggio", "sera"] },
+        { kind: "dayline", at: 5.5, dur: 7.6, y: 0.565, stops: [{ icon: "rise", text: "Mattino" }, { icon: "sun", text: "Pomeriggio" }, { icon: "moon", text: "Sera tardi" }], cues: ["mattino", "pomeriggio", "sera"] },
         // schema 10: la barra passa, cancella e riscrive
-        { kind: "rewrite", at: 14.6, dur: 4.9, y: 0.535, small: "può cambiare", a: ["da stagione", "a stagione"], b: ["da periodo", "a periodo"], cues: ["da", "a", "da", "a"] },
+        { kind: "rewrite", at: 14.6, dur: 4.9, y: 0.5, small: "può cambiare", a: ["da stagione", "a stagione"], b: ["da periodo", "a periodo"], cues: ["da", "a", "da", "a"] },
         { kind: "alarm", at: 20.3, dur: 2.88, y: 0.5, small: "correre", big: "all'alba", tail: "Impossibile?", cues: ["impossibile"] },
         { kind: "press", at: 25.45, dur: 2.3, y: 0.5, small: "non deve essere una", big: "Forzatura", cues: ["forzatura"] },
         // schema 11: fondo chiaro con il disco dietro Daniele (scontorno largo); si apre a cerchio, finisce sullo stacco (fotogramma 886)
@@ -387,13 +388,16 @@ In più, durante il giorno hai più tempo per prepararti fisicamente e mentalmen
     props: {
       ...base,
       master: master("J9-tensioni"),
+      // revisione del 6/12 sera: sottotitoli sobri sotto le grafiche e un po' più in basso (più aria tra grafica e sottotitoli)
+      capQuiet: true,
+      capShift: 75,
       // «Correre alla sera, inoltre, un ottimo modo per scaricare le tensioni … allenamenti aerobici e a media, bassa intensità.»
       segments: cut([359.32, 388.26]),
       font2: "serif",
       elements: [
         // la tensione DIETRO Daniele (scontorno dal master, alla sua grandezza) = nuvole vere di temporale (Mixkit n. 21576, licenza gratuita)
         // che si illuminano da dentro; su «scaricare» si aprono e torna la scena vera. Ross 6/12 sera: via le saette rosse disegnate. Esce sullo stacco
-        { kind: "release", at: 0, dur: 3.7667, y: 0.622, cx: 0.45, cy: 0.3, cut: "ytcn30/cut/J9_tensioni.mov", cutFrom: 0, small: "correre la sera", big: "Scarica le tensioni", hardOut: true, cues: ["correre", "scaricare"], storm: "ytcn30/cut/J9_nubi.mp4", flashAt: [0.55, 1.75] },
+        { kind: "release", at: 0, dur: 3.7667, y: 0.622, cx: 0.45, cy: 0.3, cut: "ytcn30/cut/J9_tensioni.mov", cutFrom: 0, small: "correre la sera", big: "Scarica le tensioni", hardOut: true, hideCaps: true, cues: ["correre", "scaricare"], storm: "ytcn30/cut/J9_nubi.mp4", flashAt: [0.55, 1.75] },
         { kind: "seesaw", at: 5.75, dur: 6.5, y: 0.548, a: "Umore", b: "Ansia", big: "Mente rilassata", small: "prima di dormire", cues: ["umore", "ansia", "rilassarsi", "prima"] },
         { kind: "plusburst", at: 12.6, dur: 2.55, y: 0.53, small: "molti", big: "Benefici per il sonno", cues: ["molti", "benefici"] },
         { kind: "uturn", at: 15.4, dur: 2.9, y: 0.495, big: "Contrariamente", small: "a quanto si crede", cues: ["contrariamente", "quanto"] },
@@ -576,6 +580,9 @@ La scelta se allenarsi la sera o la mattina diventa puramente personale, strateg
     props: {
       ...base,
       master: master("J14-conta"),
+      // revisione del 6/12 sera: sottotitoli sobri sotto le grafiche e un po' più in basso (più aria tra grafica e sottotitoli)
+      capQuiet: true,
+      capShift: 75,
       // «Perché alla fine il momento della giornata in cui corri conta meno di quanto pensi … creare una routine di allenamento sostenibile.»
       segments: cut([530.58, 564.26]),
       font2: "serif",
@@ -626,6 +633,8 @@ const J6: ReelDef = {
   props: {
     ...old30("J6-sonno").props,
     segments: SEG6,
+    capQuiet: true,
+    capShift: 75,
     elements: [
       // apertura nuova: dice l'argomento (ripete il parlato, sottotitoli nascosti); esce prima dello stacco tra i due pezzi
       { kind: "slab", at: 0, dur: 1.7, y: 0.56, hideCaps: true, small: "I contro di", big: "Correre", big2: "al mattino", onAt: [0.75, 1.1] },

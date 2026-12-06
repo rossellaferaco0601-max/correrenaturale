@@ -117,7 +117,7 @@ const GlassBg: React.FC<{ plate: string; local: number; cs: number[]; k: number 
     <>
       {l3 >= 0 ? (
         <>
-          <AbsoluteFill style={{ overflow: "hidden", background: "#0B0F0A" }}><Img src={staticFile(plate)} style={{ position: "absolute", left: -54, top: -96, width: W + 108, height: H + 192, filter: "blur(26px) brightness(0.34) saturate(0.75)" }} /></AbsoluteFill>
+          <AbsoluteFill style={{ overflow: "hidden", background: "#0B0F0A", opacity: k }}><Img src={staticFile(plate)} style={{ position: "absolute", left: -54, top: -96, width: W + 108, height: H + 192, filter: "blur(26px) brightness(0.34) saturate(0.75)" }} /></AbsoluteFill>
           <AbsoluteFill style={{ perspective: 1500, perspectiveOrigin: `${GC[0]}px ${GC[1]}px` }}>
             {SHARDS.map((sh) => {
               const t = l3 - (sh.d / 2150) * 5; if (t > 30) return null;
