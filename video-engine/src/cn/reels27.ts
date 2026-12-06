@@ -216,4 +216,39 @@ In particolare, in questo modo migliori due cose: la postura e l'appoggio del pi
 
 Prende consapevolezza a livello propriocettivo e si riorganizza a livello coordinativo. Risultato: più equilibrio e più stabilità.`, COACH("Vuoi imparare a correre bene?")),
   },
+  {
+    id: "K6-cina",
+    title: "In Cina lo fanno da secoli",
+    cover: { frame: 300, kicker: KICKER, lines: ["In Cina lo fanno", "da secoli"], accent: "da secoli" },
+    props: {
+      ...base,
+      master: master("K6-cina"),
+      // «Un aspetto interessante è che questa pratica non è nuova … benefici su flessibilità dei tendini … contro i dolori dorsali.»
+      segments: cut([161.56, 183.9]),
+      font2: "serif",
+      elements: [
+        // la stellina della «novità» cade e davanti entra «Non è»
+        { kind: "starfall", at: 0.05, dur: 3.25, y: 0.5, small: "un aspetto interessante", pre: "Non è", big: "Nuova", cues: ["aspetto", "pratica", "non"] },
+        { kind: "bulboff", at: 3.5, dur: 1.85, y: 0.52, big: "Non l'ho inventata io", offAt: 1.48, cues: ["non"] },
+        { kind: "pinmap", at: 5.58, dur: 4.0, y: 0.5, a: "In Oriente", b: "Cina", cues: ["oriente", "cina"] },
+        // il contatore degli anni gira all'indietro
+        { kind: "yearroll", at: 9.75, dur: 2.85, y: 0.49, big: "Da secoli", small: "una pratica benefica per la salute", cues: ["secoli", "pratica"] },
+        { kind: "paperscan", at: 12.9, dur: 3.1, y: 0.52, a: "Diversi studi", b: "Benefici accertati", cues: ["diversi", "accertato"] },
+        // elenco con le caselle spuntate a mano; la terza si spunta quando la dice
+        { kind: "ticklist", at: 16.15, dur: 5.45, y: 0.52, items: ["Tendini delle ginocchia", "Muscolatura", "Dolori dorsali"], cAt: 5.13, cues: ["flessibilità", "muscolatura", "nonché"] },
+      ],
+      sfx: [
+        { at: 2.1, word: "non", file: "pop", vol: 0.09 },
+        { at: 4.98, word: "io", file: "click", vol: 0.1 },
+        { at: 5.62, word: "oriente", file: "impatto", vol: 0.09 },
+        { at: 9.8, file: "zip", vol: 0.08 },
+        { at: 14.82, word: "accertato", file: "swish", vol: 0.09 },
+        { at: 16.24, word: "flessibilità", file: "tick", vol: 0.09 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Camminare all'indietro non è una pratica nuova: in Oriente, in particolare in Cina, è considerata da secoli benefica per la salute.
+
+E oggi diversi studi ne hanno accertato i benefici sulla flessibilità dei tendini delle ginocchia, sulla muscolatura e contro i dolori dorsali.`, COACH("Vuoi imparare a correre bene?")),
+  },
 ];
