@@ -143,6 +143,12 @@ export type Element = ElementBase &
     | { kind: "poll2"; y: number; small: string; a: string; b: string; hardOut?: boolean }
     | { kind: "proscons2"; y: number; a: string; b: string }
     | { kind: "tags4"; y: number; items: string[] }
+    | { kind: "deflate"; y: number; lead: string; big: string; small: string }
+    | { kind: "numroll"; y: number; from: number; items: string[]; small?: string; hardOut?: boolean }
+    | { kind: "cracks"; y: number; cut: string; cutFrom: number; items: string[]; big: string; small?: string; hardOut?: boolean }
+    | { kind: "sameboth"; y: number; small: string; a: string; b: string; hardOut?: boolean }
+    | { kind: "relearn"; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "sustain"; y: number; a: string; b: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }

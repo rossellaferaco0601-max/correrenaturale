@@ -419,7 +419,7 @@ Questo vale per gli allenamenti aerobici a media e bassa intensità.`, COACH("Vu
   },  {
     id: "J10-tardi",
     title: "Correre troppo tardi disturba il sonno",
-    cover: { frame: 60, kicker: KICKER, lines: ["Correre", "troppo tardi", "disturba il sonno"], accent: "troppo tardi" },
+    cover: { frame: 392, kicker: KICKER, lines: ["Correre", "troppo tardi", "disturba il sonno"], accent: "troppo tardi" },
     props: {
       ...base,
       master: master("J10-tardi"),
@@ -561,5 +561,42 @@ Può essere un problema per chi non si espone abbastanza alla luce del sole dura
 Come tutte le cose, ci sono dei pro e dei contro in entrambi i momenti della giornata.
 
 La scelta se allenarsi la sera o la mattina diventa puramente personale, strategica e relativa alla stagione e al tuo stile di vita.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J14-conta",
+    title: "Mattina o sera? Conta come corri",
+    cover: { frame: 60, kicker: KICKER, lines: ["Mattina o sera?", "Conta", "come corri"], accent: "come corri" },
+    props: {
+      ...base,
+      master: master("J14-conta"),
+      // «Perché alla fine il momento della giornata in cui corri conta meno di quanto pensi … creare una routine di allenamento sostenibile.»
+      segments: cut([530.58, 564.26]),
+      font2: "serif",
+      elements: [
+        { kind: "deflate", at: 0.05, dur: 5.1, y: 0.55, lead: "Quando corri", big: "Conta meno", small: "di quanto pensi", cues: ["perché", "conta"] },
+        { kind: "numroll", at: 5.4, dur: 2.5, y: 0.55, from: 1, small: "quello che conta davvero", items: ["Correre bene"], hardOut: true, cues: ["quello", "saper"] },
+        { kind: "numroll", at: 7.95, dur: 4.45, y: 0.55, from: 2, items: ["Cura del corpo", "Sapersi allenare"], cues: ["prendersi", "sapersi"] },
+        // le crepe DIETRO Daniele (scontorno dal master, alla sua grandezza)
+        { kind: "cracks", at: 13.15, dur: 5.6, y: 0.55, cut: "ytcn30/cut/J14_crepe.mov", cutFrom: 13.15, items: ["Corri male", "Corpo non preparato", "Non ti sai allenare"], small: "rischi di", big: "Infortunarti", cues: ["corri", "corpo", "non", "rischi"] },
+        { kind: "sameboth", at: 18.9, dur: 3.35, y: 0.55, small: "a prescindere", a: "Sera", b: "Mattina", hardOut: true, cues: ["prescindere", "sera", "mattina"], lightFrom: 1 },
+        { kind: "relearn", at: 25.65, dur: 2.95, y: 0.55, small: "la cosa più importante", big: "Reimparare a correre", cues: ["cosa", "reimparare"] },
+        { kind: "sustain", at: 29.6, dur: 3.4, y: 0.55, a: "Ascolta il corpo", b: "Routine sostenibile", cues: ["corpo", "routine"] },
+      ],
+      zooms: [{ at: 22.45, dur: 3.0, scale: 1.06 }],
+      sfx: [
+        { at: 3.28, word: "conta", file: "pop", vol: 0.08 },
+        { at: 6.72, word: "saper", file: "tick", vol: 0.07 },
+        { at: 7.98, word: "prendersi", file: "blip", vol: 0.07 },
+        { at: 17.44, word: "rischi", file: "impatto", vol: 0.09 },
+        { at: 18.86, word: "prescindere", file: "swish", vol: 0.07 },
+        { at: 27.02, word: "reimparare", file: "whoosh", vol: 0.08 },
+        { at: 31.42, word: "routine", file: "ding", vol: 0.07 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Alla fine il momento della giornata in cui corri conta meno di quanto pensi.
+
+Quello che conta davvero è saper correre bene, prenderti cura del tuo corpo e saperti allenare correttamente. Perché se corri male, non hai un corpo preparato per correre e non ti sai allenare, rischi di infortunarti a prescindere che tu corra la sera o la mattina.
+
+Che tu sia un corridore mattutino o serale, la cosa più importante è reimparare a correre correttamente, ascoltare il tuo corpo e creare una routine di allenamento sostenibile.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];
