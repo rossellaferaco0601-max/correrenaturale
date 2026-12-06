@@ -39,55 +39,51 @@ const Dots: React.FC<{ of: number; done: number; cur: number; k: number; D: numb
   );
 };
 
-/* ───────── hook5: riga piccola, «5 VANTAGGI», i cinque pallini che si accendono in fila. cues: [riga grande] ───────── */
+/* ───────── hook5: «5 VANTAGGI» e i cinque pallini che si accendono in fila. cues: [riga grande] ───────── */
 export const Hook5: React.FC<P<"hook5">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c0 = cueF(el, 0, fps, 0.15), l = local - c0, fs = fit(`${el.num} ${el.big}`, 900, 150), lit = Math.floor((l - 6) / 4);
+  const c0 = cueF(el, 0, fps, 0.1), l = local - c0, fs = fit(`${el.num} ${el.big}`, 900, 156), lit = Math.floor((l - 6) / 4);
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
-      <div style={{ ...SMALL(serif), ...rise(local) }}>{el.small}</div>
-      <div style={{ marginTop: 14, ...BIG(fs, false), ...slam(l, fps, 0.5) }}><span style={{ color: BRAND.lime, textShadow: GLOW, display: "inline-block", transform: `scale(${1 + 0.18 * Math.max(0, 1 - Math.abs(l - 10) / 6)})` }}>{el.num}</span> {el.big}</div>
+      <div style={{ ...BIG(fs, false), ...slam(l, fps, 0.5) }}><span style={{ color: BRAND.lime, textShadow: GLOW, display: "inline-block", transform: `scale(${1 + 0.2 * Math.max(0, 1 - Math.abs(l - 10) / 6)})` }}>{el.num}</span> {el.big}</div>
       <div style={{ marginTop: 26 }}>
-        <Dots of={el.num} done={Math.max(0, Math.min(el.num, lit + 1))} cur={-1} k={0} D={92} pitch={136} show={(i) => clamp01((l - 3 - i * 2) / 4)} />
+        <Dots of={el.num} done={Math.max(0, Math.min(el.num, lit + 1))} cur={-1} k={0} D={84} pitch={132} show={(i) => clamp01((l - 3 - i * 2) / 4)} />
       </div>
     </div>
   );
 };
 
-/* ───────── stepn: intestazione a passi + titolo sul petto; numero gigante DIETRO Daniele (scontorno a grandezza piena). cues: una per riga ───────── */
+/* ───────── stepn: intestazione a passi (il pallino salta sul passo in corso) + numero gigante accanto al titolo. cues: una per riga.
+   `compact` (inquadrature strette, mento basso): solo i pallini e una riga ───────── */
 export const StepN: React.FC<P<"stepn">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const of = el.of ?? 5, k = Math.min(clamp01((local + 1) / 5), clamp01((durF - local) / 7)), t = local / fps;
-  const roll = soft(local - 1, fps), fsN = el.numSize ?? 640, cx = el.side === "r" ? W - (el.numX ?? 190) : el.numX ?? 190, cy = el.numY ?? 560;
-  const hop = interpolate(local, [3, 13], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }), limeI = el.lime ?? el.lines.length - 1;
-  const digit = (dy: number, op: number): React.CSSProperties => ({ position: "absolute", left: cx - 400, width: 800, top: cy - fsN / 2 + dy, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: fsN, lineHeight: 1, color: BRAND.lime, WebkitTextStroke: `18px ${INK}`, paintOrder: "stroke fill", textShadow: "0 0 70px rgba(149,255,0,0.5), 0 20px 44px rgba(0,0,0,0.6)", opacity: op * k, transform: `scale(${1 + t * 0.012})` });
+  const of = el.of ?? 5, hop = interpolate(local, [3, 13], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }), limeI = el.lime ?? 0, roll = soft(local - 2, fps);
+  const NS = 214, tmax = el.compact ? 900 : 640, fss = el.lines.map((ln, i) => fit(ln, tmax, i === limeI ? 100 : 78)), tw = Math.max(...el.lines.map((ln, i) => em(ln) * fss[i])), th = fss.reduce((a, b) => a + b, 0) + (fss.length - 1) * 8;
+  const nw = em(String(el.n)) * NS, x0 = (W - (nw + 34 + tw)) / 2;
   return (
-    <AbsoluteFill style={{ fontFamily: FONT }}>
-      {el.cut ? (
-        <>
-          <AbsoluteFill style={{ background: "rgba(8,18,6,0.34)", opacity: k }} />
-          {el.n > 1 ? <div style={digit(-roll * fsN * 0.55, 1 - roll)}>{el.n - 1}</div> : null}
-          <div style={digit((1 - roll) * fsN * 0.55, clamp01(roll * 1.4))}>{el.n}</div>
-          <Sequence from={Math.round((el.cutFrom ?? 0) * fps)} layout="none">
-            <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />
-          </Sequence>
-          <AbsoluteFill style={{ opacity: k }}><Vignette /></AbsoluteFill>
-        </>
-      ) : null}
-      <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
-        <Dots of={of} done={el.n - 1} cur={el.n - 1} k={hop} D={68} pitch={112} show={(i) => clamp01((local - i) / 4)} />
-        {el.lines.map((ln, i) => { const l = local - cueF(el, i, fps, 0.3 + i * 0.6), fs = fit(ln, 900, i === limeI ? 116 : 100); return (
-          <div key={i} style={{ marginTop: i ? 6 : 24, ...BIG(fs, i === limeI), ...slam(l, fps, 0.35) }}>{ln}</div>
-        ); })}
-      </div>
-    </AbsoluteFill>
+    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
+      <Dots of={of} done={el.n - 1} cur={el.n - 1} k={hop} D={60} pitch={104} show={(i) => clamp01((local - i) / 4)} />
+      {el.compact ? (
+        el.lines.map((ln, i) => <div key={i} style={{ marginTop: 18, textAlign: "center", ...BIG(fss[i], i === limeI), ...slam(local - cueF(el, i, fps, 0.3 + i * 0.6), fps, 0.35) }}>{ln}</div>)
+      ) : (
+        <div style={{ position: "relative", marginTop: 16, height: NS }}>
+          {/* il numero gira come un contachilometri: esce quello di prima, entra quello del passo */}
+          <div style={{ position: "absolute", left: x0, top: 0, width: nw, height: NS, overflow: "hidden", padding: "0 30px", marginLeft: -30 }}>
+            {el.n > 1 ? <div style={{ position: "absolute", left: 30, top: 0, ...BIG(NS, true), opacity: 1 - roll, transform: `translateY(${-roll * NS}px)` }}>{el.n - 1}</div> : null}
+            <div style={{ position: "absolute", left: 30, top: 0, ...BIG(NS, true), opacity: clamp01(roll * 1.5), transform: `translateY(${(1 - roll) * NS}px)` }}>{el.n}</div>
+          </div>
+          {el.lines.map((ln, i) => { const top = (NS - th) / 2 + fss.slice(0, i).reduce((a, b) => a + b + 8, 0); return (
+            <div key={i} style={{ position: "absolute", left: x0 + nw + 34, top, ...BIG(fss[i], i === limeI), color: i === limeI ? BRAND.white : CREAM, textShadow: EDGE, ...slam(local - cueF(el, i, fps, 0.3 + i * 0.6), fps, 0.3), transformOrigin: "0 50%" }}>{ln}</div>
+          ); })}
+        </div>
+      )}
+    </div>
   );
 };
 
@@ -118,50 +114,47 @@ export const Charge: React.FC<P<"charge">> = ({ el, start }) => {
 export const Dial: React.FC<P<"dial">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 0.6), c1 = cueF(el, 1, fps, 2), second = local >= c1, txt = second ? el.b : el.a, l = local - (second ? c1 : c0), fs = fit(txt, 900, 104);
-  const lv = 0.14 + 0.5 * pop(local - c0, fps) + 0.32 * pop(local - c1, fps) + Math.sin(local / 3) * 0.008, R = 200, cxx = W / 2, cyy = 62 + 26 + R, NT = 13;
+  const lv = 0.14 + 0.5 * pop(local - c0, fps) + 0.32 * pop(local - c1, fps) + Math.sin(local / 3) * 0.008, R = 160, cxx = W / 2, cyy = R + 14, NT = 13;
   const pt = (f: number, r: number) => { const a = Math.PI * (1 - f); return [cxx + Math.cos(a) * r, cyy - Math.sin(a) * r]; };
-  const [nx, ny] = pt(lv, R - 44);
+  const [nx, ny] = pt(lv, R - 40);
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
-      <div style={{ ...SMALL(serif), ...rise(local) }}>{el.small}</div>
-      <svg width={W} height={cyy + 30} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: SH, opacity: clamp01((local - 2) / 4) }}>
-        {Array.from({ length: NT }, (_, i) => { const f = i / (NT - 1), [x1, y1] = pt(f, R), [x2, y2] = pt(f, R - (i % 3 === 0 ? 40 : 26)), on = f <= lv + 0.02; return (
+      <svg width={W} height={cyy + 30} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: SH, opacity: clamp01(local / 4), transform: `scale(${0.8 + 0.2 * soft(local, fps)})`, transformOrigin: `${cxx}px ${cyy}px` }}>
+        {Array.from({ length: NT }, (_, i) => { const f = i / (NT - 1), [x1, y1] = pt(f, R), [x2, y2] = pt(f, R - (i % 3 === 0 ? 38 : 24)), on = f <= lv + 0.02; return (
           <g key={i}><path d={`M${x1} ${y1} L${x2} ${y2}`} stroke={INK} strokeWidth={24} strokeLinecap="round" /><path d={`M${x1} ${y1} L${x2} ${y2}`} stroke={on ? BRAND.lime : CREAM} strokeWidth={12} strokeLinecap="round" opacity={on ? 1 : 0.75} /></g>
         ); })}
         <path d={`M${cxx} ${cyy} L${nx} ${ny}`} stroke={INK} strokeWidth={30} strokeLinecap="round" />
         <path d={`M${cxx} ${cyy} L${nx} ${ny}`} stroke={BRAND.white} strokeWidth={15} strokeLinecap="round" />
         <circle cx={cxx} cy={cyy} r={24} fill={BRAND.lime} stroke={INK} strokeWidth={9} />
       </svg>
-      <div key={second ? 1 : 0} style={{ marginTop: 26 + R + 44, ...BIG(fs, second), ...slam(l, fps, 0.35) }}>{txt}</div>
+      <div key={second ? 1 : 0} style={{ marginTop: cyy + 44, ...BIG(fs, second), ...slam(l, fps, 0.35) }}>{txt}</div>
     </div>
   );
 };
 
-/* ───────── guard: scudo in alto; le voci salgono da sotto, sbattono contro lo scudo e restano barrate. cues: una per voce ───────── */
+/* ───────── guard: scudo a sinistra; le voci arrivano da destra, sbattono contro lo scudo e restano con la crocetta. cues: una per voce ───────── */
 export const Guard: React.FC<P<"guard">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const ls = el.items.map((_, i) => local - cueF(el, i, fps, 0.8 + i * 1.6)), S = 132, ph = 100, hit = Math.max(...ls.map((l) => Math.max(0, 1 - Math.abs(l - 7) / 5)));
+  const ls = el.items.map((_, i) => local - cueF(el, i, fps, 0.8 + i * 1.6)), S = 168, ph = 98, gap = 12, fs = Math.min(...el.items.map((t) => fit(t, 650, 72)));
+  const cw = Math.max(...el.items.map((t) => em(t) * fs)) + 64, x0 = (W - (S + 16 + cw)) / 2, hh = el.items.length * ph + (el.items.length - 1) * gap, hit = Math.max(...ls.map((l) => Math.max(0, 1 - Math.abs(l - 7) / 5)));
   return (
-    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
-      <svg width={S} height={S} viewBox="0 0 100 100" style={{ filter: `${SH} drop-shadow(0 0 ${14 + hit * 26}px rgba(149,255,0,${0.4 + hit * 0.5}))`, opacity: clamp01(local / 3), transform: `scale(${(0.6 + 0.4 * soft(local, fps)) * (1 + hit * 0.16)})` }}>
+    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: hh, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
+      <svg width={S} height={S} viewBox="0 0 100 100" style={{ position: "absolute", left: x0 - hit * 10, top: (hh - S) / 2, filter: `${SH} drop-shadow(0 0 ${14 + hit * 26}px rgba(149,255,0,${0.4 + hit * 0.5}))`, opacity: clamp01(local / 3), transform: `scale(${(0.6 + 0.4 * soft(local, fps)) * (1 + hit * 0.12)})` }}>
         <path d="M50 6 L88 20 V48 C88 72 72 88 50 96 C28 88 12 72 12 48 V20 Z" fill={BRAND.lime} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
         <path d="M32 50 L45 63 L69 36" fill="none" stroke={INK} strokeWidth={11} strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       {el.items.map((t, i) => {
-        const l = ls[i], up = interpolate(l, [0, 7, 12], [150, -16, 0], { ...CL, easing: Easing.out(Easing.quad) }), x = clamp01((l - 9) / 5), shake = l > 6 && l < 14 ? Math.sin(l * 2.6) * 7 : 0, fs = fit(t, 760, 72);
+        const l = ls[i], dx = interpolate(l, [0, 7, 11, 15], [420, -14, 26, 12], { ...CL, easing: Easing.out(Easing.quad) }), x = clamp01((l - 8) / 4);
         return (
-          <div key={i} style={{ marginTop: 10, opacity: clamp01(l / 3), transform: `translate(${shake}px, ${up}px)` }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 20, height: ph, padding: "0 40px 0 22px", borderRadius: ph / 2, background: "rgba(11,15,10,0.78)", border: `6px solid ${CREAM}`, boxSizing: "border-box", boxShadow: "0 12px 20px rgba(0,0,0,0.6)", position: "relative", whiteSpace: "nowrap" }}>
-              <svg width={62} height={62} viewBox="0 0 100 100" style={{ transform: `scale(${0.3 + 0.7 * pop(l - 9, fps)})`, opacity: x }}><circle cx={50} cy={50} r={44} fill={CORAL} stroke={INK} strokeWidth={8} /><path d="M33 33 L67 67 M67 33 L33 67" stroke={INK} strokeWidth={12} strokeLinecap="round" /></svg>
-              <span style={{ fontWeight: 900, fontSize: fs, lineHeight: 1, color: BRAND.white, opacity: 1 - 0.25 * x }}>{t}</span>
-            </div>
+          <div key={i} style={{ position: "absolute", left: x0 + S + 16, top: i * (ph + gap), width: cw, height: ph, borderRadius: ph / 2, background: "rgba(11,15,10,0.8)", border: `6px solid ${CREAM}`, boxSizing: "border-box", boxShadow: "0 12px 20px rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", whiteSpace: "nowrap", opacity: clamp01(l / 3), transform: `translateX(${dx}px) rotate(${x * (i % 2 ? -1.6 : 1.6)}deg)` }}>
+            <span style={{ fontWeight: 900, fontSize: fs, lineHeight: 1, color: BRAND.white }}>{t}</span>
+            <svg width={64} height={64} viewBox="0 0 100 100" style={{ position: "absolute", right: -20, top: -22, transform: `scale(${l >= 8 ? pop(l - 8, fps) : 0})`, opacity: x, filter: "drop-shadow(0 5px 6px rgba(0,0,0,0.6))" }}><circle cx={50} cy={50} r={44} fill={CORAL} stroke={INK} strokeWidth={9} /><path d="M34 34 L66 66 M66 34 L34 66" stroke={INK} strokeWidth={13} strokeLinecap="round" /></svg>
           </div>
         );
       })}
@@ -176,10 +169,10 @@ export const Seal: React.FC<P<"seal">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.3), l1 = local - cueF(el, 1, fps, 0.9), l2 = local - cueF(el, 2, fps, 1.8), S = 216, fs = Math.min(fit(el.a, 600, 112), fit(el.b, 600, 112)), tw = Math.max(em(el.a), em(el.b)) * fs, x0 = (W - (S + 30 + tw)) / 2;
+  const l0 = local - cueF(el, 0, fps, 0.3), l1 = local - cueF(el, 1, fps, 0.9), l2 = local - cueF(el, 2, fps, 1.8), S = 184, fs = Math.min(fit(el.a, 640, 90), fit(el.b, 640, 90)), tw = Math.max(em(el.a), em(el.b)) * fs, x0 = (W - (S + 30 + tw)) / 2;
   const NP = 14, star = Array.from({ length: NP * 2 }, (_, i) => { const a = (i / (NP * 2)) * Math.PI * 2, r = i % 2 ? 41 : 48; return `${50 + Math.cos(a) * r},${50 + Math.sin(a) * r}`; }).join(" ");
   return (
-    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: S + 96, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
+    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: S + 84, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <svg width={S} height={S} viewBox="0 0 100 100" style={{ position: "absolute", left: x0, top: 0, filter: `${SH} drop-shadow(0 0 22px rgba(149,255,0,0.5))`, opacity: clamp01(local / 3), transform: `scale(${pop(local, fps)}) rotate(${local * 1.1}deg)` }}>
         <polygon points={star} fill={BRAND.lime} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
         <circle cx={50} cy={50} r={31} fill="none" stroke={INK} strokeWidth={3.5} strokeDasharray="2 5" />
@@ -189,43 +182,56 @@ export const Seal: React.FC<P<"seal">> = ({ el, start }) => {
       </svg>
       <div style={{ position: "absolute", left: x0 + S + 30, top: (S - fs * 2 - 4) / 2, ...BIG(fs, false), ...slam(l0, fps, 0.3), transformOrigin: "0 50%" }}>{el.a}</div>
       <div style={{ position: "absolute", left: x0 + S + 30, top: (S - fs * 2 - 4) / 2 + fs + 4, ...BIG(fs, true), ...slam(l1, fps, 0.3), transformOrigin: "0 50%" }}>{el.b}</div>
-      {el.small ? <div style={{ position: "absolute", left: 0, width: W, top: S + 8, textAlign: "center", ...SMALL(serif), ...rise(l2) }}>{el.small}</div> : null}
+      {el.small ? <div style={{ position: "absolute", left: 0, width: W, top: S + 6, textAlign: "center", ...SMALL(serif), ...rise(l2) }}>{el.small}</div> : null}
     </div>
   );
 };
 
-/* ───────── swave: onda tra sole e luna con il punto che la percorre; cue 0 = parola grande sotto ───────── */
+/* ───────── swave: giorno e notte. DIETRO Daniele (scontorno a grandezza piena) il sole scende a sinistra e la luna sale a destra;
+   sul petto la scritta (si accende sulla parola, cue 0) e l'onda con il punto che la percorre. Esce sullo stacco ───────── */
 export const SWave: React.FC<P<"swave">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 1), fs = fit(el.big, 900, 116), xa = 200, xb = W - 200, amp = 46, my = 80 + 26 + amp + 12, per = 2;
+  const k = clamp01((local + 1) / 7), l0 = local - cueF(el, 0, fps, 1.5), on = l0 >= 0, fs = fit(el.big, 900, 108), xa = 150, xb = W - 150, amp = 40, my = amp + 16, per = 2;
   const yAt = (x: number) => my - Math.sin(((x - xa) / (xb - xa)) * Math.PI * 2 * per) * amp;
-  const drawn = interpolate(local, [3, 26], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }), xe = xa + (xb - xa) * drawn;
+  const drawn = interpolate(local, [3, 24], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }), xe = xa + (xb - xa) * drawn;
   let d = `M${xa} ${yAt(xa)}`; for (let x = xa + 8; x <= xe; x += 8) d += ` L${x} ${yAt(x).toFixed(1)}`;
-  const ph = ((local - 26) / 46) % 1, dx = local < 26 ? xe : xa + (xb - xa) * (ph < 0 ? 0 : ph), day = Math.sin(((dx - xa) / (xb - xa)) * Math.PI * 2 * per) > 0;
-  const icon = (x: number, on: boolean, kind: "sun" | "moon") => (
-    <g transform={`translate(${x} ${my}) scale(${1 + (on ? 0.14 : 0)})`} opacity={on ? 1 : 0.7}>
-      <circle r={52} fill={on ? BRAND.lime : "rgba(11,15,10,0.8)"} stroke={on ? INK : CREAM} strokeWidth={7} />
-      {kind === "sun"
-        ? <g stroke={on ? INK : CREAM} strokeWidth={7} strokeLinecap="round" fill="none"><circle r={15} />{Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return <path key={i} d={`M${Math.cos(a) * 25} ${Math.sin(a) * 25} L${Math.cos(a) * 34} ${Math.sin(a) * 34}`} />; })}</g>
-        : <path d="M10 -26 A28 28 0 1 0 26 14 A22 22 0 1 1 10 -26 Z" fill={on ? INK : CREAM} />}
-    </g>
-  );
+  const ph = ((local - 24) / 50) % 1, dx = local < 24 ? xe : xa + (xb - xa) * ph;
+  const p = interpolate(local, [4, durF - 6], [0, 1], { ...CL, easing: Easing.inOut(Easing.quad) }), sy = (el.skyY ?? 0.2) * H;
   return (
-    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: my + amp + 30 + fs, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
-      <div style={{ ...SMALL(serif), ...rise(local) }}>{el.small}</div>
-      <svg width={W} height={my + amp + 40} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: SH, opacity: clamp01((local - 1) / 4) }}>
-        <path d={d} fill="none" stroke={INK} strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" />
-        <path d={d} fill="none" stroke={BRAND.lime} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
-        {icon(xa - 96, local >= 26 ? day : true, "sun")}
-        {icon(xb + 96, local >= 26 ? !day : false, "moon")}
-        <circle cx={dx} cy={yAt(dx)} r={20} fill={BRAND.white} stroke={INK} strokeWidth={7} style={{ filter: "drop-shadow(0 0 12px rgba(149,255,0,0.9))" }} />
-      </svg>
-      <div style={{ position: "absolute", left: 0, width: W, top: my + amp + 34, ...BIG(fs, true), ...slam(l0, fps, 0.35) }}>{el.big}</div>
-    </div>
+    <AbsoluteFill style={{ fontFamily: FONT }}>
+      {el.cut ? (
+        <>
+          <AbsoluteFill style={{ background: `rgba(6,14,22,${0.18 + 0.4 * p})`, opacity: k }} />
+          {/* sole: scende e si spegne */}
+          <div style={{ position: "absolute", left: 150 - 120, top: sy - 120 + p * 330, width: 240, height: 240, borderRadius: "50%", background: BRAND.lime, border: `10px solid ${INK}`, boxSizing: "border-box", boxShadow: `0 0 ${90 - p * 50}px rgba(149,255,0,${0.8 - p * 0.5})`, opacity: k * (1 - p * 0.55) }} />
+          {Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 + local / 60, r1 = 146, r2 = 182; return (
+            <div key={i} style={{ position: "absolute", left: 150 + Math.cos(a) * (r1 + r2) / 2 - 7, top: sy + p * 330 + Math.sin(a) * (r1 + r2) / 2 - 18, width: 14, height: 36, borderRadius: 7, background: BRAND.lime, boxShadow: `0 0 0 5px ${INK}`, transform: `rotate(${(a * 180) / Math.PI + 90}deg)`, opacity: k * (1 - p) }} />
+          ); })}
+          {/* luna: sale e si accende */}
+          <svg width={250} height={250} viewBox="0 0 100 100" style={{ position: "absolute", left: W - 150 - 125, top: sy - 125 + (1 - p) * 330, opacity: k * (0.35 + 0.65 * p), filter: `drop-shadow(0 0 ${20 + p * 40}px rgba(244,241,229,${0.3 + p * 0.5}))` }}>
+            <path d="M62 8 A44 44 0 1 0 92 62 A35 35 0 1 1 62 8 Z" fill={CREAM} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          </svg>
+          {[[820, -150, 0], [1010, -40, 7], [700, 30, 13], [960, 150, 4]].map(([x, yy, o], i) => (
+            <div key={i} style={{ position: "absolute", left: x, top: sy + yy, width: 16, height: 16, borderRadius: "50%", background: CREAM, boxShadow: "0 0 14px rgba(244,241,229,0.9)", opacity: k * p * (0.5 + 0.5 * Math.sin((local + o * 5) / 5)) }} />
+          ))}
+          <Sequence from={Math.round((el.cutFrom ?? 0) * fps)} layout="none">
+            <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />
+          </Sequence>
+          <AbsoluteFill style={{ opacity: k }}><Vignette /></AbsoluteFill>
+        </>
+      ) : null}
+      <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: my + amp + 30 + fs, textTransform: "uppercase", textAlign: "center", opacity: k }}>
+        <svg width={W} height={my + amp + 30} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", filter: SH }}>
+          <path d={d} fill="none" stroke={INK} strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" />
+          <path d={d} fill="none" stroke={BRAND.lime} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={dx} cy={yAt(dx)} r={20} fill={BRAND.white} stroke={INK} strokeWidth={7} style={{ filter: "drop-shadow(0 0 12px rgba(149,255,0,0.9))" }} />
+        </svg>
+        <div style={{ position: "absolute", left: 0, width: W, top: my + amp + 30, ...BIG(fs, on), ...rise(local - 3), transform: `scale(${on ? 1 + (1 - pop(l0, fps)) * 0.12 : 1})` }}>{el.big}</div>
+      </div>
+    </AbsoluteFill>
   );
 };
 
@@ -260,7 +266,7 @@ export const Bricks: React.FC<P<"bricks">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 0.5), c1 = cueF(el, 1, fps, 2), second = local >= c1, txt = second ? el.b : el.a, l = local - (second ? c1 : c0), fs = Math.min(fit(el.a, 600, 112), fit(el.b, 600, 112));
-  const N = 5, bw = 190, bh = 44, gap = 8, th = N * (bh + gap), top0 = 70, tw = Math.max(em(el.a), em(el.b)) * fs, x0 = (W - (bw + 44 + tw)) / 2, per = Math.max(3, Math.floor((c1 - c0 - 6) / N));
+  const N = 4, bw = 190, bh = 44, gap = 8, th = N * (bh + gap), top0 = el.small ? 150 : 76, tw = Math.max(em(el.a), em(el.b)) * fs, x0 = (W - (bw + 44 + tw)) / 2, per = Math.max(3, Math.floor((c1 - c0 - 6) / N));
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: top0 + th + 10, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       {el.small ? <div style={{ position: "absolute", left: 0, width: W, top: 0, textAlign: "center", ...SMALL(serif), ...rise(local) }}>{el.small}</div> : null}
@@ -268,7 +274,7 @@ export const Bricks: React.FC<P<"bricks">> = ({ el, start }) => {
         <div key={i} style={{ position: "absolute", left: x0 + off, top: top0 + th - (i + 1) * (bh + gap) + dr, width: bw, height: bh, borderRadius: 10, background: second ? BRAND.lime : i === N - 1 ? BRAND.lime : CREAM, border: `6px solid ${INK}`, boxSizing: "border-box", boxShadow: "0 8px 12px rgba(0,0,0,0.55)", opacity: clamp01(lb / 2) }} />
       ); })}
       {/* bandierina in cima */}
-      <svg width={90} height={96} viewBox="0 0 90 96" style={{ position: "absolute", left: x0 + bw / 2 - 12, top: top0 - 86 + 8, overflow: "visible", filter: SH, opacity: second ? 1 : 0, transform: `scale(${second ? pop(local - c1, fps) : 0})`, transformOrigin: "10% 100%" }}>
+      <svg width={90} height={96} viewBox="0 0 90 96" style={{ position: "absolute", left: x0 + bw / 2 - 12, top: top0 - 88, overflow: "visible", filter: SH, opacity: second ? 1 : 0, transform: `scale(${second ? pop(local - c1, fps) : 0})`, transformOrigin: "10% 100%" }}>
         <path d="M10 94 V6" stroke={INK} strokeWidth={14} strokeLinecap="round" /><path d="M10 94 V6" stroke={CREAM} strokeWidth={6} strokeLinecap="round" />
         <path d={`M14 10 L76 ${24 + Math.sin(local / 4) * 4} L14 44 Z`} fill={BRAND.lime} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       </svg>

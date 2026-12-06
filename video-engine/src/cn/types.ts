@@ -74,13 +74,13 @@ export type Element = ElementBase &
     | { kind: "study"; y: number; cut: string; cutFrom: number; tag: string; small: string; big: string }
     | { kind: "sync"; y: number; a: string; b: string }
     | { kind: "week"; y: number; big: string; tail: string }
-    | { kind: "hook5"; y: number; small: string; num: number; big: string }
-    | { kind: "stepn"; y: number; n: number; of?: number; lines: string[]; lime?: number; cut?: string; cutFrom?: number; side?: "l" | "r"; numX?: number; numY?: number; numSize?: number }
+    | { kind: "hook5"; y: number; num: number; big: string }
+    | { kind: "stepn"; y: number; n: number; of?: number; lines: string[]; lime?: number; compact?: boolean }
     | { kind: "charge"; y: number; a: string; b: string }
-    | { kind: "dial"; y: number; small: string; a: string; b: string }
+    | { kind: "dial"; y: number; a: string; b: string }
     | { kind: "guard"; y: number; items: string[] }
     | { kind: "seal"; y: number; a: string; b: string; small?: string }
-    | { kind: "swave"; y: number; small: string; big: string }
+    | { kind: "swave"; y: number; big: string; cut?: string; cutFrom?: number; skyY?: number }
     | { kind: "zzz"; y: number; a: string; b: string }
     | { kind: "bricks"; y: number; small?: string; a: string; b: string }
     | { kind: "halves"; y: number; small: string; a: string; b: string }
