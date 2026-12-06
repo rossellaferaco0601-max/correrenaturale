@@ -374,5 +374,46 @@ E le sessioni intense? Appena svegli il corpo è meno predisposto per le attivit
 Una temperatura corporea ottimale: nella seconda parte della giornata è al suo picco naturale, e questo migliora la flessibilità muscolare, la potenza e la velocità di reazione. Per questo le prestazioni sono migliori rispetto alla mattina, soprattutto nelle sessioni più intense.
 
 In più, durante il giorno hai più tempo per prepararti fisicamente e mentalmente all'allenamento, e puoi assicurarti di essere ben idratato e ben nutrito.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J9-tensioni",
+    title: "Corri la sera e dormi meglio",
+    cover: { frame: 60, kicker: KICKER, lines: ["Corri la sera", "e dormi", "meglio"], accent: "meglio" },
+    props: {
+      ...base,
+      master: master("J9-tensioni"),
+      // «Correre alla sera, inoltre, un ottimo modo per scaricare le tensioni … allenamenti aerobici e a media, bassa intensità.»
+      segments: cut([359.32, 388.26]),
+      font2: "serif",
+      elements: [
+        // segni di tensione attorno a Daniele, DIETRO di lui (scontorno dal master, alla sua grandezza): su «scaricare» volano via; esce sullo stacco
+        { kind: "release", at: 0, dur: 3.8, y: 0.55, cy: 0.3, cut: "ytcn30/cut/J9_tensioni.mov", cutFrom: 0, small: "correre la sera", big: "Scarica le tensioni", hardOut: true, cues: ["correre", "scaricare"] },
+        { kind: "seesaw", at: 5.75, dur: 6.5, y: 0.55, a: "Umore", b: "Ansia", big: "Mente rilassata", small: "prima di dormire", cues: ["umore", "ansia", "rilassarsi", "prima"] },
+        { kind: "plusburst", at: 12.6, dur: 2.55, y: 0.55, small: "molti", big: "Benefici per il sonno", cues: ["molti", "benefici"] },
+        { kind: "uturn", at: 15.4, dur: 2.9, y: 0.55, big: "Contrariamente", small: "a quanto si crede", cues: ["contrariamente", "quanto"] },
+        { kind: "stars5", at: 18.6, dur: 1.8, y: 0.55, big: "Qualità del sonno", cues: ["migliorare", "qualità"] },
+        { kind: "deep", at: 21.2, dur: 2.45, y: 0.55, a: "Più profondo", b: "e riposante", cues: ["sonno", "profondo"] },
+        { kind: "zones3", at: 24.2, dur: 4.05, y: 0.55, big: "Allenamenti aerobici", items: ["Bassa", "Media", "Alta"], on: [1, 0], cues: ["allenamenti", "media", "bassa"] },
+      ],
+      zooms: [],
+      sfx: [
+        { at: 2.56, word: "scaricare", file: "whoosh", vol: 0.08 },
+        { at: 6.62, word: "umore", file: "pop", vol: 0.08 },
+        { at: 7.66, word: "ansia", file: "tick", vol: 0.07 },
+        { at: 9.2, word: "rilassarsi", file: "swish", vol: 0.07 },
+        { at: 13.96, word: "benefici", file: "ding", vol: 0.07 },
+        { at: 15.6, file: "zip", vol: 0.07 },
+        { at: 19.52, word: "qualità", file: "blip", vol: 0.07 },
+        { at: 21.72, word: "più", file: "cassa", vol: 0.1 },
+        { at: 27.16, word: "media", file: "click", vol: 0.07 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Correre la sera è un ottimo modo per scaricare le tensioni accumulate durante la giornata.
+
+Può migliorare l'umore, ridurre l'ansia e aiutarti a rilassarti mentalmente prima di andare a dormire.
+
+E ci sono molti benefici per il sonno: contrariamente a quanto si crede, l'esercizio serale può migliorare la qualità del sonno e favorire un sonno più profondo e riposante.
+
+Questo vale per gli allenamenti aerobici a media e bassa intensità.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];

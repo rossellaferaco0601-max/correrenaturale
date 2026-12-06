@@ -1,0 +1,20 @@
+{
+ "id": "J9-tensioni",
+ "src": "public/ytcn30/ytcn30_src.mp4",
+ "out": "public/ytcn30/masters/J9-tensioni.mp4",
+ "shots": "work/ytcn30_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.1,
+ "tailLive": 0,
+ "segments": [
+  {
+   "from": 359.32,
+   "to": 388.2533
+  }
+ ],
+ "crops": {}
+}
