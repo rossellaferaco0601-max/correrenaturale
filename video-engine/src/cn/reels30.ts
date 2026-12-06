@@ -219,7 +219,7 @@ Se ne hai la possibilità, scegli un orario e cerca di rispettarlo.`, COACH("Vuo
   },  {
     id: "J5-contro",
     title: "I contro di correre al mattino",
-    cover: { frame: 60, kicker: KICKER, lines: ["I contro", "di correre", "al mattino"], accent: "I contro" },
+    cover: { frame: 1182, kicker: KICKER, lines: ["I contro", "di correre", "al mattino"], accent: "I contro" },
     props: {
       ...base,
       master: master("J5-contro"),
