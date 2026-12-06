@@ -457,7 +457,7 @@ Così potresti avere difficoltà ad addormentarti o a rilassarti dopo una corsa 
   },  {
     id: "J11-serali",
     title: "I contro di allenarsi la sera",
-    cover: { frame: 60, kicker: KICKER, lines: ["I contro", "di allenarsi", "la sera"], accent: "I contro" },
+    cover: { frame: 1250, kicker: KICKER, lines: ["I contro", "di allenarsi", "la sera"], accent: "I contro" },
     props: {
       ...base,
       master: master("J11-serali"),
