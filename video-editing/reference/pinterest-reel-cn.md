@@ -91,3 +91,4 @@ Palco verde con Daniele scontornato che arretra e titolo dietro; sottotitoli cin
 - **K5 equilibrio (6/12)**: orizzonte artificiale dietro la persona (schema «HUD dietro il soggetto»), processore, anello con il punto che esce, onde sonar, tessere che si riordinano, righe con il «+», livella a bolla.
 - **K7 il Qi (6/12)**: dalle dieci reference di Ross gli adesivi che spuntano (n. 1); dietro la persona fumo vero (Mixkit, licenza gratuita) al posto dell'aura disegnata.
 - **K6 in Cina lo fanno da secoli (6/12)**: riga che si scrive al contrario, stelline, lampadina che si spegne, segnaposto, contatore degli anni, foglio con la lente, elenco con le spunte.
+- **K8 perché serve a chi corre in avanti (6/12)**: polaroid che cadono dietro la persona (Polaroid Drop), agenda con spunte (Planner), cartellini, riga a parole che si alternano.
