@@ -20,7 +20,7 @@ Il messaggio: quando cammini o corri all'indietro il corpo è costretto a lavora
 **K3 ginocchia allenate senza stressarle · Mercoledì Problem/Solution · CTA INDIETRO** (v1, 6/12)
 Il problema: le ginocchia sono tra le articolazioni più stressate di chi corre. La soluzione: camminando all'indietro le articolazioni, specialmente le ginocchia, sono meno stressate rispetto alla camminata tradizionale, ma allo stesso tempo vengono messe nella condizione di lavorare in modo funzionale. Chiusura: così le alleni, le rafforzi e le proteggi, senza stressarle.
 
-**K4 rieduca la tua tecnica di corsa · Martedì Educativo · CTA INDIETRO** (v1, 6/12)
+**K4 rieduca la tua tecnica di corsa · Martedì Educativo · CTA INDIETRO** (v2, 6/12: dietro Daniele quattro schede con gli spezzoni veri della camminata all'indietro al posto della rete di linee; sottotitoli su targhetta quando c'è una grafica; CTA dopo l'ultima parola, sul rallentatore)
 Il messaggio: camminare e correre all'indietro allena il sistema motorio. La spiegazione: lo rieduca a quelle che sono le fondamenta di una corretta tecnica di corsa in avanti. Chiusura: in particolare, così migliori la postura e l'appoggio del piede.
 
 **K5 equilibrio e coordinazione · Martedì Educativo · CTA INDIETRO** (v1, 6/12)

@@ -123,25 +123,29 @@ Quadricipiti, glutei e polpacci sono tra i muscoli coinvolti in modo più intens
   {
     id: "K3-ginocchia",
     title: "Ginocchia allenate senza stressarle",
-    cover: { frame: 134, kicker: KICKER, lines: ["Ginocchia allenate", "senza stressarle"], accent: "senza stressarle" },
+    cover: { frame: 230, kicker: KICKER, lines: ["Ginocchia allenate", "senza stressarle"], accent: "senza stressarle" },
     props: {
       ...base,
       master: master("K3-ginocchia"),
       // «Le articolazioni, specialmente quelle delle ginocchia, sono meno stressate … allenare, rafforzare e proteggere senza stressarle.»
-      segments: cut([99.74, 118.06]),
+      // v2 (Ross 6/12, «manca una parte del discorso»): si apre con «Stiamo parlando della camminata e della corsa all'indietro» (0:11)
+      segments: cut([11.4, 14.6], [99.74, 118.06]),
       font2: "serif",
       elements: [
-        { kind: "joint", at: 0.08, dur: 3.67, y: 0.5, small: "le articolazioni", big: "Ginocchia", cues: ["articolazioni", "ginocchia"] },
-        { kind: "relief", at: 3.87, dur: 3.15, y: 0.5, big: "Meno stressate", small: "della camminata tradizionale", cues: ["meno", "stressate", "camminata"] },
-        { kind: "toggle", at: 7.3, dur: 5.45, y: 0.5, small: "allo stesso tempo", big: "Lavoro funzionale", cues: ["stesso", "condizione", "funzionale"] },
-        { kind: "steps3", at: 13.9, dur: 3.8, y: 0.5, items: ["Allenare", "Rafforzare", "Proteggere"], cues: ["allenare", "rafforzare", "proteggere"] },
+        // apertura: l'evidenziatore passa su «All'indietro» quando lo dice (reference «evidenziatore»)
+        { kind: "hilite", at: 1.1, dur: 2.0, y: 0.52, a: "Camminata e corsa", b: "All'indietro", hiAt: 1.56, cues: ["camminata"] },
+        { kind: "joint", at: 3.28, dur: 3.67, y: 0.5, small: "le articolazioni", big: "Ginocchia", cues: ["articolazioni", "ginocchia"] },
+        { kind: "relief", at: 7.07, dur: 3.15, y: 0.5, big: "Meno stressate", small: "della camminata tradizionale", cues: ["meno", "stressate", "camminata"] },
+        { kind: "toggle", at: 10.5, dur: 5.45, y: 0.5, small: "allo stesso tempo", big: "Lavoro funzionale", cues: ["stesso", "condizione", "funzionale"] },
+        { kind: "steps3", at: 17.1, dur: 3.8, y: 0.5, items: ["Allenare", "Rafforzare", "Proteggere"], cues: ["allenare", "rafforzare", "proteggere"] },
       ],
       sfx: [
-        { at: 2.6, word: "ginocchia", file: "scatto", vol: 0.09 },
-        { at: 4.24, word: "stressate", file: "whoosh", vol: 0.09 },
-        { at: 11.6, word: "funzionale", file: "click", vol: 0.1 },
-        { at: 14.32, word: "allenare", file: "tick", vol: 0.09 },
-        { at: 16.1, word: "proteggere", file: "ding", vol: 0.07 },
+        { at: 2.66, file: "zip", vol: 0.08 },
+        { at: 5.8, word: "ginocchia", file: "scatto", vol: 0.09 },
+        { at: 7.44, word: "stressate", file: "whoosh", vol: 0.09 },
+        { at: 14.8, word: "funzionale", file: "click", vol: 0.1 },
+        { at: 17.52, word: "allenare", file: "tick", vol: 0.09 },
+        { at: 19.3, word: "proteggere", file: "ding", vol: 0.07 },
       ],
       cta: CTA,
     },
@@ -184,34 +188,40 @@ In particolare, in questo modo migliori due cose: la postura e l'appoggio del pi
   {
     id: "K5-equilibrio",
     title: "Più equilibrio e coordinazione",
-    cover: { frame: 230, kicker: KICKER, lines: ["Più equilibrio", "e coordinazione"], accent: "Più equilibrio" },
+    cover: { frame: 497, kicker: KICKER, lines: ["Più equilibrio", "e coordinazione"], accent: "Più equilibrio" },
     props: {
       ...base,
       master: master("K5-equilibrio"),
+      // v2 (6/12): apre con «Quando cammini o corri all'indietro il tuo corpo è costretto a lavorare in modo diverso…» (1:18-1:27)
       // «Per non parlare dell'equilibrio e della coordinazione, che migliorano perché il cervello … l'equilibrio e la stabilità.»
-      segments: cut([134.29, 161.4]),
+      segments: cut([78.31, 87.2], [134.29, 161.46]),
       font2: "serif",
       elements: [
-        // apertura: DIETRO Daniele l'orizzonte artificiale che oscilla e si ferma in piano
-        { kind: "levelbar", at: 0, dur: 3.2, cut: "ytcn27/cut/K5_piano.mov", cutFrom: 0, cx: 0.5, cy: 0.2, y: 0.5, a: "Equilibrio", b: "Coordinazione", bAt: 2.29, hardOut: true, cues: ["equilibrio"] },
-        { kind: "chip", at: 4.0, dur: 2.85, y: 0.5, big: "Il cervello", small: "deve gestire un movimento", cues: ["cervello", "gestire"] },
+        // apertura che NOMINA l'argomento (Ross 6/12): «Quando cammini o corri all'indietro il tuo corpo è costretto a lavorare in modo diverso…»
+        // nota del telefono che si digita da sola (reference n. 5), poi i due messaggi (n. 6)
+        { kind: "notecard", at: 1.5, dur: 3.7, y: 0.52, a: "Il tuo corpo lavora", b: "in modo diverso", hi: "diverso", cues: ["corpo", "lavorare", "diverso"] },
+        { kind: "chatpair", at: 5.3, dur: 4.15, y: 0.5, small: "Sotto moltissimi aspetti", a: "Meccanico", b: "Motorio", cues: ["moltissimi", "meccanico", "motorio"] },
+        // DIETRO la testa di Daniele il titolo da copertina (reference n. 8) al posto dell'orizzonte disegnato (Ross 6/12: niente disegni piatti dietro)
+        { kind: "covertitle", at: 9.6, dur: 2.49, cut: "ytcn27/cut/K5_titolo.mov", cutFrom: 0, ty: 0.085, title: "Equilibrio", y: 0.5, b: "Coordinazione", bAt: 1.58, hardOut: true, cues: ["equilibrio"] },
+        { kind: "chip", at: 12.89, dur: 2.85, y: 0.5, big: "Il cervello", small: "deve gestire un movimento", cues: ["cervello", "gestire"] },
         // il punto esce dall'anello della routine
-        { kind: "offloop", at: 6.97, dur: 2.6, y: 0.5, big: "Fuori routine", outAt: 1.62, cues: ["non"] },
-        { kind: "sonar", at: 9.85, dur: 3.95, y: 0.5, small: "prende consapevolezza", big: "Propriocettivo", cues: ["prendere", "propriocettivo"] },
+        { kind: "offloop", at: 15.86, dur: 2.6, y: 0.5, big: "Fuori routine", outAt: 1.62, cues: ["non"] },
+        { kind: "sonar", at: 18.74, dur: 3.95, y: 0.5, small: "prende consapevolezza", big: "Propriocettivo", cues: ["prendere", "propriocettivo"] },
         // le tessere sparse si mettono in fila
-        { kind: "regrid", at: 14.05, dur: 4.2, y: 0.5, big: "Si riorganizza", small: "a livello coordinativo", cues: ["riorganizzarsi", "funzionale", "livello"] },
-        { kind: "plusstack", at: 19.7, dur: 4.3, y: 0.5, small: "richiede", a: "Coordinazione", b: "Consapevolezza", b2: "spaziale", cues: ["richiede", "maggiore", "migliore"] },
+        { kind: "regrid", at: 22.94, dur: 4.2, y: 0.5, big: "Si riorganizza", small: "a livello coordinativo", cues: ["riorganizzarsi", "funzionale", "livello"] },
+        { kind: "plusstack", at: 28.59, dur: 4.3, y: 0.5, small: "richiede", a: "Coordinazione", b: "Consapevolezza", b2: "spaziale", cues: ["richiede", "maggiore", "migliore"] },
         // le parole dondolano e si fermano in piano, con la livella a bolla
-        { kind: "steady2", at: 24.2, dur: 2.28, y: 0.5, a: "Equilibrio", b: "e stabilità", cues: ["migliorare", "l'equilibrio"] },
+        { kind: "steady2", at: 33.09, dur: 2.28, y: 0.5, a: "Equilibrio", b: "e stabilità", cues: ["migliorare", "l'equilibrio"] },
       ],
       sfx: [
-        { at: 0.89, word: "equilibrio", file: "swish", vol: 0.09 },
-        { at: 4.31, word: "cervello", file: "blip", vol: 0.08 },
-        { at: 8.59, word: "routine", file: "whoosh-veloce", vol: 0.09 },
-        { at: 12.35, word: "propriocettivo", file: "ding", vol: 0.07 },
-        { at: 14.19, word: "riorganizzarsi", file: "scatto", vol: 0.09 },
-        { at: 20.41, word: "maggiore", file: "pop", vol: 0.09 },
-        { at: 25.43, word: "l'equilibrio", file: "click", vol: 0.1 },
+        { at: 3.35, word: "lavorare", file: "tick", vol: 0.08 },
+        { at: 6.87, word: "meccanico", file: "zip", vol: 0.08 },
+        { at: 9.78, word: "equilibrio", file: "swish", vol: 0.09 },
+        { at: 17.48, word: "routine", file: "whoosh-veloce", vol: 0.09 },
+        { at: 21.24, word: "propriocettivo", file: "ding", vol: 0.07 },
+        { at: 23.08, word: "riorganizzarsi", file: "scatto", vol: 0.09 },
+        { at: 29.3, word: "maggiore", file: "pop", vol: 0.09 },
+        { at: 34.32, word: "l'equilibrio", file: "click", vol: 0.1 },
       ],
       cta: CTA,
     },

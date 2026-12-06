@@ -188,6 +188,10 @@ export type Element = ElementBase &
     | { kind: "noexpert"; y: number; small: string; a: string; b: string }
     | { kind: "hourglass"; y: number; small: string; big: string }
     | { kind: "lifeline"; y: number; a: string; b: string }
+    | { kind: "hilite"; y: number; a: string; b: string; hiAt: number; hardOut?: boolean }
+    | { kind: "notecard"; y: number; a: string; b: string; hi: string }
+    | { kind: "chatpair"; y: number; small: string; a: string; b: string }
+    | { kind: "covertitle"; cut: string; cutFrom: number; ty: number; title: string; y: number; b: string; bAt: number; hardOut?: boolean }
     | { kind: "fanclips"; cut: string; cutFrom: number; clips: string[]; y: number; small: string; big: string; hardOut?: boolean }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
