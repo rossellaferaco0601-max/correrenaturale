@@ -27,17 +27,17 @@ export const Joint: React.FC<P<"joint">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), IW = 150, fs = fit(el.big, 900 - IW - 30, 124), tw = em(el.big) * fs, x0 = (W - tw - IW - 30) / 2, e = pop(l1, fps);
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), IW = 190, fs = fit(el.big, 900 - IW - 30, 124), tw = em(el.big) * fs, x0 = (W - tw - IW - 30) / 2, e = pop(l1, fps);
   const ang = l1 < 0 ? 0 : 38 + 34 * Math.sin((l1 - 4) * 0.2), bar = (len: number) => `M0 0 L0 ${len}`;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       <div style={{ textAlign: "center", ...SMALL(serif), ...rise(l0) }}>{el.small}</div>
       <div style={{ position: "relative", height: fs + 26, marginTop: 10 }}>
         {l1 >= 0 ? (
-          <svg width={IW} height={fs + 26} viewBox={`-75 -70 150 ${fs + 26}`} style={{ position: "absolute", left: x0, top: 0, overflow: "visible", filter: SH, transform: `scale(${e})` }}>
-            {[INK, CREAM].map((c, j) => <path key={`a${j}`} d={bar(-56)} transform="rotate(-14)" fill="none" stroke={c} strokeWidth={j ? 24 : 40} strokeLinecap="round" />)}
-            <g transform={`rotate(${-ang})`}>{[INK, BRAND.lime].map((c, j) => <path key={`b${j}`} d={bar(62)} fill="none" stroke={c} strokeWidth={j ? 24 : 40} strokeLinecap="round" />)}</g>
-            <circle r={24} fill={INK} /><circle r={15} fill={BRAND.lime} /><circle r={6} fill={INK} />
+          <svg width={IW} height={fs + 26} viewBox={`-95 -${(fs + 26) / 2 + 6} 190 ${fs + 26}`} style={{ position: "absolute", left: x0, top: 0, overflow: "visible", filter: SH, transform: `scale(${e})` }}>
+            {[INK, CREAM].map((c, j) => <path key={`a${j}`} d={bar(-78)} transform="rotate(-14)" fill="none" stroke={c} strokeWidth={j ? 34 : 54} strokeLinecap="round" />)}
+            <g transform={`rotate(${-ang})`}>{[INK, BRAND.lime].map((c, j) => <path key={`b${j}`} d={bar(84)} fill="none" stroke={c} strokeWidth={j ? 34 : 54} strokeLinecap="round" />)}</g>
+            <circle r={33} fill={INK} /><circle r={22} fill={BRAND.lime} /><circle r={9} fill={INK} />
           </svg>
         ) : null}
         <div style={{ position: "absolute", left: x0 + IW + 30, top: 8, ...BIG(fs, true), ...slam(l1, fps, 0.5), transformOrigin: "left center" }}>{el.big}</div>
