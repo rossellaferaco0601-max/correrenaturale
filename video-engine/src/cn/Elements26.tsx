@@ -26,7 +26,7 @@ export const Dawn: React.FC<P<"dawn">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.3), l1 = local - cueF(el, 1, fps, 1.2), fs = fit(`${el.a} ${el.b}`, 900, 104), up = soft(local - 1, fps), SW = 520, SHh = 132, R = 62, cy = SHh + R * 0.1 + (1 - up) * R * 1.5;
+  const l0 = local - cueF(el, 0, fps, 0.3), l1 = local - cueF(el, 1, fps, 1.2), fs = fit(`${el.a} ${el.b}`, 900, 104), up = soft(local - 1, fps), SW = 560, SHh = 152, R = 76, cy = SHh + R * 0.1 + (1 - up) * R * 1.5;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
       <svg width={SW} height={SHh} viewBox={`0 0 ${SW} ${SHh}`} style={{ display: "block", margin: "0 auto", overflow: "hidden", filter: SH }}>
@@ -41,7 +41,7 @@ export const Dawn: React.FC<P<"dawn">> = ({ el, start }) => {
       {/* l'orizzonte */}
       <div style={{ margin: "0 auto", width: SW * clamp01(local / 6), height: 18, borderRadius: 9, background: CREAM, border: `5px solid ${INK}`, boxSizing: "border-box", boxShadow: "0 6px 10px rgba(0,0,0,0.6)" }} />
       <div style={{ marginTop: 22, ...BIG(fs, false), ...slam(l0, fps, 0.35) }}>
-        {el.a} <span style={l1 >= 0 ? { color: BRAND.lime, textShadow: GLOW, display: "inline-block", transform: `scale(${1 + (1 - pop(l1, fps)) * 0.25})` } : { display: "inline-block" }}>{el.b}</span>
+        {el.a} <span style={l1 >= 0 ? { color: BRAND.lime, textShadow: GLOW, display: "inline-block", transformOrigin: "0 60%", transform: `scale(${1 + (1 - pop(l1, fps)) * 0.14})` } : { display: "inline-block" }}>{el.b}</span>
       </div>
     </div>
   );
@@ -96,7 +96,7 @@ export const Vise: React.FC<P<"vise">> = ({ el, start }) => {
   if (local < 0 || local >= durF) return null;
   const ls = [0, 1, 2].map((i) => local - cueF(el, i, fps, 0.3 + i * 0.7)), l3 = local - cueF(el, 3, fps, 3.6), on = l3 >= 0, gap = 40;
   const fs = Math.min(fit(`${el.items[0]}${el.items[1]}`, 720, 86), fit(el.items[2], 760, 86)), w1 = (em(el.items[0]) + em(el.items[1])) * fs + gap, w2 = em(el.items[2]) * fs, bw = Math.max(w1, w2), RH = fs * 1.08, BH = RH * 2 + 8;
-  const grip = on ? pop(l3, fps) : 0, sq = 1 - 0.08 * grip, shake = on && l3 < 9 ? Math.sin(l3 * 2.7) * 5 * (1 - l3 / 9) : 0, JW = 40;
+  const grip = on ? pop(l3, fps) : 0, sq = 1 - 0.08 * grip, shake = on && l3 < 9 ? Math.sin(l3 * 2.7) * 5 * (1 - l3 / 9) : 0, JW = 54;
   const word = (i: number) => (
     <span style={{ display: "inline-block", ...BIG(fs, false), opacity: clamp01(ls[i] / 3), transform: on ? "none" : `translateY(${Math.sin(local / 7 + i * 1.9) * 6}px) rotate(${Math.sin(local / 9 + i * 2.3) * 2}deg) scale(${1 + (1 - pop(ls[i], fps)) * 0.35})` }}>{el.items[i]}</span>
   );
