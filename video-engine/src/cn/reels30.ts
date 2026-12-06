@@ -573,14 +573,14 @@ La scelta se allenarsi la sera o la mattina diventa puramente personale, strateg
       segments: cut([530.58, 564.26]),
       font2: "serif",
       elements: [
-        { kind: "deflate", at: 0.05, dur: 5.1, y: 0.55, lead: "Quando corri", big: "Conta meno", small: "di quanto pensi", cues: ["perché", "conta"] },
-        { kind: "numroll", at: 5.4, dur: 2.5, y: 0.55, from: 1, small: "quello che conta davvero", items: ["Correre bene"], hardOut: true, cues: ["quello", "saper"] },
-        { kind: "numroll", at: 8.0, dur: 4.4, y: 0.55, from: 2, items: ["Cura del corpo", "Sapersi allenare"], cues: ["prendersi", "sapersi"] },
+        { kind: "deflate", at: 0.05, dur: 5.1, y: 0.61, lead: "Quando corri", big: "Conta meno", small: "di quanto pensi", cues: ["perché", "conta"] },
+        { kind: "numroll", at: 5.4, dur: 2.5, y: 0.56, from: 1, small: "quello che conta davvero", items: ["Correre bene"], hardOut: true, cues: ["quello", "saper"] },
+        { kind: "numroll", at: 8.0, dur: 4.4, y: 0.6, from: 2, items: ["Cura del corpo", "Sapersi allenare"], cues: ["prendersi", "sapersi"] },
         // le crepe DIETRO Daniele (scontorno dal master, alla sua grandezza)
-        { kind: "cracks", at: 13.15, dur: 5.6, y: 0.55, cut: "ytcn30/cut/J14_crepe.mov", cutFrom: 13.15, items: ["Corri male", "Corpo non preparato", "Non ti sai allenare"], small: "rischi di", big: "Infortunarti", cues: ["corri", "corpo", "non", "rischi"] },
-        { kind: "sameboth", at: 18.9, dur: 3.35, y: 0.55, small: "a prescindere", a: "Sera", b: "Mattina", hardOut: true, cues: ["prescindere", "sera", "mattina"], lightFrom: 1 },
-        { kind: "relearn", at: 25.65, dur: 2.95, y: 0.55, small: "la cosa più importante", big: "Reimparare a correre", cues: ["cosa", "reimparare"] },
-        { kind: "sustain", at: 29.6, dur: 3.4, y: 0.55, a: "Ascolta il corpo", b: "Routine sostenibile", cues: ["corpo", "routine"] },
+        { kind: "cracks", at: 13.15, dur: 5.6, y: 0.525, cut: "ytcn30/cut/J14_crepe.mov", cutFrom: 13.15, items: ["Corri male", "Corpo non preparato", "Non ti sai allenare"], small: "rischi di", big: "Infortunarti", cues: ["corri", "corpo", "non", "rischi"] },
+        { kind: "sameboth", at: 18.9, dur: 3.35, y: 0.525, small: "a prescindere", a: "Sera", b: "Mattina", hardOut: true, cues: ["prescindere", "sera", "mattina"], lightFrom: 1 },
+        { kind: "relearn", at: 25.65, dur: 2.95, y: 0.515, small: "la cosa più importante", big: "Reimparare a correre", cues: ["cosa", "reimparare"] },
+        { kind: "sustain", at: 29.6, dur: 3.4, y: 0.545, a: "Ascolta il corpo", b: "Routine sostenibile", cues: ["corpo", "routine"] },
       ],
       zooms: [{ at: 22.45, dur: 3.0, scale: 1.06 }],
       sfx: [

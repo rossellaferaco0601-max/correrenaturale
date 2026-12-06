@@ -29,17 +29,16 @@ export const Deflate: React.FC<P<"deflate">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 2), f0 = fit(el.lead, 900 - 90, 78), PW = em(el.lead) * f0 + 84, PH = f0 + 38, fs = fit(el.big, 900, 116);
-  const d = interpolate(l1, [0, 12], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }), wob = l1 >= 0 && l1 < 16 ? Math.sin(l1 * 1.1) * 0.05 * (1 - l1 / 16) : 0, e = pop(l0, fps);
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 2), f0 = fit(el.lead, 900 - 90, 84), PW = em(el.lead) * f0 + 84, PH = f0 + 38, fs = fit(el.big, 900, 108);
+  const d = interpolate(l1, [0, 9], [0, 1], { ...CL, easing: Easing.in(Easing.quad) }), wob = l1 >= 0 && l1 < 16 ? Math.sin(l1 * 1.1) * 0.05 * (1 - l1 / 16) : 0, e = pop(l0, fps);
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
-      <div style={{ position: "relative", height: PH }}>
-        <div style={{ position: "absolute", left: (W - PW) / 2, top: 0, width: PW, height: PH, borderRadius: PH, boxSizing: "border-box", background: CREAM, border: `7px solid ${INK}`, boxShadow: "0 9px 16px rgba(0,0,0,0.6)", opacity: clamp01(l0 / 3) * (1 - d * 0.3), transform: `scale(${(0.7 + 0.3 * e) * (1 - d * 0.36 + wob)}, ${(0.7 + 0.3 * e) * (1 - d * 0.44 - wob)})`, transformOrigin: "50% 100%" }}>
-          <div style={{ position: "absolute", left: 0, width: "100%", top: (PH - 14 - f0) / 2 - 3, textAlign: "center", fontWeight: 900, fontSize: f0, lineHeight: 1, whiteSpace: "nowrap", color: INK }}>{el.lead}</div>
-        </div>
+      {/* con il mento basso (primo piano) lo spazio è poco: l'etichetta e la scritta occupano lo STESSO posto, una dopo l'altra */}
+      <div style={{ position: "absolute", left: (W - PW) / 2, top: 0, width: PW, height: PH, borderRadius: PH, boxSizing: "border-box", background: CREAM, border: `7px solid ${INK}`, boxShadow: "0 9px 16px rgba(0,0,0,0.6)", opacity: clamp01(l0 / 3) * (1 - d), transform: `translateY(${d * 46}px) scale(${(0.7 + 0.3 * e) * (1 - d * 0.5 + wob)}, ${(0.7 + 0.3 * e) * (1 - d * 0.7 - wob)})`, transformOrigin: "50% 100%" }}>
+        <div style={{ position: "absolute", left: 0, width: "100%", top: (PH - 14 - f0) / 2 - 3, textAlign: "center", fontWeight: 900, fontSize: f0, lineHeight: 1, whiteSpace: "nowrap", color: INK }}>{el.lead}</div>
       </div>
-      <div style={{ marginTop: 8, textAlign: "center", ...BIG(fs, true), ...slam(l1, fps, 0.45) }}>{el.big}</div>
-      <div style={{ marginTop: 6, textAlign: "center", ...SMALL(serif), ...rise(l1 - 7) }}>{el.small}</div>
+      <div style={{ textAlign: "center", ...BIG(fs, true), ...slam(l1 - 4, fps, 0.45) }}>{el.big}</div>
+      <div style={{ marginTop: 6, textAlign: "center", ...SMALL(serif), ...rise(l1 - 10) }}>{el.small}</div>
     </div>
   );
 };
@@ -89,8 +88,9 @@ export const Cracks: React.FC<P<"cracks">> = ({ el, start }) => {
     const lg = local - cs[g], grow = clamp01(lg / 9) * 0.62 + (l3 >= 0 ? clamp01(l3 / 8) * 0.38 : 0); if (lg < 0) return null;
     return Array.from({ length: 5 }, (_, b) => {
       let x = ORG[g][0], y = ORG[g][1], a = (g === 0 ? 0.5 : g === 1 ? 2.5 : 1.57) + (b - 2) * 0.5 + (rnd(g * 9 + b, 1) - 0.5) * 0.3, dd = `M${x} ${y}`;
-      for (let s = 0; s < 7; s++) { a += (rnd(g * 31 + b * 7 + s, 2) - 0.5) * 1.1; const L = 70 + rnd(g * 13 + b * 5 + s, 3) * 70; x += Math.cos(a) * L; y += Math.sin(a) * L; dd += ` L${x.toFixed(0)} ${y.toFixed(0)}`; }
-      return <g key={`${g}-${b}`}><path d={dd} fill="none" stroke={INK} strokeWidth={22} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray={`${grow} 1`} /><path d={dd} fill="none" stroke={CORAL} strokeWidth={10} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray={`${grow} 1`} /></g>;
+      // crepa = spezzata a ZIG-ZAG fitto (tratti corti, un colpo di qua e uno di là) attorno a una direzione che devia piano
+      for (let s = 0; s < 13; s++) { a += (rnd(g * 31 + b * 7 + s, 2) - 0.5) * 0.3; const z = a + (s % 2 ? 1 : -1) * (0.45 + rnd(g * 17 + b * 3 + s, 4) * 0.45), L = 34 + rnd(g * 13 + b * 5 + s, 3) * 52; x += Math.cos(z) * L; y += Math.sin(z) * L; dd += ` L${x.toFixed(0)} ${y.toFixed(0)}`; }
+      return <g key={`${g}-${b}`}><path d={dd} fill="none" stroke={INK} strokeWidth={22} strokeLinejoin="miter" strokeLinecap="round" pathLength={1} strokeDasharray={`${grow} 1`} /><path d={dd} fill="none" stroke={CORAL} strokeWidth={10} strokeLinejoin="miter" strokeLinecap="round" pathLength={1} strokeDasharray={`${grow} 1`} /></g>;
     });
   };
   return (
