@@ -52,6 +52,12 @@ export type Element = ElementBase &
     | { kind: "invest"; y: number; a: string; b: string; big: string }
     | { kind: "levels"; y: number; small: string; items: string[] }
     | { kind: "plus"; y: number; small: string; a: string; b: string }
+    | { kind: "echo"; cut: string; cutFrom: number; pages: { rows: string[]; solid?: number }[]; y?: number; size?: number; w?: number; shift?: number }
+    | { kind: "puzzle"; y: number; small?: string; a: [string, string]; b: [string, string] }
+    | { kind: "circled"; y: number; small: string; big: string; ring: string; size?: number }
+    | { kind: "scard"; small: string; lines: string[]; strike?: boolean }
+    | { kind: "icons3"; y: number; items: { icon: "shoe" | "home" | "case"; text: string }[] }
+    | { kind: "neon"; cut: string; cutFrom: number; cutW?: number; scale?: number; titles: string[]; kickers?: string[]; titleY?: number }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }

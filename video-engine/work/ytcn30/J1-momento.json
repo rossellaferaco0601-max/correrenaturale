@@ -1,0 +1,20 @@
+{
+ "id": "J1-momento",
+ "src": "public/ytcn30/ytcn30_src.mp4",
+ "out": "public/ytcn30/masters/J1-momento.mp4",
+ "shots": "work/ytcn30_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.1,
+ "tailLive": 0,
+ "segments": [
+  {
+   "from": 28.48,
+   "to": 58.0467
+  }
+ ],
+ "crops": {}
+}

@@ -13,7 +13,7 @@ ID, t0, dur, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv
 PRE = round(float(sys.argv[5]) * 30) if len(sys.argv) > 5 else 0   # secondi in testa da riempire con il primo fotogramma ripetuto (0.5 per i palchi `hardIn`)
 K, WW = 1.6, 1728
 FPS, OW, OH = 30, 1080, 1920
-Y = {"G": "ytcn26", "H": "ytcn32"}.get(ID[0], "ytcn22")
+Y = {"G": "ytcn26", "H": "ytcn32", "J": "ytcn30"}.get(ID[0], "ytcn22")
 c = json.load(open(f"work/{Y}/{ID}.json")); shots = json.load(open(c["shots"])); SW, SH = c.get("srcSize", [3840, 2160])
 for k in ("push", "window", "stretch", "lead", "broll", "vstop"): assert not c.get(k), f"configurazione con `{k}`: caso non gestito"
 pm = json.load(open(os.path.splitext(c["out"])[0] + "_pezzi.json"))
