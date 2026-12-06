@@ -150,7 +150,7 @@ Allo stesso tempo vengono messe nella condizione di lavorare in modo funzionale:
   {
     id: "K4-tecnica",
     title: "Rieduca la tua tecnica di corsa",
-    cover: { frame: 300, kicker: KICKER, lines: ["Rieduca la tua", "tecnica di corsa"], accent: "tecnica di corsa" },
+    cover: { frame: 302, kicker: KICKER, lines: ["Rieduca la tua", "tecnica di corsa"], accent: "tecnica di corsa" },
     props: {
       ...base,
       master: master("K4-tecnica"),
