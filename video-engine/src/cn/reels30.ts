@@ -260,7 +260,7 @@ Livelli di energia più bassi: al mattino presto il corpo ha livelli di glicogen
   },  {
     id: "J6-sonno",
     title: "Correre presto può toglierti sonno",
-    cover: { frame: 416, kicker: KICKER, lines: ["Correre presto", "può toglierti", "sonno"], accent: "sonno" },
+    cover: { frame: 418, kicker: KICKER, lines: ["Correre presto", "può toglierti", "sonno"], accent: "sonno" },
     props: {
       ...base,
       master: master("J6-sonno"),
@@ -275,17 +275,18 @@ Livelli di energia più bassi: al mattino presto il corpo ha livelli di glicogen
         { kind: "capped", at: 13.1, dur: 3.4, y: 0.545, big: "Performance limitata", small: "per sessioni intense", cues: ["performance", "limitata", "sessioni"] },
         { kind: "flame", at: 17.3, dur: 4.6, y: 0.5, small: "appena svegli", a: "Meno predisposto", b: "Alta intensità", cues: ["meno", "alta"] },
         // buio e neve DIETRO Daniele (scontorno dal master, alla sua grandezza), tre scritte in fila sul petto; passa sopra due stacchi
-        { kind: "winter", at: 22.0, dur: 6.15, y: 0.52, cut: "ytcn30/cut/J6_inverno.mov", cutFrom: 22.0, a: "Mesi bui e freddi", b: "Sessioni intense", c: "Controproducente", cues: ["mesi", "sessioni", "addirittura"] },
+        { kind: "winter", at: 22.0, dur: 6.22, y: 0.52, cut: "ytcn30/cut/J6_inverno.mov", cutFrom: 22.0, a: "Mesi bui e freddi", b: "Sessioni intense", c: "Controproducente", cues: ["mesi", "sessioni", "addirittura"] },
       ],
-      zooms: [],
+      // lento avvicinamento nella prima inquadratura (torna a posto prima dello stacco al fotogramma 92)
+      zooms: [{ at: 0.1, dur: 2.9, scale: 1.07 }],
       sfx: [
-        { at: 2.7, file: "impatto", vol: 0.09 },
-        { at: 5.58, word: "ridurre", file: "tick", vol: 0.08 },
-        { at: 10.3, word: "fisico", file: "blip", vol: 0.07 },
-        { at: 14.18, word: "limitata", file: "scatto", vol: 0.09 },
-        { at: 20.88, word: "alta", file: "whoosh-veloce", vol: 0.07 },
+        { at: 2.77, file: "impatto", vol: 0.09 },
+        { at: 5.65, word: "ridurre", file: "tick", vol: 0.08 },
+        { at: 10.37, word: "fisico", file: "blip", vol: 0.07 },
+        { at: 14.25, word: "limitata", file: "scatto", vol: 0.09 },
+        { at: 20.95, word: "alta", file: "whoosh-veloce", vol: 0.07 },
         { at: 22.0, file: "swish", vol: 0.08 },
-        { at: 26.82, word: "addirittura", file: "pop", vol: 0.08 },
+        { at: 26.89, word: "addirittura", file: "pop", vol: 0.08 },
       ],
       cta: CTA,
     },
@@ -305,7 +306,7 @@ E le sessioni intense? Appena svegli il corpo è meno predisposto per le attivit
       segments: cut([288.3, 320.05]),
       font2: "serif",
       elements: [
-        { kind: "dawn", at: 0, dur: 2.2, y: 0.55, a: "Correre al", b: "mattino", cues: ["correre", "mattino"] },
+        { kind: "dawn", at: 0, dur: 2.2, y: 0.55, a: "Correre al", b: "mattino", cues: ["decidi", "mattino"] },
         // grande cronometro DIETRO Daniele (scontorno dal master, alla sua grandezza): l'arco si allunga su «più lungo»
         { kind: "clockback", at: 2.5, dur: 4.7, y: 0.55, cy: 0.3, cut: "ytcn30/cut/J7_crono.mov", cutFrom: 2.5, a: "Riscaldamento", b: "più lungo", cues: ["riscaldamento", "più"] },
         { kind: "vise", at: 7.5, dur: 5.8, y: 0.55, items: ["Muscoli", "Tendini", "Articolazioni"], small: "più rigidi dopo la notte", cues: ["muscoli", "tendini", "articolazioni", "rigidi"] },
