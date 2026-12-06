@@ -410,7 +410,7 @@ const H6: ReelDef = {
   props: {
     ...old32("H6-motore").props,
     segments: SEG6,
-    elements: [...h6a.elements, ...h6b.elements.map(stage("H6_palcoB"))],
+    elements: [...h6a.elements.map((el) => (el.kind === "cogs" ? { ...el, dur: 3.55 } : el)), ...h6b.elements.map(stage("H6_palcoB"))],   // «cogs» 0,05 s più corta: 0,1 s di stacco prima della grafica dopo
     sfx: [...h6a.sfx, ...h6b.sfx],
     zooms: [...h6a.zooms, ...h6b.zooms],
   },
