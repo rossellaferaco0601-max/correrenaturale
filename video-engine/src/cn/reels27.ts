@@ -80,4 +80,42 @@ export const REELS27: ReelDef[] = [
 
 La camminata e la corsa all'indietro sembrano controintuitive, ma sono due pratiche semplici, accessibili a tutti e incredibilmente potenti per migliorare la tua corsa. E quasi sempre vengono sottovalutate.`, COACH("Vuoi imparare a correre bene?")),
   },
+  {
+    id: "K2-muscoli",
+    title: "I muscoli che lavorano di più",
+    cover: { frame: 300, kicker: KICKER, lines: ["I muscoli che", "lavorano di più"], accent: "lavorano di più" },
+    props: {
+      ...base,
+      master: master("K2-muscoli"),
+      // «Ma quali sono i benefici di queste pratiche? … perfette per l'adattamento e il rafforzamento tendineo-muscolare.»
+      segments: cut([75.13, 99.6]),
+      font2: "serif",
+      elements: [
+        // apertura (bacheca 1, parole attorno alla testa): DIETRO Daniele l'anello che gira e i punti di domanda; sul petto la domanda
+        { kind: "qring", at: 0, dur: 3.1333, cut: "ytcn27/cut/K2_domanda.mov", cutFrom: 0, cx: 0.55, cy: 0.27, r: 430, y: 0.5, small: "quali sono i", big: "Benefici?", hardOut: true, cues: ["quali", "benefici"] },
+        // le lettere partono mescolate e saltano al loro posto
+        { kind: "shuffle", at: 4.9, dur: 3.6, y: 0.5, small: "il tuo corpo lavora in modo", big: "Diverso", cues: ["corpo", "diverso"] },
+        // due tessere: si accende quella di cui parla
+        { kind: "duotile", at: 9.62, dur: 2.5, y: 0.5, a: "Meccanico", b: "Motorio", bAt: 1.83, hardOut: true, cues: ["meccanico"] },
+        // tre barre, una per muscolo; a «più intenso» vanno al massimo
+        { kind: "muscle3", at: 12.3, dur: 5.9, y: 0.505, items: ["Quadricipiti", "Glutei", "Polpacci"], tail: "coinvolti in modo più intenso", cues: ["quadricipiti", "glutei", "polpacci", "coinvolti", "più"] },
+        { kind: "stampok", at: 18.32, dur: 1.98, y: 0.5, small: "queste attività", big: "Perfette", cues: ["queste", "perfette"] },
+        // la linea sotto si ispessisce: il tessuto che si rinforza
+        { kind: "forge", at: 20.42, dur: 3.3, y: 0.5, a: "Adattamento", b: "Rafforzamento", small: "di muscoli e tendini", cues: ["l'adattamento", "rafforzamento"] },
+      ],
+      sfx: [
+        { at: 1.03, word: "benefici", file: "pop", vol: 0.09 },
+        { at: 7.27, word: "diverso", file: "whoosh-veloce", vol: 0.09 },
+        { at: 9.99, word: "meccanico", file: "click", vol: 0.1 },
+        { at: 12.91, word: "quadricipiti", file: "swish", vol: 0.08 },
+        { at: 17.05, word: "intenso", file: "cassa", vol: 0.1 },
+        { at: 19.23, word: "perfette", file: "ding", vol: 0.07 },
+        { at: 21.89, word: "rafforzamento", file: "impatto", vol: 0.1 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Quando cammini o corri all'indietro il tuo corpo è costretto a lavorare in modo diverso, dal punto di vista meccanico e da quello motorio.
+
+Quadricipiti, glutei e polpacci sono tra i muscoli coinvolti in modo più intenso: per questo sono attività perfette per l'adattamento e il rafforzamento di muscoli e tendini.`, COACH("Vuoi imparare a correre bene?")),
+  },
 ];

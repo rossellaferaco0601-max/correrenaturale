@@ -1,0 +1,20 @@
+{
+ "id": "K2-muscoli",
+ "src": "public/ytcn27/ytcn27_src.mp4",
+ "out": "public/ytcn27/masters/K2-muscoli.mp4",
+ "shots": "work/ytcn27_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.1,
+ "tailLive": 0,
+ "segments": [
+  {
+   "from": 75.13,
+   "to": 99.5967
+  }
+ ],
+ "crops": {}
+}
