@@ -226,9 +226,30 @@ Se ne hai la possibilità, scegli un orario e cerca di rispettarlo.`, COACH("Vuo
       // «I contro di correre al mattino. Innanzitutto la rigidità muscolare e articolare … soprattutto se si ricercano intensità elevate.»
       segments: cut([211.27, 258.0]),
       font2: "serif",
-      elements: [],
-      zooms: [],
-      sfx: [],
+      elements: [
+        { kind: "contro", at: 0, dur: 1.75, y: 0.58, pre: "I", big: "Contro", small: "di correre al mattino", cues: ["contro", "di"], hideCaps: true },
+        { kind: "minus2", at: 2.4, dur: 4.7, y: 0.575, items: ["Rigidità", "Disidratazione"], cues: ["rigidità", "disidratazione"] },
+        { kind: "hinge", at: 8.6, dur: 4.9, y: 0.5, a: "Muscoli e articolazioni", b: "Più rigidi", cues: ["muscoli", "più"] },
+        { kind: "drop", at: 14.05, dur: 2.95, y: 0.52, small: "il corpo è", big: "Più disidratato", cues: ["più"] },
+        // la soluzione: frecce di calore che salgono DIETRO Daniele (scontorno dal master, alla sua grandezza); esce sullo stacco (fotogramma 670)
+        { kind: "warm", at: 17.9, dur: 4.4333, y: 0.52, small: "ancora più importante", big: "Riscaldamento", cut: "ytcn30/cut/J5_caldo.mov", cutFrom: 17.9, hardOut: true, cues: ["gran"] },
+        { kind: "lowbars", at: 23.3, dur: 3.3, y: 0.535, big: "Energia più bassa", cues: ["energia"] },
+        { kind: "tank", at: 27.5, dur: 4.3, y: 0.575, big: "Glicogeno", tail: "ridotto", cues: ["glicogeno", "ridotti"] },
+        { kind: "plate", at: 34.2, dur: 3.4, y: 0.58, big: "A digiuno", cues: ["digiuno"] },
+        { kind: "downline", at: 38.9, dur: 5.6, y: 0.51, a: "Affaticamento precoce", b: "Performance inferiori", cues: ["affaticamento", "performance"] },
+      ],
+      zooms: [{ at: 31.0, dur: 2.1, scale: 1.06 }],
+      sfx: [
+        { at: 0.05, file: "cassa", vol: 0.12 },
+        { at: 2.67, word: "rigidità", file: "scatto", vol: 0.09 },
+        { at: 8.89, word: "muscoli", file: "click", vol: 0.08 },
+        { at: 15.73, word: "più", file: "blip", vol: 0.08 },
+        { at: 20.71, word: "gran", file: "whoosh", vol: 0.08 },
+        { at: 24.35, word: "energia", file: "swish", vol: 0.08 },
+        { at: 29.01, word: "ridotti", file: "zip", vol: 0.07 },
+        { at: 34.79, word: "digiuno", file: "ding", vol: 0.07 },
+        { at: 40.07, word: "affaticamento", file: "pop", vol: 0.08 },
+      ],
       cta: CTA,
     },
     didascalia: CAP(`Correre al mattino ha anche dei contro.

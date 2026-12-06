@@ -68,8 +68,8 @@ export const Hinge: React.FC<P<"hinge">> = ({ el, start }) => {
   if (local < 0 || local >= durF) return null;
   const c0 = cueF(el, 0, fps, 0.5), c1 = cueF(el, 1, fps, 2.2), second = local >= c1, txt = second ? el.b : el.a, l = local - (second ? c1 : c0), fs = fit(txt, 900, 104);
   // l'angolo sale a gradini e a ogni gradino rimbalza indietro: non si apre mai del tutto
-  const stepF = 11, n = Math.floor(local / stepF), fr = (local % stepF) / stepF, jerk = fr < 0.35 ? Math.sin((fr / 0.35) * Math.PI) * 16 : 0, ang = 24 + (n % 3) * 9 + jerk + Math.sin(local * 1.9) * (fr < 0.35 ? 2.5 : 0);
-  const cx = W / 2, cy = 150, L = 190, a1 = (200 * Math.PI) / 180, a2 = (-ang * Math.PI) / 180, p1 = [cx + Math.cos(a1) * L, cy - Math.sin(a1) * L], p2 = [cx + Math.cos(a2) * L, cy + Math.sin(a2) * L];
+  const stepF = 11, n = Math.floor(local / stepF), fr = (local % stepF) / stepF, jerk = fr < 0.35 ? Math.sin((fr / 0.35) * Math.PI) * 16 : 0, ang = 30 + (n % 3) * 9 + jerk + Math.sin(local * 1.9) * (fr < 0.35 ? 2.5 : 0);
+  const cx = W / 2, cy = 138, L = 190, a1 = (176 * Math.PI) / 180, a2 = (-ang * Math.PI) / 180, p1 = [cx + Math.cos(a1) * L, cy - Math.sin(a1) * L], p2 = [cx + Math.cos(a2) * L, cy + Math.sin(a2) * L];
   const bar = (p: number[], col: string) => (<><path d={`M${cx} ${cy} L${p[0]} ${p[1]}`} stroke={INK} strokeWidth={58} strokeLinecap="round" /><path d={`M${cx} ${cy} L${p[0]} ${p[1]}`} stroke={col} strokeWidth={40} strokeLinecap="round" /></>);
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
@@ -83,7 +83,7 @@ export const Hinge: React.FC<P<"hinge">> = ({ el, start }) => {
           <g key={i} opacity={o}><path d={`M${cx + Math.cos(a) * r1} ${cy - Math.sin(a) * r1} L${cx + Math.cos(a) * r2} ${cy - Math.sin(a) * r2}`} stroke={INK} strokeWidth={17} strokeLinecap="round" /><path d={`M${cx + Math.cos(a) * r1} ${cy - Math.sin(a) * r1} L${cx + Math.cos(a) * r2} ${cy - Math.sin(a) * r2}`} stroke={CORAL} strokeWidth={8} strokeLinecap="round" /></g>
         ); })}
       </svg>
-      <div key={second ? 1 : 0} style={{ marginTop: 204, ...BIG(fs, second), ...slam(l, fps, 0.35) }}>{txt}</div>
+      <div key={second ? 1 : 0} style={{ marginTop: 196, ...BIG(fs, second), ...slam(l, fps, 0.35) }}>{txt}</div>
     </div>
   );
 };
@@ -121,7 +121,7 @@ export const Warm: React.FC<P<"warm">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const k = Math.min(clamp01((local + 1) / 7), clamp01((durF - local) / 7)), c0 = cueF(el, 0, fps, 1.2), l0 = local - c0, fs = fit(el.big, 900, 118), bw = 780, bh = 40;
+  const k = el.hardOut ? clamp01((local + 1) / 7) : Math.min(clamp01((local + 1) / 7), clamp01((durF - local) / 7)), c0 = cueF(el, 0, fps, 1.2), l0 = local - c0, fs = fit(el.big, 900, 118), bw = 780, bh = 40;
   const fill = interpolate(local, [4, c0, c0 + 16], [0.06, 0.55, 1], { ...CL, easing: Easing.out(Easing.quad) });
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
@@ -139,7 +139,7 @@ export const Warm: React.FC<P<"warm">> = ({ el, start }) => {
           <AbsoluteFill style={{ opacity: k }}><Vignette /></AbsoluteFill>
         </>
       ) : null}
-      <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, textTransform: "uppercase", textAlign: "center", opacity: el.hardOut ? clamp01((local + 1) / 5) : k }}>
+      <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, textTransform: "uppercase", textAlign: "center", opacity: k }}>
         <div style={{ ...SMALL(serif), ...rise(local - 2) }}>{el.small}</div>
         <div style={{ marginTop: 10, ...BIG(fs, true), ...slam(l0, fps, 0.4) }}>{el.big}</div>
         <div style={{ margin: "22px auto 0", width: bw, height: bh, borderRadius: bh / 2, background: "rgba(11,15,10,0.8)", border: `6px solid ${INK}`, boxSizing: "border-box", boxShadow: "0 8px 14px rgba(0,0,0,0.6)", overflow: "hidden", opacity: clamp01((local - 2) / 4) }}>
@@ -156,12 +156,12 @@ export const LowBars: React.FC<P<"lowbars">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c0 = cueF(el, 0, fps, 0.8), l0 = local - c0, fs = fit(el.big, 900, 104), N = 7, bw = 66, gap = 20, AH = 150, x0 = (W - (N * bw + (N - 1) * gap)) / 2;
+  const c0 = cueF(el, 0, fps, 0.8), l0 = local - c0, fs = fit(el.big, 900, 104), N = 7, bw = 66, gap = 20, AH = 132, x0 = (W - (N * bw + (N - 1) * gap)) / 2;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
       <div style={{ position: "relative", height: AH }}>
         {Array.from({ length: N }, (_, i) => {
-          const up = soft(local - i * 2, fps), dn = interpolate(local, [c0 + i * 3, c0 + i * 3 + 9], [0, 1], { ...CL, easing: Easing.in(Easing.quad) }), hi = 0.62 + 0.38 * Math.abs(Math.sin(i * 1.7 + 0.6)), lo = 0.16 + 0.07 * Math.sin(local / 4 + i), h = AH * (hi * (1 - dn) + lo * dn) * up;
+          const up = soft(local - i * 2, fps), dn = interpolate(local, [c0 + i * 3, c0 + i * 3 + 9], [0, 1], { ...CL, easing: Easing.in(Easing.quad) }), hi = 0.62 + 0.38 * Math.abs(Math.sin(i * 1.7 + 0.6)), lo = 0.42 + 0.06 * Math.sin(local / 4 + i), h = AH * (hi * (1 - dn) + lo * dn) * up;
           return <div key={i} style={{ position: "absolute", left: x0 + i * (bw + gap), bottom: 0, width: bw, height: Math.max(8, h), borderRadius: 14, background: dn > 0.6 ? CREAM : BRAND.lime, border: `6px solid ${INK}`, boxSizing: "border-box", boxShadow: `0 8px 12px rgba(0,0,0,0.55)${dn > 0.6 ? "" : ", 0 0 18px rgba(149,255,0,0.5)"}`, opacity: dn > 0.6 ? 0.85 : 1 }} />;
         })}
       </div>
@@ -229,8 +229,8 @@ export const Downline: React.FC<P<"downline">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c0 = cueF(el, 0, fps, 0.4), c1 = cueF(el, 1, fps, 2.4), l0 = local - c0, l1 = local - c1, fa = fit(el.a, 900, 88), fb = fit(el.b, 900, 88), xa = 130, xb = W - 150, LH = 92;
-  const pts = [[0, 8], [0.2, 14], [0.34, 34], [0.52, 40], [0.66, 62], [0.84, 68], [1, 88]].map(([f, y]) => [xa + (xb - xa) * f, y]);
+  const c0 = cueF(el, 0, fps, 0.4), c1 = cueF(el, 1, fps, 2.4), l0 = local - c0, l1 = local - c1, fa = fit(el.a, 900, 88), fb = fit(el.b, 900, 88), xa = 130, xb = W - 150, LH = 112;
+  const pts = [[0, 10], [0.2, 16], [0.34, 44], [0.52, 50], [0.66, 78], [0.84, 84], [1, 108]].map(([f, y]) => [xa + (xb - xa) * f, y]);
   const prog = interpolate(local, [c0 + 2, c0 + 22], [0, 0.5], { ...CL, easing: Easing.out(Easing.quad) }) + interpolate(local, [c1, c1 + 18], [0, 0.5], { ...CL, easing: Easing.out(Easing.quad) });
   const tot = pts.length - 1, upto = prog * tot, seg = Math.min(tot - 1, Math.floor(upto)), ff = upto - seg, tip = [pts[seg][0] + (pts[seg + 1][0] - pts[seg][0]) * ff, pts[seg][1] + (pts[seg + 1][1] - pts[seg][1]) * ff];
   const d = pts.slice(0, seg + 1).map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ") + ` L${tip[0]} ${tip[1]}`, ang = (Math.atan2(pts[seg + 1][1] - pts[seg][1], pts[seg + 1][0] - pts[seg][0]) * 180) / Math.PI;
@@ -239,9 +239,9 @@ export const Downline: React.FC<P<"downline">> = ({ el, start }) => {
       <div style={{ ...BIG(fa, false), ...slam(l0, fps, 0.3) }}>{el.a}</div>
       <div style={{ marginTop: 8, ...BIG(fb, true), ...slam(l1, fps, 0.3) }}>{el.b}</div>
       <svg width={W} height={LH + 20} style={{ display: "block", marginTop: 14, overflow: "visible", filter: SH, opacity: clamp01((local - c0) / 4) }}>
-        <path d={d} fill="none" stroke={INK} strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" />
-        <path d={d} fill="none" stroke={CORAL} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
-        <g transform={`translate(${tip[0]} ${tip[1]}) rotate(${ang})`}><path d="M-6 -24 L30 0 L-6 24 Z" fill={CORAL} stroke={INK} strokeWidth={8} strokeLinejoin="round" /></g>
+        <path d={d} fill="none" stroke={INK} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} fill="none" stroke={CORAL} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
+        <g transform={`translate(${tip[0]} ${tip[1]}) rotate(${ang})`}><path d="M-8 -30 L38 0 L-8 30 Z" fill={CORAL} stroke={INK} strokeWidth={8} strokeLinejoin="round" /></g>
       </svg>
     </div>
   );
