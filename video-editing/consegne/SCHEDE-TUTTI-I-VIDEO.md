@@ -27,7 +27,7 @@ Il problema: svegliarsi troppo presto per correre può ridurre le ore totali di 
 **J7 se corri al mattino, fai così · Giovedì Pratico · CTA ROUTINE** (v2, 6/12: l'inquadratura segue Daniele)
 Cinque accorgimenti pratici per chi decide di correre al mattino: fare un riscaldamento più lungo rispetto al resto della giornata, perché muscoli, tendini e articolazioni possono essere più rigidi dopo il riposo notturno; adattare l'intensità delle sessioni mattutine, per un'esperienza più piacevole e meno stressante per il corpo; idratarsi adeguatamente; pianificare un pasto equilibrato post allenamento; non sacrificare troppo le ore di sonno.
 
-**J8 i pro di correre la sera · Martedì Educativo · CTA ROUTINE** (v1, 6/12)
+**J8 i pro di correre la sera · Martedì Educativo · CTA ROUTINE** (v2, 6/12: l'inquadratura segue Daniele)
 Perché correre la sera ha dei vantaggi: nella seconda parte della giornata la temperatura corporea è al suo picco naturale, e questo migliora la flessibilità muscolare, la potenza e la velocità di reazione; per questo le prestazioni sono migliori rispetto alla mattina, soprattutto nelle sessioni più intense. In più durante il giorno c'è più tempo per prepararsi fisicamente e mentalmente all'allenamento e per arrivarci ben idratati e ben nutriti.
 
 **J9 corri la sera e dormi meglio · Martedì Educativo · CTA ROUTINE** (v1, 6/12)
