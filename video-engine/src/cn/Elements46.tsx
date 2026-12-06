@@ -36,14 +36,25 @@ export const Aura: React.FC<P<"aura">> = ({ el, start }) => {
     <AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,10,6,0.82) 0%, rgba(6,10,6,0.62) 55%, rgba(6,10,6,0.36) 100%)", opacity: k }} />
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 62% 46% at ${el.cx * 100}% ${el.cy * 100}%, rgba(149,255,0,${0.34 * pw}) 0%, rgba(149,255,0,0) 70%)`, opacity: k }} />
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0, opacity: k, filter: "drop-shadow(0 0 12px rgba(149,255,0,0.65))" }}>
-        {[0, 1, 2, 3, 4].map((j) => { const p = (((local / 46 + j / 5) % 1) + 1) % 1; return <ellipse key={j} cx={cx} cy={cy} rx={170 + p * 560} ry={230 + p * 760} fill="none" stroke={BRAND.lime} strokeWidth={13 - p * 8} opacity={(1 - p) * clamp01(p * 6) * pw} />; })}
-        {burst >= 0 && burst < 1 ? <ellipse cx={cx} cy={cy} rx={150 + burst * 760} ry={200 + burst * 1040} fill="none" stroke={CREAM} strokeWidth={20 * (1 - burst)} opacity={1 - burst} /> : null}
-        {Array.from({ length: 30 }, (_, i) => {
-          const sp = 0.45 + rnd(i, 1) * 0.6, p = (((local * sp) / 70 + rnd(i, 2)) % 1 + 1) % 1, x = W * (0.04 + rnd(i, 3) * 0.92) + Math.sin(local * 0.07 + i) * 22, y = H * (0.95 - p * 0.95), r = 5 + rnd(i, 4) * 8;
-          return <circle key={i} cx={x} cy={y} r={r} fill={i % 3 ? BRAND.lime : CREAM} opacity={Math.sin(p * Math.PI) * (0.35 + 0.65 * pw)} />;
-        })}
-      </svg>
+      {el.smoke ? (
+        // fumo VERO (ripresa su fondo nero, Mixkit licenza gratuita) che sale ai due lati di Daniele, fuso in «screen» e virato sul lime
+        <AbsoluteFill style={{ opacity: k * (0.55 + 0.45 * pw), overflow: "hidden" }}>
+          {[1, -1].map((sx) => (
+            <Sequence key={sx} from={start + (sx > 0 ? 0 : -40)} layout="none">
+              <OffthreadVideo muted src={staticFile(el.smoke as string)} style={{ position: "absolute", left: sx > 0 ? -W * 0.42 : W * 0.02, top: -H * 0.04, width: W * 1.4, height: H * 0.94, objectFit: "cover", transform: `scaleX(${sx})`, mixBlendMode: "screen", filter: "brightness(2.6) contrast(1.25) sepia(1) hue-rotate(38deg) saturate(3.4)" }} />
+            </Sequence>
+          ))}
+        </AbsoluteFill>
+      ) : (
+          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0, opacity: k, filter: "drop-shadow(0 0 12px rgba(149,255,0,0.65))" }}>
+            {[0, 1, 2, 3, 4].map((j) => { const p = (((local / 46 + j / 5) % 1) + 1) % 1; return <ellipse key={j} cx={cx} cy={cy} rx={170 + p * 560} ry={230 + p * 760} fill="none" stroke={BRAND.lime} strokeWidth={13 - p * 8} opacity={(1 - p) * clamp01(p * 6) * pw} />; })}
+            {burst >= 0 && burst < 1 ? <ellipse cx={cx} cy={cy} rx={150 + burst * 760} ry={200 + burst * 1040} fill="none" stroke={CREAM} strokeWidth={20 * (1 - burst)} opacity={1 - burst} /> : null}
+            {Array.from({ length: 30 }, (_, i) => {
+              const sp = 0.45 + rnd(i, 1) * 0.6, p = (((local * sp) / 70 + rnd(i, 2)) % 1 + 1) % 1, x = W * (0.04 + rnd(i, 3) * 0.92) + Math.sin(local * 0.07 + i) * 22, y = H * (0.95 - p * 0.95), r = 5 + rnd(i, 4) * 8;
+              return <circle key={i} cx={x} cy={y} r={r} fill={i % 3 ? BRAND.lime : CREAM} opacity={Math.sin(p * Math.PI) * (0.35 + 0.65 * pw)} />;
+            })}
+          </svg>
+      )}
       <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
         <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />
       </Sequence>

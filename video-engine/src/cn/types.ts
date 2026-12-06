@@ -183,7 +183,7 @@ export type Element = ElementBase &
     | { kind: "yearroll"; y: number; big: string; small?: string; from?: number; to?: number; hardOut?: boolean }
     | { kind: "paperscan"; y: number; a: string; b: string; hardOut?: boolean }
     | { kind: "ticklist"; y: number; items: string[]; cAt: number }
-    | { kind: "aura"; cut: string; cutFrom: number; cx: number; cy: number; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "aura"; cut: string; cutFrom: number; cx: number; cy: number; y: number; small: string; big: string; smoke?: string; hardOut?: boolean }
     | { kind: "taiji"; y: number; big: string; a: string; b: string }
     | { kind: "noexpert"; y: number; small: string; a: string; b: string }
     | { kind: "hourglass"; y: number; small: string; big: string }
