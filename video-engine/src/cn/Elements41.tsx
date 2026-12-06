@@ -38,8 +38,8 @@ export const QRing: React.FC<P<"qring">> = ({ el, start }) => {
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,12,8,0.74) 0%, rgba(8,12,8,0.52) 55%, rgba(8,12,8,0.3) 100%)", opacity: k }} />
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, opacity: k, overflow: "hidden" }}>
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-          <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgba(149,255,0,0.85)" strokeWidth={12} strokeLinecap="round" strokeDasharray={`${C / 36} ${C / 36}`} transform={`rotate(${local * 1.1} ${cx} ${cy})`} style={{ filter: "drop-shadow(0 0 16px rgba(149,255,0,0.6))" }} />
-          <circle cx={cx} cy={cy} r={r * 1.22} fill="none" stroke="rgba(244,241,229,0.4)" strokeWidth={5} strokeDasharray={`${C / 90} ${C / 45}`} transform={`rotate(${-local * 0.7} ${cx} ${cy})`} />
+          {el.ring === false ? null : <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgba(149,255,0,0.85)" strokeWidth={12} strokeLinecap="round" strokeDasharray={`${C / 36} ${C / 36}`} transform={`rotate(${local * 1.1} ${cx} ${cy})`} style={{ filter: "drop-shadow(0 0 16px rgba(149,255,0,0.6))" }} />}
+          {el.ring === false ? null : <circle cx={cx} cy={cy} r={r * 1.22} fill="none" stroke="rgba(244,241,229,0.4)" strokeWidth={5} strokeDasharray={`${C / 90} ${C / 45}`} transform={`rotate(${-local * 0.7} ${cx} ${cy})`} />}
         </svg>
         {Q.map(([a, d, s, tilt, dl], i) => {
           const l = l0 - dl, e = pop(l, fps), rad = (a * Math.PI) / 180, bob = Math.sin((local + i * 9) * 0.16) * 10; if (l < 0) return null;

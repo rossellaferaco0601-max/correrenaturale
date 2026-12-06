@@ -157,7 +157,7 @@ export type Element = ElementBase &
     | { kind: "rewind2"; y: number; a: string; b: string; big: string; ph?: number; hardOut?: boolean }
     | { kind: "scribble2"; y: number; a: string; b: string }
     | { kind: "undervalue"; y: number; small: string; big: string }
-    | { kind: "qring"; cut: string; cutFrom: number; cx: number; cy: number; r?: number; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "qring"; cut: string; cutFrom: number; cx: number; cy: number; r?: number; ring?: boolean; y: number; small: string; big: string; hardOut?: boolean }
     | { kind: "shuffle"; y: number; small: string; big: string; hold?: number; hardOut?: boolean }
     | { kind: "duotile"; y: number; a: string; b: string; bAt?: number; hardOut?: boolean }
     | { kind: "muscle3"; y: number; items: string[]; levels?: number[]; tail?: string }

@@ -90,11 +90,11 @@ La camminata e la corsa all'indietro sembrano controintuitive, ma sono due prati
       ...base,
       master: master("K2-muscoli"),
       // «Ma quali sono i benefici di queste pratiche? … perfette per l'adattamento e il rafforzamento tendineo-muscolare.»
-      segments: cut([75.13, 99.6]),
+      segments: cut([75.13, 99.65]),
       font2: "serif",
       elements: [
         // apertura (bacheca 1, parole attorno alla testa): DIETRO Daniele l'anello che gira e i punti di domanda; sul petto la domanda
-        { kind: "qring", at: 0, dur: 3.1333, cut: "ytcn27/cut/K2_domanda.mov", cutFrom: 0, cx: 0.55, cy: 0.27, r: 430, y: 0.5, small: "quali sono i", big: "Benefici?", hardOut: true, cues: ["quali", "benefici"] },
+        { kind: "qring", at: 0, dur: 3.1333, cut: "ytcn27/cut/K2_domanda.mov", cutFrom: 0, cx: 0.55, cy: 0.27, r: 430, ring: false, y: 0.5, small: "quali sono i", big: "Benefici?", hardOut: true, cues: ["quali", "benefici"] },
         // le lettere partono mescolate e saltano al loro posto
         { kind: "shuffle", at: 4.9, dur: 3.6, y: 0.5, small: "il tuo corpo lavora in modo", big: "Diverso", cues: ["corpo", "diverso"] },
         // due tessere: si accende quella di cui parla
@@ -234,7 +234,7 @@ Prende consapevolezza a livello propriocettivo e si riorganizza a livello coordi
   {
     id: "K6-cina",
     title: "In Cina lo fanno da secoli",
-    cover: { frame: 300, kicker: KICKER, lines: ["In Cina lo fanno", "da secoli"], accent: "da secoli" },
+    cover: { frame: 128, kicker: KICKER, lines: ["In Cina lo fanno", "da secoli"], accent: "da secoli" },
     props: {
       ...base,
       master: master("K6-cina"),
@@ -254,7 +254,7 @@ Prende consapevolezza a livello propriocettivo e si riorganizza a livello coordi
         { kind: "yearroll", at: 12.95, dur: 2.85, y: 0.49, big: "Da secoli", small: "una pratica benefica per la salute", cues: ["secoli", "pratica"] },
         { kind: "paperscan", at: 16.1, dur: 3.1, y: 0.52, a: "Diversi studi", b: "Benefici accertati", cues: ["diversi", "accertato"] },
         // elenco con le caselle spuntate a mano; la terza si spunta quando la dice
-        { kind: "ticklist", at: 19.35, dur: 5.45, y: 0.52, items: ["Tendini flessibili", "Muscolatura", "Dolori dorsali"], cAt: 5.13, cues: ["flessibilità", "muscolatura", "nonché"] },
+        { kind: "ticklist", at: 19.35, dur: 5.45, y: 0.5, items: ["Tendini flessibili", "Muscolatura", "Dolori dorsali"], cAt: 5.13, cues: ["flessibilità", "muscolatura", "nonché"] },
       ],
       sfx: [
         { at: 2.66, file: "whoosh-veloce", vol: 0.08 },
