@@ -178,4 +178,42 @@ Allo stesso tempo vengono messe nella condizione di lavorare in modo funzionale:
 
 In particolare, in questo modo migliori due cose: la postura e l'appoggio del piede.`, COACH("Vuoi imparare a correre bene?")),
   },
+  {
+    id: "K5-equilibrio",
+    title: "Più equilibrio e coordinazione",
+    cover: { frame: 300, kicker: KICKER, lines: ["Più equilibrio", "e coordinazione"], accent: "Più equilibrio" },
+    props: {
+      ...base,
+      master: master("K5-equilibrio"),
+      // «Per non parlare dell'equilibrio e della coordinazione, che migliorano perché il cervello … l'equilibrio e la stabilità.»
+      segments: cut([134.29, 161.4]),
+      font2: "serif",
+      elements: [
+        // apertura: DIETRO Daniele l'orizzonte artificiale che oscilla e si ferma in piano
+        { kind: "levelbar", at: 0, dur: 3.2, cut: "ytcn27/cut/K5_piano.mov", cutFrom: 0, cx: 0.5, cy: 0.2, y: 0.5, a: "Equilibrio", b: "Coordinazione", bAt: 2.29, hardOut: true, cues: ["equilibrio"] },
+        { kind: "chip", at: 4.0, dur: 2.85, y: 0.5, big: "Il cervello", small: "deve gestire un movimento", cues: ["cervello", "gestire"] },
+        // il punto esce dall'anello della routine
+        { kind: "offloop", at: 6.97, dur: 2.6, y: 0.5, big: "Fuori routine", outAt: 1.62, cues: ["non"] },
+        { kind: "sonar", at: 9.85, dur: 3.95, y: 0.5, small: "prende consapevolezza", big: "Propriocettivo", cues: ["prendere", "propriocettivo"] },
+        // le tessere sparse si mettono in fila
+        { kind: "regrid", at: 14.05, dur: 4.2, y: 0.5, big: "Si riorganizza", small: "a livello coordinativo", cues: ["riorganizzarsi", "funzionale", "livello"] },
+        { kind: "plusstack", at: 19.7, dur: 4.3, y: 0.5, small: "richiede", a: "Coordinazione", b: "Consapevolezza spaziale", cues: ["richiede", "maggiore", "migliore"] },
+        // le parole dondolano e si fermano in piano, con la livella a bolla
+        { kind: "steady2", at: 24.2, dur: 2.28, y: 0.5, a: "Equilibrio", b: "e stabilità", cues: ["migliorare", "l'equilibrio"] },
+      ],
+      sfx: [
+        { at: 0.89, word: "equilibrio", file: "swish", vol: 0.09 },
+        { at: 4.31, word: "cervello", file: "blip", vol: 0.08 },
+        { at: 8.59, word: "routine", file: "whoosh-veloce", vol: 0.09 },
+        { at: 12.35, word: "propriocettivo", file: "ding", vol: 0.07 },
+        { at: 14.19, word: "riorganizzarsi", file: "scatto", vol: 0.09 },
+        { at: 20.41, word: "maggiore", file: "pop", vol: 0.09 },
+        { at: 25.43, word: "l'equilibrio", file: "click", vol: 0.1 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Camminare e correre all'indietro migliora equilibrio e coordinazione, perché il cervello deve gestire un movimento che non fa parte della routine quotidiana.
+
+Prende consapevolezza a livello propriocettivo e si riorganizza a livello coordinativo. Risultato: più equilibrio e più stabilità.`, COACH("Vuoi imparare a correre bene?")),
+  },
 ];

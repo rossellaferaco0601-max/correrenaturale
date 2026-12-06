@@ -170,6 +170,13 @@ export type Element = ElementBase &
     | { kind: "nerves"; cut: string; cutFrom: number; cx: number; cy: number; y: number; small: string; big: string; hardOut?: boolean }
     | { kind: "foundation"; y: number; base: string; top: string; hardOut?: boolean }
     | { kind: "improve2"; y: number; small: string; a: string; b: string; aAt: number; bAt: number }
+    | { kind: "levelbar"; cut: string; cutFrom: number; cx: number; cy: number; y: number; a: string; b: string; bAt: number; hardOut?: boolean }
+    | { kind: "chip"; y: number; big: string; small?: string; hardOut?: boolean }
+    | { kind: "offloop"; y: number; big: string; outAt: number; hardOut?: boolean }
+    | { kind: "sonar"; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "regrid"; y: number; big: string; small?: string; hardOut?: boolean }
+    | { kind: "plusstack"; y: number; small?: string; a: string; b: string; hardOut?: boolean }
+    | { kind: "steady2"; y: number; a: string; b: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }
