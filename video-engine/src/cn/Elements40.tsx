@@ -53,11 +53,24 @@ export const Marquee: React.FC<P<"marquee">> = ({ el, start }) => {
       })}
     </div>
   );
+  // righe piccole sopra e sotto la fascia: la parola INTERA, leggibile ai lati della testa (quella gigante è coperta al centro)
+  const fs2 = fs * 0.36, tw2 = em(el.big) * fs2, unit2 = tw2 + fs2 * 1.5;
+  const mini = (yy: number, speed: number, phase: number, color: string) => (
+    <div style={{ position: "absolute", left: 0, top: yy - fs2 / 2, height: fs2, width: W, opacity: wordIn }}>
+      {Array.from({ length: Math.ceil(W / unit2) + 2 }, (_, i) => i - 1).map((i) => (
+        <div key={i} style={{ position: "absolute", left: i * unit2 + ((dist * speed + phase * unit2) % unit2), top: 0, height: fs2, display: "flex", alignItems: "center", gap: fs2 * 0.3, whiteSpace: "nowrap" }}>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: fs2, lineHeight: 1, textTransform: "uppercase", color, ...stroke(fs2 * 0.05), width: tw2 }}>{el.big}</div>
+          <Chev s={fs2 * 0.7} color={color} w={0.2} />
+        </div>
+      ))}
+    </div>
+  );
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,12,8,0.72) 0%, rgba(8,12,8,0.5) 55%, rgba(8,12,8,0.3) 100%)", opacity: k }} />
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, opacity: k, overflow: "hidden" }}>
         {row(-sp * 2.2, 0.16, 10)}{row(-sp, 0.3, 5)}{row(0, 1, 0)}
+        {mini(cy - fs * 0.5 - fs2 * 0.75, 0.55, 0.15, CREAM)}{mini(cy + fs * 0.5 + fs2 * 0.75, 0.75, 0.6, CREAM)}
       </div>
       <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
         <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />
@@ -171,7 +184,7 @@ export const Rewind2: React.FC<P<"rewind2">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c = [0, 1, 2, 3, 4, 5].map((i) => cueF(el, i, fps, i < 3 ? 0.2 + i * 1.1 : 999)), PH = el.ph ?? 104, BT = PH - 22, fp = Math.min(fit(el.a, 400 - BT - 40, 70), fit(el.b, 400 - BT - 40, 70)), fs = fit(el.big, 900, 104);
+  const c = [0, 1, 2, 3, 4, 5].map((i) => cueF(el, i, fps, i < 3 ? 0.2 + i * 1.1 : 999)), PH = el.ph ?? 104, BT = PH - 22, fp = fit(el.a + el.b, 900 - 22 - 2 * (BT + 56), 66), fs = fit(el.big, 900, 104);
   const wa = em(el.a) * fp + BT + 56, wb = em(el.b) * fp + BT + 56, gap = 22, x0 = (W - (wa + wb + gap)) / 2, again = (i: number) => { const l = local - c[i + 3]; return l >= 0 ? 1 + (1 - pop(l, fps)) * 0.14 : 1; };
   const pill = (t: string, i: number, x: number, w: number) => {
     const l = local - c[i], e = pop(l, fps), tick = l >= 0 ? (Math.floor(l / 5) % 2 ? 0 : -5) : 0; if (l < 0) return null;
