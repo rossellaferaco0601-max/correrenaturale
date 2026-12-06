@@ -739,3 +739,6 @@ Serie K (YTCN 27):
 - Tutti gli altri K: «un po' sconclusionati»: combinarli per farne MENO reel ma con più senso.
 
 **Regola che ne discende**: meglio meno reel, più lunghi e compiuti, che tanti spezzoni: ogni reel deve reggersi da solo (argomento detto, spiegazione, chiusura). Prima di tagliare, rileggere il discorso intero e unire i pezzi che da soli non reggono.
+
+### Correzioni in corso (6/12 sera)
+- **H1 v4**: rifatto solo il finale (`scripts/cn_tail.ts`): il video è identico alla v3 fino a 1,6 s prima della fine del parlato; l'ultima parola («per correre.») si sente e si legge per intero, poi 0,7 s di coda al rallentatore in silenzio e solo allora sale il pannello della CTA. Controllato sul foglio «finale» fotogramma per fotogramma e sui livelli audio (silenzio vero tra l'ultima parola e il clic della CTA). Whisper sul silenzio finale può inventare «Grazie a tutti»: non è nell'audio.
