@@ -8,8 +8,9 @@
   1080
  ],
  "blendFrames": 0,
- "tail": 0.1,
- "tailLive": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
  "segments": [
   {
    "from": 151.22,

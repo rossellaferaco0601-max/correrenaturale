@@ -9,6 +9,7 @@
 // dietro la testa, schermo diviso. Grafiche in src/cn/Elements40.tsx e seguenti. Niente musica (la mette Ross su Edits), suoni bassi e diversi.
 import words27 from "./words27.json";
 import type { CNReelProps } from "./types";
+import { carry, fromSrc } from "./merge";
 import type { ReelDef } from "./reels51";
 
 const SRC = "ytcn27/ytcn27_src.mp4";
@@ -39,7 +40,7 @@ const CAP = (testo: string, chiusa: string) => `${testo}\n\n${chiusa}\n\n#correr
 const COACH = (domanda: string) => `${domanda} Commenta ${PAROLA} e ti mando tutte le info sui percorsi di coaching personalizzato di Correre Naturale®.`;
 const CTA = { word: PAROLA, title: "Vuoi imparare a correre bene?" };
 
-export const REELS27: ReelDef[] = [
+const RAW27: ReelDef[] = [
   {
     id: "K1-passo",
     title: "Un passo indietro per andare avanti",
@@ -410,3 +411,120 @@ Gli studi mostrano che la camminata all'indietro ne migliora l'attivazione, anch
 E lavora pure la schiena: stabilizza il movimento in modo non invasivo, quindi utile per migliorare.`, COACH("Vuoi imparare a correre bene?")),
   },
 ];
+
+/* ───────── REVISIONE DEL 6/12 SERA (Ross: «K1 … rimane un po' sconclusionato come discorso quindi attaccaci K5 e fanne un video più lungo»;
+   «tutti gli altri della serie K sono un po' sconclusionati quindi combinali per farne meno reel ma che abbiano più senso») ─────────
+   Dieci reel corti diventano quattro reel completi (più i tre nuovi della seconda metà del video):
+   K1-passo   = K1 + K5  (l'idea + come lavora il corpo + equilibrio e coordinazione)
+   K2-muscoli = K2 + K3 + K4  (i benefici: muscoli, ginocchia, tecnica)
+   K6-cina    = K6 + K7  (in Cina da secoli + il Qi)
+   K8-avanti  = K8 + K9 + K10 + il seguito fino a 4:47  (perché serve a chi corre in avanti: rafforzamento, vasto mediale, caviglia e schiena,
+                consapevolezza, prevenzione)
+   Le grafiche già approvate si portano con `carry` (src/cn/merge.ts) passando dal tempo del sorgente. */
+const old27 = (id: string) => RAW27.find((r) => r.id === id)!;
+type Sfx27 = NonNullable<CNReelProps["sfx"]>;
+/** toglie i suoni legati a certe parole (un suono per grafica al massimo, pochi e diversi) */
+const senza = (sfx: Sfx27, ...parole: string[]) => sfx.filter((x) => !parole.includes((x as { word?: string }).word ?? ""));
+const suono = (sfx: Sfx27, parola: string, file: string) => sfx.map((x) => ((x as { word?: string }).word === parola ? { ...x, file } : x));
+
+// K1 + K5
+const SEG1 = cut([50.28, 55.55], [0.1, 14.65], [66.82, 74.9], [78.31, 87.2], [134.29, 161.46]);
+const k1a = carry(old27("K1-passo"), SEG1), k1b = carry(old27("K5-equilibrio"), SEG1);
+const K1: ReelDef = {
+  ...old27("K1-passo"),
+  title: "Un passo indietro per andare avanti",
+  props: {
+    ...old27("K1-passo").props,
+    segments: SEG1,
+    elements: [...k1a.elements, ...k1b.elements],
+    sfx: [...k1a.sfx, ...senza(k1b.sfx, "lavorare")],
+    cta: { word: "NEI COMMENTI", title: "Hai mai provato a correre all'indietro?", sub: "", offer: ["Com'è andata?"], label: "Raccontacelo", typed: "Io ci ho provato e…", dm: "Grazie, ti leggiamo!" },
+  },
+  didascalia: CAP(`A volte, per andare avanti più velocemente, bisogna fare qualche passo indietro.
+
+La camminata e la corsa all'indietro sembrano controintuitive, ma sono due pratiche semplici, accessibili a tutti e incredibilmente potenti per migliorare la tua corsa. E quasi sempre vengono sottovalutate.
+
+Quando cammini o corri all'indietro il corpo è costretto a lavorare in modo diverso, dal punto di vista meccanico e da quello motorio. E migliorano equilibrio e coordinazione, perché il cervello deve gestire un movimento che non fa parte della routine quotidiana: prende consapevolezza a livello propriocettivo e si riorganizza a livello coordinativo.`, "Hai mai provato a correre all'indietro? Com'è andata? Raccontacelo nei commenti."),
+};
+
+// K2 + K3 + K4 (apertura di K3: «Stiamo parlando della camminata e della corsa all'indietro»)
+const SEG2 = cut([11.4, 14.6], [75.13, 99.65], [99.74, 118.06], [118.88, 134.2]);
+const k2a = carry(old27("K2-muscoli"), SEG2), k2b = carry(old27("K3-ginocchia"), SEG2), k2c = carry(old27("K4-tecnica"), SEG2);
+const K2: ReelDef = {
+  ...old27("K2-muscoli"),
+  title: "I benefici: muscoli, ginocchia e tecnica",
+  cover: { ...old27("K2-muscoli").cover!, frame: Math.round(fromSrc(75.13 + 532 / 30, SEG2) * 30), lines: ["Corsa all'indietro:", "i benefici"], accent: "i benefici" },
+  props: {
+    ...old27("K2-muscoli").props,
+    segments: SEG2,
+    // la seconda riga dell'apertura esce un attimo prima dello stacco: sullo stacco parte la domanda con l'anello dietro Daniele
+    elements: [...k2b.elements.filter((e) => e.kind === "hilite").map((e) => (e.at > 1 ? { ...e, dur: 1.1, hardOut: false } : e)), ...k2a.elements, ...k2b.elements.filter((e) => e.kind !== "hilite"), ...k2c.elements],
+    sfx: [...senza(k2a.sfx, "intenso"), ...senza(k2b.sfx, "proteggere"), ...senza(k2c.sfx, "corretta", "l'appoggio")].sort((a, b) => a.at - b.at),
+  },
+  didascalia: CAP(`Quali sono i benefici della camminata e della corsa all'indietro? Il corpo è costretto a lavorare in modo diverso, dal punto di vista meccanico e da quello motorio.
+
+I muscoli: quadricipiti, glutei e polpacci sono tra i più coinvolti, per questo sono attività perfette per l'adattamento e il rafforzamento di muscoli e tendini.
+
+Le articolazioni: le ginocchia sono meno stressate rispetto alla camminata tradizionale, ma lavorano in modo funzionale. Così le alleni, le rafforzi e le proteggi.
+
+La tecnica: allena il sistema motorio e lo rieduca alle fondamenta di una corretta corsa in avanti, a partire dalla postura e dall'appoggio del piede.`, COACH("Vuoi imparare a correre bene?")),
+};
+
+// K6 + K7 (di K7 solo dal Qi in poi: il primo pezzo è già dentro K6)
+const SEG6 = cut([11.4, 14.6], [161.56, 183.9], [184.06, 205.0]);
+const k6a = carry(old27("K6-cina"), SEG6), k6b = carry(old27("K7-qi"), SEG6, (el) => el.at >= 7.2);
+const K6: ReelDef = {
+  ...old27("K6-cina"),
+  title: "In Cina lo fanno da secoli",
+  props: {
+    ...old27("K6-cina").props,
+    segments: SEG6,
+    elements: [...k6a.elements, ...k6b.elements],
+    sfx: [...k6a.sfx, ...senza(k6b.sfx, "cina")],
+  },
+  didascalia: CAP(`Camminare all'indietro non è una pratica nuova: in Oriente, in particolare in Cina, è considerata da secoli benefica per la salute. E oggi diversi studi ne hanno accertato i benefici sulla flessibilità dei tendini delle ginocchia, sulla muscolatura e contro i dolori dorsali.
+
+Secondo la medicina tradizionale cinese aiuta a stimolare l'energia vitale, il famoso Qi, e a riequilibrare corpo e mente. Non serve essere esperti di medicina orientale per apprezzarne i benefici: è affascinante vedere come questa attività sia stata usata fin dall'antichità per promuovere longevità e benessere fisico.`, COACH("Vuoi imparare a correre bene?")),
+};
+
+// K8 + K9 + K10 + il seguito: un solo pezzo del sorgente, da «Ma perché … è utile per chi corre in avanti?» a «… nella corsa in avanti.»
+const SEG8 = cut([205.25, 286.9]);
+const s8 = (src: number) => fromSrc(src, SEG8);
+const k8a = carry(old27("K8-avanti"), SEG8), k8b = carry(old27("K9-vasto"), SEG8, (el) => el.at >= 5.05), k8c = carry(old27("K10-caviglia"), SEG8, (el) => el.at >= 3.2);
+const K8: ReelDef = {
+  ...old27("K8-avanti"),
+  title: "Perché serve a chi corre in avanti",
+  props: {
+    ...old27("K8-avanti").props,
+    segments: SEG8,
+    elements: [
+      ...k8a.elements,
+      ...k8b.elements,
+      // K10 non era mai stato montato: tempi rimessi sulle parole («spesso deboli» arriva subito dopo «piede»)
+      ...k8c.elements.map((e) => (e.kind === "stripclip" ? { ...e, dur: 6.2 } : e.kind === "weak2" ? { ...e, at: s8(254.12), dur: 3.35, cues: ["e", "preparati", "maggior"] } : e)),
+      // seguito nuovo · «E poi abbiamo tutta la parte di attivazione e consapevolezza: … impari a sentire meglio il tuo corpo»
+      { kind: "stickers", at: s8(268.85), dur: 3.4, y: 0.47, items: ["Attivazione", "Consapevolezza"], cues: ["attivazione", "consapevolezza"] },
+      { kind: "focusin", at: s8(272.45), dur: 4.55, y: 0.54, text: "Senti meglio il tuo corpo", hiAt: 2.05, cues: [] },
+      // «C'è anche una parte di prevenzione degli infortuni: rafforzando tendini e legamenti in modo mirato riduci il rischio …»
+      { kind: "seal", at: s8(277.85), dur: 4.75, y: 0.5, a: "Prevenzione", b: "degli infortuni", small: "tendini e legamenti più forti", cues: ["prevenzione", "infortuni", "rafforzando"] },
+      { kind: "guard", at: s8(282.85), dur: 3.4, y: 0.54, items: ["Problematiche", "Infortuni"], cues: ["problematiche", "infortuni"] },
+    ],
+    sfx: [
+      ...k8a.sfx,
+      ...senza(k8b.sfx, "perché"),
+      ...suono(senza(k8c.sfx, "all'indietro"), "deboli", "swish").map((x) => ((x as { word?: string }).word === "deboli" ? { at: s8(254.12), file: "swish", vol: 0.08 } : x)),
+      { at: s8(269.26), word: "attivazione", file: "ding", vol: 0.07 },
+      { at: s8(278.22), word: "prevenzione", file: "riser", vol: 0.07 },
+      { at: s8(284.06), word: "problematiche", file: "impatto", vol: 0.1 },
+    ],
+  },
+  didascalia: CAP(`Perché camminare o correre all'indietro è utile per chi corre in avanti? Perché aiuta a sviluppare le fondamenta di una corsa più efficiente, consapevole e performante.
+
+Si parte dal rafforzamento: muscoli, tendini e articolazioni fondamentali per la corsa in avanti si rafforzano, si adattano e si attivano meglio. Un esempio è il vasto mediale obliquo, il muscolo del quadricipite che stabilizza il ginocchio e aiuta a prevenire gli infortuni. Si rafforzano anche i muscoli stabilizzatori della caviglia e del piede, spesso deboli, e la schiena.
+
+Poi c'è la consapevolezza: impari a sentire meglio il tuo corpo. E la prevenzione: rafforzando tendini e legamenti in modo mirato riduci il rischio di infortuni nella corsa in avanti.`, COACH("Vuoi imparare a correre bene?")),
+};
+
+const UNITI: Record<string, ReelDef> = { "K1-passo": K1, "K2-muscoli": K2, "K6-cina": K6, "K8-avanti": K8 };
+const CONFLUITI = ["K3-ginocchia", "K4-tecnica", "K5-equilibrio", "K7-qi", "K9-vasto", "K10-caviglia"];
+export const REELS27: ReelDef[] = RAW27.filter((r) => !CONFLUITI.includes(r.id)).map((r) => UNITI[r.id] ?? r);
