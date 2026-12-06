@@ -540,10 +540,10 @@ Può essere un problema per chi non si espone abbastanza alla luce del sole dura
       segments: cut([0, 6.46], [484.24, 498.3]),
       font2: "serif",
       elements: [
-        { kind: "crownq", at: 0, dur: 3.2, y: 0.55, small: "c'è davvero un", big: "Momento migliore", hardOut: true, cues: ["c'è", "momento", "correre"], lightFrom: 2 },
-        { kind: "poll2", at: 3.35, dur: 3.1, y: 0.55, small: "e tu preferisci?", a: "Sera", b: "Mattino", hardOut: true, cues: ["preferisci", "sera", "mattino"], lightFrom: 1 },
-        { kind: "proscons2", at: 7.5, dur: 4.0, y: 0.55, a: "Mattina", b: "Sera", cues: ["pro", "contro", "entrambi"] },
-        { kind: "tags4", at: 15.2, dur: 4.7, y: 0.55, items: ["Personale", "Strategica", "Stagione", "Stile di vita"], cues: ["personale", "strategica", "stagione", "allo"] },
+        { kind: "crownq", at: 0, dur: 3.2, y: 0.545, small: "c'è davvero un", big: "Momento migliore", hardOut: true, cues: ["c'è", "momento", "correre"], lightFrom: 2 },
+        { kind: "poll2", at: 3.35, dur: 3.1, y: 0.545, small: "e tu preferisci?", a: "Sera", b: "Mattino", hardOut: true, cues: ["preferisci", "sera", "mattino"], lightFrom: 1 },
+        { kind: "proscons2", at: 7.5, dur: 4.0, y: 0.475, a: "Mattina", b: "Sera", cues: ["pro", "contro", "entrambi"] },
+        { kind: "tags4", at: 15.2, dur: 4.7, y: 0.515, items: ["Personale", "Strategica", "Stagione", "Stile di vita"], cues: ["personale", "strategica", "stagione", "allo"] },
       ],
       zooms: [{ at: 11.75, dur: 2.4, scale: 1.06 }],
       sfx: [

@@ -28,13 +28,15 @@ export const CrownQ: React.FC<P<"crownq">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.1), l1 = local - cueF(el, 1, fps, 0.8), l2 = local - cueF(el, 2, fps, 2), fs = fit(`${el.big}?`, 900, 112), tw = em(`${el.big}?`) * fs, x0 = (W - tw) / 2, lc = l1 - 5, drop = pop(lc, fps), wob = lc >= 0 && lc < 22 ? Math.sin(lc * 0.8) * 10 * (1 - lc / 22) : 0, CW = 128;
+  const l0 = local - cueF(el, 0, fps, 0.1), l1 = local - cueF(el, 1, fps, 0.8), l2 = local - cueF(el, 2, fps, 2), fs = fit(`${el.big}?`, 900, 112), f0 = fit(el.small, 900, 104), tw = em(`${el.big}?`) * fs, x0 = (W - tw) / 2, lc = l1 - 5, drop = Math.min(1, pop(lc, fps)), wob = lc >= 0 && lc < 22 ? Math.sin(lc * 0.8) * 10 * (1 - lc / 22) : 0, CW = 128;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
-      <div style={{ textAlign: "center", ...SMALL(serif), ...rise(l0) }}>{el.small}</div>
+      {/* nell'aggancio la prima scritta è GRANDE: la riga piccola arriva solo quando sotto entra la scritta principale */}
+      <div style={{ textAlign: "center", ...SMALL(serif), ...rise(l1) }}>{el.small}</div>
       <div style={{ position: "relative", marginTop: 10, height: fs }}>
+        {l1 < 0 ? <div style={{ position: "absolute", left: 0, width: W, top: (fs - f0) / 2, textAlign: "center", ...BIG(f0, false), ...slam(l0, fps, 0.4) }}>{el.small}</div> : null}
         <div style={{ position: "absolute", left: x0, top: 0, ...BIG(fs, false), ...slam(l1, fps, 0.4), transformOrigin: "50% 50%" }}>{el.big}<span style={{ display: "inline-block", color: BRAND.lime, textShadow: GLOW, opacity: clamp01(l2 / 2), transform: `scale(${l2 >= 0 ? 1 + (1 - pop(l2, fps)) * 0.9 : 0}) rotate(${l2 >= 0 ? (1 - pop(l2, fps)) * 30 : 0}deg)`, transformOrigin: "30% 80%" }}>?</span></div>
-        <svg width={CW} height={96} viewBox="0 0 128 96" style={{ position: "absolute", left: x0 - 46, top: -66 - (1 - drop) * 170, overflow: "visible", filter: SH, opacity: clamp01(lc / 2), transform: `rotate(${-16 + wob}deg)`, transformOrigin: "50% 100%" }}>
+        <svg width={CW} height={96} viewBox="0 0 128 96" style={{ position: "absolute", left: x0 - 46, top: -72 - (1 - drop) * 170, overflow: "visible", filter: SH, opacity: clamp01(lc / 2), transform: `rotate(${-16 + wob}deg)`, transformOrigin: "50% 100%" }}>
           <path d="M12 84 L6 26 L38 52 L64 12 L90 52 L122 26 L116 84 Z" fill={BRAND.lime} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
           <circle cx={6} cy={24} r={9} fill={BRAND.lime} stroke={INK} strokeWidth={7} /><circle cx={64} cy={11} r={9} fill={BRAND.lime} stroke={INK} strokeWidth={7} /><circle cx={122} cy={24} r={9} fill={BRAND.lime} stroke={INK} strokeWidth={7} />
         </svg>
@@ -52,7 +54,7 @@ export const Poll2: React.FC<P<"poll2">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const l0 = local - cueF(el, 0, fps, 0.2), c1 = cueF(el, 1, fps, 1), c2 = cueF(el, 2, fps, 2), l1 = local - c1, l2 = local - c2, PW = 880, PH = 124, x0 = (W - PW) / 2, fa = Math.min(fit(el.a, PW / 2 - 70, 88), fit(el.b, PW / 2 - 70, 88));
-  const p = l1 < 0 ? 0 : l2 < 0 ? interpolate(l1, [0, 10], [0, 0.62], { ...CL, easing: Easing.out(Easing.cubic) }) : 0.5 + 0.12 * Math.cos((l2 / 22) * Math.PI) * Math.max(0.35, 1 - l2 / 90), inn = pop(local - 1, fps);
+  const p = l1 < 0 ? 0 : l2 < 0 ? interpolate(l1, [0, 10], [0, 0.53], { ...CL, easing: Easing.out(Easing.cubic) }) : 0.5 + 0.03 * Math.cos((l2 / 14) * Math.PI), inn = pop(local - 1, fps);
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       <div style={{ textAlign: "center", ...SMALL(serif), ...rise(l0) }}>{el.small}</div>
@@ -72,9 +74,9 @@ export const ProsCons2: React.FC<P<"proscons2">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.8), l1 = local - cueF(el, 1, fps, 1.5), l2 = local - cueF(el, 2, fps, 2.4), CW = 446, CH = 150, gap = 18, x0 = (W - (2 * CW + gap)) / 2, BD = 60, fs = Math.min(fit(el.a, CW - BD - 76, 80), fit(el.b, CW - BD - 76, 80)), jump = l2 >= 0 && l2 < 10 ? Math.sin((l2 / 10) * Math.PI) * 14 : 0;
+  const l0 = local - cueF(el, 0, fps, 0.8), l1 = local - cueF(el, 1, fps, 1.5), l2 = local - cueF(el, 2, fps, 2.4), CW = 446, gap = 18, x0 = (W - (2 * CW + gap)) / 2, BD = 90, fs = Math.min(fit(el.a, CW - 64, 84), fit(el.b, CW - 64, 84)), CH = 24 + fs + 18 + BD + 22, jump = l2 >= 0 && l2 < 10 ? Math.sin((l2 / 10) * Math.PI) * 14 : 0;
   const badge = (plus: boolean, l: number, i: number) => l >= 0 ? (
-    <svg width={BD} height={BD} viewBox="0 0 60 60" style={{ position: "absolute", right: 20, top: plus ? 11 : 11 + BD + 8, overflow: "visible", transform: `scale(${pop(l - i * 3, fps)}) rotate(${(1 - pop(l - i * 3, fps)) * (plus ? -90 : 90)}deg)` }}>
+    <svg width={BD} height={BD} viewBox="0 0 60 60" style={{ position: "absolute", left: CW / 2 - 7 + (plus ? -BD - 14 : 14), top: CH - BD - 22 - 7, overflow: "visible", transform: `scale(${pop(l - i * 3, fps)}) rotate(${(1 - pop(l - i * 3, fps)) * (plus ? -90 : 90)}deg)` }}>
       <circle cx={30} cy={30} r={25} fill={plus ? BRAND.lime : CORAL} stroke={INK} strokeWidth={7} />
       <path d={plus ? "M30 17 V43 M17 30 H43" : "M17 30 H43"} stroke={INK} strokeWidth={9} strokeLinecap="round" />
     </svg>
@@ -85,7 +87,7 @@ export const ProsCons2: React.FC<P<"proscons2">> = ({ el, start }) => {
         const li = local - i * 4, e = pop(li, fps);
         return (
           <div key={i} style={{ position: "absolute", left: x0 + i * (CW + gap), top: -jump, width: CW, height: CH, borderRadius: 28, boxSizing: "border-box", background: "rgba(11,15,10,0.86)", border: `7px solid ${INK}`, boxShadow: "0 0 0 4px rgba(244,241,229,0.8), 0 12px 20px rgba(0,0,0,0.6)", opacity: clamp01(li / 3), transform: `translateY(${(1 - e) * 60}px) rotate(${(1 - e) * (i ? 6 : -6)}deg)` }}>
-            <div style={{ position: "absolute", left: 26, top: (CH - 14 - fs) / 2 - 3, fontWeight: 900, fontSize: fs, lineHeight: 1, whiteSpace: "nowrap", color: BRAND.white }}>{t}</div>
+            <div style={{ position: "absolute", left: 0, width: CW - 14, top: 20, textAlign: "center", fontWeight: 900, fontSize: fs, lineHeight: 1, whiteSpace: "nowrap", color: BRAND.white }}>{t}</div>
             {badge(true, l0, i)}{badge(false, l1, i)}
           </div>
         );
