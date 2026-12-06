@@ -265,7 +265,7 @@ Livelli di energia più bassi: al mattino presto il corpo ha livelli di glicogen
       ...base,
       master: master("J6-sonno"),
       // «Un contro è la possibile interferenza con il sonno … fare sessioni intense al mattino diventa addirittura controproducente.»
-      segments: cut([258.86, 287.64]),
+      segments: cut([258.79, 287.64]),
       font2: "serif",
       elements: [
         // la seconda riga viene tagliata in diagonale: le due metà si staccano
