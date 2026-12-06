@@ -54,23 +54,21 @@ export const Droop: React.FC<P<"droop">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1.4), l2 = local - cueF(el, 2, fps, 2), fa = fit(el.a, 900, 128), fb = fit(el.b, 900, 112), top = interpolate(l2, [6, 28], [0, 100], CL);
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1.4), l2 = local - cueF(el, 2, fps, 2), fa = fit(el.a, 900, 128), fb = fit(el.b, 900, 112), top = interpolate(l2, [6, 28], [0, 100], CL), sA = interpolate(l1, [0, 8], [1, 0.52], { ...CL, easing: Easing.out(Easing.cubic) });
   const layer: React.CSSProperties = { position: "absolute", left: 0, width: W, top: 0, fontWeight: 900, fontSize: fb, lineHeight: 1, whiteSpace: "nowrap" };
   return (
-    <div key={l1 >= 0 ? 1 : 0} style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
-      {l1 < 0 ? (
-        <div style={{ marginTop: 16, ...BIG(fa, false), opacity: clamp01(l0 / 3) }}>
-          {[...el.a].map((ch, i) => { const e = Easing.in(Easing.quad)(clamp01((l0 - 7 - i * 3) / 13)); return <span key={i} style={{ display: "inline-block", transformOrigin: "50% 0", transform: `translateY(${e * (16 + rnd(i, 1) * 24)}px) rotate(${e * (rnd(i, 2) - 0.5) * 36}deg)`, color: e > 0.5 ? CREAM : BRAND.white }}>{ch === " " ? " " : ch}</span>; })}
+    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
+      {/* `a` resta: a cue 1 si rimpicciolisce in alto (parola già letta) e lascia il posto alle due righe sotto */}
+      <div style={{ height: fa * sA + 14 }}>
+        <div style={{ ...BIG(fa, false), opacity: clamp01(l0 / 3) * interpolate(l1, [0, 8], [1, 0.85], CL), transform: `scale(${sA})`, transformOrigin: "50% 0" }}>
+          {[...el.a].map((ch, i) => { const e = Easing.in(Easing.quad)(clamp01((l0 - 7 - i * 3) / 13)); return <span key={i} style={{ display: "inline-block", transformOrigin: "50% 0", transform: `translateY(${e * (16 + rnd(i, 1) * 24)}px) rotate(${e * (rnd(i, 2) - 0.5) * 36}deg)`, color: e > 0.5 ? CREAM : BRAND.white }}>{ch === " " ? "\u00a0" : ch}</span>; })}
         </div>
-      ) : (
-        <>
-          <div style={{ ...SMALL(serif), ...rise(l1) }}>{el.small}</div>
-          <div style={{ position: "relative", marginTop: 8, height: fb, ...slam(l2, fps, 0.35) }}>
-            <div style={{ ...layer, color: "rgba(11,15,10,0.6)", WebkitTextStroke: `5px ${BRAND.lime}`, filter: SH }}>{el.b}</div>
-            <div style={{ ...layer, ...BIG(fb, true), clipPath: `inset(${top}% 0 0 0)` }}>{el.b}</div>
-          </div>
-        </>
-      )}
+      </div>
+      <div style={{ ...SMALL(serif), ...rise(l1) }}>{el.small}</div>
+      <div style={{ position: "relative", marginTop: 8, height: fb, ...slam(l2, fps, 0.35) }}>
+        <div style={{ ...layer, color: "rgba(11,15,10,0.6)", WebkitTextStroke: `5px ${BRAND.lime}`, filter: SH }}>{el.b}</div>
+        <div style={{ ...layer, ...BIG(fb, true), clipPath: `inset(${top}% 0 0 0)` }}>{el.b}</div>
+      </div>
     </div>
   );
 };
@@ -208,16 +206,16 @@ export const Snip: React.FC<P<"snip">> = ({ el, start }) => {
   if (local < 0 || local >= durF) return null;
   const l0 = local - cueF(el, 0, fps, 0.3), l1 = local - cueF(el, 1, fps, 1), BW = 820, BH = 80, x0 = (W - BW) / 2, fs = fit(el.big, 900, 100), sw = interpolate(l0, [4, 34], [250, 104], { ...CL, easing: Easing.inOut(Easing.quad) }), sc = BW * 0.6, sl = sc - sw / 2, sr = sc + sw / 2, cA = BW * 0.26;
   const blk = (a: number, b: number, i: number) => <rect key={i} x={a} y={10} width={Math.max(0, b - a)} height={BH - 20} rx={14} fill={CREAM} stroke={INK} strokeWidth={6} opacity={0.92} />;
-  const open = 10 + 12 * Math.abs(Math.sin(local / 3.2)), sx = sl + ((local * 5) % Math.max(1, sw));
+  const open = 6 + 13 * Math.abs(Math.sin(local / 3.2)), sx = sl + ((local * 4) % Math.max(1, sw - 30));
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <svg width={BW} height={BH} viewBox={`0 0 ${BW} ${BH}`} style={{ position: "absolute", left: x0, top: 0, overflow: "visible", filter: SH, opacity: clamp01(local / 4) }}>
         <rect x={0} y={0} width={BW} height={BH} rx={22} fill="rgba(11,15,10,0.85)" stroke={INK} strokeWidth={8} />
         {blk(10, cA, 0)}{blk(cA + 8, sl - 8, 1)}{blk(sr + 8, BW - 10, 2)}
         <rect x={sl} y={8} width={sw} height={BH - 16} rx={12} fill="rgba(149,255,0,0.22)" stroke={BRAND.lime} strokeWidth={7} strokeDasharray="18 12" strokeDashoffset={-local * 2.4} />
-        {/* forbici che corrono sul bordo alto dello spazio */}
-        <g transform={`translate(${sx} 4)`}>
-          {[1, -1].map((s) => <g key={s} transform={`rotate(${s * open})`}><path d="M0 0 L0 -44" stroke={INK} strokeWidth={15} strokeLinecap="round" /><path d="M0 0 L0 -44" stroke={BRAND.white} strokeWidth={7} strokeLinecap="round" /><circle cx={s * 9} cy={-58} r={13} fill="none" stroke={INK} strokeWidth={13} /><circle cx={s * 9} cy={-58} r={13} fill="none" stroke={BRAND.white} strokeWidth={6} /></g>)}
+        {/* forbici sdraiate sul bordo alto dello spazio: corrono verso destra aprendosi e chiudendosi */}
+        <g transform={`translate(${sx} 4) rotate(-90) scale(1.6)`}>
+          {[1, -1].map((sg) => <g key={sg} transform={`rotate(${sg * open})`}><path d={`M0 -4 L0 42`} stroke={INK} strokeWidth={15} strokeLinecap="round" /><path d={`M0 -4 L0 42`} stroke={BRAND.white} strokeWidth={7} strokeLinecap="round" /><path d={`M0 0 L${sg * -9} -20`} stroke={INK} strokeWidth={13} strokeLinecap="round" /><circle cx={sg * -11} cy={-31} r={12} fill="none" stroke={INK} strokeWidth={13} /><circle cx={sg * -11} cy={-31} r={12} fill="none" stroke={BRAND.white} strokeWidth={6} /></g>)}
         </g>
       </svg>
       <div style={{ marginTop: BH + 16, textAlign: "center", ...BIG(fs, false), ...slam(l1, fps, 0.35) }}>
@@ -260,7 +258,7 @@ export const Glitch: React.FC<P<"glitch">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = l0 - 3, l2 = local - cueF(el, 1, fps, 0.8), fs = fit(el.big, 900, 118), seed = Math.floor(local / 2), burst = l2 >= 0 && rnd(seed, 3) > 0.38, NB = 4;
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = l0 - 3, l2 = local - cueF(el, 1, fps, 0.8), fs = fit(el.big, 900, 118), seed = Math.floor(local / 2), burst = l2 >= 0 && l2 % 13 < 4, NB = 4;
   const layer: React.CSSProperties = { position: "absolute", left: 0, width: W, top: 0, fontWeight: 900, fontSize: fs, lineHeight: 1, whiteSpace: "nowrap", textAlign: "center" };
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
@@ -268,7 +266,7 @@ export const Glitch: React.FC<P<"glitch">> = ({ el, start }) => {
       <div style={{ position: "relative", marginTop: 8, height: fs, ...slam(l1, fps, 0.35) }}>
         {burst ? <div style={{ ...layer, color: "rgba(244,241,229,0.6)", transform: `translateX(${-14 - rnd(seed, 6) * 14}px)` }}>{el.big}</div> : null}
         {burst ? <div style={{ ...layer, color: "rgba(149,255,0,0.5)", transform: `translateX(${14 + rnd(seed, 7) * 14}px)` }}>{el.big}</div> : null}
-        {Array.from({ length: NB }, (_, j) => <div key={j} style={{ ...layer, ...BIG(fs, true), top: 0, clipPath: `inset(${(j * 100) / NB - 1}% 0 ${100 - ((j + 1) * 100) / NB - 1}% 0)`, transform: `translateX(${burst ? (rnd(seed * 7 + j, 5) - 0.5) * 84 : 0}px)` }}>{el.big}</div>)}
+        {Array.from({ length: NB }, (_, j) => <div key={j} style={{ ...layer, ...BIG(fs, true), top: 0, clipPath: `inset(${(j * 100) / NB - 1}% 0 ${100 - ((j + 1) * 100) / NB - 1}% 0)`, transform: `translateX(${burst ? (rnd(seed * 7 + j, 5) - 0.5) * 64 : 0}px)` }}>{el.big}</div>)}
         {burst ? [0, 1].map((j) => <div key={j} style={{ position: "absolute", left: (W - 900) / 2 + rnd(seed + j, 8) * 300, top: rnd(seed + j, 9) * fs, width: 300 + rnd(seed + j, 10) * 300, height: 9, background: CORAL, opacity: 0.85 }} />) : null}
       </div>
     </div>
