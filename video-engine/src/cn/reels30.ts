@@ -32,7 +32,7 @@ const base = {
 };
 const KICKER = "Mattina o sera?";
 const PAROLA = "ROUTINE";
-const CAP = (testo: string, chiusa: string) => `${testo}\n\n${chiusa}\n\n#correrenaturale #corsa #running #correrealmattino #allenamento`;
+const CAP = (testo: string, chiusa: string, tag = "correrealmattino") => `${testo}\n\n${chiusa}\n\n#correrenaturale #corsa #running #${tag} #allenamento`;
 const COACH = (domanda: string) => `${domanda} Commenta ${PAROLA} e ti mando tutte le info sui percorsi di coaching personalizzato di Correre Naturale®.`;
 const CTA = { word: PAROLA, title: "Vuoi una routine di corsa su misura per te?" };
 
@@ -373,7 +373,7 @@ E le sessioni intense? Appena svegli il corpo è meno predisposto per le attivit
 
 Una temperatura corporea ottimale: nella seconda parte della giornata è al suo picco naturale, e questo migliora la flessibilità muscolare, la potenza e la velocità di reazione. Per questo le prestazioni sono migliori rispetto alla mattina, soprattutto nelle sessioni più intense.
 
-In più, durante il giorno hai più tempo per prepararti fisicamente e mentalmente all'allenamento, e puoi assicurarti di essere ben idratato e ben nutrito.`, COACH("Vuoi una routine di corsa su misura per te?")),
+In più, durante il giorno hai più tempo per prepararti fisicamente e mentalmente all'allenamento, e puoi assicurarti di essere ben idratato e ben nutrito.`, COACH("Vuoi una routine di corsa su misura per te?"), "correrelasera"),
   },  {
     id: "J9-tensioni",
     title: "Corri la sera e dormi meglio",
@@ -415,7 +415,7 @@ Può migliorare l'umore, ridurre l'ansia e aiutarti a rilassarti mentalmente pri
 
 E ci sono molti benefici per il sonno: contrariamente a quanto si crede, l'esercizio serale può migliorare la qualità del sonno e favorire un sonno più profondo e riposante.
 
-Questo vale per gli allenamenti aerobici a media e bassa intensità.`, COACH("Vuoi una routine di corsa su misura per te?")),
+Questo vale per gli allenamenti aerobici a media e bassa intensità.`, COACH("Vuoi una routine di corsa su misura per te?"), "correrelasera"),
   },  {
     id: "J10-tardi",
     title: "Correre troppo tardi disturba il sonno",
@@ -453,7 +453,7 @@ Questo vale per gli allenamenti aerobici a media e bassa intensità.`, COACH("Vu
 
 Correre troppo tardi, specialmente con sessioni intense, può disturbare il sonno: aumentano il ritmo cardiaco, la temperatura corporea e i livelli di adrenalina.
 
-Così potresti avere difficoltà ad addormentarti o a rilassarti dopo una corsa serale intensa.`, COACH("Vuoi una routine di corsa su misura per te?")),
+Così potresti avere difficoltà ad addormentarti o a rilassarti dopo una corsa serale intensa.`, COACH("Vuoi una routine di corsa su misura per te?"), "correrelasera"),
   },  {
     id: "J11-serali",
     title: "I contro di allenarsi la sera",
@@ -499,7 +499,7 @@ Dopo una giornata di lavoro o di studio potresti sentirti stanco o mentalmente s
 
 Poi c'è la difficoltà a pianificare: la sera spesso coincide con impegni sociali, cene o altri obblighi familiari, ed è più difficile ritagliarsi del tempo. E gli imprevisti dell'ultimo minuto possono interferire con la tua routine.
 
-Nonostante questi svantaggi, molte persone riescono ad allenarsi con successo la sera, adattandosi alle proprie esigenze e trovando una routine che funziona per loro.`, COACH("Vuoi una routine di corsa su misura per te?")),
+Nonostante questi svantaggi, molte persone riescono ad allenarsi con successo la sera, adattandosi alle proprie esigenze e trovando una routine che funziona per loro.`, COACH("Vuoi una routine di corsa su misura per te?"), "correrelasera"),
   },  {
     id: "J12-luce",
     title: "Corri solo di sera? Occhio alla vitamina D",
@@ -528,7 +528,7 @@ Nonostante questi svantaggi, molte persone riescono ad allenarsi con successo la
     },
     didascalia: CAP(`Correre esclusivamente di sera riduce l'esposizione alla luce solare, importante per la produzione naturale di vitamina D.
 
-Può essere un problema per chi non si espone abbastanza alla luce del sole durante il giorno.`, COACH("Vuoi una routine di corsa su misura per te?")),
+Può essere un problema per chi non si espone abbastanza alla luce del sole durante il giorno.`, COACH("Vuoi una routine di corsa su misura per te?"), "correrelasera"),
   },  {
     id: "J13-scelta",
     title: "Mattina o sera? La scelta è personale",
