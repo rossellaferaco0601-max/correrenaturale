@@ -191,6 +191,11 @@ export type Element = ElementBase &
     | { kind: "hilite"; y: number; a?: string; b: string; hiAt: number; ltr?: boolean; hardOut?: boolean }
     | { kind: "notecard"; y: number; a: string; b: string; hi: string }
     | { kind: "stickers"; y: number; items: string[] }
+    | { kind: "polaroids"; cut: string; cutFrom: number; clips: string[]; labels: string[]; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "askarrow"; y: number; small: string; big: string; hiAt: number; hardOut?: boolean }
+    | { kind: "planner"; y: number; title: string; items: string[]; hardOut?: boolean }
+    | { kind: "tagcloud"; y: number; small: string; big: string; items: string[] }
+    | { kind: "swap3"; y: number; items: string[] }
     | { kind: "typeback"; y: number; text: string; rev?: boolean; hiAt?: number; cps?: number; hardOut?: boolean }
     | { kind: "chatpair"; y: number; small: string; a: string; b: string }
     | { kind: "covertitle"; cut: string; cutFrom: number; ty: number; title: string; y: number; b: string; bAt: number; hardOut?: boolean }

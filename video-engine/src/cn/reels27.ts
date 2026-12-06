@@ -61,8 +61,8 @@ export const REELS27: ReelDef[] = [
         { kind: "mirrorflip", at: 10.1, dur: 2.4333, y: 0.55, small: "può sembrare", big: "Controintuitivo", hardOut: true, cues: ["può", "controintuitivo"] },
         { kind: "burst", at: 12.95, dur: 3.4, y: 0.5, small: "incredibilmente", big: "Potente", tail: "per la tua corsa", cues: ["incredibilmente", "potente", "migliorare"] },
         // le due pratiche: resta attraverso lo stacco e ribatte quando le stesse parole vengono ripetute
-        { kind: "rewind2", at: 17.55, dur: 4.6, y: 0.575, a: "Camminata", b: "Corsa", big: "All'indietro", cues: ["camminata", "corsa", "all'indietro", "camminata", "corsa", "all'indietro"] },
-        { kind: "scribble2", at: 22.85, dur: 2.1, y: 0.56, a: "Semplici", b: "Accessibili a tutti", cues: ["semplici", "accessibili"] },
+        { kind: "rewind2", at: 17.55, dur: 4.6, y: 0.556, a: "Camminata", b: "Corsa", big: "All'indietro", cues: ["camminata", "corsa", "all'indietro", "camminata", "corsa", "all'indietro"] },
+        { kind: "scribble2", at: 22.85, dur: 2.1, y: 0.52, a: "Semplici", b: "Accessibili a tutti", cues: ["semplici", "accessibili"] },
         { kind: "undervalue", at: 25.15, dur: 2.08, y: 0.5, small: "spesso vengono", big: "Sottovalutate", cues: ["spesso", "davvero"] },
       ],
       // suoni: uno per grafica, tutti diversi, bassi
@@ -307,5 +307,38 @@ E oggi diversi studi ne hanno accertato i benefici sulla flessibilità dei tendi
     didascalia: CAP(`In Cina camminare all'indietro è considerato da secoli una pratica benefica per la salute. Secondo la medicina tradizionale cinese aiuta a stimolare l'energia vitale, il famoso Qi, e a riequilibrare corpo e mente.
 
 Non serve essere esperti di medicina orientale per apprezzarne i benefici: è affascinante vedere come questa attività sia stata usata fin dall'antichità per promuovere longevità e benessere fisico.`, COACH("Vuoi imparare a correre bene?")),
+  },
+  {
+    id: "K8-avanti",
+    title: "Perché serve a chi corre in avanti",
+    cover: { frame: 300, kicker: KICKER, lines: ["Perché serve a chi", "corre in avanti"], accent: "corre in avanti" },
+    props: {
+      ...base,
+      master: master("K8-avanti"),
+      // «Ma perché camminare o correre all'indietro è utile per chi corre in avanti? Perché aiuta a sviluppare le fondamenta di una corsa più
+      // efficiente, consapevole e performante. A partire dal rafforzamento corporeo: muscoli, tendini e articolazioni … migliorano nell'attivazione.»
+      segments: cut([205.25, 229.15]),
+      font2: "serif",
+      elements: [
+        // DIETRO Daniele due polaroid che cadono (reference n. 2) con gli spezzoni veri della camminata e della corsa all'indietro
+        { kind: "polaroids", at: 0, dur: 3.0667, cut: "ytcn27/cut/K8_polaroid.mov", cutFrom: 0, clips: ["ytcn27/cut/K4_scheda1.mp4", "ytcn27/cut/K4_scheda2.mp4"], labels: ["Camminare", "Correre"], y: 0.5, small: "ma perché", big: "All'indietro", hardOut: true, cues: ["camminare", "correre", "all'indietro"] },
+        { kind: "askarrow", at: 3.17, dur: 2.1, y: 0.5, small: "è utile per chi corre", big: "In avanti?", hiAt: 1.24, hardOut: true },
+        // pagina di agenda (reference n. 9): le tre voci si spuntano
+        { kind: "planner", at: 6.7, dur: 5.3, y: 0.46, title: "Una corsa più", items: ["Efficiente", "Consapevole", "Performante"], hardOut: true, cues: ["fondamenta", "efficiente", "consapevole", "performante"] },
+        { kind: "tagcloud", at: 12.9, dur: 4.3, y: 0.46, small: "a partire dal", big: "Rafforzamento", items: ["Muscoli", "Tendini", "Articolazioni"], cues: ["rafforzamento", "muscoli", "tendini", "articolazioni"] },
+        { kind: "swap3", at: 20.3, dur: 3.56, y: 0.5, items: ["Si rafforzano", "Si adattano", "Si attivano meglio"], cues: ["rafforzano", "adattano", "nell'attivazione"] },
+      ],
+      sfx: [
+        { at: 0.85, word: "camminare", file: "scatto", vol: 0.08 },
+        { at: 4.41, word: "avanti", file: "whoosh-veloce", vol: 0.08 },
+        { at: 9.09, word: "efficiente", file: "tick", vol: 0.08 },
+        { at: 14.95, word: "muscoli", file: "pop", vol: 0.08 },
+        { at: 20.53, word: "rafforzano", file: "click", vol: 0.09 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Perché camminare o correre all'indietro è utile per chi corre in avanti? Perché aiuta a sviluppare le fondamenta di una corsa più efficiente, consapevole e performante.
+
+Si parte dal rafforzamento: muscoli, tendini e articolazioni fondamentali per la corsa in avanti si rafforzano, si adattano e si attivano meglio.`, COACH("Vuoi imparare a correre bene?")),
   },
 ];
