@@ -234,7 +234,7 @@ Prende consapevolezza a livello propriocettivo e si riorganizza a livello coordi
   {
     id: "K6-cina",
     title: "In Cina lo fanno da secoli",
-    cover: { frame: 128, kicker: KICKER, lines: ["In Cina lo fanno", "da secoli"], accent: "da secoli" },
+    cover: { frame: 294, kicker: KICKER, lines: ["In Cina lo fanno", "da secoli"], accent: "da secoli" },
     props: {
       ...base,
       master: master("K6-cina"),
