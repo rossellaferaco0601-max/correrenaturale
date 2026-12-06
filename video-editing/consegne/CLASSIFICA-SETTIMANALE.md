@@ -14,7 +14,7 @@ Terzo dei tre video lunghi mandati da Ross il 5/12 (7:51), montato nello **stile
 **K1 un passo indietro per andare avanti · Martedì Educativo · CTA INDIETRO** (v1, 6/12)
 Il messaggio: a volte, per andare avanti più velocemente, bisogna fare qualche passo indietro. La spiegazione: la camminata e la corsa all'indietro possono sembrare controintuitive, ma sono un modo diverso e incredibilmente potente per migliorare la tua corsa. Chiusura: sono due attività semplici e accessibili a tutti, eppure spesso vengono davvero sottovalutate.
 
-**K2 i muscoli che lavorano di più · Martedì Educativo · CTA INDIETRO** (v1, 6/12)
+**K2 i muscoli che lavorano di più · Martedì Educativo · CTA INDIETRO** (v2, 6/12: dietro la testa restano solo i punti di domanda, senza l'anello tratteggiato; sottotitoli su targhetta e grafiche staccate; CTA dopo l'ultima parola, sul rallentatore)
 Il messaggio: quando cammini o corri all'indietro il corpo è costretto a lavorare in modo diverso, dal punto di vista meccanico e da quello motorio. La spiegazione: quadricipiti, glutei e polpacci sono tra i muscoli coinvolti in modo più intenso. Chiusura: per questo sono attività perfette per l'adattamento e il rafforzamento tendineo-muscolare.
 
 **K3 ginocchia allenate senza stressarle · Mercoledì Problem/Solution · CTA INDIETRO** (v2, 6/12: apre con «Stiamo parlando della camminata e della corsa all'indietro», con l'evidenziatore; sottotitoli su targhetta; CTA dopo l'ultima parola, sul rallentatore)
