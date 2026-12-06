@@ -708,3 +708,34 @@ Ordine dei rifacimenti: serie K (K4 per primo, come prova da far vedere a Ross),
 - **K2 v2 (6/12)**: tolto l'anello tratteggiato che girava dietro la testa (`qring` con `ring: false`): restano i punti di domanda, che sono scritte e non tracciati. Barre dei muscoli senza la riga piccola sotto (la dicono già i sottotitoli) per stare a 150 px dai sottotitoli. Ultimo taglio a 1:39,65 (la voce finisce prima di 1:39,5).
 - **K1 v2 (6/12)**: stesso montaggio (la fascia con la parola gigante dietro Daniele è una scritta, non un tracciato, e resta); sottotitoli su targhetta, `rewind2` e `scribble2` alzate fin dove il mento lo permette, CTA dopo «sottovalutate». Con questo tutti i reel K consegnati (K1-K7) seguono le regole del 6/12.
 - **K8 (6/12)**: polaroid con spezzoni veri dietro la persona (effetto n. 2) e pagina di agenda (n. 9). La testa di Daniele non sta al centro (qui a 0,58 della larghezza): le schede dietro di lui si posano ai lati misurando la testa sul fotogramma (`cxs`), non in modo simmetrico; etichette corte per restare sopra i 64 px.
+
+## 2026-12-06 (sera) · Revisione di Ross su TUTTI i reel delle serie H, J e K (dopo averli rivisti in sequenza)
+
+Ordine dato da Ross: prima la casella 6 del calendario, poi queste correzioni. Lavori fermati su sua richiesta («Ferma tutto»): K9 e K10 restano scritti ma non consegnati, e vanno ripensati dentro i reel K più lunghi.
+
+**Problema comune a quasi tutti**: «la CTA si sovrappone alle ultime parole» di Daniele (audio e testo). Vale la regola del 6/12: pannello della CTA 0,1 s DOPO la fine vera dell'ultima parola, sulla coda al rallentatore (`tailSeconds: 0.7, tailSlow: 3, ctaLead: -0.1`, finitura `CTA_S=8.17`). Va applicata a tutti i reel H e J (la serie K l'aveva già) e controllata sul foglio «finale» di ognuno.
+
+**CTA diverse (novità)**: non sempre «commenta PAROLA». Ross chiede anche CTA di coinvolgimento: raccontare la propria esperienza nei commenti («Hai mai provato questo esercizio? Lo conoscevi? RACCONTACELO nei commenti») e salvare il post («salvalo per…», con un motivo).
+
+Serie H (YTCN 32):
+- H1: tutto bene, solo la CTA che si sovrappone.
+- H2: bene; CTA che si sovrappone + CTA nuova: raccontare la propria esperienza e commentare.
+- H3: CTA che si sovrappone + CTA nuova che invita a SALVARE il post, con un motivo.
+- H4: CTA che entra troppo presto + CTA nuova: «Hai mai provato questo esercizio? / Conoscevi questo esercizio? RACCONTACELO nei commenti».
+- H5: «manca il contesto»: riprendere da H4 la parte che spiega a cosa servono i saltelli e poi attaccare H5 (come si fanno). CTA che si sovrappone.
+- H6 + H7: farne UN unico video. Attenzione alla CTA.
+- H8, H9: CTA che si sovrappone.
+
+Serie J (YTCN 30):
+- J1, J3 («molto bello»), J4, J5, J7, J8, J10, J11, J12: solo la CTA che si sovrappone.
+- J2: animazioni e sottotitoli troppo vicini, «si affollano», e hanno «esattamente stessi colori e stile»; CTA che si sovrappone; CTA nuova: raccontare la propria esperienza nei commenti.
+- J6: «manca riferimento al soggetto del video, ovvero alla corsa al mattino»: attaccare una parte in cui lo dice.
+- J9: sostituire le animazioni «a saetta» rosse (come già detto: niente tracciati piatti dietro la persona; vetro che si crepa o elementi veri).
+- J13: «non ha senso così»: farne un video più lungo attaccando la parte sui pro e contro di allenarsi la mattina o la sera.
+- J14: sostituire le animazioni rosse sullo sfondo (vetro che si crepa e si infrange) e aggiustare la CTA.
+
+Serie K (YTCN 27):
+- K1: piace ma «rimane un po' sconclusionato»: attaccare K5 e farne un video più lungo; CTA che non si sovrapponga e nuova: «Hai provato questo esercizio? RACCONTACELO nei commenti».
+- Tutti gli altri K: «un po' sconclusionati»: combinarli per farne MENO reel ma con più senso.
+
+**Regola che ne discende**: meglio meno reel, più lunghi e compiuti, che tanti spezzoni: ogni reel deve reggersi da solo (argomento detto, spiegazione, chiusura). Prima di tagliare, rileggere il discorso intero e unire i pezzi che da soli non reggono.
