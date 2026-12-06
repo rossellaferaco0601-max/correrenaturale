@@ -190,6 +190,7 @@ export type Element = ElementBase &
     | { kind: "lifeline"; y: number; a: string; b: string }
     | { kind: "hilite"; y: number; a?: string; b: string; hiAt: number; ltr?: boolean; hardOut?: boolean }
     | { kind: "notecard"; y: number; a: string; b: string; hi: string }
+    | { kind: "stickers"; y: number; items: string[] }
     | { kind: "chatpair"; y: number; small: string; a: string; b: string }
     | { kind: "covertitle"; cut: string; cutFrom: number; ty: number; title: string; y: number; b: string; bAt: number; hardOut?: boolean }
     | { kind: "fanclips"; cut: string; cutFrom: number; clips: string[]; y: number; small: string; big: string; hardOut?: boolean }

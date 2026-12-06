@@ -201,19 +201,19 @@ In particolare, in questo modo migliori due cose: la postura e l'appoggio del pi
       elements: [
         // apertura che NOMINA l'argomento (Ross 6/12): «Quando cammini o corri all'indietro il tuo corpo è costretto a lavorare in modo diverso…»
         // nota del telefono che si digita da sola (reference n. 5), poi i due messaggi (n. 6)
-        { kind: "notecard", at: 1.5, dur: 3.7, y: 0.52, a: "Il tuo corpo lavora", b: "in modo diverso", hi: "diverso", cues: ["corpo", "lavorare", "diverso"] },
-        { kind: "chatpair", at: 5.3, dur: 4.15, y: 0.5, small: "Sotto moltissimi aspetti", a: "Meccanico", b: "Motorio", cues: ["moltissimi", "meccanico", "motorio"] },
+        { kind: "notecard", at: 1.5, dur: 3.7, y: 0.5, a: "Il tuo corpo lavora", b: "in modo diverso", hi: "diverso", cues: ["corpo", "lavorare", "diverso"] },
+        { kind: "chatpair", at: 5.3, dur: 4.15, y: 0.465, small: "Sotto moltissimi aspetti", a: "Meccanico", b: "Motorio", cues: ["moltissimi", "meccanico", "motorio"] },
         // DIETRO la testa di Daniele il titolo da copertina (reference n. 8) al posto dell'orizzonte disegnato (Ross 6/12: niente disegni piatti dietro)
-        { kind: "covertitle", at: 9.6, dur: 2.49, cut: "ytcn27/cut/K5_titolo.mov", cutFrom: 0, ty: 0.085, title: "Equilibrio", y: 0.5, b: "Coordinazione", bAt: 1.58, hardOut: true, cues: ["equilibrio"] },
+        { kind: "covertitle", at: 9.6, dur: 2.49, cut: "ytcn27/cut/K5_titolo.mov", cutFrom: 9.6, ty: 0.085, title: "Equilibrio", y: 0.5, b: "Coordinazione", bAt: 1.58, hardOut: true, cues: ["equilibrio"] },
         { kind: "chip", at: 12.89, dur: 2.85, y: 0.5, big: "Il cervello", small: "deve gestire un movimento", cues: ["cervello", "gestire"] },
         // il punto esce dall'anello della routine
         { kind: "offloop", at: 15.86, dur: 2.6, y: 0.5, big: "Fuori routine", outAt: 1.62, cues: ["non"] },
-        { kind: "sonar", at: 18.74, dur: 3.95, y: 0.5, small: "prende consapevolezza", big: "Propriocettivo", cues: ["prendere", "propriocettivo"] },
+        { kind: "sonar", at: 18.74, dur: 3.95, y: 0.48, small: "prende consapevolezza", big: "Propriocettivo", cues: ["prendere", "propriocettivo"] },
         // le tessere sparse si mettono in fila
         { kind: "regrid", at: 22.94, dur: 4.2, y: 0.5, big: "Si riorganizza", small: "a livello coordinativo", cues: ["riorganizzarsi", "funzionale", "livello"] },
-        { kind: "plusstack", at: 28.59, dur: 4.3, y: 0.5, small: "richiede", a: "Coordinazione", b: "Consapevolezza", b2: "spaziale", cues: ["richiede", "maggiore", "migliore"] },
+        { kind: "plusstack", at: 28.59, dur: 4.3, y: 0.455, small: "richiede", a: "Coordinazione", b: "Consapevolezza", b2: "spaziale", cues: ["richiede", "maggiore", "migliore"] },
         // le parole dondolano e si fermano in piano, con la livella a bolla
-        { kind: "steady2", at: 33.09, dur: 2.28, y: 0.5, a: "Equilibrio", b: "e stabilità", cues: ["migliorare", "l'equilibrio"] },
+        { kind: "steady2", at: 33.09, dur: 2.28, y: 0.47, a: "Equilibrio", b: "e stabilità", cues: ["migliorare", "l'equilibrio"] },
       ],
       sfx: [
         { at: 3.35, word: "lavorare", file: "tick", vol: 0.08 },
@@ -269,32 +269,37 @@ E oggi diversi studi ne hanno accertato i benefici sulla flessibilità dei tendi
   {
     id: "K7-qi",
     title: "Il Qi: l'energia vitale",
-    cover: { frame: 300, kicker: KICKER, lines: ["Il Qi:", "l'energia vitale"], accent: "l'energia vitale" },
+    cover: { frame: 517, kicker: KICKER, lines: ["Il Qi:", "l'energia vitale"], accent: "l'energia vitale" },
     props: {
       ...base,
       master: master("K7-qi"),
+      // v1 rimontato (6/12): apre con «In Oriente, in particolare in Cina, camminare all'indietro è considerato da secoli una pratica benefica per la salute.» (2:47-2:54)
       // «Secondo la medicina tradizionale cinese aiuta a stimolare l'energia vitale, il famoso Qi … fin dall'antichità.»
-      segments: cut([184.06, 205.0]),
+      segments: cut([167.04, 174.26], [184.06, 205.0]),
       font2: "serif",
       elements: [
-        // l'energia DIETRO Daniele: anelli che si allargano e particelle che salgono
-        { kind: "aura", at: 0, dur: 4.8, cut: "ytcn27/cut/K7_aura.mov", cutFrom: 0, cx: 0.5, cy: 0.3, y: 0.5, small: "medicina tradizionale cinese", big: "Energia vitale", hardOut: true, cues: ["medicina", "l'energia"] },
-        { kind: "taiji", at: 4.9, dur: 4.33, y: 0.5, big: "Il Qi", a: "Corpo", b: "Mente", cues: ["famoso", "riequilibrare", "corpo", "mente"] },
-        { kind: "noexpert", at: 9.33, dur: 3.85, y: 0.5, small: "non serve essere", a: "Esperti", b: "I benefici", cues: ["non", "esperti", "apprezzarne"] },
+        // apertura che NOMINA l'argomento (Ross 6/12): «In Oriente, in particolare in Cina, camminare all'indietro è considerato da secoli una pratica benefica»
+        // adesivi che spuntano (reference n. 1)
+        { kind: "stickers", at: 1.5, dur: 5.6, y: 0.46, items: ["In Cina", "Da secoli", "Pratica benefica"], cues: ["cina", "secoli", "benefica"] },
+        // l'energia DIETRO Daniele: fumo VERO che sale (Ross 6/12: niente disegni piatti dietro la persona)
+        { kind: "aura", at: 7.22, dur: 4.8, cut: "ytcn27/cut/K7_aura.mov", cutFrom: 7.22, smoke: "ytcn27/cut/K7_fumo.mp4", cx: 0.5, cy: 0.3, y: 0.5, small: "medicina tradizionale cinese", big: "Energia vitale", hardOut: true, cues: ["medicina", "l'energia"] },
+        { kind: "taiji", at: 12.12, dur: 4.33, y: 0.5, big: "Il Qi", a: "Corpo", b: "Mente", cues: ["famoso", "riequilibrare", "corpo", "mente"] },
+        { kind: "noexpert", at: 16.55, dur: 3.85, y: 0.5, small: "non serve essere", a: "Esperti", b: "I benefici", cues: ["non", "esperti", "apprezzarne"] },
         // la clessidra si capovolge quando entra la parola
-        { kind: "hourglass", at: 13.3, dur: 3.9, y: 0.5, small: "è affascinante", big: "Fin dall'antichità", cues: ["affascinante", "attività"] },
-        { kind: "lifeline", at: 17.4, dur: 2.88, y: 0.5, a: "Longevità", b: "Benessere fisico", cues: ["longevità", "benessere"] },
+        { kind: "hourglass", at: 20.52, dur: 3.9, y: 0.5, small: "è affascinante", big: "Fin dall'antichità", cues: ["affascinante", "attività"] },
+        { kind: "lifeline", at: 24.62, dur: 2.88, y: 0.5, a: "Longevità", b: "Benessere fisico", cues: ["longevità", "benessere"] },
       ],
       sfx: [
-        { at: 3.1, file: "riser", vol: 0.07 },
-        { at: 5.28, word: "qi", file: "cassa", vol: 0.09 },
-        { at: 10.34, file: "scatto", vol: 0.09 },
-        { at: 14.96, word: "attività", file: "whoosh", vol: 0.08 },
-        { at: 18.68, word: "benessere", file: "ding", vol: 0.08 },
+        { at: 1.86, word: "cina", file: "pop", vol: 0.08 },
+        { at: 10.32, file: "riser", vol: 0.07 },
+        { at: 12.5, word: "qi", file: "cassa", vol: 0.09 },
+        { at: 17.56, file: "scatto", vol: 0.09 },
+        { at: 22.18, word: "attività", file: "whoosh", vol: 0.08 },
+        { at: 25.9, word: "benessere", file: "ding", vol: 0.08 },
       ],
       cta: CTA,
     },
-    didascalia: CAP(`Secondo la medicina tradizionale cinese, camminare all'indietro aiuta a stimolare l'energia vitale, il famoso Qi, e a riequilibrare corpo e mente.
+    didascalia: CAP(`In Cina camminare all'indietro è considerato da secoli una pratica benefica per la salute. Secondo la medicina tradizionale cinese aiuta a stimolare l'energia vitale, il famoso Qi, e a riequilibrare corpo e mente.
 
 Non serve essere esperti di medicina orientale per apprezzarne i benefici: è affascinante vedere come questa attività sia stata usata fin dall'antichità per promuovere longevità e benessere fisico.`, COACH("Vuoi imparare a correre bene?")),
   },

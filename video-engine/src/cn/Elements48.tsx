@@ -102,19 +102,19 @@ export const ChatPair: React.FC<P<"chatpair">> = ({ el, start }) => {
 /* ───────── covertitle: DIETRO la persona (scontorno a grandezza piena) un titolo da copertina: la parola `title` enorme, da bordo a bordo,
    all'altezza della fronte (la testa ne copre il centro in basso, le lettere restano leggibili sopra e ai lati), che sale da dietro le
    spalle lettera per lettera; sotto il titolo un filetto. Lo sfondo si scurisce. Davanti, sul petto (`y`): la stessa parola in piccolo
-   NON serve (si legge dietro); c'è `b`, che entra spenta e diventa lime a `bAt` secondi, quando il titolo torna chiaro ───────── */
+   NON serve (si legge dietro: il titolo SCORRE piano di lato, così ogni lettera esce da dietro la testa); c'è `b`, che entra spenta e diventa lime a `bAt` secondi, quando il titolo torna chiaro ───────── */
 export const CoverTitle: React.FC<P<"covertitle">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const k = Math.min(clamp01((local + 2) / 6), el.hardOut ? 1 : clamp01((durF - local) / 8)), l0 = local - cueF(el, 0, fps, 0.2), lb = local - Math.round(el.bAt * fps), fs = fit(el.title, 1010, 260), fb = fit(el.b, 900, 112), on = lb < 0;
+  const k = Math.min(clamp01((local + 2) / 6), el.hardOut ? 1 : clamp01((durF - local) / 8)), l0 = local - cueF(el, 0, fps, 0.2), lb = local - Math.round(el.bAt * fps), fs = fit(el.title, 860, 260), fb = fit(el.b, 900, 112), on = lb < 0, drift = interpolate(local, [0, durF], [150, -150], CL);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,10,6,0.78) 0%, rgba(6,10,6,0.56) 50%, rgba(6,10,6,0.3) 100%)", opacity: k }} />
-      <div style={{ position: "absolute", left: 0, width: W, top: H * el.ty, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 1, textTransform: "uppercase", whiteSpace: "nowrap", letterSpacing: "-0.01em", opacity: k }}>
+      <div style={{ position: "absolute", left: 0, width: W, top: H * el.ty, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: fs, lineHeight: 1, textTransform: "uppercase", whiteSpace: "nowrap", letterSpacing: "-0.01em", opacity: k, transform: `translateX(${drift}px)` }}>
         {el.title.split("").map((ch, i) => { const li = l0 - i * 1.2, e = li < 0 ? 0 : spring({ frame: li, fps, config: { damping: 14, stiffness: 170, mass: 0.7 } }); return <span key={i} style={{ display: "inline-block", color: on ? BRAND.lime : "#EFEDE0", textShadow: on ? "0 0 50px rgba(149,255,0,0.45), 0 10px 22px rgba(0,0,0,0.5)" : "0 10px 22px rgba(0,0,0,0.5)", opacity: clamp01(li / 3), transform: `translateY(${(1 - e) * 170}px)` }}>{ch}</span>; })}
-        <div style={{ margin: "14px auto 0", height: 9, borderRadius: 5, background: on ? BRAND.lime : "#EFEDE0", width: 1000 * interpolate(l0, [8, 22], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }) }} />
+        <div style={{ margin: "14px auto 0", height: 9, borderRadius: 5, background: on ? BRAND.lime : "#EFEDE0", width: 860 * interpolate(l0, [8, 22], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }) }} />
       </div>
       <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
         <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />
