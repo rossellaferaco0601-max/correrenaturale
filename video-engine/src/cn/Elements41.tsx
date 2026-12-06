@@ -32,7 +32,7 @@ export const QRing: React.FC<P<"qring">> = ({ el, start }) => {
   const k = Math.min(clamp01((local + 2) / 6), el.hardOut ? 1 : clamp01((durF - local) / 8)), l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), fs = fit(el.big, 900, 128);
   const cx = W * el.cx, cy = H * el.cy, r = el.r ?? 470, C = 2 * Math.PI * r;
   // punti di domanda: angolo (gradi, 0 = a destra, senso orario), distanza dal centro (in raggi), grandezza, inclinazione, ritardo
-  const Q: number[][] = [[-158, 0.98, 250, -16, 0], [-22, 1.0, 300, 14, 4], [-100, 1.12, 190, -6, 8], [-62, 1.2, 150, 10, 11], [172, 1.05, 170, -10, 14], [8, 1.1, 190, 8, 17]];
+  const Q: number[][] = [[-158, 0.98, 250, -16, 0], [-22, 1.0, 300, 14, 4], [-128, 1.08, 190, -6, 8], [-52, 1.1, 170, 10, 11], [172, 1.05, 170, -10, 14], [8, 1.1, 190, 8, 17]];
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,12,8,0.74) 0%, rgba(8,12,8,0.52) 55%, rgba(8,12,8,0.3) 100%)", opacity: k }} />
@@ -90,7 +90,7 @@ export const DuoTile: React.FC<P<"duotile">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - Math.round((el.bAt ?? 1.4) * fps), CW = 436, CH = 250, gap = 22, fs = Math.min(fit(el.a, CW - 44, 66), fit(el.b, CW - 44, 66)), IC = 118;
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - Math.round((el.bAt ?? 1.4) * fps), CW = 452, CH = 250, gap = 22, fs = Math.min(fit(el.a, CW - 36, 66), fit(el.b, CW - 36, 66)), IC = 118;
   const GEAR = (() => { const p: string[] = []; for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, w = 0.2; const pt = (ang: number, rr: number) => `${(Math.cos(ang) * rr).toFixed(1)} ${(Math.sin(ang) * rr).toFixed(1)}`; p.push(`${i ? "L" : "M"}${pt(a - w, 34)} L${pt(a - w * 0.62, 46)} L${pt(a + w * 0.62, 46)} L${pt(a + w, 34)}`); } return p.join(" ") + " Z"; })();
   const card = (t: string, i: number) => {
     const l = i ? l0 - 4 : l0, on = i ? l1 >= 0 : l1 < 0, lo = i ? l1 : l0, e = pop(l, fps), kick = on ? 1 + (1 - pop(lo, fps)) * 0.1 : 1, col = on ? BRAND.lime : CREAM; if (l < 0) return null;
@@ -190,7 +190,7 @@ export const Forge: React.FC<P<"forge">> = ({ el, start }) => {
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
       <div style={{ textAlign: "center", ...BIG(fa, l1 < 0), color: l1 < 0 ? BRAND.lime : BRAND.white, textShadow: EDGE, ...slam(l0, fps, 0.3) }}>{el.a}</div>
       <div style={{ marginTop: 6, textAlign: "center", ...BIG(fb, true), ...slam(l1, fps, 0.6) }}>{el.b}</div>
-      <div style={{ position: "relative", height: 40, marginTop: 10 }}>
+      <div style={{ position: "relative", height: 40, marginTop: 10, transform: `translateY(${-(fb + 6) * (1 - interpolate(l1, [0, 5], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }))}px)` }}>
         <div style={{ position: "absolute", left: (W - lineW) / 2, top: 20 - th / 2, width: lineW, height: th, borderRadius: th, boxSizing: "border-box", background: l1 >= 4 ? BRAND.lime : CREAM, border: `${Math.min(5, th / 3)}px solid ${INK}`, boxShadow: l1 >= 4 ? "0 0 22px rgba(149,255,0,0.65), 0 6px 10px rgba(0,0,0,0.6)" : "0 6px 10px rgba(0,0,0,0.6)" }} />
       </div>
       {el.small ? <div style={{ marginTop: 6, textAlign: "center", ...SMALL(serif), ...rise(l1 - 3) }}>{el.small}</div> : null}
