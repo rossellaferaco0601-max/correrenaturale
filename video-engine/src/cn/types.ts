@@ -105,6 +105,13 @@ export type Element = ElementBase &
     | { kind: "resize"; y: number; small: string; big: string; tail?: string }
     | { kind: "calmline"; y: number; small?: string; a: string; b: string }
     | { kind: "todo3"; y: number; items: string[] }
+    | { kind: "tabs"; y: number; big: string; a: string; b: string }
+    | { kind: "fillword"; y: number; big: string; b: string; c: string }
+    | { kind: "daycurve"; y: number; small: string; big: string }
+    | { kind: "kin3"; y: number; small: string; items: string[] }
+    | { kind: "duelbars"; y: number; big: string; a: string; b: string }
+    | { kind: "bolt"; y: number; a: string; b: string }
+    | { kind: "hourtape"; y: number; cut: string; cutFrom: number; ty?: number; a: string; small: string; b: string; c: string; d: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }

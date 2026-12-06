@@ -334,5 +334,44 @@ E le sessioni intense? Appena svegli il corpo è meno predisposto per le attivit
 3. Idratati adeguatamente.
 4. Pianifica un pasto equilibrato post allenamento.
 5. Non sacrificare troppo le ore di sonno.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J8-sera",
+    title: "I pro di correre la sera",
+    cover: { frame: 60, kicker: KICKER, lines: ["I pro", "di correre", "la sera"], accent: "I pro" },
+    props: {
+      ...base,
+      master: master("J8-sera"),
+      // «La sera. Quali sono i pro? Innanzitutto una temperatura corporea ottimale … di essere ben idratati e ben nutriti.»
+      segments: cut([323.69, 359.08]),
+      font2: "serif",
+      elements: [
+        { kind: "tabs", at: 0, dur: 1.75, y: 0.55, big: "La sera", a: "Pro", b: "Contro", cues: ["sera", "pro"] },
+        { kind: "fillword", at: 2.6, dur: 3.15, y: 0.55, big: "Temperatura", b: "corporea", c: "ottimale", cues: ["corporea", "ottimale"] },
+        { kind: "daycurve", at: 6.0, dur: 5.6, y: 0.55, small: "seconda parte della giornata", big: "Picco naturale", cues: ["seconda", "picco"] },
+        { kind: "kin3", at: 11.75, dur: 5.55, y: 0.55, small: "migliora", items: ["Flessibilità", "Potenza", "Velocità di reazione"], cues: ["flessibilità", "potenza", "velocità"] },
+        { kind: "duelbars", at: 17.75, dur: 3.35, y: 0.55, a: "Mattina", b: "Sera", big: "Prestazioni migliori", cues: ["prestazioni"] },
+        { kind: "bolt", at: 22.6, dur: 1.7, y: 0.55, a: "Sessioni", b: "più intense", cues: ["sessioni", "più"] },
+        // nastro delle ore che scorre DIETRO Daniele (scontorno dal master, alla sua grandezza); sul petto le scritte, una dopo l'altra
+        { kind: "hourtape", at: 24.6, dur: 10.0, y: 0.55, ty: 0.4, cut: "ytcn30/cut/J8_ore.mov", cutFrom: 24.6, a: "Più tempo", small: "per prepararsi", b: "Fisicamente", c: "Mentalmente", d: "Idratati e nutriti", cues: ["più", "fisicamente", "mentalmente", "essere"] },
+      ],
+      zooms: [],
+      sfx: [
+        { at: 0.29, word: "sera", file: "swish", vol: 0.08 },
+        { at: 5.07, word: "ottimale", file: "blip", vol: 0.07 },
+        { at: 10.39, word: "picco", file: "ding", vol: 0.07 },
+        { at: 14.57, word: "potenza", file: "impatto", vol: 0.09 },
+        { at: 15.77, word: "velocità", file: "whoosh-veloce", vol: 0.07 },
+        { at: 18.91, word: "prestazioni", file: "pop", vol: 0.08 },
+        { at: 22.61, word: "sessioni", file: "zip", vol: 0.08 },
+        { at: 26.89, word: "più", file: "tick", vol: 0.07 },
+        { at: 32.79, word: "essere", file: "click", vol: 0.07 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Correre la sera: quali sono i pro?
+
+Una temperatura corporea ottimale: nella seconda parte della giornata è al suo picco naturale, e questo migliora la flessibilità muscolare, la potenza e la velocità di reazione. Per questo le prestazioni sono migliori rispetto alla mattina, soprattutto nelle sessioni più intense.
+
+In più, durante il giorno hai più tempo per prepararti fisicamente e mentalmente all'allenamento, e puoi assicurarti di essere ben idratato e ben nutrito.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];
