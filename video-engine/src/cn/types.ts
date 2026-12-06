@@ -120,6 +120,11 @@ export type Element = ElementBase &
     | { kind: "stars5"; y: number; big: string }
     | { kind: "deep"; y: number; a: string; b: string }
     | { kind: "zones3"; y: number; big: string; items: string[]; on: number[] }
+    | { kind: "caution"; y: number; small: string; a: string; b: string; tail: string }
+    | { kind: "swap"; y: number; big: string }
+    | { kind: "lagword"; y: number; a: string; b: string; small: string }
+    | { kind: "surge"; y: number; cut: string; cutFrom: number; big: string; items: string[]; ey?: number; hardOut?: boolean }
+    | { kind: "buffer"; y: number; small: string; big: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }
