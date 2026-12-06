@@ -205,7 +205,7 @@ export type Element = ElementBase &
     | { kind: "weak2"; y: number; a: string; b: string; small: string }
     | { kind: "uparrow"; y: number; small: string; big: string; hardOut?: boolean }
     /** J13 allungato: targhetta «Mattina/Sera» con il bollino più (pro) o meno (contro) + frase chiave; cue 0 = frase, cue 1 = seconda riga o riga piccola */
-    | { kind: "verdict"; y: number; side: string; sign: "pro" | "contro"; big: string; big2?: string; lime?: string; small?: string; max?: number }
+    | { kind: "verdict"; y: number; side: string; sign: "pro" | "contro"; big: string; big2?: string; lime?: string; small?: string; max?: number; bare?: boolean }
     | { kind: "stops3"; y: number; items: string[] }
     | { kind: "typeback"; y: number; text: string; rev?: boolean; hiAt?: number; cps?: number; hardOut?: boolean }
     | { kind: "chatpair"; y: number; small: string; a: string; b: string }
