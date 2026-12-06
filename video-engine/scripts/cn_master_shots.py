@@ -34,6 +34,7 @@ shots = json.load(open(c["shots"]))
 blend, TAIL = c.get("blendFrames", 2), c.get("tail", 0.5)
 WIN = c.get("window")   # video a finestra (vedi sopra)
 SLOW = c.get("tailSlow")   # coda al rallentatore (vedi sopra)
+FOUT = c.get("fadeOut", 0.09)   # sfumata della voce alla fine dell'ultimo pezzo (più corta se la parola dopo arriva subito: Ross 6/12, H1)
 PING = bool(c.get("ping"))   # coda con andata e ritorno invece del fermo immagine
 tmp = os.path.join(os.path.dirname(c["out"]), f"tmp_{c['id']}"); os.makedirs(tmp, exist_ok=True)
 
@@ -150,7 +151,7 @@ for i, s in enumerate(segs):
     pre = max(0.0, AX / 2 - hb) if i else 0.0
     a0 = 0 if i == 0 else hb - AX / 2 + pre
     a1 = (n / FPS if last else n / FPS - hb + AX / 2) + pre
-    af = f"aresample=48000,atrim={a0:.4f}:{a1:.4f},asetpts=PTS-STARTPTS" + (f",afade=t=out:st={a1 - a0 - 0.09:.4f}:d=0.09,apad=whole_dur={a1 - a0 + TAIL:.4f}" if last else "")
+    af = f"aresample=48000,atrim={a0:.4f}:{a1:.4f},asetpts=PTS-STARTPTS" + (f",afade=t=out:st={a1 - a0 - FOUT:.4f}:d={FOUT},apad=whole_dur={a1 - a0 + TAIL:.4f}" if last else "")
     na = len(labels)
     p = f"{tmp}/p{i}.mp4"
     run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-ss", f"{s['from'] - pre:.3f}", "-t", f"{n / FPS + 0.3 + pre:.3f}", "-i", c["src"],

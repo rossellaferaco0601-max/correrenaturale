@@ -309,7 +309,10 @@ export type Fx = { fx: string; at: number; dur: number; word?: string; wide?: bo
 /** `offer` = le righe dentro la targhetta lime (default: «coaching personalizzato / di Correre Naturale®»); con una GUIDA da scaricare
  *  (Ross 21/11: «devono commentare per avere una guida di approfondimento») si mettono qui il titolo della guida, in `sub` «Scarica gratis
  *  la guida» e in `dm` il testo della notifica («Ti mando la guida»). */
-export type CTA = { word: string; title: string; sub?: string; offer?: string[]; dm?: string };
+/** CTA finale. Di base: domanda + «coaching personalizzato» + «Commenta PAROLA». Varianti di coinvolgimento (Ross 6/12 sera):
+ *  `label` = riga sopra la parola grande (default «Commenta»), `typed` = testo che si scrive nel campo (default la parola),
+ *  `offer: []` toglie il riquadro lime dell'offerta, `save: true` = invito a SALVARE (niente scrittura: tasto con il segnalibro). */
+export type CTA = { word: string; title: string; sub?: string; offer?: string[]; dm?: string; label?: string; typed?: string; save?: boolean };
 
 export type CNReelProps = {
   /** master 1080x1920 già montato (scripts/cn_master.py) */

@@ -18,7 +18,9 @@ export const CTA: React.FC<{ cta: CTAT; frames: number; soft?: boolean }> = ({ c
 
   // tempi (fotogrammi): ogni blocco ha il tempo di essere letto prima del successivo
   const T_TITLE = 8, T_HL = 34, T_WORD = 72, T_BOX = 96, T_TYPE = 108, T_TAP = 138, T_PUB = 146, T_DM = 166;
-  const typed = cta.word.slice(0, Math.floor(interpolate(frame, [T_TYPE, T_TYPE + 22], [0, cta.word.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
+  const toType = cta.typed ?? cta.word, typeF = Math.min(26, Math.max(22, toType.length));
+  const typed = cta.save ? toType : toType.slice(0, Math.floor(interpolate(frame, [T_TYPE, T_TYPE + typeF], [0, toType.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
+  const offer = cta.offer ?? ["coaching personalizzato", "di Correre Naturale®"], sub = cta.sub ?? "Te lo insegniamo con il";
   const published = frame >= T_PUB;
   const tap = s(T_TAP, { damping: 9, stiffness: 260 });
   const hl = s(T_HL, { damping: 20, stiffness: 90 });
@@ -31,26 +33,33 @@ export const CTA: React.FC<{ cta: CTAT; frames: number; soft?: boolean }> = ({ c
       <div style={{ position: "absolute", top: 250, left: 0, width: W, textAlign: "center", padding: "0 80px", boxSizing: "border-box", opacity: s(T_TITLE), transform: `translateY(${(1 - s(T_TITLE)) * 40}px)` }}>
         <div style={{ fontWeight: 900, fontSize: cta.title.length > 44 ? 74 : 84, lineHeight: 1.04, textTransform: "uppercase" }}>{cta.title}</div>
         <div style={{ marginTop: 40, opacity: hl, transform: `scale(${0.9 + 0.1 * hl})` }}>
-          <div style={{ fontWeight: 600, fontSize: 44, color: BRAND.cream, marginBottom: 12 }}>{cta.sub ?? "Te lo insegniamo con il"}</div>
-          <div style={{ display: "inline-block", background: BRAND.lime, color: BRAND.ink, fontWeight: 900, fontSize: 52, lineHeight: 1.12, padding: "14px 30px", borderRadius: 18 }}>
-            {(cta.offer ?? ["coaching personalizzato", "di Correre Naturale®"]).map((l, i) => <div key={i} style={{ whiteSpace: "nowrap" }}>{l}</div>)}
-          </div>
+          {sub ? <div style={{ fontWeight: 600, fontSize: 44, color: BRAND.cream, marginBottom: 12 }}>{sub}</div> : null}
+          {offer.length ? (
+            <div style={{ display: "inline-block", background: BRAND.lime, color: BRAND.ink, fontWeight: 900, fontSize: 52, lineHeight: 1.12, padding: "14px 30px", borderRadius: 18 }}>
+              {offer.map((l, i) => <div key={i} style={{ whiteSpace: "nowrap" }}>{l}</div>)}
+            </div>
+          ) : null}
         </div>
       </div>
 
       {/* 2 · commenta la parola: campo che si scrive e si pubblica */}
       <div style={{ position: "absolute", top: 800, left: 0, width: W, textAlign: "center", opacity: s(T_WORD), transform: `translateY(${(1 - s(T_WORD)) * 40}px)` }}>
-        <div style={{ fontWeight: 700, fontSize: 52, color: BRAND.cream }}>Commenta</div>
+        <div style={{ fontWeight: 700, fontSize: 52, color: BRAND.cream }}>{cta.label ?? "Commenta"}</div>
         <div style={{ fontWeight: 900, fontSize: Math.min(170, Math.floor(1650 / cta.word.length)), lineHeight: 1, color: BRAND.lime }}>{cta.word}</div>
       </div>
       <div style={{ position: "absolute", top: 1070, left: 90, width: W - 180, transform: `translateY(${(1 - s(T_BOX)) * 50}px)`, opacity: s(T_BOX) }}>
         <div style={{ background: BRAND.white, borderRadius: 999, height: 112, display: "flex", alignItems: "center", padding: "0 20px 0 36px" }}>
           <div style={{ flex: 1, textAlign: "left", fontSize: 48, fontWeight: 700, color: typed ? BRAND.ink : "#9aa" }}>
             {typed || "Aggiungi un commento…"}
-            {frame >= T_TYPE && frame < T_PUB && Math.floor(frame / 8) % 2 === 0 ? <span style={{ color: BRAND.green }}>|</span> : null}
+            {!cta.save && frame >= T_TYPE && frame < T_PUB && Math.floor(frame / 8) % 2 === 0 ? <span style={{ color: BRAND.green }}>|</span> : null}
           </div>
           <div style={{ background: published ? BRAND.lime : BRAND.green, color: published ? BRAND.ink : BRAND.white, borderRadius: 999, padding: "18px 34px", fontWeight: 900, fontSize: 38, transform: `scale(${1 - 0.15 * Math.sin(Math.PI * Math.min(1, tap))})` }}>
-            {published ? "✓ Pubblicato" : "Pubblica"}
+            {cta.save ? (
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 14 }}>
+                <svg width={34} height={44} viewBox="0 0 34 44"><path d="M4 3 H30 V40 L17 29 L4 40 Z" fill={published ? BRAND.ink : "none"} stroke={published ? BRAND.ink : BRAND.white} strokeWidth={5} strokeLinejoin="round" /></svg>
+                {published ? "Salvato" : "Salva"}
+              </span>
+            ) : published ? "✓ Pubblicato" : "Pubblica"}
           </div>
         </div>
         {frame >= T_TAP - 8 && frame < T_PUB + 6 ? (

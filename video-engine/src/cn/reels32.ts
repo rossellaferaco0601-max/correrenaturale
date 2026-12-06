@@ -24,8 +24,10 @@ const base = {
   gfxShift: 150,
   gfxScale: 0.98,
   capShift: 40,
-  tailSeconds: 0.1,
-  ctaLead: 0.4,
+  // Ross 6/12: la CTA parte DOPO l'ultima parola e sale su una coda al rallentatore (niente pannello sulla voce)
+  tailSeconds: 0.7,
+  tailSlow: 3,
+  ctaLead: -0.1,
   tailLive: 0,
   look: "pro" as const,
 };
@@ -90,7 +92,7 @@ Non esiste un allenamento magico che ti renda veloce da un giorno all'altro, ma 
       ...base,
       master: master("H2-cadenza"),
       // «La tecnica di corsa, che è la base per la velocità. … trovando un equilibrio che permetta di migliorare senza stressare inutilmente il corpo.» (tratto intero)
-      segments: cut([56.8, 88.87]),
+      segments: cut([56.8, 88.9]),
       font2: "serif",
       elements: [
         { kind: "tier", at: 0, dur: 2.65, y: 0.5, hideCaps: true, fx: "roll", max: 160, cues: ["La"], pages: [{ small: "La tecnica di corsa", big: "È LA BASE", big2: "PER LA VELOCITÀ", big2At: 1.45 }] },
@@ -106,11 +108,11 @@ Non esiste un allenamento magico che ti renda veloce da un giorno all'altro, ma 
         { at: 12.3333, file: "impatto", vol: 0.16 }, { at: 15.06, word: "velocità", file: "swish", vol: 0.11 },
         { at: 24.96, word: "ottimizzare", file: "ding", vol: 0.07 }, { at: 27.38, word: "equilibrio", off: 1.3, file: "tick", vol: 0.1 },
       ],
-      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+      cta: { word: "NEI COMMENTI", title: "E tu hai mai lavorato sulla tua cadenza?", sub: "", offer: ["Com'è andata?"], label: "Raccontacelo", typed: "Io ci ho provato e…", dm: "Grazie, ti leggiamo!" },
     },
     didascalia: CAP(`La base per la velocità è la tecnica di corsa. Nel metodo Correre Naturale® la tecnica si basa su 7 fondamenta, ma per migliorare la velocità ce n'è una essenziale: la cadenza.
 
-La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè il numero di passi al minuto. Per correre più veloce vanno ottimizzati entrambi, trovando un equilibrio che permetta di migliorare senza stressare inutilmente il corpo.`, COACH("Vuoi correre più veloce senza stancarti?")),
+La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè il numero di passi al minuto. Per correre più veloce vanno ottimizzati entrambi, trovando un equilibrio che permetta di migliorare senza stressare inutilmente il corpo.`, "E tu hai mai lavorato sulla tua cadenza? Com'è andata? Raccontacelo nei commenti."),
   },
   {
     id: "H3-metronomo",
@@ -142,7 +144,7 @@ La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè 
         { at: 10.42, word: "imposta", file: "blip", vol: 0.08 }, { at: 23.02, word: "concentrati", file: "swish", vol: 0.1 }, { at: 29.62, word: "acceso", file: "scatto", vol: 0.14 },
         { at: 32.5, file: "impatto", vol: 0.16 }, { at: 38.48, word: "cadenza", file: "ding", vol: 0.07 },
       ],
-      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+      cta: { word: "QUESTO REEL", title: "Vuoi provarlo al prossimo allenamento?", sub: "Così lo ritrovi", offer: ["quando esci a correre"], label: "Salva", typed: "Metronomo: 170-180 bpm", save: true, dm: "Lo ritrovi tra i tuoi salvati" },
     },
     didascalia: CAP(`Come migliorare la cadenza? Il modo più semplice ed efficace per iniziare è usare un metronomo.
 
@@ -150,7 +152,7 @@ La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè 
 2. Imposta un ritmo tra 170 e 180 bpm.
 3. Usalo per brevi intervalli durante i tuoi allenamenti: uno, massimo tre minuti per sessione.
 
-Concentrati sull'ascolto del ritmo e sulla leggerezza del passo. Non devi correre sempre con il metronomo acceso: è uno strumento educativo per allenare la tua percezione del ritmo, sviluppare una cadenza più stabile e ottimizzare il tuo movimento.`, COACH("Vuoi correre più veloce senza stancarti?")),
+Concentrati sull'ascolto del ritmo e sulla leggerezza del passo. Non devi correre sempre con il metronomo acceso: è uno strumento educativo per allenare la tua percezione del ritmo, sviluppare una cadenza più stabile e ottimizzare il tuo movimento.`, "Vuoi provarlo al prossimo allenamento? Salva questo reel: così lo ritrovi quando esci a correre."),
   },
   {
     id: "H4-saltelli",
@@ -181,11 +183,11 @@ Concentrati sull'ascolto del ritmo e sulla leggerezza del passo. Non devi correr
         { at: 12.56, word: "saltelli", file: "zip", vol: 0.1 }, { at: 17.48, word: "elasticità", file: "swish", vol: 0.1 }, { at: 23.82, word: "sul", file: "tick", vol: 0.1 },
         { at: 27.9, file: "cassa", vol: 0.15 }, { at: 32.4, word: "rafforzare", file: "blip", vol: 0.08 }, { at: 36.82, word: "rimbalzo", file: "ding", vol: 0.07 },
       ],
-      cta: { word: PAROLA, title: "Vuoi correre più veloce senza stancarti?" },
+      cta: { word: "NEI COMMENTI", title: "Hai mai provato questo esercizio?", sub: "", offer: ["Lo conoscevi già?"], label: "Raccontacelo", typed: "Io l'ho provato e…", dm: "Grazie, ti leggiamo!" },
     },
     didascalia: CAP(`Per correre più veloce senza stancarti, le tue strutture fisiche devono essere pronte a sostenere il carico: vuol dire lavorare su forza, elasticità e resilienza.
 
-Uno degli esercizi che consiglio sono i saltelli pliometrici con il metronomo: saltelli sul posto, a ritmo. Nel metodo Correre Naturale® servono ad allenare l'elasticità e ad adattare tendini e fascia plantare. È l'esercizio più sicuro ed efficace per tutti i livelli: rafforza e rende più elastico il tendine d'Achille e sviluppa il rimbalzo naturale del corpo.`, COACH("Vuoi correre più veloce senza stancarti?")),
+Uno degli esercizi che consiglio sono i saltelli pliometrici con il metronomo: saltelli sul posto, a ritmo. Nel metodo Correre Naturale® servono ad allenare l'elasticità e ad adattare tendini e fascia plantare. È l'esercizio più sicuro ed efficace per tutti i livelli: rafforza e rende più elastico il tendine d'Achille e sviluppa il rimbalzo naturale del corpo.`, "Hai mai provato questo esercizio? Lo conoscevi già? Raccontacelo nei commenti."),
   },
   {
     id: "H5-eseguirli",
@@ -333,7 +335,7 @@ Vuol dire lavorare soprattutto in quelle che nel metodo Correre Naturale® chiam
       ...base,
       master: master("H9-meglio"),
       // «Migliorare la velocità nella corsa richiede pazienza, metodo e un approccio olistico… ma anche saper correre meglio.» (senza «Come hai capito,»)
-      segments: cut([324.6, 354.62]),
+      segments: cut([324.6, 354.63]),
       font2: "serif",
       elements: [
         { kind: "stretch", at: 0, dur: 2.27, y: 0.48, hideCaps: true, small: "Migliorare", big: "La velocità", tail: "nella corsa richiede", onAt: [0.2, 1.25] },
