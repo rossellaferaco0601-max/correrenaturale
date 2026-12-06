@@ -125,6 +125,17 @@ export type Element = ElementBase &
     | { kind: "lagword"; y: number; a: string; b: string; small: string }
     | { kind: "surge"; y: number; cut: string; cutFrom: number; big: string; items: string[]; ey?: number; hardOut?: boolean }
     | { kind: "buffer"; y: number; small: string; big: string }
+    | { kind: "askcon"; y: number; lead: string; big: string; hardOut?: boolean }
+    | { kind: "droop"; y: number; a: string; small: string; b: string }
+    | { kind: "sliderdown"; y: number; big: string; small?: string }
+    | { kind: "dusk"; y: number; cut: string; cutFrom: number; big: string; small: string; sx?: number; hardOut?: boolean }
+    | { kind: "slots"; y: number; small: string; big: string }
+    | { kind: "bump3"; y: number; items: string[] }
+    | { kind: "snip"; y: number; big: string; accent?: string }
+    | { kind: "notif"; y: number; big: string; small: string }
+    | { kind: "glitch"; y: number; small: string; big: string }
+    | { kind: "dotsok"; y: number; big: string; on?: number }
+    | { kind: "morphfit"; y: number; small: string; big: string }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }
