@@ -257,5 +257,25 @@ Se ne hai la possibilità, scegli un orario e cerca di rispettarlo.`, COACH("Vuo
 Rigidità e disidratazione: dopo una notte di riposo muscoli e articolazioni possono essere più rigidi e meno pronti, e il corpo è naturalmente più disidratato. Per questo diventa ancora più importante fare un gran bel riscaldamento.
 
 Livelli di energia più bassi: al mattino presto il corpo ha livelli di glicogeno ridotti, soprattutto se corri a digiuno. Se non ci sei abituato, puoi sentire un affaticamento precoce o avere performance inferiori, soprattutto alle intensità elevate.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J6-sonno",
+    title: "Correre presto può toglierti sonno",
+    cover: { frame: 60, kicker: KICKER, lines: ["Correre presto", "può toglierti", "sonno"], accent: "sonno" },
+    props: {
+      ...base,
+      master: master("J6-sonno"),
+      // «Un contro è la possibile interferenza con il sonno … fare sessioni intense al mattino diventa addirittura controproducente.»
+      segments: cut([258.86, 287.3]),
+      font2: "serif",
+      elements: [],
+      zooms: [],
+      sfx: [],
+      cta: CTA,
+    },
+    didascalia: CAP(`Un contro di correre al mattino: la possibile interferenza con il sonno.
+
+Svegliarsi troppo presto per correre potrebbe ridurre le ore totali di sonno, influendo negativamente sulla qualità del recupero fisico e mentale.
+
+E le sessioni intense? Appena svegli il corpo è meno predisposto per le attività ad alta intensità. Nei mesi più bui e freddi, fare sessioni intense al mattino diventa addirittura controproducente.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];
