@@ -12,7 +12,7 @@ Il messaggio: a volte, per andare avanti più velocemente, bisogna fare qualche 
 **K2 i muscoli che lavorano di più · Martedì Educativo · CTA INDIETRO** (v1, 6/12)
 Il messaggio: quando cammini o corri all'indietro il corpo è costretto a lavorare in modo diverso, dal punto di vista meccanico e da quello motorio. La spiegazione: quadricipiti, glutei e polpacci sono tra i muscoli coinvolti in modo più intenso. Chiusura: per questo sono attività perfette per l'adattamento e il rafforzamento tendineo-muscolare.
 
-**K3 ginocchia allenate senza stressarle · Mercoledì Problem/Solution · CTA INDIETRO** (v1, 6/12)
+**K3 ginocchia allenate senza stressarle · Mercoledì Problem/Solution · CTA INDIETRO** (v2, 6/12: apre con «Stiamo parlando della camminata e della corsa all'indietro», con l'evidenziatore; sottotitoli su targhetta; CTA dopo l'ultima parola, sul rallentatore)
 Il problema: le ginocchia sono tra le articolazioni più stressate di chi corre. La soluzione: camminando all'indietro le articolazioni, specialmente le ginocchia, sono meno stressate rispetto alla camminata tradizionale, ma allo stesso tempo vengono messe nella condizione di lavorare in modo funzionale. Chiusura: così le alleni, le rafforzi e le proteggi, senza stressarle.
 
 **K4 rieduca la tua tecnica di corsa · Martedì Educativo · CTA INDIETRO** (v2, 6/12: dietro Daniele quattro schede con gli spezzoni veri della camminata all'indietro al posto della rete di linee; sottotitoli su targhetta quando c'è una grafica; CTA dopo l'ultima parola, sul rallentatore)
