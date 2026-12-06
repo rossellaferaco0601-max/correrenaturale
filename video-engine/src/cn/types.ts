@@ -93,7 +93,7 @@ export type Element = ElementBase &
     | { kind: "tank"; y: number; big: string; tail: string }
     | { kind: "plate"; y: number; small?: string; big: string }
     | { kind: "downline"; y: number; a: string; b: string }
-    | { kind: "slice"; y: number; small: string; a: string; b: string }
+    | { kind: "slice"; y: number; small?: string; a: string; b: string }
     | { kind: "hoursbar"; y: number; big: string; n?: number; lose?: number }
     | { kind: "rings2"; y: number; small: string; a: string; b: string }
     | { kind: "capped"; y: number; big: string; small: string }

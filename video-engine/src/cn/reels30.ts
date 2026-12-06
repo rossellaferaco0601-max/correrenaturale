@@ -265,11 +265,28 @@ Livelli di energia più bassi: al mattino presto il corpo ha livelli di glicogen
       ...base,
       master: master("J6-sonno"),
       // «Un contro è la possibile interferenza con il sonno … fare sessioni intense al mattino diventa addirittura controproducente.»
-      segments: cut([258.86, 287.3]),
+      segments: cut([258.86, 287.64]),
       font2: "serif",
-      elements: [],
+      elements: [
+        // la seconda riga viene tagliata in diagonale: le due metà si staccano
+        { kind: "slice", at: 0, dur: 4.3, y: 0.535, a: "Interferenza", b: "con il sonno", cues: ["interferenza", "sonno"] },
+        { kind: "hoursbar", at: 4.9, dur: 3.2, y: 0.535, big: "Meno ore di sonno", cues: ["ridurre", "ore"] },
+        { kind: "rings2", at: 8.5, dur: 4.45, y: 0.55, small: "qualità del recupero", a: "Fisico", b: "Mentale", cues: ["qualità", "fisico", "mentale"] },
+        { kind: "capped", at: 13.1, dur: 3.4, y: 0.545, big: "Performance limitata", small: "per sessioni intense", cues: ["performance", "limitata", "sessioni"] },
+        { kind: "flame", at: 17.3, dur: 4.6, y: 0.5, small: "appena svegli", a: "Meno predisposto", b: "Alta intensità", cues: ["meno", "alta"] },
+        // buio e neve DIETRO Daniele (scontorno dal master, alla sua grandezza), tre scritte in fila sul petto; passa sopra due stacchi
+        { kind: "winter", at: 22.0, dur: 6.15, y: 0.52, cut: "ytcn30/cut/J6_inverno.mov", cutFrom: 22.0, a: "Mesi bui e freddi", b: "Sessioni intense", c: "Controproducente", cues: ["mesi", "sessioni", "addirittura"] },
+      ],
       zooms: [],
-      sfx: [],
+      sfx: [
+        { at: 2.7, file: "impatto", vol: 0.09 },
+        { at: 5.58, word: "ridurre", file: "tick", vol: 0.08 },
+        { at: 10.3, word: "fisico", file: "blip", vol: 0.07 },
+        { at: 14.18, word: "limitata", file: "scatto", vol: 0.09 },
+        { at: 20.88, word: "alta", file: "whoosh-veloce", vol: 0.07 },
+        { at: 22.0, file: "swish", vol: 0.08 },
+        { at: 26.82, word: "addirittura", file: "pop", vol: 0.08 },
+      ],
       cta: CTA,
     },
     didascalia: CAP(`Un contro di correre al mattino: la possibile interferenza con il sonno.

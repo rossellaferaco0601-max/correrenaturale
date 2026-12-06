@@ -36,8 +36,8 @@ export const Slice: React.FC<P<"slice">> = ({ el, start }) => {
   );
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
-      <div style={{ ...SMALL(serif), ...rise(local) }}>{el.small}</div>
-      <div style={{ marginTop: 10, ...BIG(fa, false), ...slam(l0, fps, 0.35) }}>{el.a}</div>
+      {el.small ? <div style={{ marginBottom: 10, ...SMALL(serif), ...rise(local) }}>{el.small}</div> : null}
+      <div style={{ ...BIG(fa, false), ...slam(l0, fps, 0.35) }}>{el.a}</div>
       <div style={{ position: "relative", height: hgt + 40, marginTop: -8, ...slam(l1, fps, 0.4) }}>
         {half("polygon(0 0, 60% 0, 40% 100%, 0 100%)", -12, -9, -1.5)}
         {half("polygon(60% 0, 100% 0, 100% 100%, 40% 100%)", 12, 9, 1.5)}
@@ -117,14 +117,14 @@ export const Capped: React.FC<P<"capped">> = ({ el, start }) => {
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
       <div style={{ ...BIG(fs, true), ...slam(l0, fps, 0.35) }}>{el.big}</div>
-      <div style={{ position: "relative", margin: "24px auto 0", width: bw, height: bh, opacity: clamp01((local - 2) / 4) }}>
+      <div style={{ position: "relative", margin: "32px auto 0", width: bw, height: bh, opacity: clamp01((local - 2) / 4) }}>
         <div style={{ position: "absolute", inset: 0, borderRadius: bh / 2, background: "rgba(11,15,10,0.8)", border: `6px solid ${INK}`, boxSizing: "border-box", boxShadow: "0 8px 14px rgba(0,0,0,0.6)", overflow: "hidden" }}>
           <div style={{ width: `${f * 100}%`, height: "100%", borderRadius: bh / 2, background: BRAND.lime, boxShadow: "0 0 20px rgba(149,255,0,0.8)" }} />
         </div>
         {/* il limite: una sbarra che non si passa */}
         <div style={{ position: "absolute", left: bw * lim - 9 + hit * 8, top: -26, width: 18, height: bh + 52, borderRadius: 9, background: CORAL, border: `6px solid ${INK}`, boxSizing: "border-box", boxShadow: `0 6px 10px rgba(0,0,0,0.6)${hit > 0 ? `, 0 0 ${30 * hit}px rgba(255,107,74,0.9)` : ""}`, transform: `scaleY(${1 + hit * 0.12})` }} />
       </div>
-      <div style={{ marginTop: 26, ...SMALL(serif), ...rise(l2) }}>{el.small}</div>
+      <div style={{ marginTop: 30, ...SMALL(serif), ...rise(l2) }}>{el.small}</div>
     </div>
   );
 };
@@ -161,7 +161,7 @@ export const Winter: React.FC<P<"winter">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const k = Math.min(clamp01((local + 1) / 8), clamp01((durF - local) / 8)), c = [0, 1, 2].map((i) => cueF(el, i, fps, 0.5 + i * 1.6)), st = local >= c[1] ? 1 : 0, l2 = local - c[2];
-  const fa = fit(el.a, 900, 104), fb = fit(el.b, 820, 96), fc = fit(el.c, 900, 108);
+  const fa = fit(el.a, 900, 104), fb = fit(el.b, 860, 96), fc = fit(el.c, 900, 108);
   return (
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,12,24,0.72) 0%, rgba(8,16,22,0.5) 60%, rgba(8,18,10,0.42) 100%)", opacity: k }} />
@@ -178,8 +178,9 @@ export const Winter: React.FC<P<"winter">> = ({ el, start }) => {
         ) : (
           <>
             <div style={{ display: "inline-block", position: "relative", ...BIG(fb, false), ...slam(local - c[1], fps, 0.35) }}>
-              <span style={{ opacity: l2 >= 0 ? 0.75 : 1 }}>{el.b}</span>
-              <svg width={78} height={78} viewBox="0 0 100 100" style={{ position: "absolute", right: -92, top: (fb - 78) / 2, filter: SH, opacity: l2 >= 0 ? 1 : 0, transform: `scale(${l2 >= 0 ? pop(l2, fps) : 0})` }}><circle cx={50} cy={50} r={44} fill={CORAL} stroke={INK} strokeWidth={9} /><path d="M34 34 L66 66 M66 34 L34 66" stroke={INK} strokeWidth={13} strokeLinecap="round" /></svg>
+              <span style={{ opacity: l2 >= 0 ? 0.8 : 1 }}>{el.b}</span>
+              {/* riga corallo che la cancella */}
+              <div style={{ position: "absolute", left: "-3%", top: "50%", height: 16, marginTop: -6, width: `${106 * interpolate(l2, [0, 7], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) })}%`, background: CORAL, borderRadius: 8, boxShadow: `0 0 0 5px ${INK}`, transform: "rotate(-2deg)", transformOrigin: "0 50%", opacity: l2 >= 0 ? 1 : 0 }} />
             </div>
             <div style={{ marginTop: 10, ...BIG(fc, true), ...(l2 >= 0 ? slam(l2, fps, 0.4) : { opacity: 0 }) }}>{el.c}</div>
           </>
