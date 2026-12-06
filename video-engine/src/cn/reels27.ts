@@ -83,7 +83,7 @@ La camminata e la corsa all'indietro sembrano controintuitive, ma sono due prati
   {
     id: "K2-muscoli",
     title: "I muscoli che lavorano di più",
-    cover: { frame: 300, kicker: KICKER, lines: ["I muscoli che", "lavorano di più"], accent: "lavorano di più" },
+    cover: { frame: 532, kicker: KICKER, lines: ["I muscoli che", "lavorano di più"], accent: "lavorano di più" },
     props: {
       ...base,
       master: master("K2-muscoli"),
@@ -117,5 +117,34 @@ La camminata e la corsa all'indietro sembrano controintuitive, ma sono due prati
     didascalia: CAP(`Quando cammini o corri all'indietro il tuo corpo è costretto a lavorare in modo diverso, dal punto di vista meccanico e da quello motorio.
 
 Quadricipiti, glutei e polpacci sono tra i muscoli coinvolti in modo più intenso: per questo sono attività perfette per l'adattamento e il rafforzamento di muscoli e tendini.`, COACH("Vuoi imparare a correre bene?")),
+  },
+  {
+    id: "K3-ginocchia",
+    title: "Ginocchia allenate senza stressarle",
+    cover: { frame: 300, kicker: KICKER, lines: ["Ginocchia allenate", "senza stressarle"], accent: "senza stressarle" },
+    props: {
+      ...base,
+      master: master("K3-ginocchia"),
+      // «Le articolazioni, specialmente quelle delle ginocchia, sono meno stressate … allenare, rafforzare e proteggere senza stressarle.»
+      segments: cut([99.74, 118.06]),
+      font2: "serif",
+      elements: [
+        { kind: "joint", at: 0.08, dur: 3.67, y: 0.5, small: "le articolazioni", big: "Ginocchia", cues: ["articolazioni", "ginocchia"] },
+        { kind: "relief", at: 3.87, dur: 3.15, y: 0.5, big: "Meno stressate", small: "della camminata tradizionale", cues: ["meno", "stressate", "camminata"] },
+        { kind: "toggle", at: 7.3, dur: 5.45, y: 0.5, small: "allo stesso tempo", big: "Lavoro funzionale", cues: ["stesso", "condizione", "funzionale"] },
+        { kind: "steps3", at: 13.9, dur: 3.8, y: 0.5, items: ["Allenare", "Rafforzare", "Proteggere"], cues: ["allenare", "rafforzare", "proteggere"] },
+      ],
+      sfx: [
+        { at: 2.6, word: "ginocchia", file: "scatto", vol: 0.09 },
+        { at: 4.24, word: "stressate", file: "whoosh", vol: 0.09 },
+        { at: 11.6, word: "funzionale", file: "click", vol: 0.1 },
+        { at: 14.32, word: "allenare", file: "tick", vol: 0.09 },
+        { at: 16.1, word: "proteggere", file: "ding", vol: 0.07 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Camminando all'indietro le articolazioni, soprattutto le ginocchia, sono meno stressate rispetto alla camminata tradizionale.
+
+Allo stesso tempo vengono messe nella condizione di lavorare in modo funzionale: così le alleni, le rafforzi e le proteggi, senza stressarle.`, COACH("Vuoi imparare a correre bene?")),
   },
 ];

@@ -163,6 +163,10 @@ export type Element = ElementBase &
     | { kind: "muscle3"; y: number; items: string[]; levels?: number[]; tail?: string }
     | { kind: "stampok"; y: number; small: string; big: string; hardOut?: boolean }
     | { kind: "forge"; y: number; a: string; b: string; small?: string }
+    | { kind: "joint"; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "relief"; y: number; big: string; small?: string; hardOut?: boolean }
+    | { kind: "toggle"; y: number; small: string; big: string; hardOut?: boolean }
+    | { kind: "steps3"; y: number; items: string[]; shield?: boolean }
     | { kind: "metro"; y: number; small: string; big: string }
     | { kind: "appcard"; y: number; of: number; steps: { n: number; label: string; lines: string[]; dial: "icon" | "bpm" | "timer"; value?: string }[] }
     | { kind: "flip"; y: number; label: string; small: string; big: string }
