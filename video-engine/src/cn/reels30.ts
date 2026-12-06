@@ -337,7 +337,7 @@ E le sessioni intense? Appena svegli il corpo è meno predisposto per le attivit
   },  {
     id: "J8-sera",
     title: "I pro di correre la sera",
-    cover: { frame: 60, kicker: KICKER, lines: ["I pro", "di correre", "la sera"], accent: "I pro" },
+    cover: { frame: 774, kicker: KICKER, lines: ["I pro", "di correre", "la sera"], accent: "I pro" },
     props: {
       ...base,
       master: master("J8-sera"),
