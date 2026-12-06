@@ -50,13 +50,13 @@ export const Caution: React.FC<P<"caution">> = ({ el, start }) => {
   );
 };
 
-/* ───────── swap: due frecce opposte (una lime verso destra, una corallo verso sinistra) si scambiano di posto; sotto la scritta (cue 0) ───────── */
+/* ───────── swap: due frecce opposte (una lime verso destra, una corallo verso sinistra) sulla stessa riga si incrociano e si scambiano di posto; sotto la scritta (cue 0) ───────── */
 export const Swap: React.FC<P<"swap">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.3), fs = fit(el.big, 900, 116), AW = 300, AH = 54, k = interpolate(local, [3, 15], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) });
+  const l0 = local - cueF(el, 0, fps, 0.3), fs = fit(el.big, 900, 116), AW = 360, AH = 66, k = interpolate(local, [3, 15], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) });
   const arrow = (col: string, flip: boolean, y: number, dx: number) => (
     <svg width={AW} height={AH} viewBox="0 0 300 54" style={{ position: "absolute", left: W / 2 - AW / 2 + dx, top: y, overflow: "visible", filter: SH, transform: flip ? "scaleX(-1)" : undefined, opacity: clamp01(local / 3) }}>
       <path d="M14 27 H268 M236 6 L276 27 L236 48" fill="none" stroke={INK} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" /><path d="M14 27 H268 M236 6 L276 27 L236 48" fill="none" stroke={col} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />
@@ -64,11 +64,11 @@ export const Swap: React.FC<P<"swap">> = ({ el, start }) => {
   );
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
-      <div style={{ position: "relative", height: AH * 2 + 14 }}>
-        {arrow(BRAND.lime, false, k * (AH + 14), -170 + k * 340)}
-        {arrow(CORAL, true, (1 - k) * (AH + 14), 170 - k * 340)}
+      <div style={{ position: "relative", height: AH }}>
+        {arrow(BRAND.lime, false, 0, -230 + k * 460)}
+        {arrow(CORAL, true, 0, 230 - k * 460)}
       </div>
-      <div style={{ marginTop: 18, ...BIG(fs, false), ...slam(l0, fps, 0.4) }}>{el.big}</div>
+      <div style={{ marginTop: 14, ...BIG(fs, false), ...slam(l0, fps, 0.4) }}>{el.big}</div>
     </div>
   );
 };
@@ -112,14 +112,14 @@ export const Surge: React.FC<P<"surge">> = ({ el, start }) => {
     <AbsoluteFill style={{ fontFamily: FONT }}>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,10,10,0.56) 0%, rgba(8,12,8,0.4) 100%)", opacity: k }} />
       {/* il calore che sale dal basso */}
-      <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(255,107,74,0.5) 0%, rgba(255,107,74,0.2) 38%, rgba(255,107,74,0) 68%)", opacity: k * heat * (0.8 + 0.2 * Math.sin(local / 5)) }} />
+      <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(255,107,74,0.62) 0%, rgba(255,107,74,0.36) 50%, rgba(255,107,74,0.1) 88%)", opacity: k * heat * (0.8 + 0.2 * Math.sin(local / 5)) }} />
       <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: k }}>
         {/* griglia leggera del monitor */}
         {Array.from({ length: 5 }, (_, i) => <path key={i} d={`M0 ${EY - 200 + i * 100} H${W}`} stroke="rgba(244,241,229,0.12)" strokeWidth={3} />)}
         <path d={pts} fill="none" stroke={INK} strokeWidth={26} strokeLinejoin="round" strokeLinecap="round" opacity={clamp01(local / 5)} />
         <path d={pts} fill="none" stroke={CORAL} strokeWidth={12} strokeLinejoin="round" strokeLinecap="round" opacity={clamp01(local / 5)} style={{ filter: "drop-shadow(0 0 14px rgba(255,107,74,0.9))" }} />
         {/* scintille */}
-        {lp >= 0 ? Array.from({ length: 16 }, (_, i) => { const a = rnd(i, 1) * Math.PI * 2, d = 240 + ((lp * (7 + rnd(i, 2) * 8) + rnd(i, 3) * 300) % 420), x = W / 2 + Math.cos(a) * d, y = H * 0.3 + Math.sin(a) * d * 1.05, L = 26 + rnd(i, 4) * 26; return <path key={i} d={`M${x} ${y} L${x + Math.cos(a) * L} ${y + Math.sin(a) * L}`} stroke={BRAND.white} strokeWidth={8} strokeLinecap="round" opacity={clamp01(lp / 4) * (1 - (d - 240) / 420) * 0.9} />; }) : null}
+        {lp >= 0 ? Array.from({ length: 22 }, (_, i) => { const a = rnd(i, 1) * Math.PI * 2, d = 240 + ((lp * (7 + rnd(i, 2) * 8) + rnd(i, 3) * 300) % 420), x = W / 2 + Math.cos(a) * d, y = H * 0.3 + Math.sin(a) * d * 1.05, L = 44 + rnd(i, 4) * 44; return <path key={i} d={`M${x} ${y} L${x + Math.cos(a) * L} ${y + Math.sin(a) * L}`} stroke={i % 2 ? CREAM : CORAL} strokeWidth={13} strokeLinecap="round" opacity={clamp01(lp / 4) * (1 - (d - 240) / 420) * 0.9} />; }) : null}
       </svg>
       <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
         <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />

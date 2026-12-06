@@ -33,6 +33,7 @@ import { Release, Seesaw, PlusBurst, UTurn, Stars5, Deep, Zones3 } from "./Eleme
 import { Caution, Swap, LagWord, Surge, Buffer } from "./Elements29";
 import { AskCon, Droop, SliderDown, Dusk, Slots, Bump3, Snip, Notif, Glitch, DotsOk, MorphFit } from "./Elements30";
 import { RaysDown, SunBeams, Blinds } from "./Elements31";
+import { CrownQ, Poll2, ProsCons2, Tags4 } from "./Elements32";
 import { Kick, Donut, Trend, Listen, Unlock, Gate } from "./Elements18";
 import { Tier, XList, Miles, Pillar, StagePro, CaptionsPro, Vignette, Sfx, GRADE, tierImpacts, proShake, ProCtx } from "./Elements11";
 import { Blocks, Formula, Level } from "./Elements12";
@@ -46,7 +47,7 @@ loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves", "contro", "minus2", "hinge", "drop", "warm", "lowbars", "tank", "plate", "downline", "slice", "hoursbar", "rings2", "capped", "flame", "winter", "dawn", "clockback", "vise", "resize", "calmline", "todo3", "tabs", "fillword", "daycurve", "kin3", "duelbars", "bolt", "hourtape", "release", "seesaw", "plusburst", "uturn", "stars5", "deep", "zones3", "caution", "swap", "lagword", "surge", "buffer", "askcon", "droop", "sliderdown", "dusk", "slots", "bump3", "snip", "notif", "glitch", "dotsok", "morphfit", "raysdown", "sunbeams", "blinds"]);
+const FULLSCREEN = new Set<Element["kind"]>(["orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves", "contro", "minus2", "hinge", "drop", "warm", "lowbars", "tank", "plate", "downline", "slice", "hoursbar", "rings2", "capped", "flame", "winter", "dawn", "clockback", "vise", "resize", "calmline", "todo3", "tabs", "fillword", "daycurve", "kin3", "duelbars", "bolt", "hourtape", "release", "seesaw", "plusburst", "uturn", "stars5", "deep", "zones3", "caution", "swap", "lagword", "surge", "buffer", "askcon", "droop", "sliderdown", "dusk", "slots", "bump3", "snip", "notif", "glitch", "dotsok", "morphfit", "raysdown", "sunbeams", "blinds", "crownq", "poll2", "proscons2", "tags4"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -256,6 +257,10 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "raysdown": return <RaysDown el={el} start={start} />;
     case "sunbeams": return <SunBeams el={el} start={start} />;
     case "blinds": return <Blinds el={el} start={start} />;
+    case "crownq": return <CrownQ el={el} start={start} />;
+    case "poll2": return <Poll2 el={el} start={start} />;
+    case "proscons2": return <ProsCons2 el={el} start={start} />;
+    case "tags4": return <Tags4 el={el} start={start} />;
     case "sync": return <Sync el={el} start={start} />;
     case "week": return <Week el={el} start={start} />;
     default: return <ElementView el={el} start={start} />;

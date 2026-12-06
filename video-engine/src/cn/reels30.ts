@@ -428,12 +428,12 @@ Questo vale per gli allenamenti aerobici a media e bassa intensità.`, COACH("Vu
       font2: "serif",
       elements: [
         // prima la promessa (due righe), poi su «attenzione» cade il triangolo corallo
-        { kind: "caution", at: 0.1, dur: 5.4, y: 0.55, lead: "Correre la sera", a: "Migliora il sonno", b: "Attenzione", tail: "a come lo fai", cues: ["correre", "migliorare", "attenzione", "come"] },
-        { kind: "swap", at: 5.75, dur: 1.55, y: 0.55, big: "Anche il contrario", cues: ["anche"] },
-        { kind: "lagword", at: 7.85, dur: 3.0, y: 0.55, a: "Troppo", b: "tardi", small: "con sessioni intense", cues: ["troppo", "tardi", "sessioni"] },
+        { kind: "caution", at: 0.1, dur: 5.4, y: 0.475, lead: "Correre la sera", a: "Migliora il sonno", b: "Attenzione", tail: "a come lo fai", cues: ["correre", "migliorare", "attenzione", "come"] },
+        { kind: "swap", at: 5.75, dur: 1.55, y: 0.595, big: "Anche il contrario", cues: ["anche"] },
+        { kind: "lagword", at: 7.85, dur: 3.0, y: 0.575, a: "Troppo", b: "tardi", small: "con sessioni intense", cues: ["troppo", "tardi", "sessioni"] },
         // battito che accelera, calore e scintille DIETRO Daniele (scontorno dal master, alla sua grandezza); esce sullo stacco
-        { kind: "surge", at: 11.0, dur: 7.3667, y: 0.55, ey: 0.36, cut: "ytcn30/cut/J10_battito.mov", cutFrom: 11.0, big: "Disturba il sonno", items: ["Ritmo cardiaco", "Temperatura", "Adrenalina"], hardOut: true, cues: ["disturbare", "ritmo", "temperatura", "adrenalina"], lightFrom: 2 },
-        { kind: "buffer", at: 18.7, dur: 3.6, y: 0.55, small: "difficoltà ad", big: "Addormentarti", cues: ["difficoltà", "addormentarti"] },
+        { kind: "surge", at: 11.0, dur: 7.3667, y: 0.577, ey: 0.36, cut: "ytcn30/cut/J10_battito.mov", cutFrom: 11.0, big: "Disturba il sonno", items: ["Ritmo cardiaco", "Temperatura", "Adrenalina"], hardOut: true, cues: ["disturbare", "ritmo", "temperatura", "adrenalina"], lightFrom: 2 },
+        { kind: "buffer", at: 18.7, dur: 3.6, y: 0.525, small: "difficoltà ad", big: "Addormentarti", cues: ["difficoltà", "addormentarti"] },
       ],
       zooms: [{ at: 22.45, dur: 1.2, scale: 1.05 }],
       sfx: [
