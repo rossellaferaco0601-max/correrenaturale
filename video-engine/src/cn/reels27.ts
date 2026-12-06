@@ -100,7 +100,7 @@ La camminata e la corsa all'indietro sembrano controintuitive, ma sono due prati
         // due tessere: si accende quella di cui parla
         { kind: "duotile", at: 9.62, dur: 2.5, y: 0.5, a: "Meccanico", b: "Motorio", bAt: 1.83, hardOut: true, cues: ["meccanico"] },
         // tre barre, una per muscolo; a «più intenso» vanno al massimo
-        { kind: "muscle3", at: 12.3, dur: 5.9, y: 0.505, items: ["Quadricipiti", "Glutei", "Polpacci"], tail: "coinvolti in modo più intenso", cues: ["quadricipiti", "glutei", "polpacci", "coinvolti", "più"] },
+        { kind: "muscle3", at: 12.3, dur: 5.9, y: 0.49, items: ["Quadricipiti", "Glutei", "Polpacci"], cues: ["quadricipiti", "glutei", "polpacci", "coinvolti", "più"] },
         { kind: "stampok", at: 18.32, dur: 1.98, y: 0.5, small: "queste attività", big: "Perfette", cues: ["queste", "perfette"] },
         // la linea sotto si ispessisce: il tessuto che si rinforza
         { kind: "forge", at: 20.42, dur: 3.3, y: 0.5, a: "Adattamento", b: "Rafforzamento", small: "di muscoli e tendini", cues: ["l'adattamento", "rafforzamento"] },
