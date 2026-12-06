@@ -454,5 +454,50 @@ Questo vale per gli allenamenti aerobici a media e bassa intensità.`, COACH("Vu
 Correre troppo tardi, specialmente con sessioni intense, può disturbare il sonno: aumentano il ritmo cardiaco, la temperatura corporea e i livelli di adrenalina.
 
 Così potresti avere difficoltà ad addormentarti o a rilassarti dopo una corsa serale intensa.`, COACH("Vuoi una routine di corsa su misura per te?")),
+  },  {
+    id: "J11-serali",
+    title: "I contro di allenarsi la sera",
+    cover: { frame: 60, kicker: KICKER, lines: ["I contro", "di allenarsi", "la sera"], accent: "I contro" },
+    props: {
+      ...base,
+      master: master("J11-serali"),
+      // «Quali sono i contro dell'allenarsi la sera?» + «Dopo una giornata lavorativa o di studio … interferire con la tua routine.» + «Nonostante questi svantaggi … una routine che funziona per loro.»
+      segments: cut([388.35, 390.68], [421.05, 454.24], [473.68, 484.08]),
+      font2: "serif",
+      elements: [
+        { kind: "askcon", at: 0, dur: 2.3333, y: 0.55, lead: "Allenarsi la sera", big: "I contro?", hardOut: true, cues: ["contro"] },
+        { kind: "droop", at: 5.9, dur: 3.1, y: 0.55, a: "Stanco", small: "mentalmente", b: "Svuotato", cues: ["stanco", "mentalmente", "svuotato"] },
+        { kind: "sliderdown", at: 9.15, dur: 2.05, y: 0.55, big: "Qualità", small: "dell'allenamento", cues: ["ridurre", "qualità"] },
+        // il sole che scende DIETRO Daniele (scontorno dal master, alla sua grandezza); esce sullo stacco
+        { kind: "dusk", at: 11.3667, dur: 6.1667, y: 0.55, sx: 0.8, cut: "ytcn30/cut/J11_sera.mov", cutFrom: 11.3667, big: "Motivazione", small: "cala verso sera", hardOut: true, cues: ["motivazione", "calare"] },
+        { kind: "slots", at: 17.7, dur: 2.9, y: 0.55, small: "difficoltà a", big: "Pianificare", cues: ["difficoltà", "pianificare"] },
+        { kind: "bump3", at: 23.4, dur: 3.3, y: 0.55, items: ["Impegni sociali", "Cene", "Obblighi familiari"], hardOut: true, cues: ["impegni", "cene", "obblighi"] },
+        { kind: "snip", at: 26.85, dur: 3.65, y: 0.55, big: "Ritagliarsi del tempo", accent: "tempo", cues: ["difficile", "ritagliarsi"] },
+        { kind: "notif", at: 30.75, dur: 2.25, y: 0.55, big: "Imprevisti", small: "dell'ultimo minuto", cues: ["imprevisti"] },
+        { kind: "glitch", at: 33.2, dur: 2.2, y: 0.55, small: "possono interferire con", big: "La tua routine", cues: ["possono", "interferire"] },
+        { kind: "dotsok", at: 37.3, dur: 3.95, y: 0.55, big: "Con successo", cues: ["molte", "successo"] },
+        { kind: "morphfit", at: 41.45, dur: 3.85, y: 0.55, small: "adattandosi", big: "Routine che funziona", cues: ["adattandosi", "trovando"] },
+      ],
+      zooms: [{ at: 2.45, dur: 2.2, scale: 1.06 }, { at: 20.9, dur: 2.3, scale: 1.06 }, { at: 35.6, dur: 1.6, scale: 1.05 }],
+      sfx: [
+        { at: 0.59, word: "contro", file: "impatto", vol: 0.09 },
+        { at: 6.04, word: "stanco", file: "blip", vol: 0.07 },
+        { at: 12.66, word: "calare", file: "whoosh", vol: 0.08 },
+        { at: 18.56, word: "difficoltà", file: "tick", vol: 0.07 },
+        { at: 24.48, word: "cene", file: "pop", vol: 0.08 },
+        { at: 28.3, word: "ritagliarsi", file: "scatto", vol: 0.07 },
+        { at: 31.5, word: "imprevisti", file: "ding", vol: 0.07 },
+        { at: 33.74, word: "interferire", file: "whoosh-veloce", vol: 0.07 },
+        { at: 40.12, word: "successo", file: "click", vol: 0.07 },
+      ],
+      cta: CTA,
+    },
+    didascalia: CAP(`Quali sono i contro dell'allenarsi la sera?
+
+Dopo una giornata di lavoro o di studio potresti sentirti stanco o mentalmente svuotato, e questo può ridurre la qualità dell'allenamento. La motivazione può calare verso sera, specialmente dopo una giornata stressante o impegnativa.
+
+Poi c'è la difficoltà a pianificare: la sera spesso coincide con impegni sociali, cene o altri obblighi familiari, ed è più difficile ritagliarsi del tempo. E gli imprevisti dell'ultimo minuto possono interferire con la tua routine.
+
+Nonostante questi svantaggi, molte persone riescono ad allenarsi con successo la sera, adattandosi alle proprie esigenze e trovando una routine che funziona per loro.`, COACH("Vuoi una routine di corsa su misura per te?")),
   },
 ];

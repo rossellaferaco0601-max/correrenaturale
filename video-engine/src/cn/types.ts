@@ -130,7 +130,7 @@ export type Element = ElementBase &
     | { kind: "sliderdown"; y: number; big: string; small?: string }
     | { kind: "dusk"; y: number; cut: string; cutFrom: number; big: string; small: string; sx?: number; hardOut?: boolean }
     | { kind: "slots"; y: number; small: string; big: string }
-    | { kind: "bump3"; y: number; items: string[] }
+    | { kind: "bump3"; y: number; items: string[]; hardOut?: boolean }
     | { kind: "snip"; y: number; big: string; accent?: string }
     | { kind: "notif"; y: number; big: string; small: string }
     | { kind: "glitch"; y: number; small: string; big: string }

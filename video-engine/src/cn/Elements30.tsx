@@ -76,14 +76,14 @@ export const Droop: React.FC<P<"droop">> = ({ el, start }) => {
 };
 
 /* ───────── sliderdown: un cursore «da interfaccia»: la freccia prende la manopola e a cue 0 la trascina verso il basso (la barra da lime
-   diventa corallo); sotto la scritta (cue 1) e la riga piccola (cue 2) ───────── */
+   diventa corallo); sotto la scritta (cue 1) e subito dopo la riga piccola ───────── */
 export const SliderDown: React.FC<P<"sliderdown">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.3), l1 = local - cueF(el, 1, fps, 0.9), l2 = local - cueF(el, 2, fps, 1.6), TW = 760, TH = 36, KN = 84, x0 = (W - TW) / 2, fs = fit(el.big, 900, 100);
+  const l0 = local - cueF(el, 0, fps, 0.3), l1 = local - cueF(el, 1, fps, 0.9), l2 = l1 - 5, TW = 760, TH = 36, KN = 84, x0 = (W - TW) / 2, fs = fit(el.big, 900, 100);
   const p = interpolate(l0, [3, 24], [0.86, 0.2], { ...CL, easing: Easing.inOut(Easing.cubic) }), hx = TW * p, col = interpolateColors(p, [0.2, 0.86], [CORAL, BRAND.lime]), press = l0 >= 0 && l0 < 28;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
@@ -170,7 +170,7 @@ export const Slots: React.FC<P<"slots">> = ({ el, start }) => {
   );
 };
 
-/* ───────── bump3: tre etichette (una per cue) arrivano da lati diversi e urtano quelle già a schermo; vanno a capo da sole ───────── */
+/* ───────── bump3: tre etichette (una per cue) arrivano da lati diversi e urtano quelle già a schermo; vanno a capo da sole. `hardOut` = esce sullo stacco ───────── */
 export const Bump3: React.FC<P<"bump3">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -183,7 +183,7 @@ export const Bump3: React.FC<P<"bump3">> = ({ el, start }) => {
   rows.forEach((r, ri) => { const tot = r.reduce((a, j) => a + ws[j], 0) + (r.length - 1) * gap; let x = (W - tot) / 2; r.forEach((j) => { pos.set(j, { x, y: ri * (PH + gap) }); x += ws[j] + gap; }); });
   const DIR = [[-1, 0], [1, 0], [0, 1]];
   return (
-    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: rows.length * (PH + gap), fontFamily: FONT, textTransform: "uppercase", opacity: out8(local, durF) }}>
+    <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, height: rows.length * (PH + gap), fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       {el.items.map((t, i) => {
         const li = local - cs[i]; if (li < 0) return null;
         const p = pos.get(i)!, d = DIR[i % 3], e = pop(li, fps);
@@ -252,7 +252,7 @@ export const Notif: React.FC<P<"notif">> = ({ el, start }) => {
   );
 };
 
-/* ───────── glitch: riga piccola (cue 0) e scritta lime (cue 1); da cue 2 la scritta è DISTURBATA: a scatti le sue fasce scivolano di lato,
+/* ───────── glitch: riga piccola e scritta lime (cue 0); da cue 1 la scritta è DISTURBATA: a scatti le sue fasce scivolano di lato,
    con le copie sfalsate e le righe corallo che la attraversano ───────── */
 export const Glitch: React.FC<P<"glitch">> = ({ el, start }) => {
   const frame = useCurrentFrame();
@@ -260,7 +260,7 @@ export const Glitch: React.FC<P<"glitch">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 0.6), l2 = local - cueF(el, 2, fps, 1.2), fs = fit(el.big, 900, 118), seed = Math.floor(local / 2), burst = l2 >= 0 && rnd(seed, 3) > 0.38, NB = 4;
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = l0 - 3, l2 = local - cueF(el, 1, fps, 0.8), fs = fit(el.big, 900, 118), seed = Math.floor(local / 2), burst = l2 >= 0 && rnd(seed, 3) > 0.38, NB = 4;
   const layer: React.CSSProperties = { position: "absolute", left: 0, width: W, top: 0, fontWeight: 900, fontSize: fs, lineHeight: 1, whiteSpace: "nowrap", textAlign: "center" };
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
