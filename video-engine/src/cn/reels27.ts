@@ -628,7 +628,7 @@ const s13 = (src: number) => fromSrc(src, SEG13);
 const K13: ReelDef = {
   id: "K13-tocca",
   title: "Perché funzionano: ora tocca a te",
-  cover: { frame: 300, kicker: KICKER, lines: ["Perché funziona", "davvero"], accent: "Perché funziona" },
+  cover: { frame: 1200, kicker: KICKER, lines: ["Perché funziona", "davvero"], accent: "Perché funziona" },
   props: {
     ...base2,
     master: master("K13-tocca"),
