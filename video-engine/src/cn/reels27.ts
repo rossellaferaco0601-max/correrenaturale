@@ -554,7 +554,7 @@ const K11: ReelDef = {
       { kind: "levels", at: s11(346.06), dur: 4.9, y: 0.47, small: "ogni tanto bastano", items: ["10 secondi", "20 secondi", "30 secondi"], cues: ["10", "20", "30"] },
       { kind: "capped", at: s11(351.14), dur: 2.2, y: 0.5, big: "Non esagerare", small: "", cues: ["raccomando", "non"] },
       { kind: "stepn", at: s11(353.56), dur: 6.45, y: 0.47, n: 3, of: 3, lines: ["Defaticamento", "a fine allenamento"], cues: ["utilizzo", "finito"] },
-      { kind: "link2", at: s11(360.26), dur: 5.5, y: 0.5, a: "1-2 minuti di camminata", b: "Qualche secondo di corsa", cues: ["uno", "qualche"] },
+      { kind: "link2", at: s11(360.26), dur: 5.5, y: 0.5, a: "Camminata: 1-2 minuti", b: "Corsa: qualche secondo", cues: ["uno", "qualche"] },
     ],
     sfx: [
       { at: s11(318.88), word: "incredibilmente", file: "pop", vol: 0.09 },
@@ -594,11 +594,11 @@ const K12: ReelDef = {
       { kind: "caution", at: s12(370.72), dur: 4.7, y: 0.48, lead: "Le cose semplici", a: "Attenzione", b: "Agli errori", tail: "", cues: ["cose", "attenzione", "non"] },
       { kind: "pulse", at: s12(375.7), dur: 7.35, y: 0.47, n: 1, small: "primo accorgimento", a: "Fai attenzione", b: "a dove metti i piedi", cues: ["attenzione", "dove"] },
       // ripresa a figura intera: Daniele cammina all'indietro nel terzo destro, l'elenco sta a sinistra
-      { kind: "sidelist", at: s12(385.5), dur: 9.2, y: 0.4, small: "meglio farlo con", items: ["Strade sicure", "Fondo regolare", "Occhio ai veicoli"], cues: ["strade", "superfici", "veicoli"] },
+      { kind: "sidelist", at: s12(385.5), dur: 9.2, y: 0.4, small: "meglio farlo con", items: ["Strade sicure", "Fondo regolare", "Zero traffico"], w: 500, cues: ["strade", "superfici", "veicoli"] },
       { kind: "minus2", at: s12(395.95), dur: 3.45, y: 0.5, items: ["Non cadere", "Non farti investire"], cues: ["cadere", "farvi"] },
       { kind: "resize", at: s12(399.76), dur: 3.9, y: 0.5, small: "secondo accorgimento", big: "Non esagerare", tail: "con la corsa all'indietro", cues: ["secondo", "esagerare", "corsa"] },
       { kind: "swap", at: s12(403.8), dur: 4.1, y: 0.5, big: "Muscoli diversi", cues: ["muscolatura"] },
-      { kind: "flip", at: s12(408.32), dur: 3.45, y: 0.47, label: "Strumento benefico", small: "può diventare", big: "Un veleno", cues: ["trasformare", "benefico"] },
+      { kind: "flip", at: s12(408.32), dur: 3.45, y: 0.47, label: "Benefico", small: "può diventare", big: "Un veleno", cues: ["trasformare", "benefico"] },
       { kind: "dial", at: s12(412.02), dur: 3.0, y: 0.5, a: "È la dose", b: "Che fa il veleno", cues: ["dose", "che"] },
       // corsa all'indietro a figura intera: i gradini salgono uno alla volta
       { kind: "sidesteps", at: s12(415.36), dur: 7.25, y: 0.38, small: "non subito:", big: "Mano a mano", tail: "Il corpo si adatta", cues: ["mano", "adattarsi"] },
