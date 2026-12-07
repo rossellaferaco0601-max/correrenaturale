@@ -88,14 +88,15 @@ export const BackWord: React.FC<P<"backword">> = ({ el, start }) => {
   const { serif } = React.useContext(ProCtx);
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), CW = 150, fs = fit(el.big, 900 - CW, 122), ch = [...el.big], n = ch.length, tw = em(el.big) * fs;
-  const step = l1 < n * 1.2 + 4 ? 0 : Math.min(2, Math.floor((l1 - n * 1.2 - 4) / 9) + 1), sl = l1 - n * 1.2 - 4 - (step - 1) * 9, shift = step === 0 ? 0 : -(step - 1) * 24 - 24 * interpolate(sl, [0, 5], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }), x0 = (W - tw - CW) / 2 + CW + 30;
+  // le tre frecce occupano la LORO larghezza vera (prima la colonna era fissa a 150 px e l'ultima freccia finiva sotto la prima lettera: Ross 7/12)
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), fs = fit(el.big, 900 - 240, 122), cs = fs * 0.62, CW = 3 * cs * 0.62 + 16, GW = 40, ch = [...el.big], n = ch.length, tw = em(el.big) * fs;
+  const step = l1 < n * 1.2 + 4 ? 0 : Math.min(2, Math.floor((l1 - n * 1.2 - 4) / 9) + 1), sl = l1 - n * 1.2 - 4 - (step - 1) * 9, shift = step === 0 ? 0 : -(step - 1) * 24 - 24 * interpolate(sl, [0, 5], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }), x0 = (W - tw - CW - GW) / 2 + CW + GW + 24;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       <div style={{ textAlign: "center", ...SMALL(serif), ...rise(l0) }}>{el.small}</div>
       <div style={{ position: "relative", height: fs + 10, marginTop: 8 }}>
-        <div style={{ position: "absolute", left: x0 - CW - 16 + shift, top: (fs - fs * 0.7) / 2 + 2, display: "flex", gap: 8, opacity: clamp01((l1 - n * 1.2) / 4), filter: SH }}>
-          {[0, 1, 2].map((j) => { const on = l1 >= 0 && Math.floor(l1 / 4) % 3 === 2 - j; return <div key={j} style={{ opacity: on ? 1 : 0.45 }}><Chev s={fs * 0.7} color={on ? BRAND.lime : CREAM} flip w={0.2} /></div>; })}
+        <div style={{ position: "absolute", left: x0 - GW - CW + shift, top: (fs - cs) / 2 + 2, display: "flex", gap: 8, opacity: clamp01((l1 - n * 1.2) / 4), filter: SH }}>
+          {[0, 1, 2].map((j) => { const on = l1 >= 0 && Math.floor(l1 / 4) % 3 === 2 - j; return <div key={j} style={{ opacity: on ? 1 : 0.45 }}><Chev s={cs} color={on ? BRAND.lime : CREAM} flip w={0.2} /></div>; })}
         </div>
         <div style={{ position: "absolute", left: x0 + shift, top: 0, display: "flex", ...BIG(fs, true) }}>
           {ch.map((c, i) => { const li = l1 - (n - 1 - i) * 1.2; return <span key={i} style={{ display: "inline-block", opacity: clamp01(li / 2), transform: `translateX(${(1 - pop(li, fps)) * 130}px)` }}>{c}</span>; })}
