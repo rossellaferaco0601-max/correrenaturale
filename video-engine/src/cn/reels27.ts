@@ -544,7 +544,7 @@ const K11: ReelDef = {
     elements: [
       // apertura che nomina l'argomento: la base lime si stende e le due righe ci cadono sopra
       { kind: "slab", at: 0.2, dur: 1.65, y: 0.5, small: "stiamo parlando di", big: "Camminata e corsa", big2: "all'indietro", onAt: [0.25, 0.7] },
-      { kind: "plus", at: s11(316.36), dur: 4.5, y: 0.47, small: "nei tuoi allenamenti", a: "Semplice", b: "Efficace", cues: ["semplice", "e", "incredibilmente"] },
+      { kind: "plus", at: s11(316.36), dur: 4.5, y: 0.49, small: "nei tuoi allenamenti", a: "Semplice", b: "Efficace", cues: ["semplice", "e", "incredibilmente"] },
       { kind: "hook5", at: s11(321.3), dur: 2.35, y: 0.5, num: 3, big: "Modi pratici", cues: ["ti"] },
       // i tre modi: stessa intestazione a passi, il pallino salta e il numero gira
       { kind: "stepn", at: s11(324.3), dur: 7.3, y: 0.47, n: 1, of: 3, lines: ["Riscaldamento", "1-2 minuti"], cues: ["inserisci", "uno"] },
@@ -635,7 +635,7 @@ const K13: ReelDef = {
     segments: SEG13,
     elements: [
       { kind: "circled", at: 0.2, dur: 1.65, y: 0.5, small: "camminata e corsa", big: "All'indietro", ring: "All'indietro", onAt: [0.5] },
-      { kind: "kin3", at: s13(423.46), dur: 4.1, y: 0.5, small: "due pratiche", items: ["Potenti", "Utili", "Per tutti"], cues: ["potenti", "utili", "applicabili"] },
+      { kind: "kin3", at: s13(423.46), dur: 3.3, y: 0.5, small: "due pratiche", items: ["Potenti", "Utili", "Per tutti"], cues: ["potenti", "utili", "e"] },
       { kind: "pills3", at: s13(428.22), dur: 4.7, y: 0.47, items: ["Concentrazione", "Equilibrio", "Forza"], cues: ["concentrazione", "equilibrio", "forza"] },
       { kind: "stars5", at: s13(433.04), dur: 1.2, y: 0.5, big: "Così efficaci", onAt: [0.05, 0.15] },
       { kind: "unlock", at: s13(434.92), dur: 4.8, y: 0.49, small: "esci dalla", a: "Zona di comfort", b: "Nuove capacità", cues: ["zona", "sviluppare", "nuove"] },

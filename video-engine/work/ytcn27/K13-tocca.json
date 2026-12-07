@@ -1,0 +1,25 @@
+{
+ "id": "K13-tocca",
+ "src": "public/ytcn27/ytcn27_src.mp4",
+ "out": "public/ytcn27/masters/K13-tocca.mp4",
+ "shots": "work/ytcn27_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 11.4,
+   "to": 14.6
+  },
+  {
+   "from": 423.36,
+   "to": 460.7933
+  }
+ ],
+ "crops": {}
+}
