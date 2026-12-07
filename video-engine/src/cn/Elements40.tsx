@@ -89,7 +89,7 @@ export const BackWord: React.FC<P<"backword">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   // le tre frecce occupano la LORO larghezza vera (prima la colonna era fissa a 150 px e l'ultima freccia finiva sotto la prima lettera: Ross 7/12)
-  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), fs = fit(el.big, 900 - 240, 122), cs = fs * 0.62, CW = 3 * cs * 0.62 + 16, GW = 40, ch = [...el.big], n = ch.length, tw = em(el.big) * fs;
+  const l0 = local - cueF(el, 0, fps, 0.2), l1 = local - cueF(el, 1, fps, 1), fs = fit(el.big, 900 - 240, 122), cs = fs * 0.62, CW = 3 * cs * 0.62 + 16, GW = 54, ch = [...el.big], n = ch.length, tw = em(el.big) * fs;
   const step = l1 < n * 1.2 + 4 ? 0 : Math.min(2, Math.floor((l1 - n * 1.2 - 4) / 9) + 1), sl = l1 - n * 1.2 - 4 - (step - 1) * 9, shift = step === 0 ? 0 : -(step - 1) * 24 - 24 * interpolate(sl, [0, 5], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) }), x0 = (W - tw - CW - GW) / 2 + CW + GW + 24;
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
@@ -204,7 +204,7 @@ export const Rewind2: React.FC<P<"rewind2">> = ({ el, start }) => {
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", opacity: el.hardOut ? 1 : out8(local, durF) }}>
       <div style={{ position: "relative", height: PH }}>{pill(el.a, 0, x0, wa)}{pill(el.b, 1, x0 + wa + gap, wb)}</div>
-      <div style={{ marginTop: 10, textAlign: "center", ...BIG(fs, true), ...slam(l2, fps, 0.4), transform: `scale(${(1 + (1 - pop(l2, fps)) * 0.4) * again(2)})` }}>{el.big}</div>
+      <div style={{ marginTop: 10, textAlign: "center", ...BIG(fs, true), ...slam(l2, fps, 0.4), transform: `scale(${(1 + (1 - pop(l2, fps)) * 0.4) * again(2)})`, transformOrigin: "50% 0%" }}>{el.big}</div>
     </div>
   );
 };
