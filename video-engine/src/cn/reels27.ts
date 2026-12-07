@@ -536,7 +536,7 @@ const s11 = (src: number) => fromSrc(src, SEG11);
 const K11: ReelDef = {
   id: "K11-pratica",
   title: "Tre modi per inserirla nei tuoi allenamenti",
-  cover: { frame: 300, kicker: KICKER, lines: ["Come inserirla", "nei tuoi allenamenti"], accent: "Come inserirla" },
+  cover: { frame: 904, kicker: KICKER, lines: ["Come inserirla", "nei tuoi allenamenti"], accent: "Come inserirla" },
   props: {
     ...base2,
     master: master("K11-pratica"),
@@ -584,7 +584,7 @@ const s12 = (src: number) => fromSrc(src, SEG12);
 const K12: ReelDef = {
   id: "K12-errori",
   title: "Due errori da evitare",
-  cover: { frame: 60, kicker: KICKER, lines: ["Due errori", "da evitare"], accent: "Due errori" },
+  cover: { frame: 278, kicker: KICKER, lines: ["Due errori", "da evitare"], accent: "Due errori" },
   props: {
     ...base2,
     master: master("K12-errori"),
