@@ -81,7 +81,7 @@ const RAW27: ReelDef[] = [
     },
     didascalia: CAP(`A volte, per andare avanti più velocemente, bisogna fare qualche passo indietro.
 
-La camminata e la corsa all'indietro sembrano controintuitive, ma sono due pratiche semplici, accessibili a tutti e incredibilmente potenti per migliorare la tua corsa. E quasi sempre vengono sottovalutate.`, COACH("Vuoi imparare a correre bene?")),
+La camminata e la corsa all'indietro sembrano controintuitive, ma sono due pratiche semplici, accessibili a tutti e incredibilmente potenti per migliorare la tua corsa. E spesso vengono davvero sottovalutate.`, COACH("Vuoi imparare a correre bene?")),
   },
   {
     id: "K2-muscoli",
@@ -442,7 +442,7 @@ const K1: ReelDef = {
   },
   didascalia: CAP(`A volte, per andare avanti più velocemente, bisogna fare qualche passo indietro.
 
-La camminata e la corsa all'indietro sembrano controintuitive, ma sono due pratiche semplici, accessibili a tutti e incredibilmente potenti per migliorare la tua corsa. E quasi sempre vengono sottovalutate.
+La camminata e la corsa all'indietro sembrano controintuitive, ma sono due pratiche semplici, accessibili a tutti e incredibilmente potenti per migliorare la tua corsa. E spesso vengono davvero sottovalutate.
 
 Quando cammini o corri all'indietro il corpo è costretto a lavorare in modo diverso, dal punto di vista meccanico e da quello motorio. E migliorano equilibrio e coordinazione, perché il cervello deve gestire un movimento che non fa parte della routine quotidiana: prende consapevolezza a livello propriocettivo e si riorganizza a livello coordinativo.`, "Hai mai provato a correre all'indietro? Com'è andata? Raccontacelo nei commenti."),
 };
