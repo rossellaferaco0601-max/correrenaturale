@@ -94,6 +94,8 @@ python serie.py ridisegna                                 rifà solo le grafiche
 ```
 - Valgono le stesse regole del flusso quotidiano; in più la copertina non può contenere nomi, numeri o risultati e deve avere una citazione breve.
 - Ogni testimonianza entra in un solo contenuto e viene scritta nel registro: per 90 giorni il flusso quotidiano non la riusa.
+- `python serie.py paure --quanti 9` fa la serie «Le paure dei runner»: le paure stanno in `paure.json` (si possono aggiungere o togliere). Valgono le testimonianze che raccontano la paura (lette da Claude) e quelle che la smentiscono con il loro risultato (colonne «Obiezione che smonta» e «Profilo allievo»); a nessun allievo viene attribuita una paura che non ha scritto. Escono solo caroselli, in `Serie-paure/`.
+- `--modello opus` usa un altro modello per `claude -p` quando quello predefinito ha finito il limite dell'abbonamento.
 - I problemi che riguardano malattie sono esclusi dalla serie (restano utilizzabili solo come esperienza personale).
 - Le schermate riportano le parole esatte dell'allievo ma sono ricomposte in stile brand: non sono gli screenshot originali.
 

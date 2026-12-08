@@ -82,13 +82,13 @@ def istruzioni(oggi: date, piano: dict, rosa: list[Testimonianza], modelli: list
         tema = f"""
 # 0. Il problema di questo contenuto: «{problema['titolo']}»
 {problema.get('descrizione', '')}
-- Tutto il contenuto ruota intorno a QUESTO problema. Tutti i candidati lo hanno vissuto.
+- Tutto il contenuto ruota intorno a QUESTO problema. {problema.get('nota_candidati') or 'Tutti i candidati lo hanno vissuto.'}
 - COPERTINA (primo elemento): il «titolo» dice questo problema con le parole di chi lo vive, rivolto a chi legge (seconda persona, domanda o affermazione; puoi riformulare «{problema['titolo']}» ma il problema deve restare lo stesso e riconoscibile al primo sguardo). Nel titolo di copertina NON ci sono: il risultato, il nome dell'allievo, tempi di gara o altri numeri, la soluzione.
-- La copertina ha «testo» vuoto e UNA sola citazione breve (max 150 caratteri) in cui un allievo racconta questo problema con parole sue: sotto il titolo comparirà come schermata del suo messaggio.
+- La copertina ha «testo» vuoto e UNA sola citazione breve (max 150 caratteri) {problema.get('citazione_copertina') or 'in cui un allievo racconta questo problema con parole sue'}: sotto il titolo comparirà come schermata del suo messaggio.
 - Le citazioni compaiono come schermate dei messaggi degli allievi: sono il cuore del contenuto. Scegli i passaggi più vivi e concreti.
 """
         scelta = """- Usa 2 o 3 testimonianze (storia unita) quando più voci rendono il problema più riconoscibile; una sola (storia singola) se il suo «testo» basta a raccontare problema, cambiamento e risultato.
-- Scegli solo candidati il cui testo parla davvero di questo problema."""
+- """ + (problema.get("nota_scelta") or "Scegli solo candidati il cui testo parla davvero di questo problema.")
     else:
         tema = ""
         scelta = """- STORIA SINGOLA (una testimonianza): quando il suo «testo» ha abbastanza dettagli (problema chiaro, cosa è cambiato, risultato concreto). È la scelta normale.

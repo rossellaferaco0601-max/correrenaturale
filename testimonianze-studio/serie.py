@@ -24,6 +24,8 @@ sys.path.insert(0, str(QUI))
 from ts import consegna, controlli, dati, grafica, scrittura, selezione  # noqa: E402
 
 CARTELLA = "Serie-problemi"
+CARTELLA_PAURE = "Serie-paure"
+TEMA_PAURE = 3   # sfasa la rotazione dei colori rispetto alla serie problemi
 IN_PARALLELO = 4
 
 ETICHETTA = """Per ogni testimonianza qui sotto dimmi QUALE PROBLEMA aveva la persona prima o durante il percorso: la difficoltà,
@@ -102,7 +104,8 @@ def _punti(t, m, oggi, config) -> float:
     return m["dettaglio"] * 3 + t.forza * 2 + selezione.punti_stagione(t, oggi, config) * .5 + min(len(t.testo_pulito), 1500) / 500
 
 
-def assegna(problemi: list[dict], validi: list, registro, oggi: date, config: dict, quanti: int, per_rosa=4, salta=()) -> list[dict]:
+def assegna(problemi: list[dict], validi: list, registro, oggi: date, config: dict, quanti: int, per_rosa=4, salta=(),
+            solo_carosello=False) -> list[dict]:
     """Sceglie i problemi della serie e divide le testimonianze: nessuna entra in due contenuti."""
     per_id = {t.id: t for t in validi}
     gia = {r["id"] for r in registro.righe if CARTELLA not in r.get("cartella", "")}  # usate nelle consegne quotidiane, anche di oggi
@@ -116,9 +119,12 @@ def assegna(problemi: list[dict], validi: list, registro, oggi: date, config: di
         liberi = [(per_id[m["id"]], m) for m in p["membri"] if m["id"] in per_id and m["id"] not in prese
                   and per_id[m["id"]].forza >= minima and m["dettaglio"] >= 1 and not per_id[m["id"]].salute]
         liberi.sort(key=lambda tm: -_punti(tm[0], tm[1], oggi, config))
-        if len(liberi) < 4:
+        if len(liberi) < (3 if solo_carosello else 4):
             continue
-        car, sto = [t for t, _ in liberi[0::2][:per_rosa]], [t for t, _ in liberi[1::2][:per_rosa]]
+        if solo_carosello:
+            car, sto = [t for t, _ in liberi[:per_rosa]], []
+        else:
+            car, sto = [t for t, _ in liberi[0::2][:per_rosa]], [t for t, _ in liberi[1::2][:per_rosa]]
         prese |= {t.id for t in car + sto}
         piano.append(dict(n=len(piano) + 1, problema=p, carosello=car, stories=sto))
     return piano
@@ -144,15 +150,17 @@ def scrivi_pezzo(radice: Path, config: dict, oggi: date, voce: dict, formato: st
         errori, avvisi = controlli.controlla(con, formato, rosa, [modello], config, serie=True)
         if not errori:
             break
-    cartella = radice / CARTELLA / f"{voce['n']:02d}-{p['chiave']}" / formato
+    cartella = radice / voce.get("cartella", CARTELLA) / f"{voce['n']:02d}-{p['chiave']}" / formato
     if errori or not con:
         consegna.scrivi_errore(cartella, "CONTENUTO NON GENERATO", "- " + "\n- ".join(errori))
         return dict(n=voce["n"], formato=formato, ok=False, errori=errori, cartella=cartella)
     usate = [rosa[i] for i in con["ids"]]
     sel = dict(validi=voce["validi"], forti_liberi=voce["forti"], in_leva=len(rosa_l), esclusi={}, note=[])
-    file = consegna.scrivi(cartella, oggi, piano, con, usate, sel, avvisi, config, ctx={"tema": voce["n"] - 1 + (formato == "stories")})
+    for c in (con["elementi"][0].get("citazioni") or [])[:1]:
+        c["audio"] = rosa[c["id"]].audio
+    file = consegna.scrivi(cartella, oggi, piano, con, usate, sel, avvisi, config, ctx={"tema": voce["n"] - 1 + voce.get("tema", 0) + (formato == "stories")})
     scheda = cartella / "scheda.md"
-    scheda.write_text(f"**Serie problemi · n. {voce['n']} · «{p['titolo']}»** — problema raccontato in {p['testimonianze']} testimonianze "
+    scheda.write_text(f"**{voce.get('serie', 'Serie problemi')} · n. {voce['n']} · «{p['titolo']}»** — problema raccontato in {p['testimonianze']} testimonianze "
                       f"({p['forti']} con Forza 4–5).\n\n" + scheda.read_text(encoding="utf-8"), encoding="utf-8")
     (cartella / "contenuto.json").write_text(json.dumps(con, ensure_ascii=False, indent=1), encoding="utf-8")
     _foglio(file, cartella.parent / f"anteprima-{formato}.jpg", 560 if formato == "carosello" else 640)
@@ -195,8 +203,9 @@ def _foglio(file: list[Path], uscita: Path, alt: int):
 
 
 def _contenuti(radice: Path):
-    """Tutti i contenuto.json già scritti: la serie e le consegne quotidiane."""
-    return sorted((radice / CARTELLA).glob("*/*/contenuto.json")) + sorted(radice.glob("Consegne/*/contenuto.json"))
+    """Tutti i contenuto.json già scritti: le serie e le consegne quotidiane."""
+    return (sorted((radice / CARTELLA).glob("*/*/contenuto.json")) + sorted((radice / CARTELLA_PAURE).glob("*/*/contenuto.json"))
+            + sorted(radice.glob("Consegne/*/contenuto.json")))
 
 
 def evidenzia(radice: Path, config: dict):
@@ -220,9 +229,9 @@ def ridisegna(radice: Path, config: dict):
     audio = {t.id for t in dati.carica(radice / "dati" / "testimonianze.csv") if t.audio}
     for cj in _contenuti(radice):
         con = json.loads(cj.read_text(encoding="utf-8"))
-        in_serie = CARTELLA in str(cj)
+        in_serie = CARTELLA in str(cj) or CARTELLA_PAURE in str(cj)
         formato = cj.parent.name if in_serie else ("carosello" if con["modello"].startswith("C-") else "stories")
-        tema = (int(cj.parent.parent.name[:2]) - 1 + (formato == "stories")) if in_serie else dati.leggi_data(cj.parent.name[:10]).toordinal()
+        tema = (int(cj.parent.parent.name[:2]) - 1 + (TEMA_PAURE if CARTELLA_PAURE in str(cj) else 0) + (formato == "stories")) if in_serie else dati.leggi_data(cj.parent.name[:10]).toordinal()
         for c in (con["elementi"][0].get("citazioni") or [])[:1]:
             c["audio"] = c["id"] in audio
         tele = modelli.disegna(con["modello"], con, {"tema": tema, "usa_foto": config.get("grafica", {}).get("usa_foto", True)})
@@ -261,22 +270,114 @@ def _indice(radice: Path, piano: list[dict], ris: list[dict], problemi: list[dic
     (radice / CARTELLA / "INDICE.md").write_text("\n".join(righe) + "\n", encoding="utf-8")
 
 
+CLASSIFICA = """Qui sotto ci sono paure e problemi tipici dei runner, poi alcune testimonianze di allievi di una scuola di corsa.
+Per ogni testimonianza dimmi quali di queste paure RACCONTA davvero (la persona dice di averla avuta, o il testo la mostra chiaramente),
+e quanto ne parla: 1 accenno, 2 chiaro, 3 raccontata con particolari. Al massimo 2 paure per testimonianza; nessuna se non ne racconta.
+Usa solo quello che c'è scritto: non dedurre paure che il testo non dice.
+Rispondi con un solo oggetto JSON: {"righe": [{"id": "...", "paure": [{"chiave": "...", "dettaglio": 2, "frase": "la paura con le sue parole, 3-10 parole"}]}]}
+
+Paure:
+"""
+
+
+def paure(radice: Path, config: dict, oggi: date, quanti: int, solo: int | None = None) -> list[dict]:
+    """Serie «paure»: un carosello per ciascuna delle paure tipiche dei runner (paure.json), costruito sulle
+    testimonianze non ancora usate che quella paura la raccontano."""
+    elenco = json.loads((QUI / "paure.json").read_text(encoding="utf-8"))["paure"]
+    _, validi, registro = _carica(radice, config, oggi)
+    chiavi = {p["chiave"] for p in elenco}
+    testa = "\n".join(f"- {p['chiave']}: {p['descrizione']}" for p in elenco) + "\n\nTestimonianze:\n"
+    lotti = [validi[i:i + 20] for i in range(0, len(validi), 20)]
+
+    def classifica(lotto):
+        righe = [dict(id=t.id, obiezione=t.obiezioni, profilo=t.profilo, testo=t.testo_pulito[:1800]) for t in lotto]
+        for _ in range(3):
+            try:
+                r = scrittura.chiedi_a_claude(CLASSIFICA + testa + json.dumps(righe, ensure_ascii=False, indent=1), config)
+                return [x for x in r.get("righe", []) if str(x.get("id")) in {t.id for t in lotto}]
+            except Exception as e:
+                print("  riprovo un lotto:", str(e)[:120])
+        return []
+
+    with ThreadPoolExecutor(IN_PARALLELO) as ex:
+        etichette = [x for l in ex.map(classifica, lotti) for x in l]
+    per_id = {t.id: t for t in validi}
+    pref = config["selezione"]["forza_preferita"]
+    problemi = []
+    for p in elenco:
+        # chi RACCONTA la paura (letto da Claude) vale di più di chi la SMONTA col suo risultato (colonna «Obiezione che smonta»)
+        membri = {}
+        for e in etichette:
+            for q in e.get("paure") or []:
+                if q.get("chiave") == p["chiave"]:
+                    membri[str(e["id"])] = dict(id=str(e["id"]), frase=q.get("frase", ""), dettaglio=int(q.get("dettaglio") or 0) + 1, racconta=True)
+        for t in validi:
+            if t.id not in membri and (set(t.obiezioni) & set(p.get("obiezioni", [])) or set(t.profilo) & set(p.get("profili", []))):
+                membri[t.id] = dict(id=t.id, frase="", dettaglio=1, racconta=False)
+        membri = list(membri.values())
+        problemi.append(dict(chiave=p["chiave"], titolo=p["titolo"], descrizione=p["descrizione"], salute=False,
+                             racconta=sum(m["racconta"] for m in membri),
+                             nota_candidati="Alcuni candidati raccontano questa paura; altri la SMENTISCONO con il loro percorso e il loro risultato. "
+                                            "Non attribuire mai a un allievo una paura o un pensiero che il suo testo non dice: la paura la dici tu, rivolta a chi legge.",
+                             citazione_copertina="che risponda alla paura del titolo: l'allievo che la racconta con parole sue oppure, se nessuno la racconta, la frase che più la smentisce",
+                             nota_scelta="Scegli i candidati il cui testo racconta questa paura o la smentisce in modo chiaro e concreto.",
+                             testimonianze=len(membri), forti=sum(1 for m in membri if per_id[m["id"]].forza >= pref), membri=membri))
+    (radice / "dati").mkdir(exist_ok=True)
+    (radice / "dati" / "paure.json").write_text(json.dumps(dict(data=oggi.isoformat(), valide=len(validi), paure=problemi), ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Testimonianze libere e valide: {len(validi)}")
+    for p in problemi:
+        print(f"  {p['testimonianze']:3d} ({p['forti']:2d} forti, {p['racconta']} la raccontano)  {p['titolo']}")
+    # l'ordine è quello di paure.json: prima le paure scelte, poi le altre se servono
+    piano = assegna(problemi, validi, registro, oggi, config, quanti, per_rosa=4, solo_carosello=True)
+    forti = sum(1 for t in validi if t.forza >= pref)
+    for v in piano:
+        v.update(validi=len(validi), forti=forti, cartella=CARTELLA_PAURE, serie="Serie paure", tema=TEMA_PAURE)
+    lavori = [v for v in piano if solo in (None, v["n"])]
+    with ThreadPoolExecutor(IN_PARALLELO) as ex:
+        ris = list(ex.map(lambda v: scrivi_pezzo(radice, config, oggi, v, "carosello", None), lavori))
+    rifatti = {str(r["cartella"]) for r in ris}
+    registro.righe = [r for r in registro.righe if r.get("cartella") not in rifatti]
+    for r in ris:
+        if r["ok"]:
+            registro.registra(oggi, r["usate"], "carosello", r["con"]["modello"], "Serie paure", r["con"]["storia"], r["cartella"], aggiungi=True)
+    righe = [f"# Serie «paure» · {oggi.isoformat()}", "", "Un carosello per ciascuna delle paure tipiche dei runner, costruito sulle testimonianze "
+             "non ancora usate che quella paura la raccontano.", "", "| N. | Paura | Testimonianze libere che la raccontano | Carosello |", "|---|---|---|---|"]
+    per_n = {r["n"]: r for r in ris}
+    for v in piano:
+        r, p = per_n.get(v["n"]), v["problema"]
+        cella = "non rifatto" if not r else (f"{r['pezzi']} slide · " + ", ".join(t.firma or "anonimo" for t in r["usate"])) if r["ok"] else "NON GENERATO (vedi ERRORE.txt)"
+        righe.append(f"| {v['n']:02d} | {p['titolo']} | {p['testimonianze']} | {cella} |")
+    fuori = [p for p in problemi if p["chiave"] not in {v["problema"]["chiave"] for v in piano}]
+    if fuori:
+        righe += ["", "Non in serie (meno di 3 testimonianze libere che la raccontano): " + "; ".join(f"{p['titolo']} ({p['testimonianze']})" for p in fuori) + "."]
+    (radice / CARTELLA_PAURE).mkdir(parents=True, exist_ok=True)
+    (radice / CARTELLA_PAURE / "INDICE.md").write_text("\n".join(righe) + "\n", encoding="utf-8")
+    return ris
+
+
 def main():
     ap = argparse.ArgumentParser(description="Serie problemi")
-    ap.add_argument("comando", choices=["analisi", "genera", "ridisegna", "evidenzia"])
+    ap.add_argument("comando", choices=["analisi", "genera", "ridisegna", "evidenzia", "paure"])
     ap.add_argument("--radice")
     ap.add_argument("--data")
     ap.add_argument("--quanti", type=int, default=10)
     ap.add_argument("--solo", type=int)
+    ap.add_argument("--modello", help="modello per claude -p (es. opus), al posto di quello in config.json")
     ap.add_argument("--salta", default="", help="chiavi dei problemi da lasciare fuori, separate da virgola")
     a = ap.parse_args()
     radice = Path(a.radice).resolve() if a.radice else QUI
     config = json.loads((QUI / "config.json").read_text(encoding="utf-8"))
+    if a.modello:
+        config["claude"]["modello"] = a.modello
     oggi = dati.leggi_data(a.data) if a.data else date.today()
     if a.comando == "ridisegna":
         return ridisegna(radice, config)
     if a.comando == "evidenzia":
         return evidenzia(radice, config)
+    if a.comando == "paure":
+        for r in paure(radice, config, oggi, a.quanti, a.solo):
+            print(f"  {r['n']:02d} {'ok · ' + str(r['pezzi']) + ' slide · ' + ', '.join(t.id for t in r['usate']) if r['ok'] else 'NON GENERATO: ' + '; '.join(r['errori'])[:200]}")
+        return
     if a.comando == "analisi":
         r = analisi(radice, config, oggi)
         print(f"Testimonianze valide {r['valide']}, con un problema raccontato {r['con_problema']}")

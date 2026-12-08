@@ -1,0 +1,75 @@
+{
+ "_nota": "Paure e problemi tipici dei runner per la serie «paure» (python serie.py paure). Il titolo è la direzione della copertina: Claude lo riformula, ma la paura resta quella. Si possono aggiungere, togliere o riordinare. «obiezioni» e «profili»: valori delle colonne del foglio che contano come testimonianze che smontano quella paura.",
+ "paure": [
+  {
+   "chiave": "troppo-vecchio",
+   "titolo": "Pensi di essere troppo vecchio per migliorare?",
+   "descrizione": "La paura che l'età sia un limite: per iniziare, per migliorare, per preparare una gara lunga. «Alla mia età ormai…».",
+   "obiezioni": [
+    "Sono troppo vecchio/a"
+   ],
+   "profili": [
+    "Over 50"
+   ]
+  },
+  {
+   "chiave": "tempi-fermi",
+   "titolo": "Ti alleni, ma i tuoi tempi non si muovono più?",
+   "descrizione": "Il plateau: ci si allena con costanza, magari anche di più, e il cronometro resta fermo o peggiora. La frustrazione di non capire perché.",
+   "obiezioni": [
+    "Sono fermo/a sui tempi"
+   ]
+  },
+  {
+   "chiave": "paura-di-farsi-male",
+   "titolo": "Hai paura di farti male se aumenti i chilometri?",
+   "descrizione": "La paura di un infortunio PRIMA che arrivi: aumentare il carico, preparare una distanza nuova, tornare dopo uno stop con il timore che il dolore torni.",
+   "obiezioni": [
+    "Ho dolori / mi infortuno"
+   ],
+   "profili": [
+    "Ex infortunato"
+   ]
+  },
+  {
+   "chiave": "non-sono-portato",
+   "titolo": "Pensi di non essere fatto per correre?",
+   "descrizione": "La convinzione di non avere il fisico o il talento: «la corsa non fa per me», «non sono portato», «io non sono un runner».",
+   "obiezioni": [
+    "Non fa per me",
+    "Parto da zero"
+   ]
+  },
+  {
+   "chiave": "troppo-lento",
+   "titolo": "Ti senti lento e hai paura di restare indietro?",
+   "descrizione": "Il confronto con gli altri: sentirsi lenti, temere di essere gli ultimi, di non stare al passo del gruppo, di essere giudicati."
+  },
+  {
+   "chiave": "senza-tempo",
+   "titolo": "Tra lavoro e famiglia non trovi il tempo per allenarti?",
+   "descrizione": "Pochi minuti liberi, orari impossibili, la sensazione che senza tante ore a settimana non si possa preparare niente di serio.",
+   "obiezioni": [
+    "Non ho tempo"
+   ]
+  },
+  {
+   "chiave": "crampi",
+   "titolo": "Hai paura che i crampi ti fermino proprio in gara?",
+   "descrizione": "Crampi e contratture che arrivano nella parte finale e costringono a fermarsi o a camminare, e la paura che succeda di nuovo."
+  },
+  {
+   "chiave": "ripartire-dopo-stop",
+   "titolo": "Ti sei fermato a lungo e hai paura di ricominciare?",
+   "descrizione": "Ripartire dopo mesi o anni (lavoro, figli, infortunio, pandemia): la paura di aver perso tutto e di dover ricominciare da capo."
+  },
+  {
+   "chiave": "allenarsi-da-soli",
+   "titolo": "Ti alleni da solo e non sai se lo stai facendo bene?",
+   "descrizione": "Correre senza una guida: tabelle prese da internet, dubbi su ritmi e carichi, la sensazione di andare a tentativi.",
+   "obiezioni": [
+    "Online non funziona"
+   ]
+  }
+ ]
+}
