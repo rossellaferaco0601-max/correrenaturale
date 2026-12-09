@@ -173,7 +173,7 @@ def _schermo(t: Tela, s, x, y, w, cit: list, dim=42, ombra=.2):
     H = testa + sum(alt) + round(16 * s) * (len(cit) - 1) + pad
     t.rett(x, y, w, H, BIANCO, raggio=46, ombra=ombra)
     _avatar(t, x + pad, y + pad, d, c0)
-    t.testo(x + pad + d + round(22 * s), y + pad + round(3 * s), w - pad * 2 - d - 30, c0.get("firma") or "Un nostro allievo", 35 * s, NERO, peso="Bold")
+    t.testo(x + pad + d + round(22 * s), y + pad + round(3 * s), w - pad * 2 - d - 30, c0.get("firma") or "Dai nostri allievi", 35 * s, NERO, peso="Bold")
     t.testo(x + pad + d + round(22 * s), y + pad + round(44 * s), w - pad * 2 - d - 30, c0.get("origine") or "dal suo messaggio", 25 * s, GRIGIO)
     yy = y + testa
     for c, h in zip(cit, alt):
@@ -193,7 +193,10 @@ def _lettore(t: Tela, s, x, y, w, c, ombra=.3):
     t.triangolo(round(x + pad + d * .38), round(y + pad + d * .28), round(d * .34), round(d * .44), BIANCO)
     x0 = x + pad + d + round(34 * s)
     x1 = x + w - pad
-    t.testo(x0, y + pad, x1 - x0, c.get("firma") or "Un nostro allievo", 40 * s, NERO, peso="Bold")
+    nome, largo, dim = c.get("firma") or "Dai nostri allievi", x1 - x0 - round(250 * s), 40 * s
+    while dim > 26 * s and font("Bold", dim).getlength(nome) > largo:   # il nome sta sempre su una riga
+        dim *= .94
+    t.testo(x0, round(y + pad + (40 * s - dim) * .6), largo, nome, dim, NERO, peso="Bold")
     t.testo(x1 - 300, y + pad + round(10 * s), 300, "audio originale", 25 * s, GRIGIO, allinea="dx")
     n = 30
     passo = (x1 - x0) / n

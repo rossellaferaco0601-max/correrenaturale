@@ -148,6 +148,10 @@ def scrivi_pezzo(radice: Path, config: dict, oggi: date, voce: dict, formato: st
             continue
         con["modello"] = con.get("modello") or modello
         errori, avvisi = controlli.controlla(con, formato, rosa, [modello], config, serie=True)
+        obb = voce.get("obbligatoria")
+        if obb and (obb not in con.get("ids", []) or not con["elementi"] or
+                    (con["elementi"][0].get("citazioni") or [{}])[0].get("id") != obb):
+            errori.append(f"La testimonianza {obb} (quella con l'audio) è obbligatoria e la sua citazione va in copertina.")
         if not errori:
             break
     cartella = radice / voce.get("cartella", CARTELLA) / f"{voce['n']:02d}-{p['chiave']}" / formato
@@ -205,7 +209,7 @@ def _foglio(file: list[Path], uscita: Path, alt: int):
 def _contenuti(radice: Path):
     """Tutti i contenuto.json già scritti: le serie e le consegne quotidiane."""
     return (sorted((radice / CARTELLA).glob("*/*/contenuto.json")) + sorted((radice / CARTELLA_PAURE).glob("*/*/contenuto.json"))
-            + sorted(radice.glob("Consegne/*/contenuto.json")))
+            + sorted((radice / "Serie-audio").glob("*/*/contenuto.json")) + sorted(radice.glob("Consegne/*/contenuto.json")))
 
 
 def evidenzia(radice: Path, config: dict):
@@ -229,9 +233,10 @@ def ridisegna(radice: Path, config: dict):
     audio = {t.id for t in dati.carica(radice / "dati" / "testimonianze.csv") if t.audio}
     for cj in _contenuti(radice):
         con = json.loads(cj.read_text(encoding="utf-8"))
-        in_serie = CARTELLA in str(cj) or CARTELLA_PAURE in str(cj)
+        in_serie = CARTELLA in str(cj) or CARTELLA_PAURE in str(cj) or "Serie-audio" in str(cj)
         formato = cj.parent.name if in_serie else ("carosello" if con["modello"].startswith("C-") else "stories")
-        tema = (int(cj.parent.parent.name[:2]) - 1 + (TEMA_PAURE if CARTELLA_PAURE in str(cj) else 0) + (formato == "stories")) if in_serie else dati.leggi_data(cj.parent.name[:10]).toordinal()
+        tema = (int(cj.parent.parent.name[:2]) - 1 + (TEMA_PAURE if CARTELLA_PAURE in str(cj) else 1 if "Serie-audio" in str(cj) else 0)
+                + (formato == "stories")) if in_serie else dati.leggi_data(cj.parent.name[:10]).toordinal()
         for c in (con["elementi"][0].get("citazioni") or [])[:1]:
             c["audio"] = c["id"] in audio
         tele = modelli.disegna(con["modello"], con, {"tema": tema, "usa_foto": config.get("grafica", {}).get("usa_foto", True)})
@@ -268,6 +273,42 @@ def _indice(radice: Path, piano: list[dict], ris: list[dict], problemi: list[dic
         righe.append(f"| {p['titolo']} | {p['testimonianze']} | {p['forti']} | {nota} |")
     (radice / CARTELLA).mkdir(parents=True, exist_ok=True)
     (radice / CARTELLA / "INDICE.md").write_text("\n".join(righe) + "\n", encoding="utf-8")
+
+
+CARTELLA_AUDIO = "Serie-audio"
+
+
+def audio(radice: Path, config: dict, oggi: date, voci: list[dict]) -> list[dict]:
+    """Caroselli con l'AUDIO in copertina: la testimonianza con l'audio apre il carosello (lettore su cui montare
+    l'originale) e altre testimonianze libere sullo stesso tema completano il racconto.
+    voci: [{chiave, titolo, descrizione, audio: ID, compagne: [ID, ...]}]"""
+    tutte, validi, registro = _carica(radice, config, oggi)
+    per_id = {t.id: t for t in tutte}
+    lavori = []
+    for n, v in enumerate(voci, 1):
+        a = per_id[v["audio"]]
+        motivo = selezione.motivo_esclusione(a, oggi, registro, config)
+        if motivo and not (motivo.startswith("testo troppo breve") and len(a.testo_pulito) >= 60):
+            raise SystemExit(f"{a.id} non si può usare: {motivo}")   # per la copertina audio basta una frase breve
+        if not a.audio:
+            raise SystemExit(f"{a.id} non ha audio o video tra gli allegati")
+        compagne = [per_id[i] for i in v["compagne"] if i in {t.id for t in validi} and not per_id[i].salute]
+        problema = dict(chiave=v["chiave"], titolo=v["titolo"], descrizione=v["descrizione"], salute=False, testimonianze=len(compagne) + 1, forti=0,
+                        nota_candidati=f"La testimonianza {a.id} ha un AUDIO originale: è obbligatoria, apre il carosello e la sua citazione va in copertina. "
+                                       "Le altre testimonianze completano il racconto: alcune raccontano questo problema, altre lo smentiscono con il loro percorso. "
+                                       "Non attribuire mai a un allievo una paura o un pensiero che il suo testo non dice.",
+                        citazione_copertina=f"della testimonianza {a.id}, quella con l'audio (in copertina comparirà il lettore audio con il suo nome)",
+                        nota_scelta=f"Usa SEMPRE la {a.id} più 1 o 2 delle altre (storia unita).")
+        lavori.append(dict(n=n, problema=problema, carosello=[a] + compagne, stories=[], validi=len(validi), forti=0,
+                           cartella=CARTELLA_AUDIO, serie="Serie audio", tema=1, obbligatoria=a.id))
+    with ThreadPoolExecutor(IN_PARALLELO) as ex:
+        ris = list(ex.map(lambda v: scrivi_pezzo(radice, config, oggi, v, "carosello", None), lavori))
+    rifatti = {str(r["cartella"]) for r in ris}
+    registro.righe = [r for r in registro.righe if r.get("cartella") not in rifatti]
+    for r in ris:
+        if r["ok"]:
+            registro.registra(oggi, r["usate"], "carosello", r["con"]["modello"], "Serie audio", r["con"]["storia"], r["cartella"], aggiungi=True)
+    return ris
 
 
 CLASSIFICA = """Qui sotto ci sono paure e problemi tipici dei runner, poi alcune testimonianze di allievi di una scuola di corsa.
@@ -357,7 +398,8 @@ def paure(radice: Path, config: dict, oggi: date, quanti: int, solo: int | None 
 
 def main():
     ap = argparse.ArgumentParser(description="Serie problemi")
-    ap.add_argument("comando", choices=["analisi", "genera", "ridisegna", "evidenzia", "paure"])
+    ap.add_argument("comando", choices=["analisi", "genera", "ridisegna", "evidenzia", "paure", "audio"])
+    ap.add_argument("--voci", help="con «audio»: file JSON con [{chiave, titolo, descrizione, audio, compagne}]")
     ap.add_argument("--radice")
     ap.add_argument("--data")
     ap.add_argument("--quanti", type=int, default=10)
@@ -374,6 +416,10 @@ def main():
         return ridisegna(radice, config)
     if a.comando == "evidenzia":
         return evidenzia(radice, config)
+    if a.comando == "audio":
+        for r in audio(radice, config, oggi, json.loads(Path(a.voci).read_text(encoding="utf-8"))):
+            print(f"  {r['n']:02d} {'ok · ' + str(r['pezzi']) + ' slide · ' + ', '.join(t.id for t in r['usate']) if r['ok'] else 'NON GENERATO: ' + '; '.join(r['errori'])[:300]}")
+        return
     if a.comando == "paure":
         for r in paure(radice, config, oggi, a.quanti, a.solo):
             print(f"  {r['n']:02d} {'ok · ' + str(r['pezzi']) + ' slide · ' + ', '.join(t.id for t in r['usate']) if r['ok'] else 'NON GENERATO: ' + '; '.join(r['errori'])[:200]}")
