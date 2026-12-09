@@ -10,6 +10,7 @@ import { RSReel, rsDuration } from "./rs/RSReel";
 import rsDemo from "./rs/demo.json";
 import { AV } from "./avvento/Avvento";
 import { AvventoCasa, AvventoLancio, AvventoPost, CASA } from "./avvento/Casetta";
+import { CtaPercorso, ctaPercorsoFrames } from "./cn/CtaPercorso";
 
 const reel = FORMATS.reel;
 
@@ -28,6 +29,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition key={`avva${i}`} id={`Avvento-${String(i + 1).padStart(2, "0")}-apertura`} component={AvventoCasa} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.OPEN_FRAMES} defaultProps={{ n: i + 1, part: "apertura" as const }} />,
       <Composition key={`avvr${i}`} id={`Avvento-${String(i + 1).padStart(2, "0")}-regalo`} component={AvventoCasa} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.GIFT_FRAMES} defaultProps={{ n: i + 1, part: "regalo" as const }} />,
     ])}
+    {/* reel della sola CTA «PERCORSO», generico, per le testimonianze (9/12) */}
+    <Composition id="CTA-percorso" component={CtaPercorso} durationInFrames={ctaPercorsoFrames} width={1080} height={1920} fps={30} />
     {REELS.map((r) => (
       <Composition key={r.id} id={r.id} component={CNReel} durationInFrames={reelDuration(r.props)} {...reel} defaultProps={r.props} />
     ))}

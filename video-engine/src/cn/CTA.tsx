@@ -7,7 +7,7 @@ const FONT = "Blinker, sans-serif";
 /** CTA coaching: chiara e ordinata (Ross 11/11: «troppo incasinata, troppe cose da leggere in troppo poco tempo»).
  *  Tre passi, uno alla volta, dall'alto in basso: 1) la domanda + «coaching personalizzato di Correre Naturale®» evidenziato;
  *  2) «Commenta» + la parola, scritta e pubblicata (con il suono del tocco); 3) la notifica con il logo. Niente coriandoli, niente «Segui», niente ombre né attenuazioni: tutto pieno e nitido. */
-export const CTA: React.FC<{ cta: CTAT; frames: number; soft?: boolean }> = ({ cta, frames, soft }) => {
+export const CTA: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: number }> = ({ cta, frames, soft, clickVol = 0.8 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = (delay: number, cfg = { damping: 16, stiffness: 130 }) => spring({ frame: frame - delay, fps, config: cfg });
@@ -27,7 +27,7 @@ export const CTA: React.FC<{ cta: CTAT; frames: number; soft?: boolean }> = ({ c
   return (
     <AbsoluteFill style={{ background: BRAND.green, transform: `translateY(${(1 - up) * 100}%)`, fontFamily: FONT, color: BRAND.white }}>
       {/* suono del tocco su «Pubblica» (unico suono della CTA, discreto) */}
-      <Sequence from={T_TAP + 4} layout="none"><Audio src={staticFile("sfx/click.wav")} volume={0.8} /></Sequence>
+      <Sequence from={T_TAP + 4} layout="none"><Audio src={staticFile("sfx/click.wav")} volume={clickVol} /></Sequence>
 
       {/* 1 · domanda + frase evidenziata */}
       <div style={{ position: "absolute", top: 250, left: 0, width: W, textAlign: "center", padding: "0 80px", boxSizing: "border-box", opacity: s(T_TITLE), transform: `translateY(${(1 - s(T_TITLE)) * 40}px)` }}>
