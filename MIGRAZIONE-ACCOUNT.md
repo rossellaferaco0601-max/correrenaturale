@@ -2,6 +2,9 @@
 
 Il motore (codice Remotion, script, regole di montaggio, skill, schede e copertine) sta tutto nella repository GitHub `correrenaturale`. Le chat non si spostano; le regole sì, perché sono scritte nei file (`CLAUDE.md`, `video-editing/REGOLE-MONTAGGIO.md`, skill `cliente-correre-naturale`).
 
+## 0. Prima di tutto: portare il lavoro su `main`
+Tutto il lavoro dal 16/11 in poi (246 salvataggi al 13/12) sta sul ramo `ccr-c6b61caa-ppkxc6`, non su `main`. Una sessione nuova parte da `main`, quindi va unito prima (una pull request da quel ramo a `main`, oppure lo fa Claude se glielo chiedi).
+
 ## 1. Account aziendale
 - Serve un piano che includa Claude Code sul web (Pro, Max, Team o Enterprise). Con Team/Enterprise un amministratore deve abilitare Claude Code per l'organizzazione.
 
