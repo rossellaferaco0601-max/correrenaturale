@@ -7,7 +7,7 @@ const FONT = "Blinker, sans-serif";
 /** CTA coaching: chiara e ordinata (Ross 11/11: «troppo incasinata, troppe cose da leggere in troppo poco tempo»).
  *  Tre passi, uno alla volta, dall'alto in basso: 1) la domanda + «coaching personalizzato di Correre Naturale®» evidenziato;
  *  2) «Commenta» + la parola, scritta e pubblicata (con il suono del tocco); 3) la notifica con il logo. Niente coriandoli, niente «Segui», niente ombre né attenuazioni: tutto pieno e nitido. */
-export const CTA: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: number }> = ({ cta, frames, soft, clickVol = 0.8 }) => {
+const CTAClassic: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: number }> = ({ cta, frames, soft, clickVol = 0.8 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = (delay: number, cfg = { damping: 16, stiffness: 130 }) => spring({ frame: frame - delay, fps, config: cfg });
@@ -82,3 +82,69 @@ export const CTA: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol
     </AbsoluteFill>
   );
 };
+
+/** CTA di interazione (secondo giro, 14/12): una domanda a cui è facile rispondere, le opzioni una alla volta, l'invito e il gesto
+ *  (commento scritto, «Salva», «Condividi», tag). Stesso pannello verde e stessa salita dal basso; il tocco cade allo stesso fotogramma
+ *  della CTA classica (138), così la finitura audio non cambia. Niente notifica finale. */
+const CTAAsk: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: number }> = ({ cta, soft, clickVol = 0.8 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const a = cta.ask!;
+  const s = (delay: number, cfg = { damping: 16, stiffness: 130 }) => spring({ frame: frame - delay, fps, config: cfg });
+  const WIPE = soft ? 12 : 9, x = Math.min(1, frame / WIPE);
+  const up = soft ? (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) : 1 - Math.pow(1 - x, 3);
+  const opts = a.options ?? [], T_TITLE = 8, T_Q = 30, T_OPT = a.q ? 50 : 40, STEP = 13, T_INV = T_OPT + opts.length * STEP + 8, T_BOX = T_INV + 12, T_TYPE = T_BOX + 10, T_TAP = 138, T_PUB = 146;
+  const toType = a.typed ?? "", typed = toType.slice(0, Math.floor(interpolate(frame, [T_TYPE, Math.min(T_TAP - 8, T_TYPE + Math.max(14, toType.length))], [0, toType.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
+  const done = frame >= T_PUB, tap = s(T_TAP, { damping: 9, stiffness: 260 }), press = 1 - 0.15 * Math.sin(Math.PI * Math.min(1, tap));
+  const titleFs = cta.title.length > 44 ? 74 : cta.title.length > 26 ? 84 : 96, optFs = Math.min(66, Math.floor(1330 / Math.max(8, ...opts.map((o) => o.length))));
+  const field = a.action === "comment" || a.action === "tag";
+  const btnLabel = a.action === "save" ? (done ? "Salvato" : "Salva") : a.action === "share" ? (done ? "Inviato" : "Condividi") : done ? "✓ Pubblicato" : "Pubblica";
+  const icon = a.action === "save" ? (
+    <svg width={40} height={52} viewBox="0 0 34 44"><path d="M4 3 H30 V40 L17 29 L4 40 Z" fill={done ? BRAND.ink : "none"} stroke={BRAND.ink} strokeWidth={5} strokeLinejoin="round" /></svg>
+  ) : (
+    <svg width={54} height={50} viewBox="0 0 54 50"><path d="M4 6 L50 24 L4 44 L13 25 Z M13 25 L50 24" fill={done ? BRAND.ink : "none"} stroke={BRAND.ink} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" /></svg>
+  );
+  return (
+    <AbsoluteFill style={{ background: BRAND.green, transform: `translateY(${(1 - up) * 100}%)`, fontFamily: FONT, color: BRAND.white }}>
+      <Sequence from={T_TAP + 4} layout="none"><Audio src={staticFile("sfx/click.wav")} volume={clickVol} /></Sequence>
+      <div style={{ position: "absolute", top: 240, height: 1100, left: 0, width: W, textAlign: "center", padding: "0 70px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+        {/* 1 · la domanda */}
+        <div style={{ fontWeight: 900, fontSize: titleFs, lineHeight: 1.04, textTransform: "uppercase", opacity: s(T_TITLE), transform: `translateY(${(1 - s(T_TITLE)) * 40}px)` }}>{cta.title}</div>
+        {a.q ? <div style={{ marginTop: 26, fontWeight: 700, fontSize: 58, lineHeight: 1.1, color: BRAND.cream, opacity: s(T_Q), transform: `translateY(${(1 - s(T_Q)) * 30}px)` }}>{a.q}</div> : null}
+        {/* 2 · le opzioni, una alla volta */}
+        {opts.length ? (
+          <div style={{ marginTop: 46, display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
+            {opts.map((o, i) => { const e = s(T_OPT + i * STEP, { damping: 13, stiffness: 190 }); return (
+              <div key={i} style={{ background: BRAND.lime, color: BRAND.ink, fontWeight: 900, fontSize: optFs, lineHeight: 1, padding: "20px 44px", borderRadius: 999, textTransform: "uppercase", whiteSpace: "nowrap", opacity: Math.min(1, e * 1.4), transform: `scale(${0.7 + 0.3 * e})` }}>{o}</div>
+            ); })}
+          </div>
+        ) : null}
+        {/* 3 · l'invito e il gesto */}
+        <div style={{ marginTop: opts.length ? 56 : 70, fontWeight: 800, fontSize: opts.length ? 56 : 66, lineHeight: 1.12, opacity: s(T_INV), transform: `translateY(${(1 - s(T_INV)) * 30}px)` }}>{a.invite}</div>
+        <div style={{ marginTop: opts.length ? 34 : 64, width: W - 180, opacity: s(T_BOX), transform: `translateY(${(1 - s(T_BOX)) * 40}px)`, position: "relative", display: "flex", justifyContent: "center" }}>
+          {field ? (
+            <div style={{ background: BRAND.white, borderRadius: 999, height: 112, width: "100%", display: "flex", alignItems: "center", padding: "0 20px 0 36px", boxSizing: "border-box" }}>
+              <div style={{ flex: 1, textAlign: "left", fontSize: 46, fontWeight: 700, color: typed ? BRAND.ink : "#9aa", whiteSpace: "nowrap", overflow: "hidden" }}>
+                {typed || "Aggiungi un commento…"}
+                {frame >= T_TYPE && frame < T_PUB && Math.floor(frame / 8) % 2 === 0 ? <span style={{ color: BRAND.green }}>|</span> : null}
+              </div>
+              <div style={{ background: done ? BRAND.lime : BRAND.green, color: done ? BRAND.ink : BRAND.white, borderRadius: 999, padding: "18px 34px", fontWeight: 900, fontSize: 38, transform: `scale(${press})` }}>{btnLabel}</div>
+            </div>
+          ) : (
+            <div style={{ background: done ? BRAND.lime : BRAND.white, color: BRAND.ink, borderRadius: 999, height: 150, padding: "0 72px", display: "inline-flex", alignItems: "center", gap: 26, fontWeight: 900, fontSize: 68, transform: `scale(${press})` }}>{icon}{btnLabel}</div>
+          )}
+          {frame >= T_TAP - 8 && frame < T_PUB + 6 ? (
+            <div style={{ position: "absolute", right: field ? 70 : "calc(50% + 80px)", top: field ? 22 : 39, width: 72, height: 72, borderRadius: 36, border: `6px solid ${BRAND.lime}`, background: "rgba(149,255,0,0.35)", transform: `scale(${1.6 - 0.6 * tap})`, opacity: 0.9 }} />
+          ) : null}
+        </div>
+      </div>
+      {/* marchio in basso, dentro la zona sicura */}
+      <div style={{ position: "absolute", top: 1390, left: 0, width: W, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, opacity: s(T_INV) }}>
+        <Img src={staticFile("brand/logo-cn-bianco.png")} style={{ width: 96, height: 96 }} />
+        <div style={{ fontWeight: 800, fontSize: 40, color: BRAND.cream }}>Correre Naturale®</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const CTA: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: number }> = (props) => (props.cta.ask ? <CTAAsk {...props} /> : <CTAClassic {...props} />);

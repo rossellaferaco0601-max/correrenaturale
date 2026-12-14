@@ -378,32 +378,34 @@ const N8: ReelDef = {
     master: master("N8-senzamale"),
     segments: SEG8,
     elements: [
-      // aggancio: la domanda si scrive nella barra di ricerca (ripete il parlato: sottotitoli spenti)
-      { kind: "searchbar", at: 0.1, dur: 3.3, y: 0.5, hideCaps: true, text: "Corsa regolare", sub: "senza farmi male?", hi: "senza farmi male?", subAt: 1.95, hiAt: 2.55, cps: 13 },
+      // v2 (secondo giro, 14/12): titolo d'apertura del brief, leggibile senza audio; sotto restano i sottotitoli della domanda di Daniele
+      { kind: "opener", at: 0, dur: 3.4, y: 0.45, max: 100, lines: ["Vuoi correre", "senza farti male?", "Non commettere", "questi errori."], lime: [0, 1] },
       // 3,5-14,1 s: primo piano stretto (mento basso): una riga sola, in basso, su «medicina / veleno»
       { kind: "swap3", at: s8(543.4), dur: 3.9, y: 0.615, items: ["Medicina", "Veleno"], cues: ["medicina", "veleno"] },
+      // i tre punti numerati del brief: 01 impara a correre · 02 carico graduale · 03 rispetta i tempi del tuo corpo («datti tempo, sii paziente»)
       { kind: "stepn", at: s8(548.0), dur: 2.75, y: 0.5, n: 1, of: 3, lines: ["Impara", "a correre"], cues: ["per", "impara"] },
       { kind: "stepn", at: s8(565.55), dur: 5.3, y: 0.5, n: 2, of: 3, lines: ["Aumenta il carico", "gradualmente"], cues: ["consiglio", "aumenta"] },
-      { kind: "hourglass", at: s8(570.95), dur: 5.8, y: 0.48, small: "datti tempo", big: "Sii paziente", cues: ["tempo", "paziente"] },
-      { kind: "loop2", at: s8(577.2), dur: 6.3, y: 0.55, small: "all'inizio alterna", a: "Corsa", b: "Camminata", cues: ["corsa", "camminata"] },
+      { kind: "stepn", at: s8(570.95), dur: 5.8, y: 0.5, n: 3, of: 3, lines: ["Rispetta i tempi", "del tuo corpo"], cues: ["datti", "tempo"] },
+      { kind: "flow3", at: s8(577.2), dur: 6.3, y: 0.56, small: "all'inizio alterna", items: ["Corsa", "Camminata", "Corsa"], cues: ["corsa", "camminata", "base"] },
       { kind: "minus2", at: s8(584.5), dur: 3.3, y: 0.5, items: ["Paura", "Vergogna"], cues: ["paura", "vergogna"] },
       { kind: "soft2", at: s8(588.3), dur: 2.1, y: 0.5, lines: ["al tuo", "ritmo"], lime: "ritmo", cues: ["nel", "migliorare"] },
-      { kind: "stepn", at: s8(590.5), dur: 3.2, y: 0.5, n: 3, of: 3, lines: ["Prenditi cura", "del tuo corpo"], cues: ["poi", "riprendi"] },
-      { kind: "relearn", at: s8(593.9), dur: 3.6, y: 0.5, small: "prenditi cura del corpo", big: "A 360 gradi", cues: ["cura", "360"] },
-      { kind: "firststep", at: s8(597.8), dur: 4.2, y: 0.505, small: "", a: "I tuoi piedi", b: "Tutto il corpo", cues: ["piedi", "salire"] },
-      { kind: "stops3", at: s8(602.4), dur: 4.2, y: 0.57, items: ["Forza", "Elasticità", "Mobilità"], cues: ["forza", "elasticità", "mobilità"] },
+      // «riprendi in mano la salute del tuo corpo»: solo sottotitoli (respiro), poi il numero
+      { kind: "bignum", at: s8(593.9), dur: 3.6, y: 0.47, small: "prenditi cura del corpo", num: "360", label: "Gradi", onAt: [2.0, 2.5] },
+      // le quattro parole del finale, una dopo l'altra
+      { kind: "bump3", at: s8(597.8), dur: 8.3, y: 0.58, items: ["Piedi", "Forza", "Elasticità", "Mobilità"], perRow: 2, cues: ["piedi", "forza", "elasticità", "mobilità"] },
     ],
-    zooms: [],
+    // stacco ravvicinato netto sull'inquadratura di «né paura né vergogna» (da stacco a stacco del video di partenza)
+    zooms: [{ at: 37.27, dur: 6.2, scale: 1.1, hard: true }],
     sfx: [
-      { at: 0.15, file: "tastiera", vol: 0.06 },
+      { at: 0.1, file: "whoosh", vol: 0.07 },
       { at: s8(543.4), word: "veleno", file: "scatto", vol: 0.08 },
       { at: s8(548.0), word: "impara", file: "tick", vol: 0.09 },
       { at: s8(565.55), word: "aumenta", file: "click", vol: 0.1 },
-      { at: s8(570.95), word: "paziente", file: "swish", vol: 0.08 },
-      { at: s8(590.5), word: "riprendi", file: "pop", vol: 0.09 },
-      { at: s8(602.4), word: "forza", file: "ding", vol: 0.07 },
+      { at: s8(570.95), word: "datti", file: "pop", vol: 0.09 },
+      { at: s8(577.2), word: "corsa", file: "blip", vol: 0.08 },
+      { at: s8(597.8), word: "piedi", file: "ding", vol: 0.07 },
     ],
-    cta: CTA_COACH("Vuoi correre senza farti male?"),
+    cta: { word: "NEI COMMENTI", title: "Quale di questi tre consigli ti manca di più?", ask: { options: ["1 · Impara a correre", "2 · Carico graduale", "3 · Tempi del corpo"], invite: "1, 2 o 3? Scrivilo nei commenti", action: "comment", typed: "Il 2" } },
   },
   didascalia: CAP(`Come faccio a correre regolarmente senza farmi male?
 
@@ -411,9 +413,11 @@ Purtroppo la maggior parte di chi corre non sta godendo di tutti i benefici dell
 
 1. Impara a correre.
 
-2. Aumenta il carico gradualmente, non strafare all'inizio. Datti tempo, sii paziente e goditi il viaggio di miglioramento che il tuo corpo merita. All'inizio alterna qualche minuto di corsa a qualche minuto di camminata, in base al tuo livello di partenza. Non avere né paura né vergogna di andare piano e di migliorare al tuo ritmo.
+2. Aumenta il carico gradualmente, non strafare all'inizio.
 
-3. Riprendi in mano la salute del tuo corpo. Prenditene cura a 360 gradi: parti dalla salute dei tuoi piedi per poi salire lungo tutto il corpo e recuperare forza, elasticità e mobilità di ogni distretto corporeo.`, COACH("Vuoi imparare a correre senza farti male?")),
+3. Rispetta i tempi del tuo corpo: datti tempo, sii paziente e goditi il viaggio di miglioramento che il tuo corpo merita. All'inizio alterna qualche minuto di corsa a qualche minuto di camminata, in base al tuo livello di partenza. Non avere né paura né vergogna di andare piano e di migliorare al tuo ritmo.
+
+E poi riprendi in mano la salute del tuo corpo. Prenditene cura a 360 gradi: parti dalla salute dei tuoi piedi per poi salire lungo tutto il corpo e recuperare forza, elasticità e mobilità di ogni distretto corporeo.`, "Quale di questi tre consigli ti manca di più? 1, 2 o 3? Scrivilo nei commenti."),
 };
 
 // N9 · corri senza affanno, respira con il naso, impara a correre lentamente (10:06-10:30)

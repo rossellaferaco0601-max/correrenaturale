@@ -130,7 +130,7 @@ export type Element = ElementBase &
     | { kind: "sliderdown"; y: number; big: string; small?: string }
     | { kind: "dusk"; y: number; cut: string; cutFrom: number; big: string; small: string; sx?: number; hardOut?: boolean }
     | { kind: "slots"; y: number; small: string; big: string }
-    | { kind: "bump3"; y: number; items: string[]; hardOut?: boolean }
+    | { kind: "bump3"; y: number; items: string[]; hardOut?: boolean; perRow?: number }
     | { kind: "snip"; y: number; big: string; accent?: string }
     | { kind: "notif"; y: number; big: string; small: string }
     | { kind: "glitch"; y: number; small: string; big: string }
@@ -207,6 +207,12 @@ export type Element = ElementBase &
     /** J13 allungato: targhetta «Mattina/Sera» con il bollino più (pro) o meno (contro) + frase chiave; cue 0 = frase, cue 1 = seconda riga o riga piccola */
     | { kind: "verdict"; y: number; side: string; sign: "pro" | "contro"; big: string; big2?: string; lime?: string; small?: string; max?: number; bare?: boolean }
     | { kind: "stops3"; y: number; items: string[] }
+    /** secondo giro (14/12): titolo d'apertura a righe piene · numero protagonista · parola da cui cresce una rete */
+    | { kind: "opener"; y: number; lines: string[]; lime?: number[]; max?: number }
+    | { kind: "bignum"; y: number; num: string; label: string; small?: string; size?: number }
+    | { kind: "sprout"; y: number; big: string; small?: string; sub?: string | string[]; subLime?: boolean; subMax?: number }
+    | { kind: "pathsteps"; y: number; items: string[]; x?: number; w?: number; from?: number }
+    | { kind: "flow3"; y: number; items: string[]; small?: string; max?: number }
     /** K12: grafiche a lato per le riprese a figura intera (Daniele nel terzo destro): elenco con le caselle e gradini */
     | { kind: "sidelist"; y: number; items: string[]; small?: string; x?: number; w?: number }
     | { kind: "sidesteps"; y: number; small: string; big: string; tail: string; x?: number; w?: number }
@@ -317,7 +323,11 @@ export type Fx = { fx: string; at: number; dur: number; word?: string; wide?: bo
 /** CTA finale. Di base: domanda + «coaching personalizzato» + «Commenta PAROLA». Varianti di coinvolgimento (Ross 6/12 sera):
  *  `label` = riga sopra la parola grande (default «Commenta»), `typed` = testo che si scrive nel campo (default la parola),
  *  `offer: []` toglie il riquadro lime dell'offerta, `save: true` = invito a SALVARE (niente scrittura: tasto con il segnalibro). */
-export type CTA = { word: string; title: string; sub?: string; offer?: string[]; dm?: string; label?: string; typed?: string; save?: boolean };
+/** `ask` (secondo giro, 14/12): CTA di INTERAZIONE al posto della parola da commentare. Domanda (`title`, più `q` se serve una seconda riga),
+ *  opzioni facoltative in pillole, invito breve (`invite`) e gesto mostrato: commento scritto (`typed` = risposta d'esempio), salvataggio,
+ *  condivisione o tag. Niente notifica «ti mando le info»: non si promettono risposte automatiche. `word` resta solo per le schede. */
+export type CTAAsk = { q?: string; options?: string[]; invite: string; action: "comment" | "save" | "share" | "tag"; typed?: string };
+export type CTA = { word: string; title: string; sub?: string; offer?: string[]; dm?: string; label?: string; typed?: string; save?: boolean; ask?: CTAAsk };
 
 export type CNReelProps = {
   /** master 1080x1920 già montato (scripts/cn_master.py) */
@@ -363,7 +373,7 @@ export type CNReelProps = {
   capQuiet?: boolean;
   /** avvicinamenti lenti della camera sul video nei passaggi senza grafica (Ross 24/11: «non vedo nessun effetto», «poco dinamico»):
    *  da `at` (secondi del reel) per `dur` secondi il video arriva a `scale` e torna a 1 negli ultimi 14 fotogrammi; perno sul volto */
-  zooms?: { at: number; dur: number; scale: number }[];
+  zooms?: { at: number; dur: number; scale: number; hard?: boolean }[];
   /** apertura a tutto schermo PRIMA del video (Ross 24/11, G9: «metti un'introduzione tipo "quando corriamo al freddo" e poi parti con il video») */
   intro?: { seconds: number; kicker?: string; lines: string[]; accent?: string };
   /** export a livelli per CapCut (Ross 25/11: «ogni cosa deve essere editabile»): con `layer` il reel si rende su fondo TRASPARENTE e

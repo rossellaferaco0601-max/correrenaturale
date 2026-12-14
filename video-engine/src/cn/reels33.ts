@@ -90,35 +90,40 @@ const P2: ReelDef = {
   cover: { kicker: KICKER, lines: ["Un boost", "per il tuo cervello"], accent: "boost", frame: 132 },
   props: { ...base, master: master("P2-boost"), segments: SEG2, 
     elements: [
-      // aggancio: le due parole si scontrano al centro
-      { kind: "kick", at: 0.1, dur: 3.1, y: 0.52, small: "la corsa stimola", a: "La produzione", b: "di BDNF" },
-      { kind: "sparkle", at: s2(115.2), dur: 4.0, y: 0.5, small: "per il cervello è un", big: "Fertilizzante", cues: ["possiamo", "fertilizzante"] },
-      { kind: "bricks", at: s2(121.0), dur: 2.75, y: 0.5, small: "", a: "Nuovi neuroni", b: "Nell'ippocampo", cues: ["nuovi", "nell'ippocampo"] },
-      { kind: "plus", at: s2(123.87), dur: 3.1, y: 0.5, small: "regola", a: "Memoria", b: "Apprendimento", cues: ["memoria", "e", "apprendimento"] },
-      { kind: "notecard", at: s2(127.3), dur: 5.95, y: 0.5, a: "Journal of Physiology", b: "20 minuti di corsa", hi: "20 minuti", cues: ["journal", "dopo", "20"] },
+      // v2 (secondo giro, 14/12): titolo d'apertura del brief; appena Daniele ha detto «BDNF» la sigla prende il posto del titolo e da lì cresce
+      // la rete (l'immagine ricorrente: connessioni che si ramificano, solo linee e punti), poi «il fertilizzante del cervello» sulla sua parola
+      { kind: "opener", at: 0, dur: 2.6, y: 0.47, max: 112, lines: ["E se una corsa fosse", "il fertilizzante", "del tuo cervello?"], lime: [1] },
+      { kind: "sprout", at: 2.7, dur: 6.75, y: 0.455, big: "BDNF", sub: ["Il fertilizzante", "del cervello"], subMax: 76, onAt: [0.1, 4.27] },
+      { kind: "sprout", at: 10.6, dur: 4.0, y: 0.44, small: "crescono nuovi", big: "Neuroni", sub: "Nell'ippocampo", subLime: true, cues: ["nuovi", "nell'ippocampo"] },
+      { kind: "plus", at: 14.75, dur: 2.55, y: 0.5, small: "regola", a: "Memoria", b: "Apprendimento", cues: ["memoria", "e", "apprendimento"] },
+      // il dato diventa il protagonista: 20 gigante, sopra la fonte
+      { kind: "bignum", at: s2(127.3), dur: 5.9, y: 0.46, small: "Journal of Physiology", num: "20", label: "Minuti di corsa", cues: ["20", "minuti"] },
       { kind: "xlist", at: s2(133.4), dur: 5.2, y: 0.5, mode: "check", size: 94, title: "Dopo la corsa", items: ["Risolvi problemi", "Ricordi dettagli"], cues: ["risolvere", "ricordare"] },
       // 29,0-32,8 s: primo piano (mento a 0,58): una riga sola, in basso
       { kind: "swap3", at: s2(139.0), dur: 3.4, y: 0.6, items: ["Una nuova lingua", "Un problema complesso"], cues: ["imparare", "problema"] },
       { kind: "seal", at: s2(142.6), dur: 3.15, y: 0.5, a: "Fai una corsa", b: "Prima del lavoro", cues: ["fare", "prima"] },
       { kind: "charge", at: s2(145.95), dur: 2.6, y: 0.53, a: "Un boost", b: "Al tuo cervello", cues: ["boost", "tuo"] },
     ],
-    zooms: [{ at: s2(113.3), dur: 1.8, scale: 1.07 }],
+    // stacco ravvicinato netto sull'inquadratura del dato (16,87-23,0 s: da stacco a stacco del video di partenza)
+    zooms: [{ at: 16.87, dur: 6.13, scale: 1.1, hard: true }],
     sfx: [
-      { at: 0.15, file: "impatto", vol: 0.07 },
-      { at: s2(115.2), word: "fertilizzante", file: "brillantini", vol: 0.07 },
-      { at: s2(121.0), word: "nuovi", file: "pop", vol: 0.09 },
-      { at: s2(127.3), word: "20", file: "tick", vol: 0.09 },
+      { at: 0.1, file: "whoosh", vol: 0.07 },
+      { at: 2.75, file: "brillantini", vol: 0.07 },
+      { at: 10.6, word: "nuovi", file: "pop", vol: 0.09 },
+      { at: s2(127.3), word: "20", file: "impatto", vol: 0.07 },
       { at: s2(133.4), word: "risolvere", file: "click", vol: 0.1 },
       { at: s2(142.6), word: "fare", file: "scatto", vol: 0.08 },
       { at: s2(145.95), word: "boost", file: "blip", vol: 0.08 },
     ],
-    cta: CTA_COACH("Vuoi un boost per il tuo cervello?"),
+    cta: { word: "SALVA", title: "Lo sapevi che la corsa stimola il BDNF?", ask: { invite: "Salva il Reel per ricordarti questo concetto", action: "save" } },
   },
-  didascalia: CAP(`La corsa stimola la produzione di BDNF, un fattore neurotrofico che possiamo definire il fertilizzante del cervello.
+  didascalia: CAP(`E se una corsa fosse il fertilizzante del tuo cervello?
+
+La corsa stimola la produzione di BDNF, un fattore neurotrofico che possiamo definire il fertilizzante del cervello.
 
 Questo fattore favorisce la crescita di nuovi neuroni nell'ippocampo, la zona del cervello che regola memoria e apprendimento. Uno studio pubblicato sul Journal of Physiology ha dimostrato che dopo 20 minuti di corsa la capacità di risolvere problemi e di ricordare dettagli migliora sensibilmente.
 
-Vuoi imparare una nuova lingua o risolvere un problema complesso? Prova a fare una corsa prima di metterti al lavoro: è come dare un boost al tuo cervello.`, COACH("Vuoi iniziare a correre nel modo giusto?")),
+Vuoi imparare una nuova lingua o risolvere un problema complesso? Prova a fare una corsa prima di metterti al lavoro: è come dare un boost al tuo cervello.`, "Lo sapevi che la corsa stimola il BDNF? Salva il Reel per ricordarti questo concetto."),
 };
 
 // P3 · 15 minuti al giorno contro ansia e depressione (2:29-2:43)

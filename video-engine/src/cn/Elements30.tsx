@@ -176,7 +176,7 @@ export const Bump3: React.FC<P<"bump3">> = ({ el, start }) => {
   if (local < 0 || local >= durF) return null;
   const fs = Math.min(...el.items.map((t) => fit(t, 900 - 64, 72))), pad = 30, PH = fs + 26, gap = 14, ws = el.items.map((t) => em(t) * fs + pad * 2), cs = el.items.map((_, i) => cueF(el, i, fps, 0.3 + i * 0.9));
   const rows: number[][] = [];
-  ws.forEach((w, i) => { const r = rows[rows.length - 1]; if (r && r.reduce((a, j) => a + ws[j] + gap, 0) + w <= 930) r.push(i); else rows.push([i]); });
+  ws.forEach((w, i) => { const r = rows[rows.length - 1]; if (r && (!el.perRow || r.length < el.perRow) && r.reduce((a, j) => a + ws[j] + gap, 0) + w <= 930) r.push(i); else rows.push([i]); });
   const pos = new Map<number, { x: number; y: number }>();
   rows.forEach((r, ri) => { const tot = r.reduce((a, j) => a + ws[j], 0) + (r.length - 1) * gap; let x = (W - tot) / 2; r.forEach((j) => { pos.set(j, { x, y: ri * (PH + gap) }); x += ws[j] + gap; }); });
   const DIR = [[-1, 0], [1, 0], [0, 1]];

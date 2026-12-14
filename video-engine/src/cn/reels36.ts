@@ -80,7 +80,8 @@ E c'è una cosa ancora più importante: mani e piedi sono strettamente collegati
 };
 
 // M2 · il test del pugno: l'aggancio del video (0:00-0:12) + la tensione che sale dal pugno alla mascella e il test (1:44-2:22)
-const SEG2 = cut([0.0, 12.7], [104.11, 142.22]);
+// v2 (secondo giro, 14/12): via la ripetizione «Stringi un pugno.» (113,14-114,58: da stacco a stacco del video di partenza); resta «Stringi un pugno in questo momento» con la sua pausa
+const SEG2 = cut([0.0, 12.7], [104.11, 113.14], [114.58, 142.22]);
 const s2 = (src: number) => fromSrc(src, SEG2);
 const M2: ReelDef = {
   id: "M2-pugno",
@@ -90,34 +91,35 @@ const M2: ReelDef = {
     ...base,
     master: master("M2-pugno"),
     segments: SEG2,
+    // v2 (secondo giro, 14/12) · identità «test»: titolo d'apertura, il percorso della tensione, il test a passi numerati (a lato: il pugno
+    // alzato resta libero), stacco ravvicinato su «immagina…», CTA a domanda che prosegue l'esperimento
     elements: [
-      // aggancio: l'avviso cade sulla scritta
-      { kind: "caution", at: 0.3, dur: 5.6, y: 0.5, lead: "Se stringi troppo", a: "Le mani", b: "Saboti la corsa", tail: "senza accorgertene", cues: ["stringi", "mani", "sabotando", "senza"] },
-      { kind: "stickers", at: 8.3, dur: 4.35, y: 0.5, items: ["Ti rallenta", "Più fatica", "Infortuni"], cues: ["rallentarti", "fatica", "persino"] },
-      { kind: "steps3", at: s2(106.1), dur: 5.5, y: 0.51, items: ["Avambraccio", "Spalla", "Mascella"], cues: ["l'avambraccio", "spalla", "arrivare"], shield: false },
-      { kind: "stampok", at: s2(111.71), dur: 2.85, y: 0.51, small: "fallo con me", big: "Il test del pugno", cues: ["facciamo", "test"] },
-      // durante la prova il pugno è alzato a sinistra e poi scende al centro: la grafica sta sotto il pugno e finisce prima che scenda
-      { kind: "emg", at: s2(116.4), dur: 5.2, y: 0.475, small: "noti come", big: "Si tende tutto", tag: "", tagAt: 99, cues: ["tende"] },
-      { kind: "hourglass", at: s2(129.65), dur: 7.1, y: 0.5, small: "questa tensione", big: "Per ore e ore", cues: ["tensione", "maratona"] },
+      { kind: "opener", at: 0, dur: 3.3, y: 0.5, max: 112, lines: ["Stringi il pugno.", "Cosa succede", "al tuo corpo?"], lime: [0] },
+      { kind: "stickers", at: 8.3, dur: 4.3, y: 0.5, items: ["Ti rallenta", "Più fatica", "Infortuni"], cues: ["rallentarti", "fatica", "persino"] },
+      // il percorso della tensione: le parole arrivano quando vengono nominate
+      { kind: "stops3", at: s2(106.9), dur: 5.2, y: 0.5, items: ["Avambraccio", "Spalla", "Mascella"], cues: ["l'avambraccio", "spalla", "mascella"] },
+      { kind: "stepn", at: s2(112.3), dur: 2.5, y: 0.52, n: 1, of: 4, lines: ["Stringi", "il pugno"], cues: ["fallo", "stringi"] },
+      { kind: "pathsteps", at: s2(116.4), dur: 11.8, y: 0.475, items: ["Pugno", "Avambraccio", "Spalla", "Collo"], cues: ["noti", "l'avambraccio", "spalla", "collo"] },
+      { kind: "bump3", at: s2(131.8), dur: 4.9, y: 0.53, items: ["Un'ora", "Due ore", "Una maratona"], cues: ["un'ora", "un'ora", "maratona"] },
       { kind: "downline", at: s2(136.86), dur: 5.3, y: 0.51, a: "Più fatica", b: "Meno efficienza", cues: ["fatica", "efficienza"] },
     ],
-    zooms: [{ at: s2(114.6), dur: 1.8, scale: 1.07 }, { at: s2(121.8), dur: 6.0, scale: 1.08 }],
+    // stacco ravvicinato netto dentro l'inquadratura lunga del test (22 s): da «immagina di mantenere questa tensione» allo stacco successivo
+    zooms: [{ at: s2(128.4), dur: s2(136.74) - s2(128.4), scale: 1.1, hard: true }],
     sfx: [
-      { at: 0.3, file: "whoosh", vol: 0.07 },
+      { at: 0.1, file: "whoosh", vol: 0.07 },
       { at: 8.3, word: "rallentarti", file: "pop", vol: 0.09 },
-      { at: s2(106.1), word: "l'avambraccio", file: "tick", vol: 0.09 },
-      { at: s2(111.71), word: "test", file: "impatto", vol: 0.07 },
-      { at: s2(116.4), word: "tende", file: "blip", vol: 0.08 },
-      { at: s2(129.65), word: "maratona", file: "swish", vol: 0.08 },
+      { at: s2(106.9), word: "l'avambraccio", file: "tick", vol: 0.09 },
+      { at: s2(112.3), word: "stringi", file: "impatto", vol: 0.07 },
+      { at: s2(116.4), word: "l'avambraccio", file: "blip", vol: 0.08 },
       { at: s2(136.86), word: "fatica", file: "zip", vol: 0.07 },
     ],
-    cta: { word: "NEI COMMENTI", title: "Hai fatto il test del pugno?", sub: "", offer: ["Che cosa hai sentito?"], label: "Raccontacelo", typed: "Ho sentito la tensione…", dm: "Grazie, ti leggiamo!" },
+    cta: { word: "NEI COMMENTI", title: "Hai provato il test?", ask: { q: "Dove hai sentito tensione?", options: ["Avambraccio", "Spalla", "Collo"], invite: "Raccontacelo nei commenti", action: "comment", typed: "Io nella spalla…" } },
   },
   didascalia: CAP(`Lo sai che se stringi troppo le mani mentre corri stai sabotando la tua corsa senza neanche accorgertene?
 
 È un errore che fanno in tanti: può rallentarti, aumentare la fatica e persino causare infortuni. Se stringi un pugno mentre corri, la tensione sale lungo l'avambraccio, lungo la spalla e può arrivare fino alla mascella.
 
-Fai il test del pugno insieme a Daniele: stringi un pugno, adesso. Noti come si tende tutto l'avambraccio? Se continui a tenerlo stretto, dopo un po' anche la spalla si alza e senti tensione nel collo. Ora immagina di mantenere questa tensione per tutta la corsa, per un'ora o per una maratona intera: più fatica, meno efficienza, più rigidità e perdita di energia.`, "Hai fatto il test? Raccontaci nei commenti che cosa hai sentito."),
+Fai il test del pugno insieme a Daniele: stringi un pugno, adesso. Noti come si tende tutto l'avambraccio? Se continui a tenerlo stretto, dopo un po' anche la spalla si alza e senti tensione nel collo. Ora immagina di mantenere questa tensione per tutta la corsa, per un'ora o per una maratona intera: più fatica, meno efficienza, più rigidità e perdita di energia.`, "Hai provato il test? Dove hai sentito tensione: avambraccio, spalla o collo? Raccontacelo nei commenti."),
 };
 
 // M3 · le mani di Kipchoge (2:22-2:55)

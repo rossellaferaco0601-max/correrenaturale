@@ -48,6 +48,7 @@ import { Stickers, TypeBack } from "./Elements49";
 import { Polaroids, AskArrow, Planner, TagCloud, Swap3 } from "./Elements50";
 import { SearchBar, LensClip, Settle2, Emg } from "./Elements51";
 import { FocusIn, StripClip, Weak2, UpArrow, Stops3 } from "./Elements52";
+import { Opener, BigNum, Sprout, PathSteps, Flow3 } from "./Elements55";
 import { Verdict } from "./Elements53";
 import { SideList, SideSteps } from "./Elements54";
 import { Kick, Donut, Trend, Listen, Unlock, Gate } from "./Elements18";
@@ -63,7 +64,7 @@ loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["sidelist", "sidesteps", "orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves", "contro", "minus2", "hinge", "drop", "warm", "lowbars", "tank", "plate", "downline", "slice", "hoursbar", "rings2", "capped", "flame", "winter", "dawn", "clockback", "vise", "resize", "calmline", "todo3", "tabs", "fillword", "daycurve", "kin3", "duelbars", "bolt", "hourtape", "release", "seesaw", "plusburst", "uturn", "stars5", "deep", "zones3", "caution", "swap", "lagword", "surge", "buffer", "askcon", "droop", "sliderdown", "dusk", "slots", "bump3", "snip", "notif", "glitch", "dotsok", "morphfit", "raysdown", "sunbeams", "blinds", "crownq", "poll2", "proscons2", "tags4", "deflate", "numroll", "cracks", "sameboth", "relearn", "sustain", "marquee", "backword", "sparkle", "mirrorflip", "burst", "rewind2", "scribble2", "undervalue", "qring", "shuffle", "duotile", "muscle3", "stampok", "forge", "joint", "relief", "toggle", "steps3", "nerves", "foundation", "improve2", "levelbar", "chip", "offloop", "sonar", "regrid", "plusstack", "steady2", "starfall", "bulboff", "pinmap", "yearroll", "paperscan", "ticklist", "aura", "taiji", "noexpert", "hourglass", "lifeline", "fanclips", "covertitle", "hilite", "notecard", "chatpair", "stickers", "typeback", "polaroids", "askarrow", "planner", "tagcloud", "swap3", "searchbar", "lensclip", "settle2", "emg", "focusin", "stripclip", "weak2", "uparrow", "stops3", "verdict"]);
+const FULLSCREEN = new Set<Element["kind"]>(["sidelist", "sidesteps", "orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves", "contro", "minus2", "hinge", "drop", "warm", "lowbars", "tank", "plate", "downline", "slice", "hoursbar", "rings2", "capped", "flame", "winter", "dawn", "clockback", "vise", "resize", "calmline", "todo3", "tabs", "fillword", "daycurve", "kin3", "duelbars", "bolt", "hourtape", "release", "seesaw", "plusburst", "uturn", "stars5", "deep", "zones3", "caution", "swap", "lagword", "surge", "buffer", "askcon", "droop", "sliderdown", "dusk", "slots", "bump3", "snip", "notif", "glitch", "dotsok", "morphfit", "raysdown", "sunbeams", "blinds", "crownq", "poll2", "proscons2", "tags4", "deflate", "numroll", "cracks", "sameboth", "relearn", "sustain", "marquee", "backword", "sparkle", "mirrorflip", "burst", "rewind2", "scribble2", "undervalue", "qring", "shuffle", "duotile", "muscle3", "stampok", "forge", "joint", "relief", "toggle", "steps3", "nerves", "foundation", "improve2", "levelbar", "chip", "offloop", "sonar", "regrid", "plusstack", "steady2", "starfall", "bulboff", "pinmap", "yearroll", "paperscan", "ticklist", "aura", "taiji", "noexpert", "hourglass", "lifeline", "fanclips", "covertitle", "hilite", "notecard", "chatpair", "stickers", "typeback", "polaroids", "askarrow", "planner", "tagcloud", "swap3", "searchbar", "lensclip", "settle2", "emg", "focusin", "stripclip", "weak2", "uparrow", "stops3", "verdict", "opener", "bignum", "sprout", "pathsteps", "flow3"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -343,6 +344,11 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "sidelist": return <SideList el={el} start={start} />;
     case "sidesteps": return <SideSteps el={el} start={start} />;
     case "stops3": return <Stops3 el={el} start={start} />;
+    case "opener": return <Opener el={el} start={start} />;
+    case "bignum": return <BigNum el={el} start={start} />;
+    case "sprout": return <Sprout el={el} start={start} />;
+    case "pathsteps": return <PathSteps el={el} start={start} />;
+    case "flow3": return <Flow3 el={el} start={start} />;
     case "typeback": return <TypeBack el={el} start={start} />;
     case "chatpair": return <ChatPair el={el} start={start} />;
     case "covertitle": return <CoverTitle el={el} start={start} />;
@@ -386,9 +392,10 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
   const hookF = p.hook ? Math.round(p.hook.dur * fps) : 0;
   const hookZoom = p.hookZoom && hookF ? interpolate(frame, [0, hookF, hookF + 15], [1, p.hookZoom, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }) : 1;
 
-  // avvicinamenti lenti nei passaggi senza grafica
+  // avvicinamenti lenti nei passaggi senza grafica; `hard` = stacco ravvicinato netto (entra ed esce di colpo: cambio di inquadratura
+  // nei passaggi di concetto e sui tagli interni, secondo giro del 14/12)
   let zoom = 1;
-  (p.zooms ?? []).forEach((z) => { const a = Math.round(z.at * fps), b = a + Math.round(z.dur * fps); const k = interpolate(frame, [a, b - 14, b], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }); zoom = Math.max(zoom, 1 + (z.scale - 1) * k); });
+  (p.zooms ?? []).forEach((z) => { const a = Math.round(z.at * fps), b = a + Math.round(z.dur * fps); const k = z.hard ? (frame >= a && frame < b ? 1 : 0) : interpolate(frame, [a, b - 14, b], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }); zoom = Math.max(zoom, 1 + (z.scale - 1) * k); });
 
   // schianto: scossa della camera sull'urto della parola
   let shake = { dx: 0, dy: 0, sc: 1 };
