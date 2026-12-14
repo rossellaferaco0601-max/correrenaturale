@@ -1,0 +1,21 @@
+{
+ "id": "P5-quando",
+ "src": "public/ytcn33/ytcn33_src.mp4",
+ "out": "public/ytcn33/masters/P5-quando.mp4",
+ "shots": "work/ytcn33_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 245.3,
+   "to": 282.4
+  }
+ ],
+ "crops": {}
+}

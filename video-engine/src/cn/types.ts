@@ -134,7 +134,7 @@ export type Element = ElementBase &
     | { kind: "snip"; y: number; big: string; accent?: string }
     | { kind: "notif"; y: number; big: string; small: string }
     | { kind: "glitch"; y: number; small: string; big: string }
-    | { kind: "dotsok"; y: number; big: string; on?: number }
+    | { kind: "dotsok"; y: number; big: string; on?: number; n?: number }
     | { kind: "morphfit"; y: number; small: string; big: string }
     | { kind: "raysdown"; y: number; lead: string; small: string; big: string }
     | { kind: "sunbeams"; y: number; cut: string; cutFrom: number; small: string; big: string; bx?: number; hardOut?: boolean }

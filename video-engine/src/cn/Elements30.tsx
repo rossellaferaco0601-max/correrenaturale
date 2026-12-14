@@ -273,13 +273,13 @@ export const Glitch: React.FC<P<"glitch">> = ({ el, start }) => {
   );
 };
 
-/* ───────── dotsok: otto cerchi vuoti; da cue 0 `on` di loro (default sei) si riempiono uno dopo l'altro con la spunta; sotto la scritta lime (cue 1) ───────── */
+/* ───────── dotsok: otto cerchi vuoti (o `n`: sette = i giorni della settimana); da cue 0 `on` di loro (default sei) si riempiono uno dopo l'altro con la spunta; sotto la scritta lime (cue 1) ───────── */
 export const DotsOk: React.FC<P<"dotsok">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const c0 = cueF(el, 0, fps, 0.4), l1 = local - cueF(el, 1, fps, 1.2), N = 8, D = 88, gap = 14, x0 = (W - (N * D + (N - 1) * gap)) / 2, nOn = el.on ?? 6, fs = fit(el.big, 900, 108);
+  const c0 = cueF(el, 0, fps, 0.4), l1 = local - cueF(el, 1, fps, 1.2), N = el.n ?? 8, D = 88, gap = 14, x0 = (W - (N * D + (N - 1) * gap)) / 2, nOn = el.on ?? 6, fs = fit(el.big, 900, 108);
   return (
     <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, fontFamily: FONT, textTransform: "uppercase", textAlign: "center", opacity: out8(local, durF) }}>
       <div style={{ position: "relative", height: D }}>
