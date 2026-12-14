@@ -64,7 +64,8 @@ for i, s in enumerate(segs):
     cuts = [s["from"]] + [sh["from"] for sh in shots if s["from"] + 0.05 < sh["from"] < s["to"] - 0.05 and (not vstop or sh["from"] < vstop - 0.05)] + [s["to"]]
     live = min(round(c.get("tailLive", TAIL) * FPS), round(TAIL * FPS)) if last else 0
     vend = c.get("stretch", {}).get(str(i))
-    if vend: cuts = [s["from"], s["to"]]
+    # 14/12 (M6): con `stretch` restano gli stacchi interni del pezzo (ogni inquadratura col SUO ritaglio); si rallenta solo l'ultima
+    if vend: cuts = [x for x in cuts[:-1] if x < vend - 0.05] + [s["to"]]
     vlead = c.get("lead", {}).get(str(i))
     if vlead: cuts = [s["from"]] + [x for x in cuts[1:] if x > vlead]
     # pezzi video: (inizio sorgente, fine sorgente o None, primo fotogramma, ultimo fotogramma) dentro il pezzo audio
@@ -80,7 +81,7 @@ for i, s in enumerate(segs):
         first = k == 0 and not br
         # bordi interni (stacchi del sorgente) arrotondati per difetto: nessun fotogramma dell'inquadratura dopo finisce in coda a quella prima
         fr = lambda t: n if t >= s["to"] else (0 if t <= s["from"] else int((t - s["from"]) * FPS + 1e-6))
-        pieces.append(((vlead if vlead and first else a), (vend if vend else (b if vlead and first else None)), fr(a), fr(b), (b if b < s["to"] - 1e-6 else vstop)))
+        pieces.append(((vlead if vlead and first else a), (vend if vend and k == len(cuts) - 2 else (b if vlead and first else None)), fr(a), fr(b), (b if b < s["to"] - 1e-6 else vstop)))
     inputs, fc, labels, short = [], "", [], 0
     for k, (va, vb, f0, f1, bcut) in enumerate(pieces):
         b = vb or s["from"] + f1 / FPS

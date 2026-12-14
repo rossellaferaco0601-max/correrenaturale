@@ -55,7 +55,7 @@ const M1: ReelDef = {
       { kind: "ask", at: 0, dur: 2.7, y: 0.5, hideCaps: true, small: "Ti sei mai chiesto", big: "Come tieni le mani?" },
       { kind: "pills3", at: s1(62.9), dur: 6.9, y: 0.48, items: ["Equilibrio", "Fluidità", "Efficienza"], cues: ["l'equilibrio,", "fluidità", "l'efficienza"] },
       { kind: "vise", at: s1(70.1), dur: 4.7, y: 0.49, items: ["Mani", "rigide", "Tensione"], small: "e la postura peggiora", cues: ["sono", "rigide", "creano", "tensione"] },
-      { kind: "droop", at: s1(75.0), dur: 4.8, y: 0.49, a: "Rilassate", small: "meno stabilità", b: "Meno armonia", cues: ["rilassate", "stabilità", "l'armonia"] },
+      { kind: "droop", at: s1(75.0), dur: 4.86, y: 0.49, a: "Rilassate", small: "meno stabilità", b: "Meno armonia", cues: ["rilassate", "stabilità", "l'armonia"] },
       { kind: "puzzle", at: s1(86.4), dur: 3.3, y: 0.5, small: "strettamente collegati", a: ["le", "Mani"], b: ["i", "Piedi"], cues: ["mani", "piedi"] },
       { kind: "link2", at: s1(89.85), dur: 5.0, y: 0.5, a: "Mani e polsi rigidi", b: "Piedi rigidi", b2: "Caviglie rigide", cues: ["mani", "piedi", "caviglie"] },
       { kind: "hilite", at: s1(95.6), dur: 3.7, y: 0.5, a: "Lavori sulle mani", b: "Agisci sui piedi", hiAt: 2.2, ltr: true },
@@ -85,7 +85,7 @@ const s2 = (src: number) => fromSrc(src, SEG2);
 const M2: ReelDef = {
   id: "M2-pugno",
   title: "Il test del pugno",
-  cover: { kicker: KICKER, lines: ["Il test", "del pugno"], accent: "pugno" },
+  cover: { frame: 564, kicker: KICKER, lines: ["Il test", "del pugno"], accent: "pugno" },
   props: {
     ...base,
     master: master("M2-pugno"),
@@ -126,7 +126,7 @@ const s3 = (src: number) => fromSrc(src, SEG3);
 const M3: ReelDef = {
   id: "M3-kipchoge",
   title: "Guarda le mani di Kipchoge",
-  cover: { kicker: KICKER, lines: ["Guarda le mani", "di Kipchoge"], accent: "Kipchoge" },
+  cover: { frame: 902, kicker: KICKER, lines: ["Guarda le mani", "di Kipchoge"], accent: "Kipchoge" },
   props: {
     ...base,
     master: master("M3-kipchoge"),
@@ -134,12 +134,12 @@ const M3: ReelDef = {
     elements: [
       // aggancio: la corona cade sulla scritta
       { kind: "crownq", at: 0, dur: 2.75, y: 0.5, small: "hai mai osservato", big: "I più forti al mondo", cues: ["hai", "osservato", "corridori"] },
-      { kind: "seal", at: s3(145.4), dur: 2.72, y: 0.5, a: "Eliud Kipchoge", b: "Guarda le sue mani", cues: ["eliud", "guarda"] },
+      { kind: "seal", at: s3(145.4), dur: 2.65, y: 0.5, a: "Eliud Kipchoge", b: "Guarda le sue mani", cues: ["eliud", "guarda"] },
       // 4,6-17,0 s: nel sorgente il video è SFOCATO (su YouTube lì sopra c'erano le immagini di Kipchoge, che non abbiamo). Lo sfondo sfocato
       // resta sfondo (ripulito dalla riga centrale: vedi REGOLE 14/12) e davanti va un primo piano VERO delle mani di Daniele, dal 4K (5:35)
-      { kind: "capped", at: s3(148.2), dur: 4.6, y: 0.5, big: "Velocità irraggiungibili", small: "per quasi tutti noi", cues: ["velocità", "irraggiungibili", "maggior"] },
-      { kind: "stripclip", at: s3(152.85), dur: 4.5, y: 0.33, h: 480, clip: "ytcn36/cut/M3_mani.mp4", small: "le mani: così", items: ["Né chiuse", "Né aperte"], cues: ["completamente", "neanche"] },
-      { kind: "taiji", at: s3(157.4), dur: 3.0, y: 0.5, big: "Mani", a: "Rilassate", b: "Attive", cues: ["sono", "rilassate", "rilassate", "tempo"] },
+      { kind: "capped", at: s3(148.2), dur: 4.5, y: 0.5, big: "Velocità irraggiungibili", small: "per quasi tutti noi", cues: ["velocità", "irraggiungibili", "maggior"] },
+      { kind: "stripclip", at: s3(152.85), dur: 4.4, y: 0.33, h: 480, clip: "ytcn36/cut/M3_mani.mp4", small: "le mani: così", items: ["Né chiuse", "Né aperte"], cues: ["completamente", "neanche"] },
+      { kind: "taiji", at: s3(157.4), dur: 3.0, y: 0.5, big: "Mani", a: "Rilassate", b: "Attive", cues: ["sono", "rilassate", "ma", "tempo"] },
       { kind: "loop2", at: s3(161.1), dur: 5.3, y: 0.5, small: "connessione diretta", a: "Mani", b: "Armonia del corpo", cues: ["mani", "l'armonia"] },
       { kind: "burst", at: s3(169.2), dur: 3.75, y: 0.5, small: "una maratona", big: "Sotto i 3 min/km", tail: "qualcosa di pazzesco", cues: ["maratona", "sotto", "pazzesco"] },
       { kind: "soft2", at: s3(173.4), dur: 2.45, y: 0.5, lines: ["mani", "rilassate"], lime: "rilassate", cues: ["farlo", "tenendo"] },
@@ -167,7 +167,7 @@ const s4 = (src: number) => fromSrc(src, SEG4);
 const M4: ReelDef = {
   id: "M4-errori",
   title: "Mani: i due errori che vedo spesso",
-  cover: { kicker: KICKER, lines: ["I due errori", "che vedo spesso"], accent: "due errori" },
+  cover: { frame: 284, kicker: KICKER, lines: ["I due errori", "che vedo spesso"], accent: "due errori" },
   props: {
     ...base,
     master: master("M4-errori"),
@@ -183,8 +183,8 @@ const M4: ReelDef = {
       { kind: "stepn", at: s4(257.32), dur: 5.1, y: 0.5, n: 2, of: 2, lines: ["Troppo rilassate"], cues: ["mani"] },
       { kind: "minus2", at: s4(264.4), dur: 3.75, y: 0.52, items: ["Equilibrio del corpo", "Stabilità del busto"], cues: ["l'equilibrio", "destabilizza"] },
       { kind: "seesaw", at: s4(269.5), dur: 6.2, y: 0.52, a: "Rigide", b: "Molli", big: "La soluzione?", small: "il giusto equilibrio", cues: ["rigide", "molli", "soluzione", "trovare"] },
-      { kind: "steady", at: s4(276.05), dur: 2.05, y: 0.5, a: "Rilassate", b: "ma attive", cues: ["rilassate", "attive"] },
-      { kind: "relief", at: s4(278.3), dur: 5.4, y: 0.5, big: "Qualcosa di delicato", small: "senza stringere troppo", cues: ["sostenessero", "delicato", "stringere"] },
+      { kind: "steady", at: s4(276.05), dur: 2.7, y: 0.5, a: "Rilassate", b: "ma attive", cues: ["rilassate", "attive"] },
+      { kind: "relief", at: s4(278.86), dur: 4.85, y: 0.5, big: "Qualcosa di delicato", small: "senza stringere troppo", cues: ["qualcosa", "delicato", "stringere"] },
     ],
     zooms: [{ at: s4(196.4), dur: 5.05, scale: 1.07 }, { at: s4(215.3), dur: 5.6, scale: 1.07 }],
     sfx: [
@@ -213,7 +213,7 @@ const s5 = (src: number) => fromSrc(src, SEG5);
 const M5: ReelDef = {
   id: "M5-dettaglio",
   title: "Il dettaglio che non hai mai considerato",
-  cover: { kicker: KICKER, lines: ["Il dettaglio che", "non consideri"], accent: "dettaglio" },
+  cover: { frame: 834, kicker: KICKER, lines: ["Il dettaglio che", "non consideri"], accent: "dettaglio" },
   props: {
     ...base,
     master: master("M5-dettaglio"),
@@ -223,10 +223,10 @@ const M5: ReelDef = {
       { kind: "notecard", at: 0.05, dur: 5.0, y: 0.5, a: "Nella tua corsa c'è", b: "un dettaglio mai considerato", hi: "mai considerato", cues: ["parliamo", "dettaglio", "considerato"] },
       { kind: "kin3", at: s5(23.9), dur: 5.9, y: 0.5, small: "una differenza enorme", items: ["Tecnica", "Efficienza", "Piacere"], cues: ["tecnica", "efficienza", "piacere"] },
       { kind: "sparkle", at: s5(29.9), dur: 2.7, y: 0.5, small: "il dettaglio?", big: "Le mani", cues: ["le", "mani"] },
-      { kind: "regrid", at: s5(38.15), dur: 3.1, y: 0.5, big: "Tutto è connesso", cues: ["ogni", "connesso"] },
+      { kind: "regrid", at: s5(38.15), dur: 3.1, y: 0.5, big: "Tutto è connesso", cues: ["ogni", "corri"] },
       { kind: "rewrite", at: s5(41.4), dur: 5.6, y: 0.5, small: "le mani", a: ["Mani rigide", "Corpo rigido"], b: ["Mani molli", "Meno efficienza"], cues: ["mani", "resto", "sono", "rilassate"] },
       { kind: "beatline", at: s5(284.92), dur: 3.5, y: 0.5, small: "la corsa è", big: "Un'orchestra", tail: "In movimento", cues: ["un'orchestra", "movimento"] },
-      { kind: "sustain", at: s5(288.5), dur: 6.6, y: 0.5, a: "Tutto in armonia", b: "Le mani: essenziali", cues: ["corpo", "mani"] },
+      { kind: "sustain", at: s5(288.57), dur: 6.5, y: 0.5, a: "Tutto in armonia", b: "Le mani: essenziali", cues: ["corpo", "mani"] },
     ],
     zooms: [{ at: s5(32.7), dur: 4.4, scale: 1.08 }],
     sfx: [
