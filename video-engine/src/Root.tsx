@@ -11,6 +11,7 @@ import rsDemo from "./rs/demo.json";
 import { AV } from "./avvento/Avvento";
 import { AvventoCasa, AvventoLancio, AvventoPost, CASA } from "./avvento/Casetta";
 import { CtaPercorso, ctaPercorsoFrames } from "./cn/CtaPercorso";
+import { Quaderno, quadernoFrames } from "./cn/Quaderno";
 
 const reel = FORMATS.reel;
 
@@ -31,6 +32,9 @@ export const RemotionRoot: React.FC = () => (
     ])}
     {/* reel della sola CTA «PERCORSO», generico, per le testimonianze (9/12) */}
     <Composition id="CTA-percorso" component={CtaPercorso} durationInFrames={ctaPercorsoFrames} width={1080} height={1920} fps={30} />
+    {/* reel «quaderno» (14/12): frase a matita su un quaderno, sfondi veri che cambiano ogni decimo di secondo; `cover` = copertina */}
+    <Composition id="Quaderno-telefono" component={Quaderno} durationInFrames={quadernoFrames} width={1080} height={1920} fps={30} defaultProps={{ cover: false }} />
+    <Composition id="Quaderno-telefono-copertina" component={Quaderno} durationInFrames={1} width={1080} height={1920} fps={30} defaultProps={{ cover: true, coverBg: 2 }} />
     {REELS.map((r) => (
       <Composition key={r.id} id={r.id} component={CNReel} durationInFrames={reelDuration(r.props)} {...reel} defaultProps={r.props} />
     ))}
