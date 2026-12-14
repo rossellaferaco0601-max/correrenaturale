@@ -1,9 +1,43 @@
-# Correre Naturale · trascrizioni di tutti i video usati (aggiornato al 21/11)
+# Correre Naturale · trascrizioni di tutti i video usati (aggiornato al 14/12)
 
 Un capitolo per ogni girato: YTCN 22, YTCN 51, YTCN 38, Longevità, evento di Vicenza (Daniela e vlog), testimonianze (Massimiliano, Laura, Taddeo, Mattia, la sei ore, Giancarlo, bilancio di metà percorso, il primo trail, la prima ultramaratona) e i cinque selfie CCB. Nei girati di «la sei ore», «bilancio di metà percorso», «il primo trail» e «la prima ultramaratona» il nome non viene detto: nei reel compare un nome di fantasia (Franco, Davide, Giulia, Luca).
 
 
 ---
+
+## Trascrizione integrale · YTCN 36 («Le mani nella corsa», 6:39)
+
+Fonte: faster-whisper large-v3-turbo su ytcn36_src.mp4, parole riallineate (wav2vec2); correzioni a mano («si irrigidisce», «energia sprecata», «Eliud Kipchoge», «quando si è alle prime armi», «e come iniziare», «Stringila troppo»); tempi in [mm:ss] a inizio capoverso.
+
+[00:00] Lo sai che se stringi troppo le mani mentre corri stai sabotando la tua corsa senza neanche accorgertene? È un errore che fanno in tanti e che può rallentarti, aumentare la fatica e persino causare infortuni. Ma basta un semplice trucco per correggerlo e in questo video ti mostro come.
+
+[00:17] Oggi infatti parliamo di un dettaglio che probabilmente non hai mai considerato nella tua corsa ma che può fare una differenza enorme nella tua tecnica, nella tua efficienza e persino nel piacere che provi mentre corri: le mani. Sì, hai capito bene, il modo in cui tieni le mani può influenzare tutto il tuo corpo. Ti sembra strano? Ogni movimento che fai mentre corri è connesso. Se le mani sono rigide il resto del corpo si irrigidisce, se sono troppo rilassate perdi efficienza.
+
+[00:47] Nel video di oggi scoprirai perché le mani sono così importanti nella tua corsa e soprattutto ti mostrerò tre esercizi pratici per migliorare subito la tua corsa usando le mani.
+
+[00:58] Ti sei mai chiesto come tieni le mani quando corri? Ci hai mai fatto caso? Anche le mani sono importanti nella corsa poiché influenzano l'equilibrio, la fluidità e l'efficienza del movimento. Se sono troppo rigide creano tensione e influiscono negativamente sulla postura. Se sono troppo rilassate possono compromettere la stabilità e l'armonia del corpo.
+
+[01:19] Ma c'è una cosa ancora più importante riguardo il ruolo delle mani nella corsa. Ed è il fatto che mani e piedi sono strettamente collegati. Mani rigide e polsi rigidi possono portare a piedi rigidi e caviglie rigide. Quindi sì, lavorando sulle mani possiamo andare ad agire anche sui nostri piedi.
+
+[01:39] Oltretutto dalle mani possiamo creare tensione in tutto il corpo. Se stringi un pugno mentre corri questa tensione sale lungo l'avambraccio, lungo la spalla e può arrivare anche fino alla mascella. Facciamo un test. Fallo con me. Stringi un pugno. Stringi un pugno in questo momento. Noti come si tende tutto l'avambraccio? Se continui a tenerlo stretto dopo un po' anche la spalla si alza leggermente e potresti sentire dopo un po' anche tensione nel collo.
+
+[02:07] Ora immagina di mantenere questa tensione per tutta la corsa. Se corri un'ora per un'ora di fila. Se fai una maratona per ore e ore di fila. Più fatica, meno efficienza, maggiore rischio di rigidità e perdita di energia.
+
+[02:22] Hai mai osservato i corridori più forti al mondo? Mi viene in mente Eliud Kipchoge. Guarda le sue mani. Anche quando corre a velocità irraggiungibili dalla maggior parte degli esseri umani, le sue mani non sono completamente chiuse, neanche completamente aperte. Sono rilassate ma allo stesso tempo sono attive. Esiste una connessione diretta tra il modo in cui muove le mani e l'armonia del suo corpo. Il punto di questo esempio è che nonostante corrano una maratona sotto i 3 minuti al chilometro, qualcosa di pazzesco, riescono a farlo tenendo le mani rilassate.
+
+[02:55] Torniamo a noi. Ci sono due errori che vedo spesso nei runner di qualsiasi livello. Il primo è quello di avere le mani troppo rigide. Una mano rigida, abbiamo detto, che crea tensione in tutto il corpo. Spalle alte, braccia bloccate ed energia sprecata. Questo è un errore molto comune tra i principianti che deriva dal mito del correre forte. Molti runner amatoriali pensano che per correre forte debbano essere più contratti e potenti. Infatti quando si è alle prime armi si tende a stringere le mani in modo inconsapevole, pensando di spingere di più. In realtà più ti contrai, più consumi energia inutilmente. È qualcosa che non è presente solo nei corridori alle prime armi. Se vuoi un consiglio pratico, osservati durante la corsa. Se le tue mani sono troppo rigide, significa che stai sprecando energia e correggere questo aspetto può migliorare subito la tua efficienza.
+
+[03:44] E se vuoi scoprire gli errori che commetti nella tua corsa e come correggerli oltre alle mani, ti lascio qui e nel link in descrizione un'offerta per il manuale Come correre bene. Un manuale completo per scoprire tutti gli errori che ad oggi stanno compromettendo e sabotando la tua corsa. E come iniziare a lavorare su ognuno di essi per imparare a correre bene. All'interno troverai anche 5 bonus esclusivi, tra cui video, test e risorse, per iniziare a migliorare la tua corsa fin da subito. Ti consiglio di iniziare da qui il tuo viaggio di riscoperta del tuo corpo e della tua corsa.
+
+[04:17] Il secondo errore è invece quello di avere mani troppo rilassate che oscillano senza controllo. Anche questo è un errore, in quanto rompe l'equilibrio del corpo e destabilizza il busto. Quindi non devi avere né mani troppo rigide né mani troppo molli. Dove sta la soluzione? Come in tutte le cose sta nel trovare il giusto equilibrio. Le mani devono essere rilassate ma attive, come se sostenessero qualcosa di delicato, senza stringere troppo ma anche senza rischiare di lasciarlo cadere. Pensa alla corsa come a un'orchestra in movimento. Ogni parte del corpo deve essere in armonia e le mani giocano un ruolo essenziale per mantenere questa sinfonia.
+
+[04:55] E ora vediamo tre esercizi pratici per allenare la giusta posizione e il corretto utilizzo delle mani nella corsa. Il primo esercizio lo possiamo chiamare l'uovo. Infatti immagina di tenere un uovo in ogni mano. Se stringi troppo accumuli tensione e rischi di romperlo. Se lo tieni troppo molle rischi di perderlo. Questo esercizio ti aiuta a trovare il giusto equilibrio tra controllo e rilassamento. Se non hai un uovo a disposizione o non vuoi rischiare di fare una frittata ti faccio vedere un altro esercizio.
+
+[05:25] Il secondo esercizio lo chiamiamo le farfalle. Non serve torturare una farfalla. Giochiamo con l'immaginazione. Immagina di avere una farfalla in ogni mano. Devi chiudere la mano quel tanto che basta per non farla volare via senza schiacciarla. Questo esercizio allena la sensibilità e la leggerezza delle mani. E credimi, più delicatezza delle mani significa più fluidità nella tua corsa.
+
+[05:48] Voglio condividere con te anche un terzo esercizio. La foglia. Immagina di tenere una foglia secca in ogni mano. Stringila troppo e si romperà. Lasciala troppo libera e volerà via. Hai capito il concetto. Tra l'altro se vuoi un feedback immediato raccogli una foglia durante la tua prossima corsa e prova davvero a tenerla in mano. È un ottimo modo per sviluppare consapevolezza nella gestione della tensione nelle mani.
+
+[06:10] E ora, ora tocca a te. Prova uno di questi esercizi o anche tutti e tre nella tua prossima corsa, nelle tue prossime corse, e scrivimi nei commenti quale ti ha aiutato di più. Se questo video ti è stato utile lascia un like e condividilo con altri runner. Iscriviti al canale e attiva la campanella così da non perderti i prossimi video su come migliorare la tua corsa in modo naturale e consapevole. E noi ci vediamo al prossimo video. Buona corsa!
 
 ## Trascrizione integrale · YTCN 32 («Il segreto per correre più veloce senza stancarti», 5:55)
 
