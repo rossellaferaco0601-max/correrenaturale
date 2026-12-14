@@ -253,7 +253,7 @@ const s6 = (src: number) => fromSrc(src, SEG6);
 const M6: ReelDef = {
   id: "M6-esercizi",
   title: "Tre esercizi per le mani",
-  cover: { kicker: KICKER, lines: ["Tre esercizi", "per le mani"], accent: "Tre esercizi" },
+  cover: { frame: 822, kicker: KICKER, lines: ["Tre esercizi", "per le mani"], accent: "Tre esercizi" },
   props: {
     ...base,
     master: master("M6-esercizi"),
@@ -269,7 +269,7 @@ const M6: ReelDef = {
       { kind: "plusstack", at: s6(340.9), dur: 3.5, y: 0.5, small: "allena", a: "Sensibilità", b: "Leggerezza", cues: ["allena", "sensibilità", "leggerezza"] },
       { kind: "forge", at: s6(345.0), dur: 4.0, y: 0.5, a: "Più delicatezza", b: "Più fluidità", small: "nella tua corsa", cues: ["delicatezza", "fluidità"] },
       { kind: "numroll", at: s6(350.3), dur: 5.0, y: 0.52, from: 3, small: "esercizio", items: ["La foglia"], cues: ["terzo", "la"] },
-      { kind: "slice", at: s6(355.4), dur: 2.2, y: 0.5, small: "se la stringi troppo", a: "La foglia", b: "Si rompe", cues: ["stringila", "romperà"] },
+      { kind: "slice", at: s6(355.4), dur: 2.05, y: 0.5, small: "se la stringi troppo", a: "La foglia", b: "Si rompe", cues: ["stringila", "romperà"] },
       { kind: "offloop", at: s6(357.62), dur: 2.0, y: 0.5, big: "Vola via", outAt: 0.5, cues: ["libera"] },
       { kind: "stampok", at: s6(360.4), dur: 5.3, y: 0.5, small: "feedback immediato", big: "Raccogli una foglia", cues: ["feedback", "raccogli"] },
       { kind: "stops3", at: s6(372.2), dur: 5.2, y: 0.5, items: ["L'uovo", "Le farfalle", "La foglia"], cues: ["uno", "tutti", "tre"] },
