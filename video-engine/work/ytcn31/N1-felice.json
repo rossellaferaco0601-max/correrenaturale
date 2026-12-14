@@ -1,0 +1,25 @@
+{
+ "id": "N1-felice",
+ "src": "public/ytcn31/ytcn31_src.mp4",
+ "out": "public/ytcn31/masters/N1-felice.mp4",
+ "shots": "work/ytcn31_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 33,
+   "to": 40.6333
+  },
+  {
+   "from": 46.36,
+   "to": 102.06
+  }
+ ],
+ "crops": {}
+}

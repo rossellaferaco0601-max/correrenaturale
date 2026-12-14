@@ -1,0 +1,38 @@
+{
+ "id": "N6-sonno",
+ "src": "public/ytcn31/ytcn31_src.mp4",
+ "out": "public/ytcn31/masters/N6-sonno.mp4",
+ "shots": "work/ytcn31_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 376.36,
+   "to": 420.4267
+  },
+  {
+   "from": 426.42,
+   "to": 455.0533
+  }
+ ],
+ "crops": {
+  "406.41": [
+   573,
+   0,
+   607.5,
+   1080
+  ],
+  "448.20": [
+   711,
+   0,
+   607.5,
+   1080
+  ]
+ }
+}
