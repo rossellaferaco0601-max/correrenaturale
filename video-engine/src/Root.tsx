@@ -34,7 +34,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CTA-percorso" component={CtaPercorso} durationInFrames={ctaPercorsoFrames} width={1080} height={1920} fps={30} />
     {/* reel «quaderno» (14/12): frase a matita su un quaderno, sfondi veri che cambiano ogni decimo di secondo; `cover` = copertina */}
     <Composition id="Quaderno-telefono" component={Quaderno} durationInFrames={quadernoFrames} width={1080} height={1920} fps={30} defaultProps={{ cover: false }} />
-    <Composition id="Quaderno-telefono-copertina" component={Quaderno} durationInFrames={1} width={1080} height={1920} fps={30} defaultProps={{ cover: true, coverBg: 2 }} />
+    <Composition id="Quaderno-telefono-copertina" component={Quaderno} durationInFrames={1} width={1080} height={1920} fps={30} defaultProps={{ cover: true, coverBg: 53 }} />
     {REELS.map((r) => (
       <Composition key={r.id} id={r.id} component={CNReel} durationInFrames={reelDuration(r.props)} {...reel} defaultProps={r.props} />
     ))}
