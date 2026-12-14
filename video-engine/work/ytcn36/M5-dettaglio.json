@@ -1,0 +1,29 @@
+{
+ "id": "M5-dettaglio",
+ "src": "public/ytcn36/ytcn36_src.mp4",
+ "out": "public/ytcn36/masters/M5-dettaglio.mp4",
+ "shots": "work/ytcn36_shots.json",
+ "srcSize": [
+  3840,
+  2160
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 17.69,
+   "to": 47.09
+  },
+  {
+   "from": 284.87,
+   "to": 295.2367
+  }
+ ],
+ "crops": {},
+ "stretch": {
+  "1": 295.1699
+ },
+ "fadeOut": 0.06
+}

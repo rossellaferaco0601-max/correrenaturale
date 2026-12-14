@@ -1,0 +1,299 @@
+// YTCN 36 · «Le mani nella corsa» (Drive, 6:39): serie M.
+// Sorgente 4K a 23,976 fps, una sola ripresa frontale in esterna (prato, edificio chiaro sullo sfondo) con un taglio a ogni frase
+// (100 «inquadrature» della stessa camera), niente scritte e niente musica. Non si usano la promessa del video (0:12-0:17, 0:47-0:58),
+// la promo del manuale (3:44-4:17) e il saluto di YouTube.
+// words36.json = tempi allineati (cn_align.py) + testo della trascrizione corretta a mano (scripts/j_words_text.py).
+// Master con scripts/cn_master_shots.py (mappa in work/ytcn36_shots.json); su OGNI master cn_sidecheck.py e cn_facecheck.py.
+// STILE: `look: "pro"` con le regole del 6/12 (reel compiuti che nominano l'argomento, CTA dopo l'ultima parola sulla coda al rallentatore,
+// sottotitoli sobri e staccati dalle grafiche, dietro la persona solo elementi veri). Niente musica, suoni bassi e tutti diversi.
+import words36 from "./words36.json";
+import type { CNReelProps } from "./types";
+import { fromSrc } from "./merge";
+import type { ReelDef } from "./reels51";
+
+const SRC = "ytcn36/ytcn36_src.mp4";
+const master = (id: string) => `ytcn36/masters/${id}.mp4`;
+const cut = (...a: [number, number][]) => a.map(([f, t]) => ({ from: f, to: +(f + Math.round((t - f) * 30) / 30).toFixed(4) }));
+
+const base = {
+  src: SRC,
+  words: words36 as CNReelProps["words"],
+  blendFrames: 0,
+  ctaSeconds: 8,
+  wordOffset: -0.06,
+  wordFix: {} as Record<string, string>,
+  hook: null,
+  gfxShift: 150,
+  gfxScale: 0.98,
+  capShift: 75,
+  tailSeconds: 0.7,
+  tailSlow: 3,
+  ctaLead: -0.1,
+  capQuiet: true,
+  look: "pro" as const,
+  font2: "serif" as const,
+};
+const KICKER = "Le mani nella corsa";
+const PAROLA = "MANI";
+const CAP = (testo: string, chiusa: string) => `${testo}\n\n${chiusa}\n\n#correrenaturale #corsa #running #tecnicadicorsa #correrebene`;
+const COACH = (domanda: string) => `${domanda} Commenta ${PAROLA} e ti mando tutte le info sui percorsi di coaching personalizzato di Correre Naturale®.`;
+const CTA_COACH = (title: string) => ({ word: PAROLA, title });
+
+// M1 · perché le mani contano: equilibrio, fluidità, efficienza; mani e piedi collegati (0:58-1:39)
+const SEG1 = cut([58.58, 99.74]);
+const s1 = (src: number) => fromSrc(src, SEG1);
+const M1: ReelDef = {
+  id: "M1-collegati",
+  title: "Mani e piedi sono collegati",
+  cover: { frame: 1155, kicker: KICKER, lines: ["Mani e piedi", "sono collegati"], accent: "collegati" },
+  props: {
+    ...base,
+    master: master("M1-collegati"),
+    segments: SEG1,
+    elements: [
+      // aggancio: la domanda si ribalta in avanti (ripete il parlato: sottotitoli spenti)
+      { kind: "ask", at: 0, dur: 2.7, y: 0.5, hideCaps: true, small: "Ti sei mai chiesto", big: "Come tieni le mani?" },
+      { kind: "pills3", at: s1(62.9), dur: 6.9, y: 0.48, items: ["Equilibrio", "Fluidità", "Efficienza"], cues: ["l'equilibrio,", "fluidità", "l'efficienza"] },
+      { kind: "vise", at: s1(70.1), dur: 4.7, y: 0.49, items: ["Mani", "rigide", "Tensione"], small: "e la postura peggiora", cues: ["sono", "rigide", "creano", "tensione"] },
+      { kind: "droop", at: s1(75.0), dur: 4.8, y: 0.49, a: "Rilassate", small: "meno stabilità", b: "Meno armonia", cues: ["rilassate", "stabilità", "l'armonia"] },
+      { kind: "puzzle", at: s1(86.4), dur: 3.3, y: 0.5, small: "strettamente collegati", a: ["le", "Mani"], b: ["i", "Piedi"], cues: ["mani", "piedi"] },
+      { kind: "link2", at: s1(89.85), dur: 5.0, y: 0.5, a: "Mani e polsi rigidi", b: "Piedi rigidi", b2: "Caviglie rigide", cues: ["mani", "piedi", "caviglie"] },
+      { kind: "hilite", at: s1(95.6), dur: 3.7, y: 0.5, a: "Lavori sulle mani", b: "Agisci sui piedi", hiAt: 2.2, ltr: true },
+    ],
+    zooms: [{ at: s1(80.0), dur: 5.2, scale: 1.08 }],
+    sfx: [
+      { at: 0.05, file: "swish", vol: 0.09 },
+      { at: s1(66.4), word: "l'equilibrio,", file: "pop", vol: 0.09 },
+      { at: s1(72.0), word: "tensione", file: "scatto", vol: 0.08 },
+      { at: s1(75.7), word: "rilassate", file: "whoosh", vol: 0.07 },
+      { at: s1(87.3), word: "piedi", file: "click", vol: 0.1 },
+      { at: s1(92.7), word: "piedi", file: "tick", vol: 0.09 },
+      { at: s1(97.8), file: "zip", vol: 0.07 },
+    ],
+    cta: CTA_COACH("Vuoi correre bene, dalle mani ai piedi?"),
+  },
+  didascalia: CAP(`Ti sei mai chiesto come tieni le mani quando corri?
+
+Anche le mani sono importanti nella corsa: influenzano l'equilibrio, la fluidità e l'efficienza del movimento. Se sono troppo rigide creano tensione e peggiorano la postura. Se sono troppo rilassate compromettono la stabilità e l'armonia del corpo.
+
+E c'è una cosa ancora più importante: mani e piedi sono strettamente collegati. Mani e polsi rigidi possono portare a piedi e caviglie rigidi. Per questo, lavorando sulle mani, puoi agire anche sui tuoi piedi.`, COACH("Vuoi imparare a correre bene, dalle mani ai piedi?")),
+};
+
+// M2 · il test del pugno: l'aggancio del video (0:00-0:12) + la tensione che sale dal pugno alla mascella e il test (1:44-2:22)
+const SEG2 = cut([0.0, 12.7], [104.11, 142.22]);
+const s2 = (src: number) => fromSrc(src, SEG2);
+const M2: ReelDef = {
+  id: "M2-pugno",
+  title: "Il test del pugno",
+  cover: { kicker: KICKER, lines: ["Il test", "del pugno"], accent: "pugno" },
+  props: {
+    ...base,
+    master: master("M2-pugno"),
+    segments: SEG2,
+    elements: [
+      // aggancio: l'avviso cade sulla scritta
+      { kind: "caution", at: 0.3, dur: 5.6, y: 0.5, lead: "Se stringi troppo", a: "Le mani", b: "Saboti la corsa", tail: "senza accorgertene", cues: ["stringi", "mani", "sabotando", "senza"] },
+      { kind: "stickers", at: 8.3, dur: 4.35, y: 0.5, items: ["Ti rallenta", "Più fatica", "Infortuni"], cues: ["rallentarti", "fatica", "persino"] },
+      { kind: "steps3", at: s2(106.1), dur: 5.5, y: 0.51, items: ["Avambraccio", "Spalla", "Mascella"], cues: ["l'avambraccio", "spalla", "arrivare"], shield: false },
+      { kind: "stampok", at: s2(111.71), dur: 2.85, y: 0.51, small: "fallo con me", big: "Il test del pugno", cues: ["facciamo", "test"] },
+      // durante la prova il pugno è alzato a sinistra e poi scende al centro: la grafica sta sotto il pugno e finisce prima che scenda
+      { kind: "emg", at: s2(116.4), dur: 5.2, y: 0.475, small: "noti come", big: "Si tende tutto", tag: "", tagAt: 99, cues: ["tende"] },
+      { kind: "hourglass", at: s2(129.65), dur: 7.1, y: 0.5, small: "questa tensione", big: "Per ore e ore", cues: ["tensione", "maratona"] },
+      { kind: "downline", at: s2(136.86), dur: 5.3, y: 0.51, a: "Più fatica", b: "Meno efficienza", cues: ["fatica", "efficienza"] },
+    ],
+    zooms: [{ at: s2(114.6), dur: 1.8, scale: 1.07 }, { at: s2(121.8), dur: 6.0, scale: 1.08 }],
+    sfx: [
+      { at: 0.3, file: "whoosh", vol: 0.07 },
+      { at: 8.3, word: "rallentarti", file: "pop", vol: 0.09 },
+      { at: s2(106.1), word: "l'avambraccio", file: "tick", vol: 0.09 },
+      { at: s2(111.71), word: "test", file: "impatto", vol: 0.07 },
+      { at: s2(116.4), word: "tende", file: "blip", vol: 0.08 },
+      { at: s2(129.65), word: "maratona", file: "swish", vol: 0.08 },
+      { at: s2(136.86), word: "fatica", file: "zip", vol: 0.07 },
+    ],
+    cta: { word: "NEI COMMENTI", title: "Hai fatto il test del pugno?", sub: "", offer: ["Che cosa hai sentito?"], label: "Raccontacelo", typed: "Ho sentito la tensione…", dm: "Grazie, ti leggiamo!" },
+  },
+  didascalia: CAP(`Lo sai che se stringi troppo le mani mentre corri stai sabotando la tua corsa senza neanche accorgertene?
+
+È un errore che fanno in tanti: può rallentarti, aumentare la fatica e persino causare infortuni. Se stringi un pugno mentre corri, la tensione sale lungo l'avambraccio, lungo la spalla e può arrivare fino alla mascella.
+
+Fai il test del pugno insieme a Daniele: stringi un pugno, adesso. Noti come si tende tutto l'avambraccio? Se continui a tenerlo stretto, dopo un po' anche la spalla si alza e senti tensione nel collo. Ora immagina di mantenere questa tensione per tutta la corsa, per un'ora o per una maratona intera: più fatica, meno efficienza, più rigidità e perdita di energia.`, "Hai fatto il test? Raccontaci nei commenti che cosa hai sentito."),
+};
+
+// M3 · le mani di Kipchoge (2:22-2:55)
+const SEG3 = cut([142.2, 175.86]);
+const s3 = (src: number) => fromSrc(src, SEG3);
+const M3: ReelDef = {
+  id: "M3-kipchoge",
+  title: "Guarda le mani di Kipchoge",
+  cover: { kicker: KICKER, lines: ["Guarda le mani", "di Kipchoge"], accent: "Kipchoge" },
+  props: {
+    ...base,
+    master: master("M3-kipchoge"),
+    segments: SEG3,
+    elements: [
+      // aggancio: la corona cade sulla scritta
+      { kind: "crownq", at: 0, dur: 2.75, y: 0.5, small: "hai mai osservato", big: "I più forti al mondo", cues: ["hai", "osservato", "corridori"] },
+      { kind: "seal", at: s3(145.4), dur: 2.72, y: 0.5, a: "Eliud Kipchoge", b: "Guarda le sue mani", cues: ["eliud", "guarda"] },
+      // 4,6-17,0 s: nel sorgente il video è SFOCATO (su YouTube lì sopra c'erano le immagini di Kipchoge, che non abbiamo). Lo sfondo sfocato
+      // resta sfondo (ripulito dalla riga centrale: vedi REGOLE 14/12) e davanti va un primo piano VERO delle mani di Daniele, dal 4K (5:35)
+      { kind: "capped", at: s3(148.2), dur: 4.6, y: 0.5, big: "Velocità irraggiungibili", small: "per quasi tutti noi", cues: ["velocità", "irraggiungibili", "maggior"] },
+      { kind: "stripclip", at: s3(152.85), dur: 4.5, y: 0.33, h: 480, clip: "ytcn36/cut/M3_mani.mp4", small: "le mani: così", items: ["Né chiuse", "Né aperte"], cues: ["completamente", "neanche"] },
+      { kind: "taiji", at: s3(157.4), dur: 3.0, y: 0.5, big: "Mani", a: "Rilassate", b: "Attive", cues: ["sono", "rilassate", "rilassate", "tempo"] },
+      { kind: "loop2", at: s3(161.1), dur: 5.3, y: 0.5, small: "connessione diretta", a: "Mani", b: "Armonia del corpo", cues: ["mani", "l'armonia"] },
+      { kind: "burst", at: s3(169.2), dur: 3.75, y: 0.5, small: "una maratona", big: "Sotto i 3 min/km", tail: "qualcosa di pazzesco", cues: ["maratona", "sotto", "pazzesco"] },
+      { kind: "soft2", at: s3(173.4), dur: 2.45, y: 0.5, lines: ["mani", "rilassate"], lime: "rilassate", cues: ["farlo", "tenendo"] },
+    ],
+    sfx: [
+      { at: 0, word: "corridori", file: "brillantini", vol: 0.07 },
+      { at: s3(145.4), word: "eliud", file: "pop", vol: 0.09 },
+      { at: s3(148.2), word: "velocità", file: "whoosh-veloce", vol: 0.07 },
+      { at: s3(152.85), file: "scatto", vol: 0.08 },
+      { at: s3(161.1), word: "mani", file: "click", vol: 0.1 },
+      { at: s3(169.2), word: "sotto", file: "impatto", vol: 0.07 },
+    ],
+    cta: CTA_COACH("Vuoi correre rilassato anche quando spingi?"),
+  },
+  didascalia: CAP(`Hai mai osservato le mani dei corridori più forti al mondo?
+
+Pensa a Eliud Kipchoge. Anche quando corre a velocità irraggiungibili per la maggior parte degli esseri umani, le sue mani non sono completamente chiuse e nemmeno completamente aperte: sono rilassate e, allo stesso tempo, attive. C'è una connessione diretta tra il modo in cui muove le mani e l'armonia del suo corpo.
+
+Il punto è questo: i più forti corrono una maratona sotto i 3 minuti al chilometro e ci riescono tenendo le mani rilassate.`, COACH("Vuoi imparare a correre rilassato, anche quando spingi?")),
+};
+
+// M4 · i due errori e la soluzione (2:56-3:44 senza la frase sui principianti ripetuta, poi 4:17-4:44; in mezzo c'è la promo del manuale)
+const SEG4 = cut([176.56, 211.0], [214.35, 224.63], [257.26, 284.86]);
+const s4 = (src: number) => fromSrc(src, SEG4);
+const M4: ReelDef = {
+  id: "M4-errori",
+  title: "Mani: i due errori che vedo spesso",
+  cover: { kicker: KICKER, lines: ["I due errori", "che vedo spesso"], accent: "due errori" },
+  props: {
+    ...base,
+    master: master("M4-errori"),
+    segments: SEG4,
+    elements: [
+      // aggancio che nomina l'argomento: «2 errori con le mani»
+      { kind: "hook5", at: 0, dur: 3.9, y: 0.5, num: 2, big: "Errori con le mani", cues: ["due"] },
+      { kind: "stepn", at: s4(180.85), dur: 3.3, y: 0.5, n: 1, of: 2, lines: ["Troppo rigide"], cues: ["mani"] },
+      { kind: "bump3", at: s4(187.5), dur: 3.48, y: 0.5, items: ["Spalle alte", "Braccia bloccate", "Energia sprecata"], hardOut: true, cues: ["spalle", "braccia", "ed"] },
+      { kind: "glitch", at: s4(193.95), dur: 2.3, y: 0.5, small: "deriva dal mito del", big: "Correre forte", cues: ["mito", "correre"] },
+      { kind: "lowbars", at: s4(207.98), dur: 2.98, y: 0.52, big: "Consumi energia", cues: ["consumi"] },
+      { kind: "uparrow", at: s4(221.2), dur: 3.4, y: 0.5, small: "correggi le mani", big: "Più efficienza", cues: ["migliorare"] },
+      { kind: "stepn", at: s4(257.32), dur: 5.1, y: 0.5, n: 2, of: 2, lines: ["Troppo rilassate"], cues: ["mani"] },
+      { kind: "minus2", at: s4(264.4), dur: 3.75, y: 0.52, items: ["Equilibrio del corpo", "Stabilità del busto"], cues: ["l'equilibrio", "destabilizza"] },
+      { kind: "seesaw", at: s4(269.5), dur: 6.2, y: 0.52, a: "Rigide", b: "Molli", big: "La soluzione?", small: "il giusto equilibrio", cues: ["rigide", "molli", "soluzione", "trovare"] },
+      { kind: "steady", at: s4(276.05), dur: 2.05, y: 0.5, a: "Rilassate", b: "ma attive", cues: ["rilassate", "attive"] },
+      { kind: "relief", at: s4(278.3), dur: 5.4, y: 0.5, big: "Qualcosa di delicato", small: "senza stringere troppo", cues: ["sostenessero", "delicato", "stringere"] },
+    ],
+    zooms: [{ at: s4(196.4), dur: 5.05, scale: 1.07 }, { at: s4(215.3), dur: 5.6, scale: 1.07 }],
+    sfx: [
+      { at: 0, word: "due", file: "pop", vol: 0.09 },
+      { at: s4(180.85), word: "primo", file: "tick", vol: 0.09 },
+      { at: s4(187.5), word: "spalle", file: "impatto", vol: 0.07 },
+      { at: s4(193.95), word: "correre", file: "glitch", vol: 0.07 },
+      { at: s4(257.32), word: "secondo", file: "click", vol: 0.1 },
+      { at: s4(269.5), word: "soluzione", file: "swish", vol: 0.08 },
+      { at: s4(276.05), word: "attive", file: "ding", vol: 0.07 },
+    ],
+    cta: CTA_COACH("Vuoi correggere i tuoi errori di corsa?"),
+  },
+  didascalia: CAP(`Ci sono due errori con le mani che Daniele vede spesso nei runner di qualsiasi livello.
+
+Il primo: mani troppo rigide. Una mano rigida crea tensione in tutto il corpo: spalle alte, braccia bloccate ed energia sprecata. È un errore molto comune tra i principianti e nasce dal mito del correre forte: si pensa che per andare forte serva essere più contratti e potenti. In realtà più ti contrai, più consumi energia inutilmente. Il consiglio pratico: osservati durante la corsa.
+
+Il secondo: mani troppo rilassate, che oscillano senza controllo. Rompono l'equilibrio del corpo e destabilizzano il busto.
+
+La soluzione sta nel giusto equilibrio: mani rilassate ma attive, come se sostenessero qualcosa di delicato, senza stringere troppo e senza lasciarlo cadere.`, COACH("Vuoi correggere gli errori che ti fanno sprecare energia?")),
+};
+
+// M5 · il dettaglio che non hai mai considerato (0:17-0:47, da «parliamo di un dettaglio») + la corsa come un'orchestra (4:44-4:55)
+const SEG5 = cut([17.69, 47.1], [284.87, 295.25]);
+const s5 = (src: number) => fromSrc(src, SEG5);
+const M5: ReelDef = {
+  id: "M5-dettaglio",
+  title: "Il dettaglio che non hai mai considerato",
+  cover: { kicker: KICKER, lines: ["Il dettaglio che", "non consideri"], accent: "dettaglio" },
+  props: {
+    ...base,
+    master: master("M5-dettaglio"),
+    segments: SEG5,
+    elements: [
+      // aggancio: la nota del telefono si scrive da sola
+      { kind: "notecard", at: 0.05, dur: 5.0, y: 0.5, a: "Nella tua corsa c'è", b: "un dettaglio mai considerato", hi: "mai considerato", cues: ["parliamo", "dettaglio", "considerato"] },
+      { kind: "kin3", at: s5(23.9), dur: 5.9, y: 0.5, small: "una differenza enorme", items: ["Tecnica", "Efficienza", "Piacere"], cues: ["tecnica", "efficienza", "piacere"] },
+      { kind: "sparkle", at: s5(29.9), dur: 2.7, y: 0.5, small: "il dettaglio?", big: "Le mani", cues: ["le", "mani"] },
+      { kind: "regrid", at: s5(38.15), dur: 3.1, y: 0.5, big: "Tutto è connesso", cues: ["ogni", "connesso"] },
+      { kind: "rewrite", at: s5(41.4), dur: 5.6, y: 0.5, small: "le mani", a: ["Mani rigide", "Corpo rigido"], b: ["Mani molli", "Meno efficienza"], cues: ["mani", "resto", "sono", "rilassate"] },
+      { kind: "beatline", at: s5(284.92), dur: 3.5, y: 0.5, small: "la corsa è", big: "Un'orchestra", tail: "In movimento", cues: ["un'orchestra", "movimento"] },
+      { kind: "sustain", at: s5(288.5), dur: 6.6, y: 0.5, a: "Tutto in armonia", b: "Le mani: essenziali", cues: ["corpo", "mani"] },
+    ],
+    zooms: [{ at: s5(32.7), dur: 4.4, scale: 1.08 }],
+    sfx: [
+      { at: 0.1, file: "tastiera", vol: 0.07 },
+      { at: s5(23.9), word: "tecnica", file: "pop", vol: 0.09 },
+      { at: s5(29.9), word: "mani", file: "brillantini", vol: 0.07 },
+      { at: s5(38.15), word: "connesso", file: "tick", vol: 0.09 },
+      { at: s5(41.4), word: "sono", file: "swish", vol: 0.08 },
+      { at: s5(284.92), word: "un'orchestra", file: "ding", vol: 0.07 },
+    ],
+    cta: CTA_COACH("Vuoi curare ogni dettaglio della tua corsa?"),
+  },
+  didascalia: CAP(`C'è un dettaglio che probabilmente non hai mai considerato nella tua corsa, ma che può fare una differenza enorme nella tua tecnica, nella tua efficienza e persino nel piacere che provi mentre corri: le mani.
+
+Sì, hai capito bene: il modo in cui tieni le mani può influenzare tutto il tuo corpo. Ogni movimento che fai mentre corri è connesso. Se le mani sono rigide, il resto del corpo si irrigidisce. Se sono troppo rilassate, perdi efficienza.
+
+Pensa alla corsa come a un'orchestra in movimento: ogni parte del corpo deve essere in armonia, e le mani giocano un ruolo essenziale per mantenere questa sinfonia.`, COACH("Vuoi curare ogni dettaglio della tua tecnica di corsa?")),
+};
+
+// M6 · tre esercizi: l'uovo, le farfalle, la foglia, fino a «scrivimi nei commenti quale ti ha aiutato di più» (4:55-6:20).
+// Parte da «vediamo» (via «E ora»: un reel non comincia a metà discorso, regola del 6/12)
+const SEG6 = cut([295.62, 380.82]);
+const s6 = (src: number) => fromSrc(src, SEG6);
+const M6: ReelDef = {
+  id: "M6-esercizi",
+  title: "Tre esercizi per le mani",
+  cover: { kicker: KICKER, lines: ["Tre esercizi", "per le mani"], accent: "Tre esercizi" },
+  props: {
+    ...base,
+    master: master("M6-esercizi"),
+    segments: SEG6,
+    elements: [
+      { kind: "tagcloud", at: 0.05, dur: 7.0, y: 0.47, small: "tre esercizi pratici", big: "Per le mani", items: ["Giusta posizione", "Corretto utilizzo"], cues: ["tre", "posizione", "utilizzo"] },
+      // i tre esercizi: lo stesso bollino con il numero che si ribalta
+      { kind: "numroll", at: s6(302.9), dur: 5.7, y: 0.52, from: 1, small: "esercizio", items: ["L'uovo"], cues: ["primo", "l'uovo"] },
+      { kind: "minus2", at: s6(308.9), dur: 5.7, y: 0.52, items: ["Stretto: si rompe", "Molle: lo perdi"], cues: ["troppo", "molle"] },
+      { kind: "balance", at: s6(316.2), dur: 3.2, y: 0.52, small: "controllo e rilassamento", big: "Giusto equilibrio", cues: ["giusto"] },
+      { kind: "numroll", at: s6(325.8), dur: 2.9, y: 0.52, from: 2, small: "esercizio", items: ["Le farfalle"], cues: ["secondo", "chiamiamo"] },
+      { kind: "calmline", at: s6(335.2), dur: 4.9, y: 0.52, small: "chiudi la mano", a: "Quel tanto che basta", b: "Senza schiacciarla", cues: ["tanto", "volare"] },
+      { kind: "plusstack", at: s6(340.9), dur: 3.5, y: 0.5, small: "allena", a: "Sensibilità", b: "Leggerezza", cues: ["allena", "sensibilità", "leggerezza"] },
+      { kind: "forge", at: s6(345.0), dur: 4.0, y: 0.5, a: "Più delicatezza", b: "Più fluidità", small: "nella tua corsa", cues: ["delicatezza", "fluidità"] },
+      { kind: "numroll", at: s6(350.3), dur: 5.0, y: 0.52, from: 3, small: "esercizio", items: ["La foglia"], cues: ["terzo", "la"] },
+      { kind: "slice", at: s6(355.4), dur: 2.2, y: 0.5, small: "se la stringi troppo", a: "La foglia", b: "Si rompe", cues: ["stringila", "romperà"] },
+      { kind: "offloop", at: s6(357.62), dur: 2.0, y: 0.5, big: "Vola via", outAt: 0.5, cues: ["libera"] },
+      { kind: "stampok", at: s6(360.4), dur: 5.3, y: 0.5, small: "feedback immediato", big: "Raccogli una foglia", cues: ["feedback", "raccogli"] },
+      { kind: "stops3", at: s6(372.2), dur: 5.2, y: 0.5, items: ["L'uovo", "Le farfalle", "La foglia"], cues: ["uno", "tutti", "tre"] },
+    ],
+    zooms: [{ at: s6(319.6), dur: 5.8, scale: 1.07 }, { at: s6(366.0), dur: 4.6, scale: 1.07 }],
+    sfx: [
+      { at: 0.05, word: "tre", file: "pop", vol: 0.09 },
+      { at: s6(302.9), word: "primo", file: "tick", vol: 0.09 },
+      { at: s6(316.2), word: "giusto", file: "ding", vol: 0.07 },
+      { at: s6(325.8), word: "secondo", file: "click", vol: 0.1 },
+      { at: s6(345.0), word: "fluidità", file: "impatto", vol: 0.07 },
+      { at: s6(350.3), word: "terzo", file: "blip", vol: 0.08 },
+      { at: s6(355.4), word: "romperà", file: "zip", vol: 0.07 },
+    ],
+    cta: { word: "NEI COMMENTI", title: "Quale esercizio ti ha aiutato di più?", sub: "", offer: ["Uovo, farfalle o foglia?"], label: "Scrivilo", typed: "A me ha aiutato…", dm: "Grazie, ti leggiamo!" },
+  },
+  didascalia: CAP(`Tre esercizi pratici per allenare la giusta posizione e il corretto utilizzo delle mani nella corsa.
+
+1. L'uovo. Immagina di tenere un uovo in ogni mano: se stringi troppo accumuli tensione e rischi di romperlo, se lo tieni troppo molle rischi di perderlo. Ti aiuta a trovare il giusto equilibrio tra controllo e rilassamento.
+
+2. Le farfalle. Immagina di avere una farfalla in ogni mano: chiudi la mano quel tanto che basta per non farla volare via, senza schiacciarla. Allena la sensibilità e la leggerezza delle mani: più delicatezza significa più fluidità nella tua corsa.
+
+3. La foglia. Immagina di tenere una foglia secca in ogni mano: stringila troppo e si romperà, lasciala troppo libera e volerà via. Per un feedback immediato raccogli una foglia vera durante la prossima corsa e prova a tenerla in mano.`, "Prova uno di questi esercizi, o anche tutti e tre, nelle tue prossime corse e scrivici nei commenti quale ti ha aiutato di più."),
+};
+void [s1, s2, s3, s4, s5, s6, CAP, COACH];
+
+export const REELS36: ReelDef[] = [M1, M2, M3, M4, M5, M6];

@@ -1,0 +1,21 @@
+{
+ "id": "M3-kipchoge",
+ "src": "public/ytcn36/ytcn36_src.mp4",
+ "out": "public/ytcn36/masters/M3-kipchoge.mp4",
+ "shots": "work/ytcn36_shots.json",
+ "srcSize": [
+  3840,
+  2160
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 142.2,
+   "to": 175.8667
+  }
+ ],
+ "crops": {}
+}
