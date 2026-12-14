@@ -1,0 +1,21 @@
+{
+ "id": "Q6-festa",
+ "src": "public/ytcn28/ytcn28_src.mp4",
+ "out": "public/ytcn28/masters/Q6-festa.mp4",
+ "shots": "work/ytcn28_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 262.94,
+   "to": 296.9067
+  }
+ ],
+ "crops": {}
+}
