@@ -90,31 +90,31 @@ const P2: ReelDef = {
   cover: { kicker: KICKER, lines: ["Un boost", "per il tuo cervello"], accent: "boost", frame: 132 },
   props: { ...base, master: master("P2-boost"), segments: SEG2, 
     elements: [
-      // v2 (secondo giro, 14/12): titolo d'apertura del brief; appena Daniele ha detto «BDNF» la sigla prende il posto del titolo e da lì cresce
-      // la rete (l'immagine ricorrente: connessioni che si ramificano, solo linee e punti), poi «il fertilizzante del cervello» sulla sua parola
-      { kind: "opener", at: 0, dur: 2.6, y: 0.47, max: 112, lines: ["E se una corsa fosse", "il fertilizzante", "del tuo cervello?"], lime: [1] },
-      { kind: "sprout", at: 2.7, dur: 6.75, y: 0.455, big: "BDNF", sub: ["Il fertilizzante", "del cervello"], subMax: 76, onAt: [0.1, 4.27] },
-      { kind: "sprout", at: 10.6, dur: 4.0, y: 0.44, small: "crescono nuovi", big: "Neuroni", sub: "Nell'ippocampo", subLime: true, cues: ["nuovi", "nell'ippocampo"] },
-      { kind: "plus", at: 14.75, dur: 2.55, y: 0.5, small: "regola", a: "Memoria", b: "Apprendimento", cues: ["memoria", "e", "apprendimento"] },
-      // il dato diventa il protagonista: 20 gigante, sopra la fonte
-      { kind: "bignum", at: s2(127.3), dur: 5.9, y: 0.46, small: "Journal of Physiology", num: "20", label: "Minuti di corsa", cues: ["20", "minuti"] },
-      { kind: "xlist", at: s2(133.4), dur: 5.2, y: 0.5, mode: "check", size: 94, title: "Dopo la corsa", items: ["Risolvi problemi", "Ricordi dettagli"], cues: ["risolvere", "ricordare"] },
+      // v3 (15/12, corredo elegante di Elements56): titolo a lettere · «BD NF» gigante ai lati della testa con la RETE che si ramifica DIETRO
+      // Daniele (solo linee e punti) · nuovi neuroni: la rete si infittisce · il quadrante dei 20 minuti che si disegna dietro di lui · elenco pulito
+      { kind: "eline", at: 0, dur: 2.6, y: 0.47, max: 112, lines: ["E se una corsa fosse", "il fertilizzante", "del tuo cervello?"], lime: [1], onAt: [0.1, 0.5, 0.8] },
+      { kind: "eback", at: 3.3, dur: 6.2, cut: "ytcn33/cut/P2_rete.mov", cutFrom: 3.3, cy: 0.2, wgap: 430, max: 235, lines: ["BD NF"], net: { cx: 0.5, cy: 0.2, n: 6, seed: 11, grow: 2.6, at: 0.9 }, y: 0.5, sub: ["Il fertilizzante", "del cervello"], subLime: [0], subMax: 100, onAt: [0.1, 3.67, 4.6] },
+      { kind: "eback", at: 9.67, dur: 4.1, cut: "ytcn33/cut/P2_rete.mov", cutFrom: 3.3, cy: 0.2, lines: [], net: { cx: 0.5, cy: 0.21, n: 9, seed: 23, reach: 560, grow: 2.4, at: 0.5 }, y: 0.5, small: "crescono", sub: ["Nuovi neuroni", "nell'ippocampo"], subLime: [0], subMax: 104, onAt: [2.26, 2.9] },
+      { kind: "eline", at: 14.75, dur: 2.5, y: 0.5, small: "regola", rule: true, lines: ["Memoria", "Apprendimento"], lime: [1], cues: ["memoria", "apprendimento"] },
+      // il dato: il quadrante con i 60 minuti dietro Daniele, l'arco lime ne percorre 20; davanti la fonte e il numero
+      { kind: "eback", at: 17.5, dur: 5.4, cut: "ytcn33/cut/P2_venti.mov", cutFrom: 17.5, cy: 0.2, lines: [], ring: { cx: 0.44, cy: 0.25, r: 430, to: 1 / 3, draw: 0.9 }, y: 0.5, small: "Journal of Physiology", sub: ["20 minuti", "di corsa"], subLime: [0], subMax: 124, onAt: [3.95, 4.3] },
+      { kind: "elist", at: 23.7, dur: 5.2, y: 0.47, small: "dopo la corsa", items: ["Risolvi problemi", "Ricordi dettagli"], then: "Migliorano", thenMax: 96, cues: ["risolvere", "ricordare", "migliora"] },
       // 29,0-32,8 s: primo piano (mento a 0,58): una riga sola, in basso
-      { kind: "swap3", at: s2(139.0), dur: 3.4, y: 0.6, items: ["Una nuova lingua", "Un problema complesso"], cues: ["imparare", "problema"] },
-      { kind: "seal", at: s2(142.6), dur: 3.15, y: 0.5, a: "Fai una corsa", b: "Prima del lavoro", cues: ["fare", "prima"] },
-      // ultima grafica: finisce con il parlato (38,4 s), così non resta sopra la CTA che sale; le due scritte restano 1 s ciascuna
-      { kind: "charge", at: s2(145.95), dur: 2.2, y: 0.53, a: "Un boost", b: "Al tuo cervello", onAt: [0.05, 1.1] },
+      { kind: "eline", at: 29.1, dur: 1.6, y: 0.6, max: 88, lines: ["Una nuova lingua"], onAt: [0.1], scrim: false },
+      { kind: "eline", at: 30.8, dur: 1.9, y: 0.6, max: 88, lines: ["Un problema complesso"], lime: [0], onAt: [0.05], scrim: false },
+      { kind: "eline", at: 32.9, dur: 3.1, y: 0.5, small: "prova a", rule: true, lines: ["Fare una corsa", "Prima del lavoro"], lime: [0], cues: ["fare", "prima"] },
+      // ultima grafica: finisce con il parlato (38,4 s), così non resta sopra la CTA che sale
+      { kind: "eline", at: 36.15, dur: 2.2, y: 0.55, lines: ["Un boost", "al tuo cervello"], lime: [0], max: 124, onAt: [0.05, 1.1] },
     ],
-    // stacco ravvicinato netto sull'inquadratura del dato (16,87-23,0 s: da stacco a stacco del video di partenza)
-    zooms: [{ at: 16.87, dur: 6.13, scale: 1.1, hard: true }],
+    // (v3: niente più stacco ravvicinato sul dato: lì c'è il quadrante dietro Daniele, e lo scontorno non si ingrandisce)
     sfx: [
       { at: 0.1, file: "whoosh", vol: 0.07 },
-      { at: 2.75, file: "brillantini", vol: 0.07 },
-      { at: 10.6, word: "nuovi", file: "pop", vol: 0.09 },
-      { at: s2(127.3), word: "20", file: "impatto", vol: 0.07 },
-      { at: s2(133.4), word: "risolvere", file: "click", vol: 0.1 },
-      { at: s2(142.6), word: "fare", file: "scatto", vol: 0.08 },
-      { at: s2(145.95), word: "boost", file: "blip", vol: 0.08 },
+      { at: 3.4, file: "brillantini", vol: 0.07 },
+      { at: 9.67, word: "nuovi", file: "pop", vol: 0.09 },
+      { at: 17.5, word: "20", file: "impatto", vol: 0.07 },
+      { at: 23.7, word: "risolvere", file: "click", vol: 0.1 },
+      { at: 32.9, word: "fare", file: "scatto", vol: 0.08 },
+      { at: 36.15, word: "boost", file: "blip", vol: 0.08 },
     ],
     cta: { word: "SALVA", title: "Lo sapevi che la corsa stimola il BDNF?", ask: { invite: "Salva il Reel per ricordarti questo concetto", action: "save" } },
   },

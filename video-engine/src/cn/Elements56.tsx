@@ -77,6 +77,50 @@ export const ELine: React.FC<P<"eline">> = ({ el, start }) => {
   );
 };
 
+/** rete che si ramifica (solo linee e punti: niente cervelli disegnati): rami che partono da dietro la testa e crescono verso l'alto e i lati,
+    con due livelli di rametti; a rete cresciuta, piccoli segnali chiari corrono lungo i rami. Sempre uguale per lo stesso `seed`. */
+const rnd = (seed: number) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+type Seg = { a: [number, number]; b: [number, number]; d: number; end: boolean; main: number };
+const netSegs = (cx: number, cy: number, n: number, seed: number, reach: number): Seg[] => {
+  const R = rnd(seed), out: Seg[] = [];
+  for (let b = 0; b < n; b++) {
+    let ang = Math.PI * (1.02 + (0.96 * (b + 0.5)) / n) + (R() - 0.5) * 0.22, p: [number, number] = [cx + Math.cos(ang) * 190, cy + Math.sin(ang) * 190 * 0.8];
+    for (let k = 0; k < 3; k++) {
+      const len = reach * (0.26 + R() * 0.14), q: [number, number] = [p[0] + Math.cos(ang) * len, p[1] + Math.sin(ang) * len * 0.82];
+      out.push({ a: p, b: q, d: k, end: k === 2, main: b });
+      const sa = ang + (R() > 0.5 ? 1 : -1) * (0.6 + R() * 0.5), sl = reach * (0.13 + R() * 0.1), sq: [number, number] = [q[0] + Math.cos(sa) * sl, q[1] + Math.sin(sa) * sl * 0.82];
+      if (k < 2 || R() > 0.4) out.push({ a: q, b: sq, d: k + 1, end: true, main: -1 });
+      p = q; ang += (R() - 0.5) * 0.7;
+    }
+  }
+  return out;
+};
+const Net: React.FC<{ cx: number; cy: number; n: number; seed: number; reach: number; l: number; grow: number }> = ({ cx, cy, n, seed, reach, l, grow }) => {
+  const segs = netSegs(cx, cy, n, seed, reach), step = grow / 4.2;
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <g style={{ filter: "drop-shadow(0 0 10px rgba(149,255,0,0.55))" }}>
+        {segs.map((sg, i) => {
+          const k = interpolate(l - sg.d * step, [0, step * 1.25], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) });
+          if (k <= 0) return null;
+          const x = sg.a[0] + (sg.b[0] - sg.a[0]) * k, y = sg.a[1] + (sg.b[1] - sg.a[1]) * k, nk = clamp01((l - (sg.d + 1.1) * step) / 8), tw = 1 + 0.16 * Math.sin(l * 0.16 + i * 1.7);
+          return (
+            <g key={i}>
+              <line x1={sg.a[0]} y1={sg.a[1]} x2={x} y2={y} stroke={BRAND.lime} strokeWidth={sg.main >= 0 ? 5 : 3.5} strokeLinecap="round" opacity={sg.main >= 0 ? 0.95 : 0.8} />
+              {nk > 0 ? <circle cx={sg.b[0]} cy={sg.b[1]} r={(sg.end ? 12 : 8) * nk * tw} fill={sg.end ? "#fff" : BRAND.lime} stroke={BRAND.lime} strokeWidth={sg.end ? 5 : 0} /> : null}
+            </g>
+          );
+        })}
+        {l > grow ? Array.from({ length: n }, (_, b) => {
+          // segnale che corre lungo il ramo principale b
+          const ms = segs.filter((sg) => sg.main === b), t = ((l - grow) * 0.022 + b * 0.37) % 1, f = t * ms.length, j = Math.min(ms.length - 1, Math.floor(f)), u = f - j, sg = ms[j];
+          return <circle key={"s" + b} cx={sg.a[0] + (sg.b[0] - sg.a[0]) * u} cy={sg.a[1] + (sg.b[1] - sg.a[1]) * u} r={7} fill="#fff" opacity={Math.sin(Math.PI * t) * 0.95} />;
+        }) : null}
+      </g>
+    </svg>
+  );
+};
+
 /* ───────── eback: scritta GIGANTE DIETRO Daniele (profondità). Sotto: il fondo si scurisce (non la persona, che resta piena e «esce»
    dal fotogramma); le righe giganti (`lines`, centro a `cy`) entrano a maschera e scivolano piano; `ring` = anello che si disegna
    attorno (un giro intero per «360», un terzo di quadrante per «20 minuti»: `to` = frazione del giro). Sopra: lo scontorno di Daniele
@@ -88,7 +132,7 @@ export const EBack: React.FC<P<"eback">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const k = Math.min(el.hardIn ? 1 : clamp01((local + 1) / 9), el.hardOut ? 1 : clamp01((durF - local) / 9)), dim = el.dim ?? 0.5;
-  const w = el.w ?? 1010, max = el.max ?? 330, fss = el.lines.map((ln) => fit(ln, w, max)), limes = el.lime ?? [0], LH = 0.9, th = fss.reduce((a, b) => a + b * LH, 0);
+  const w = el.w ?? 1010, max = el.max ?? 330, G = el.gap ?? 0, WG = el.wgap ?? 0, fss = el.lines.map((ln) => (G || WG ? max : fit(ln, w, max))), limes = el.lime ?? [0], LH = 0.9, th = fss.reduce((a, b) => a + b * LH, 0);
   const n = el.lines.length, ls = el.lines.map((_, i) => local - cueF(el, i, fps, 0.04 + i * 0.16));
   const SC = !!el.scroll, sfs = el.size ?? 230, sp = el.speed ?? 12;
   const sub = el.sub ?? [], fsub = sub.map((t) => fit(t, 900, el.subMax ?? 104)), lsub = sub.map((_, i) => local - cueF(el, (SC ? 1 : n) + i, fps, 0.5 + i * 0.25)), curS = lsub.reduce((a, l, i) => (l >= 0 ? i : a), -1), subL = el.subCur ? [curS] : el.subLime ?? [];
@@ -106,6 +150,7 @@ export const EBack: React.FC<P<"eback">> = ({ el, start }) => {
             <circle cx={W * ring.cx} cy={H * ring.cy} r={ring.r} fill="none" stroke={BRAND.lime} strokeWidth={16} strokeLinecap="round" strokeDasharray={`${C * rk} ${C}`} transform={`rotate(-90 ${W * ring.cx} ${H * ring.cy})`} style={{ filter: "drop-shadow(0 0 18px rgba(149,255,0,0.55))" }} />
           </svg>
         ) : null}
+        {el.net ? <Net cx={W * el.net.cx} cy={H * el.net.cy} n={el.net.n ?? 7} seed={el.net.seed ?? 7} reach={el.net.reach ?? 520} l={local - (el.net.at !== undefined ? Math.round(el.net.at * fps) : cueF(el, 0, fps, 0.1))} grow={Math.round((el.net.grow ?? 2.2) * fps)} /> : null}
         {SC ? el.lines.map((ln, i) => {
           // nastro: la parola scorre dietro la testa (una riga verso sinistra, l'altra verso destra); piena se lime, a solo contorno le altre
           const dir = i % 2 === 0 ? -1 : 1, l0 = local - cueF(el, 0, fps, 0.1) - i * 5, e = ez(l0, 22), dist = Math.max(0, l0) * sp - (1 - e) * 260, top = H * el.cy + (i - (n - 1) / 2) * sfs * 1.04 - sfs / 2, on = limes.includes(i);
@@ -122,7 +167,7 @@ export const EBack: React.FC<P<"eback">> = ({ el, start }) => {
         <div style={{ position: "absolute", left: 0, width: W, top: H * el.cy - th / 2, textAlign: "center", display: SC ? "none" : undefined, transform: `scale(${drift})`, transformOrigin: `50% ${th / 2}px` }}>
           {el.lines.map((ln, i) => (
             <Rev key={i} l={ls[i]} d={20} h={fss[i] * LH}>
-              <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: fss[i], lineHeight: LH, letterSpacing: "-0.01em", textTransform: "uppercase", whiteSpace: "nowrap", color: limes.includes(i) ? BRAND.lime : "rgba(255,255,255,0.97)", textShadow: limes.includes(i) ? "0 12px 60px rgba(0,0,0,0.5), 0 0 70px rgba(149,255,0,0.3)" : "0 12px 60px rgba(0,0,0,0.5)" }}>{ln}</div>
+              <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: fss[i], lineHeight: LH, letterSpacing: G ? G : "-0.01em", marginRight: G ? -G : undefined, wordSpacing: WG || undefined, fontVariantNumeric: "tabular-nums", textTransform: "uppercase", whiteSpace: "nowrap", color: limes.includes(i) ? BRAND.lime : "rgba(255,255,255,0.97)", textShadow: limes.includes(i) ? "0 12px 60px rgba(0,0,0,0.5), 0 0 70px rgba(149,255,0,0.3)" : "0 12px 60px rgba(0,0,0,0.5)" }}>{ln}</div>
             </Rev>
           ))}
         </div>
@@ -135,7 +180,7 @@ export const EBack: React.FC<P<"eback">> = ({ el, start }) => {
           <Scrim w={tw} h={fh} k={ez(local, 10)} />
           <div style={{ position: "relative" }}>
             {el.small ? <Rev l={local - 3} d={14} h={fsS * 1.1}><div style={serif(fsS)}>{el.small}</div></Rev> : null}
-            {sub.map((t, i) => <Rev key={i} l={lsub[i]} h={fsub[i] * 1.06}><div style={big(fsub[i], subL.includes(i))}>{t}</div></Rev>)}
+            {sub.map((t, i) => <Chars key={i} text={t} l={lsub[i]} fs={fsub[i]} lime={subL.includes(i)} />)}
           </div>
         </div>
       ) : null}
@@ -154,7 +199,8 @@ export const EList: React.FC<P<"elist">> = ({ el, start }) => {
   const n = el.items.length, w = el.w ?? 820, left = el.x !== undefined, numbered = el.num !== false, NW = numbered ? 118 : 0;
   const base = Math.min(el.max ?? 92, ...el.items.map((t) => fit(t, w - NW, el.max ?? 92))), fss = el.items.map((t, i) => (el.grow ? Math.min(fit(t, w - NW, 150), Math.round(base * (0.78 + (0.5 * i) / Math.max(1, n - 1)))) : base));
   const ls = el.items.map((_, i) => local - cueF(el, i, fps, 0.15 + i * 0.9)), cur = ls.reduce((a, l, i) => (l >= 0 ? i : a), -1);
-  const rowH = (i: number) => fss[i] * 1.06 + 22, tw = Math.max(...el.items.map((t, i) => em(t) * fss[i])) + NW, th = el.items.reduce((a, _, i) => a + rowH(i), 0);
+  const rowH = (i: number) => fss[i] * 1.06 + (el.strike ? 8 : 22), tw = Math.max(...el.items.map((t, i) => em(t) * fss[i])) + NW, th = el.items.reduce((a, _, i) => a + rowH(i), 0);
+  const lt = el.then ? local - cueF(el, n, fps, 0.15 + n * 0.9) : -1, fsT = el.then ? fit(el.then, w, el.thenMax ?? 110) : 0;
   const x0 = left ? el.x! : (W - tw) / 2, fsS = el.small ? Math.min(74, Math.max(62, fit(el.small, 1300, 74))) : 0;
   return (
     <div style={{ position: "absolute", left: x0, top: H * el.y, width: tw, ...outStyle(local, durF) }}>
@@ -162,19 +208,21 @@ export const EList: React.FC<P<"elist">> = ({ el, start }) => {
       <div style={{ position: "relative" }}>
         {el.small ? <Rev l={local - 1} d={14} h={fsS * 1.2}><div style={serif(fsS)}>{el.small}</div></Rev> : null}
         {el.items.map((t, i) => {
-          const l = ls[i], on = i === cur;
+          const l = ls[i], on = i === cur && lt < 0, sk = el.strike ? interpolate(l - 12, [0, 12], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }) : 0;
           return (
-            <div key={i} style={{ height: rowH(i), position: "relative" }}>
+            <div key={i} style={{ height: rowH(i), position: "relative", opacity: el.strike ? 1 - 0.4 * clamp01((l - 20) / 10) : 1 }}>
+              {sk > 0 ? <div style={{ position: "absolute", left: NW - 14, top: fss[i] * 0.5, height: 7, width: (em(t) * fss[i] + 28) * sk, background: BRAND.lime, borderRadius: 4, zIndex: 2, boxShadow: "0 2px 10px rgba(0,0,0,0.6)" }} /> : null}
               <Rev l={l} h={fss[i] * 1.06}>
                 <div style={{ display: "flex", alignItems: "baseline" }}>
                   {numbered ? <div style={{ width: NW, fontFamily: FONT, fontWeight: 700, fontSize: Math.max(62, fss[i] * 0.7), lineHeight: 1, color: BRAND.lime, textShadow: SOFT, fontVariantNumeric: "tabular-nums", opacity: 0.95 }}>{String(i + 1).padStart(2, "0")}</div> : null}
                   <div style={big(fss[i], on)}>{t}</div>
                 </div>
               </Rev>
-              <div style={{ position: "absolute", left: 0, top: fss[i] * 1.06 + 8, height: 3, width: tw * ez(l - 3, 20), background: on ? "rgba(149,255,0,0.9)" : "rgba(244,241,229,0.5)", borderRadius: 2, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />
+              <div style={{ position: "absolute", left: 0, top: fss[i] * 1.06 + 8, height: 3, width: tw * ez(l - 3, 20), display: el.strike ? "none" : undefined, background: on ? "rgba(149,255,0,0.9)" : "rgba(244,241,229,0.5)", borderRadius: 2, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />
             </div>
           );
         })}
+        {el.then ? <div style={{ marginTop: 6, width: 1000, marginLeft: (tw - 1000) / 2, textAlign: "center" }}><Chars text={el.then} l={lt} fs={fsT} lime /></div> : null}
       </div>
     </div>
   );
@@ -278,6 +326,95 @@ export const EBars: React.FC<P<"ebars">> = ({ el, start }) => {
           );
         })}
       </div>
+    </div>
+  );
+};
+
+
+/* ───────── etoggle: interruttore su una riga sola. «A [interruttore] B»: a cue 0 arriva A (lime), a cue 1 il pomello scatta verso B, A si
+   spegne con un filetto che la cancella e B si accende lime. (N8: non come medicina, ma come veleno.) ───────── */
+export const EToggle: React.FC<P<"etoggle">> = ({ el, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - start, durF = Math.round(el.dur * fps);
+  if (local < 0 || local >= durF) return null;
+  const l0 = local - cueF(el, 0, fps, 0.15), l1 = local - cueF(el, 1, fps, 1.4), SW = 150, SH = 70, fs = Math.min(el.max ?? 88, fit(el.a + el.b, 900 - SW - 70, el.max ?? 88)), k = interpolate(l1, [0, 12], [0, 1], { ...CL, easing: Easing.bezier(0.3, 0, 0.1, 1) }), on = l1 >= 0;
+  const wa = em(el.a) * fs, wb = em(el.b) * fs, tw = wa + wb + SW + 70;
+  return (
+    <div style={{ position: "absolute", left: (W - tw) / 2, top: H * el.y, width: tw, height: fs * 1.06, ...outStyle(local, durF) }}>
+      <Scrim w={tw} h={fs} k={ez(local, 10)} cx={tw / 2} />
+      <div style={{ position: "relative", display: "flex", alignItems: "center", height: fs * 1.06 }}>
+        <div style={{ width: wa, position: "relative", opacity: 1 - 0.42 * k }}>
+          <Chars text={el.a} l={l0} fs={fs} lime={!on} />
+          <div style={{ position: "absolute", left: -10, top: fs * 0.5, height: 7, width: (wa + 20) * k, background: CREAM, borderRadius: 4, boxShadow: "0 2px 10px rgba(0,0,0,0.6)" }} />
+        </div>
+        <div style={{ width: SW, height: SH, margin: "0 35px", borderRadius: SH, position: "relative", background: on ? "rgba(149,255,0,0.24)" : "rgba(8,12,8,0.5)", border: `4px solid ${on ? BRAND.lime : CREAM}`, boxSizing: "border-box", opacity: ez(l0 - 4, 12), boxShadow: "0 6px 22px rgba(0,0,0,0.55)" }}>
+          <div style={{ position: "absolute", top: 7, left: 8 + (SW - SH - 8) * k, width: SH - 22, height: SH - 22, borderRadius: SH, background: on ? BRAND.lime : CREAM, boxShadow: on ? "0 0 18px rgba(149,255,0,0.7)" : "0 2px 8px rgba(0,0,0,0.5)", transform: `scaleX(${1 + 0.35 * Math.sin(Math.PI * k)})` }} />
+        </div>
+        <div style={{ width: wb, opacity: l1 < 0 ? 0.001 : 1 }}><Chars text={el.b} l={l1 + 2} fs={fs} lime /></div>
+      </div>
+    </div>
+  );
+};
+
+/* ───────── etrack: linea del tempo a tratti alternati (corsa / camminata). Riga piccola in corsivo, poi il binario: i tratti `a` sono lime,
+   i tratti `b` chiari; il binario si riempie da cue 0 alla fine con una testina che avanza. Sotto, le due voci con il loro colore: ognuna
+   si accende alla sua parola (cue 0 = a, cue 1 = b). ───────── */
+export const ETrack: React.FC<P<"etrack">> = ({ el, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - start, durF = Math.round(el.dur * fps);
+  if (local < 0 || local >= durF) return null;
+  const c0 = cueF(el, 0, fps, 0.6), l0 = local - c0, l1 = local - cueF(el, 1, fps, 2.2), TW = el.w ?? 840, n = el.n ?? 6, GAP = 10, fsS = el.small ? Math.min(74, Math.max(62, fit(el.small, 1300, 74))) : 0, fs = Math.min(el.max ?? 78, fit(el.a + el.b, TW - 190, el.max ?? 78));
+  const ws = Array.from({ length: n }, (_, i) => (i % 2 === 0 ? 1.25 : 0.75)), tot = ws.reduce((a, b) => a + b, 0), unit = (TW - GAP * (n - 1)) / tot, prog = interpolate(local, [c0, durF - 14], [0, 1], CL), headX = prog * TW, on = l1 >= 0 ? 1 : l0 >= 0 ? 0 : -1;
+  let x = 0;
+  return (
+    <div style={{ position: "absolute", left: (W - TW) / 2, top: H * el.y, width: TW, ...outStyle(local, durF) }}>
+      <Scrim w={TW} h={fsS * 1.2 + 60 + fs * 1.2} k={ez(local, 10)} cx={TW / 2} />
+      <div style={{ position: "relative" }}>
+        {el.small ? <div style={{ textAlign: "center" }}><Rev l={local - 1} d={14} h={fsS * 1.2}><div style={serif(fsS)}>{el.small}</div></Rev></div> : null}
+        <div style={{ position: "relative", height: 60, opacity: ez(local - 3, 12) }}>
+          {ws.map((wk, i) => {
+            const w0 = wk * unit, x0 = x, fill = clamp01((headX - x0) / w0), A = i % 2 === 0; x += w0 + GAP;
+            return (
+              <div key={i} style={{ position: "absolute", left: x0, top: 19, width: w0, height: 22, borderRadius: 11, background: "rgba(8,12,8,0.5)", boxShadow: "0 3px 12px rgba(0,0,0,0.5)", overflow: "hidden", border: `2px solid ${A ? "rgba(149,255,0,0.55)" : "rgba(244,241,229,0.5)"}`, boxSizing: "border-box" }}>
+                <div style={{ width: `${fill * 100}%`, height: "100%", background: A ? BRAND.lime : CREAM }} />
+              </div>
+            );
+          })}
+          {l0 >= 0 ? <div style={{ position: "absolute", left: headX - 19, top: 11, width: 38, height: 38, borderRadius: 38, background: "#fff", border: `6px solid ${BRAND.lime}`, boxSizing: "border-box", boxShadow: "0 0 18px rgba(149,255,0,0.75), 0 3px 10px rgba(0,0,0,0.6)" }} /> : null}
+        </div>
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 54, height: fs * 1.2 }}>
+          {[el.a, el.b].map((t, i) => (
+            <div key={i} style={{ display: "flex", alignItems: "center", gap: 16, opacity: (i === 0 ? l0 : l1) < 0 ? 0 : 1 }}>
+              <div style={{ width: 30, height: 30, borderRadius: 30, background: i === 0 ? BRAND.lime : CREAM, boxShadow: "0 3px 10px rgba(0,0,0,0.6)", transform: `scale(${ez(i === 0 ? l0 : l1, 12)})` }} />
+              <Rev l={i === 0 ? l0 : l1} h={fs * 1.06}><div style={big(fs, on === i)}>{t}</div></Rev>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ───────── egrid: parole a griglia (due per riga) divise da filetti sottili; ognuna arriva alla sua parola, quella del momento è lime. ───────── */
+export const EGrid: React.FC<P<"egrid">> = ({ el, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - start, durF = Math.round(el.dur * fps);
+  if (local < 0 || local >= durF) return null;
+  const per = el.perRow ?? 2, CW = (el.w ?? 900) / per, fs = Math.min(el.max ?? 84, ...el.items.map((t) => fit(t, CW - 50, el.max ?? 84))), RH = fs * 1.06 + 30, rows = Math.ceil(el.items.length / per), tw = CW * per;
+  const ls = el.items.map((_, i) => local - cueF(el, i, fps, 0.15 + i * 0.8)), cur = ls.reduce((a, l, i) => (l >= 0 ? i : a), -1), kk = ez(local - 2, 22);
+  return (
+    <div style={{ position: "absolute", left: (W - tw) / 2, top: H * el.y, width: tw, height: rows * RH, ...outStyle(local, durF) }}>
+      <Scrim w={tw} h={rows * RH} k={ez(local, 10)} cx={tw / 2} />
+      {Array.from({ length: per - 1 }, (_, c) => <div key={"v" + c} style={{ position: "absolute", left: CW * (c + 1) - 2, top: (rows * RH * (1 - kk)) / 2, width: 3, height: rows * RH * kk, background: "rgba(244,241,229,0.55)", borderRadius: 2, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />)}
+      {Array.from({ length: rows - 1 }, (_, r) => <div key={"h" + r} style={{ position: "absolute", top: RH * (r + 1) - 2, left: (tw * (1 - kk)) / 2, height: 3, width: tw * kk, background: "rgba(244,241,229,0.55)", borderRadius: 2, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />)}
+      {el.items.map((t, i) => (
+        <div key={i} style={{ position: "absolute", left: (i % per) * CW, top: Math.floor(i / per) * RH + 15, width: CW, textAlign: "center" }}>
+          <Chars text={t} l={ls[i]} fs={fs} lime={i === cur} />
+        </div>
+      ))}
     </div>
   );
 };

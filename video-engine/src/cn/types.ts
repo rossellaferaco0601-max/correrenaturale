@@ -216,10 +216,13 @@ export type Element = ElementBase &
     /** corredo «elegante» del 15/12 (Elements56): blocco di testo a lettere · scritta gigante DIETRO Daniele (ferma o che scorre) · elenco pulito ·
         grafica agganciata al corpo (punti di scripts/ai/pose.py, chiave in poses.ts) · misuratori che salgono/scendono */
     | { kind: "eline"; y: number; lines: string[]; lime?: number[]; small?: string; rule?: boolean; max?: number; x?: number; w?: number; scrim?: boolean }
-    | { kind: "eback"; cut: string; cutFrom: number; cy: number; lines: string[]; lime?: number[]; max?: number; w?: number; scroll?: boolean; size?: number; speed?: number; dim?: number; ring?: { cx: number; cy: number; r: number; to?: number; draw?: number }; y: number; small?: string; sub?: string[]; subLime?: number[]; subCur?: boolean; subMax?: number; hardIn?: boolean; hardOut?: boolean }
-    | { kind: "elist"; y: number; items: string[]; small?: string; num?: boolean; grow?: boolean; max?: number; x?: number; w?: number }
+    | { kind: "eback"; cut: string; cutFrom: number; cy: number; lines: string[]; lime?: number[]; max?: number; w?: number; gap?: number; wgap?: number; net?: { cx: number; cy: number; n?: number; seed?: number; reach?: number; grow?: number; at?: number }; scroll?: boolean; size?: number; speed?: number; dim?: number; ring?: { cx: number; cy: number; r: number; to?: number; draw?: number }; y: number; small?: string; sub?: string[]; subLime?: number[]; subCur?: boolean; subMax?: number; hardIn?: boolean; hardOut?: boolean }
+    | { kind: "elist"; y: number; items: string[]; small?: string; num?: boolean; grow?: boolean; strike?: boolean; then?: string; thenMax?: number; max?: number; x?: number; w?: number }
     | { kind: "ebody"; y: number; pose: string; items: string[]; anchors: ("mano" | "polso" | "avambraccio" | "spalla" | "collo")[]; side?: "dx" | "sx"; x?: number; w?: number; max?: number }
     | { kind: "ebars"; y: number; rows: { label: string; dir: "up" | "down" }[]; max?: number; bar?: number }
+    | { kind: "etoggle"; y: number; a: string; b: string; max?: number }
+    | { kind: "etrack"; y: number; a: string; b: string; small?: string; n?: number; w?: number; max?: number }
+    | { kind: "egrid"; y: number; items: string[]; perRow?: number; w?: number; max?: number }
     /** K12: grafiche a lato per le riprese a figura intera (Daniele nel terzo destro): elenco con le caselle e gradini */
     | { kind: "sidelist"; y: number; items: string[]; small?: string; x?: number; w?: number }
     | { kind: "sidesteps"; y: number; small: string; big: string; tail: string; x?: number; w?: number }

@@ -378,30 +378,30 @@ const N8: ReelDef = {
     master: master("N8-senzamale"),
     segments: SEG8,
     elements: [
-      // v2 (secondo giro, 14/12): titolo d'apertura del brief, leggibile senza audio; sotto restano i sottotitoli della domanda di Daniele
-      { kind: "opener", at: 0, dur: 3.4, y: 0.45, max: 100, lines: ["Vuoi correre", "senza farti male?", "Non commettere", "questi errori."], lime: [0, 1] },
-      // 3,5-14,1 s: primo piano stretto (mento basso): una riga sola, in basso, su «medicina / veleno»
-      { kind: "swap3", at: s8(543.4), dur: 3.9, y: 0.615, items: ["Medicina", "Veleno"], cues: ["medicina", "veleno"] },
-      // i tre punti numerati del brief: 01 impara a correre · 02 carico graduale · 03 rispetta i tempi del tuo corpo («datti tempo, sii paziente»)
-      { kind: "stepn", at: s8(548.0), dur: 2.75, y: 0.5, n: 1, of: 3, lines: ["Impara", "a correre"], cues: ["per", "impara"] },
-      { kind: "stepn", at: s8(565.55), dur: 5.3, y: 0.5, n: 2, of: 3, lines: ["Aumenta il carico", "gradualmente"], cues: ["consiglio", "aumenta"] },
-      { kind: "stepn", at: s8(570.95), dur: 5.8, y: 0.5, n: 3, of: 3, lines: ["Rispetta i tempi", "del tuo corpo"], cues: ["datti", "tempo"] },
-      { kind: "flow3", at: s8(577.2), dur: 6.3, y: 0.56, small: "all'inizio alterna", items: ["Corsa", "Camminata", "Corsa"], cues: ["corsa", "camminata", "base"] },
-      { kind: "minus2", at: s8(584.5), dur: 3.3, y: 0.5, items: ["Paura", "Vergogna"], cues: ["paura", "vergogna"] },
-      { kind: "soft2", at: s8(588.3), dur: 2.1, y: 0.5, lines: ["al tuo", "ritmo"], lime: "ritmo", cues: ["nel", "migliorare"] },
-      // «riprendi in mano la salute del tuo corpo»: solo sottotitoli (respiro), poi il numero
-      { kind: "bignum", at: s8(593.9), dur: 3.6, y: 0.47, small: "prenditi cura del corpo", num: "360", label: "Gradi", onAt: [2.0, 2.5] },
+      // v3 (15/12, corredo elegante di Elements56): titolo a lettere · interruttore medicina/veleno · i tre consigli con il NUMERO GIGANTE
+      // dietro Daniele (scontorno) · linea del tempo corsa/camminata · paura e vergogna cancellate · il giro di 360° che si disegna dietro di lui
+      { kind: "eline", at: 0, dur: 3.4, y: 0.45, max: 100, lines: ["Vuoi correre", "senza farti male?", "Non commettere", "questi errori."], lime: [1], onAt: [0.1, 0.4, 1.3, 1.6] },
+      // 3,5-14,1 s: primo piano stretto (mento basso): una riga sola, in basso
+      { kind: "etoggle", at: s8(543.4), dur: 3.9, y: 0.615, a: "Medicina", b: "Veleno", cues: ["medicina", "veleno"] },
+      // i tre punti numerati del brief: ogni grafica esce prima dello stacco e la successiva entra dopo
+      { kind: "eback", at: 15.6, dur: 2.73, cut: "ytcn31/cut/N8_consigli.mov", cutFrom: 15.6, cy: 0.2, gap: 500, max: 430, lines: ["01"], y: 0.5, sub: ["Impara", "a correre"], subLime: [1], onAt: [0.05, 1.3, 1.55] },
+      { kind: "eback", at: 18.43, dur: 5.64, cut: "ytcn31/cut/N8_consigli.mov", cutFrom: 15.6, cy: 0.2, gap: 500, max: 430, lines: ["02"], y: 0.5, sub: ["Aumenta il carico", "gradualmente"], subLime: [1], onAt: [0.1, 1.17, 2.57] },
+      { kind: "eback", at: 24.17, dur: 5.7, cut: "ytcn31/cut/N8_consigli.mov", cutFrom: 15.6, cy: 0.2, gap: 500, max: 430, lines: ["03"], y: 0.5, sub: ["Rispetta i tempi", "del tuo corpo"], subLime: [1], onAt: [0.1, 0.3, 0.75] },
+      { kind: "etrack", at: s8(577.2), dur: 6.3, y: 0.555, small: "all'inizio alterna", a: "Corsa", b: "Camminata", cues: ["corsa", "camminata"] },
+      { kind: "elist", at: 37.5, dur: 5.9, y: 0.5, num: false, strike: true, items: ["Paura", "Vergogna"], then: "Al tuo ritmo", cues: ["paura", "vergogna", "migliorare"] },
+      // «riprendi in mano la salute del tuo corpo»: solo sottotitoli (respiro), poi il giro completo
+      { kind: "eback", at: 47.0, dur: 3.6, cut: "ytcn31/cut/N8_360.mov", cutFrom: 47.0, cy: 0.2, lines: [], ring: { cx: 0.5, cy: 0.235, r: 440, draw: 1.0 }, y: 0.5, small: "prenditi cura del corpo", sub: ["a 360 gradi"], subLime: [0], subMax: 120, onAt: [1.97] },
       // le quattro parole del finale, una dopo l'altra
-      { kind: "bump3", at: s8(597.8), dur: 8.3, y: 0.58, items: ["Piedi", "Forza", "Elasticità", "Mobilità"], perRow: 2, cues: ["piedi", "forza", "elasticità", "mobilità"] },
+      { kind: "egrid", at: s8(597.8), dur: 8.3, y: 0.56, max: 76, items: ["Piedi", "Forza", "Elasticità", "Mobilità"], cues: ["piedi", "forza", "elasticità", "mobilità"] },
     ],
     // stacco ravvicinato netto sull'inquadratura di «né paura né vergogna» (da stacco a stacco del video di partenza)
     zooms: [{ at: 37.27, dur: 6.2, scale: 1.1, hard: true }],
     sfx: [
       { at: 0.1, file: "whoosh", vol: 0.07 },
       { at: s8(543.4), word: "veleno", file: "scatto", vol: 0.08 },
-      { at: s8(548.0), word: "impara", file: "tick", vol: 0.09 },
-      { at: s8(565.55), word: "aumenta", file: "click", vol: 0.1 },
-      { at: s8(570.95), word: "datti", file: "pop", vol: 0.09 },
+      { at: 15.6, word: "impara", file: "tick", vol: 0.09 },
+      { at: 18.43, word: "aumenta", file: "click", vol: 0.1 },
+      { at: 24.17, word: "datti", file: "pop", vol: 0.09 },
       { at: s8(577.2), word: "corsa", file: "blip", vol: 0.08 },
       { at: s8(597.8), word: "piedi", file: "ding", vol: 0.07 },
     ],
