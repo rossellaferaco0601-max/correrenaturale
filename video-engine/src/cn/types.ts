@@ -216,7 +216,7 @@ export type Element = ElementBase &
     /** corredo «elegante» del 15/12 (Elements56): blocco di testo a lettere · scritta gigante DIETRO Daniele (ferma o che scorre) · elenco pulito ·
         grafica agganciata al corpo (punti di scripts/ai/pose.py, chiave in poses.ts) · misuratori che salgono/scendono */
     | { kind: "eline"; y: number; lines: string[]; lime?: number[]; small?: string; rule?: boolean; max?: number; x?: number; w?: number; scrim?: boolean }
-    | { kind: "ehook"; cut: string; cutFrom: number; paper: number; y: number; kicker?: string; title?: string; box: string; sub?: string; under?: string; wall: string[]; wallSize?: number; max?: number; subMax?: number; sub2?: string; tone?: "green"; grid?: boolean; num?: string; stickers?: ("egg" | "butterfly" | "leaf")[] }
+    | { kind: "ehook"; cut: string; cutFrom: number; paper: number; y: number; kicker?: string; title?: string; box: string; sub?: string; under?: string; wall: string[]; wallSize?: number; max?: number; subMax?: number; sub2?: string; tone?: "green"; split?: [string, string]; grid?: boolean; num?: string; stickers?: ("egg" | "butterfly" | "leaf")[] }
     /** «quaderno degli esercizi» (M6 v2, 15/12): capitolo su cartoncino (numero + nome + disegno a matita + riga a mano) che dopo `big` secondi
         si riduce a linguetta; sotto, una nota alla volta (`onAt[2i]` = riga, `onAt[2i+1]` = esito nel riquadro verde, con l'effetto sul disegno) */
     | { kind: "echap"; y: number; n: string; name: string; icon?: "egg" | "butterfly" | "leaf"; right?: boolean; rot?: number; hand: string; big?: number; notes: { t: string; r?: string; fx?: "crack" | "slip" | "ok" | "flap" | "fly" }[] }
@@ -231,10 +231,15 @@ export type Element = ElementBase &
     /** scheda a tutto schermo «sportiva» (M3 v2): fondo quasi nero del brand con il muro di parole a contorno, Daniele adesivo finché `stickerOut`,
         cartoncino del titolo per `card` secondi, poi scene tipografiche (nome dell'atleta · finestra con uno spezzone VERO · due parole giganti);
         a `reveal` la scheda si sfila e torna il video. Serve anche a coprire i tratti che nel sorgente sono sfocati. Tempi in secondi dall'inizio dell'elemento */
-    | { kind: "eboard"; y: number; cut: string; cutFrom: number; stickerOut: number; reveal: number; wall: string[]; card: number; kicker?: string; title?: string; box: string; sub?: string; sub2?: string; under?: string; max?: number; subMax?: number;
+    | { kind: "eboard"; y: number; cut: string; cutFrom: number; stickerOut: number; reveal: number; hard?: boolean; wall: string[]; card: number; kicker?: string; title?: string; box: string; sub?: string; sub2?: string; under?: string; max?: number; subMax?: number;
         name?: { at: number; to: number; small: string; big: string; notes: { at: number; t: string; hand?: boolean }[] };
         clip?: { at: number; to: number; src: string; hand?: string; tags: { at: number; t: string; green?: boolean }[] };
         big?: { at: number; to: number; a: string; b: string; bAt: number } }
+    /** M4 v2: cartellini che si comportano come le mani. `emood` rigid = stretto in una morsa (ganasce verdi + tremito), loose = appeso a una puntina
+        che penzola e oscilla; `tab` = linguetta scura («Errore 1»), `eq` = secondo cartellino verde sotto, `hand` = riga a mano. `onAt`: tab, titolo, eq, hand.
+        `esolve` = la soluzione: Daniele adesivo su carta verde (scontorni `cuts`, uno per inquadratura), cartellino che si mette in bolla + livella; `onAt`: titolo, a, b */
+    | { kind: "emood"; y: number; mood: "rigid" | "loose"; tab?: string; title: string; eq?: string; hand?: string; max?: number }
+    | { kind: "esolve"; y: number; cuts: { src: string; from: number; dur: number }[]; wall: string[]; small?: string; title: string; a?: string; b?: string; max?: number }
     | { kind: "etrio"; y: number; items: { icon: "egg" | "butterfly" | "leaf"; name: string }[]; hand?: string }
     | { kind: "eback"; cut: string; cutFrom: number; cy: number; lines: string[]; lime?: number[]; max?: number; w?: number; gap?: number; wgap?: number; net?: { cx: number; cy: number; n?: number; seed?: number; reach?: number; grow?: number; at?: number }; scroll?: boolean; size?: number; speed?: number; dim?: number; soft?: number; ring?: { cx: number; cy: number; r: number; to?: number; draw?: number }; y: number; small?: string; sub?: string[]; subLime?: number[]; subCur?: boolean; subMax?: number; hardIn?: boolean; hardOut?: boolean }
     | { kind: "elist"; y: number; items: string[]; small?: string; num?: boolean; grow?: boolean; strike?: boolean; then?: string; thenMax?: number; max?: number; x?: number; w?: number }

@@ -119,6 +119,18 @@ export const EHook: React.FC<P<"ehook">> = ({ el, start }) => {
                 </div>
               );
             })}
+            {/* variante «a confronto» (M4): metà sinistra scura e metà destra di carta, taglio in diagonale, una parola e un numero per lato */}
+            {el.split ? [0, 1].map((sd) => (
+              <AbsoluteFill key={sd} style={{ clipPath: sd === 0 ? `polygon(0px 0px, ${W / 2 + 90}px 0px, ${W / 2 - 90}px ${H}px, 0px ${H}px)` : `polygon(${W / 2 + 90}px 0px, ${W}px 0px, ${W}px ${H}px, ${W / 2 - 90}px ${H}px)`, backgroundColor: sd === 0 ? KIT.ink : KIT.paper, overflow: "hidden" }}>
+                <AbsoluteFill style={{ backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", opacity: sd === 0 ? 0.35 : 0.9, mixBlendMode: sd === 0 ? "multiply" : "normal" }} />
+                {Array.from({ length: rows }, (_, i) => (
+                  <div key={i} style={{ position: "absolute", left: 0, top: i * rowH - 46, height: rowH, whiteSpace: "nowrap", transform: `translateX(${((i % 2 === 0 ? -local * 2.2 : -900 + local * 2.2) - (i % 3) * 140).toFixed(1)}px)`, fontFamily: SAIRA, fontWeight: 900, fontSize: wfs, lineHeight: `${rowH}px`, color: sd === 0 ? "rgba(212,255,186,0.16)" : "rgba(24,31,34,0.115)", textTransform: "uppercase", letterSpacing: -2 }}>
+                    {Array.from({ length: 8 }, (_, j) => <span key={j} style={{ marginRight: wfs * 0.2 }}>{el.split![sd]}</span>)}
+                  </div>
+                ))}
+                <div style={{ position: "absolute", ...(sd === 0 ? { left: 40 } : { right: 34 }), top: 30, fontFamily: SAIRA, fontWeight: 900, fontSize: 430, lineHeight: 1, color: sd === 0 ? KIT.mint : KIT.green, textShadow: sd === 0 ? `12px 10px 0 ${KIT.green}` : `12px 10px 0 ${KIT.mint}`, transform: `rotate(${sd === 0 ? -5 : 5}deg) scale(${interpolate(local, [0, 16], [1.1, 1], { ...CL, easing: EX }).toFixed(4)})` }}>{sd + 1}</div>
+              </AbsoluteFill>
+            )) : null}
             {/* variante «quaderno» (M6): carta a quadretti, numero gigante a destra e disegni a matita a sinistra, tutto DIETRO Daniele */}
             {el.grid ? <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(73,118,46,0.16) 3px, transparent 3px), linear-gradient(90deg, rgba(73,118,46,0.16) 3px, transparent 3px)", backgroundSize: "72px 72px", backgroundPosition: "18px 30px" }} /> : null}
             {el.num ? (

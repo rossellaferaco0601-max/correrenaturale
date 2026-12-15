@@ -146,23 +146,22 @@ const M3: ReelDef = {
       // «scheda sportiva» a tutto schermo (Elements59): da 1,9 a 15,55 s nel sorgente il video è SFOCATO (su YouTube lì sopra c'erano le immagini
       // di Kipchoge, che non abbiamo e che non si possono usare). Daniele è un adesivo finché è nitido, poi la scheda resta: nome dell'atleta in
       // composizione tipografica, primo piano VERO delle mani di Daniele (dal 4K, 5:35) con i due cartellini, e la schermata più importante
-      // RILASSATE, MA ATTIVE. La scheda si sfila esattamente sullo stacco in cui Daniele torna nitido
-      { kind: "eboard", at: 0, dur: 16.2, y: 0.53, cut: "ytcn36/cut/M3_apertura.mov", cutFrom: 0, stickerOut: 1.9, reveal: 15.55, wall: ["Eliud", "Kipchoge"], card: 6.7,
+      // RILASSATE, MA ATTIVE. La scheda sparisce di colpo esattamente sullo stacco in cui Daniele torna nitido (stacco netto: nessun bordo passa davanti al volto)
+      { kind: "eboard", at: 0, dur: 15.54, y: 0.53, cut: "ytcn36/cut/M3_apertura.mov", cutFrom: 0, stickerOut: 1.9, reveal: 15.53, hard: true, wall: ["Eliud", "Kipchoge"], card: 7.9,
         kicker: "quando corri", title: "Come tieni", box: "le mani?", max: 108, sub: "Guarda Kipchoge.", under: "Kipchoge.",
         name: { at: 2.0, to: 8.0, small: "Eliud", big: "Kipchoge", notes: [{ at: 2.05, t: "guarda le sue mani", hand: true }, { at: 4.44, t: "Velocità irraggiungibili" }] },
         clip: { at: 8.0, to: 12.45, src: "ytcn36/cut/M3_mani.mp4", hand: "così", tags: [{ at: 9.3, t: "Non chiuse" }, { at: 10.8, t: "Non completamente aperte", green: true }] },
-        big: { at: 12.5, to: 16.2, a: "Rilassate,", b: "ma attive", bAt: 13.56 } },
+        big: { at: 12.5, to: 15.54, a: "Rilassate,", b: "ma attive", bAt: 13.56 } },
       // Daniele torna nitido: ritaglio ravvicinato e la «connessione diretta» a cartellini
-      { kind: "etags", at: 16.2, dur: 5.3, y: 0.5, max: 92, rows: [{ a: "Connessione diretta" }, { a: "Mani", b: "Armonia", arrow: true }], onAt: [0.1, 0.1, 2.85, 3.92] },
+      { kind: "etags", at: 16.0, dur: 5.5, y: 0.5, max: 92, rows: [{ a: "Connessione diretta" }, { a: "Mani", b: "Armonia", arrow: true }], onAt: [0.25, 0.25, 3.05, 4.12] },
       { kind: "etags", at: 24.5, dur: 3.4, y: 0.5, max: 96, rows: [{ a: "Maratona" }, { b: "Sotto i 3 min/km", arrow: true }], hand: "qualcosa di pazzesco", onAt: [0.1, 0.1, 0.5, 0.5, 2.0] },
       { kind: "etags", at: 29.2, dur: 1.72, y: 0.5, max: 120, rows: [{ b: "Mani rilassate" }], onAt: [0, 0.05] },
     ],
-    zooms: [{ at: 15.55, dur: 5.95, scale: 1.12, hard: true }],
+    zooms: [{ at: 15.53, dur: 6.04, scale: 1.12, hard: true }],
     sfx: [
       { at: 1.9, file: "whoosh-veloce", vol: 0.06 }, // l'adesivo esce, resta la scheda
       { at: 9.3, file: "scatto", vol: 0.08 },
       { at: 12.6, file: "impatto", vol: 0.07 }, // RILASSATE,
-      { at: 15.55, file: "swish", vol: 0.07 }, // la scheda si sfila
       { at: 19.05, file: "click", vol: 0.1 },
       { at: 25.0, file: "tick", vol: 0.08 },
     ],
@@ -175,9 +174,9 @@ Anche quando corre a velocità irraggiungibili per la maggior parte degli esseri
 Il punto è questo: i più forti corrono una maratona sotto i 3 minuti al chilometro e ci riescono tenendo le mani rilassate.`, "Quando corri, osserva le tue mani: sono rilassate ma attive? Salva il Reel e controllale alla prossima corsa."),
 };
 
-// M4 · i due errori e la soluzione (2:56-3:44 senza la frase sui principianti ripetuta, poi 4:17-4:44; in mezzo c'è la promo del manuale)
-const SEG4 = cut([176.56, 211.0], [214.35, 224.63], [257.26, 284.86]);
-const s4 = (src: number) => fromSrc(src, SEG4);
+// M4 · i due errori e la soluzione · v2 del secondo giro (accorciato): 2:56-3:11 primo errore, UN solo passaggio sul mito del correre forte
+// (3:16-3:21 + «più ti contrai, più consumi energia inutilmente»), poi 4:17-4:44 secondo errore e soluzione. Via il consiglio «osservati» e la promo
+const SEG4 = cut([176.56, 190.98], [196.28, 201.49], [208.0, 211.0], [257.26, 284.86]);
 const M4: ReelDef = {
   id: "M4-errori",
   title: "Mani: i due errori che vedo spesso",
@@ -187,38 +186,39 @@ const M4: ReelDef = {
     master: master("M4-errori"),
     segments: SEG4,
     elements: [
-      // aggancio che nomina l'argomento: «2 errori con le mani»
-      { kind: "hook5", at: 0, dur: 3.9, y: 0.5, num: 2, big: "Errori con le mani", cues: ["due"] },
-      { kind: "stepn", at: s4(180.85), dur: 3.3, y: 0.5, n: 1, of: 2, lines: ["Troppo rigide"], cues: ["mani"] },
-      { kind: "bump3", at: s4(187.5), dur: 3.48, y: 0.5, items: ["Spalle alte", "Braccia bloccate", "Energia sprecata"], hardOut: true, cues: ["spalle", "braccia", "ed"] },
-      { kind: "glitch", at: s4(193.95), dur: 2.3, y: 0.5, small: "deriva dal mito del", big: "Correre forte", cues: ["mito", "correre"] },
-      { kind: "lowbars", at: s4(207.98), dur: 2.98, y: 0.52, big: "Consumi energia", cues: ["consumi"] },
-      { kind: "uparrow", at: s4(221.2), dur: 3.4, y: 0.5, small: "correggi le mani", big: "Più efficienza", cues: ["migliorare"] },
-      { kind: "stepn", at: s4(257.32), dur: 5.1, y: 0.5, n: 2, of: 2, lines: ["Troppo rilassate"], cues: ["mani"] },
-      { kind: "minus2", at: s4(264.4), dur: 3.75, y: 0.52, items: ["Equilibrio del corpo", "Stabilità del busto"], cues: ["l'equilibrio", "destabilizza"] },
-      { kind: "seesaw", at: s4(269.5), dur: 6.2, y: 0.52, a: "Rigide", b: "Molli", big: "La soluzione?", small: "il giusto equilibrio", cues: ["rigide", "molli", "soluzione", "trovare"] },
-      { kind: "steady", at: s4(276.05), dur: 2.7, y: 0.5, a: "Rilassate", b: "ma attive", cues: ["rilassate", "attive"] },
-      { kind: "relief", at: s4(278.86), dur: 4.85, y: 0.5, big: "Qualcosa di delicato", small: "senza stringere troppo", cues: ["qualcosa", "delicato", "stringere"] },
+      // apertura «a confronto»: metà scura RIGIDE (1) e metà di carta MOLLI (2), Daniele adesivo in mezzo
+      { kind: "ehook", at: 0, dur: 6.6, y: 0.5, cut: "ytcn36/cut/M4_apertura.mov", cutFrom: 0, paper: 2.6, wall: ["Rigide", "Molli"], split: ["Rigide", "Molli"], kicker: "li vedo spesso", title: "Due", box: "errori", max: 120, sub: "che rovinano la tua gestione", sub2: "delle mani quando corri", under: "mani" },
+      // ERRORE 1: stacco ravvicinato e cartellino stretto in morsa
+      { kind: "emood", at: 6.7, dur: 4.25, y: 0.5, mood: "rigid", tab: "Errore 1", title: "Mani troppo rigide", hand: "tensione in tutto il corpo", onAt: [0, 0.12, 0, 2.54] },
+      { kind: "etags", at: 11.1, dur: 3.3, y: 0.48, max: 80, rows: [{ a: "Spalle alte" }, { a: "Braccia bloccate" }, { b: "Energia sprecata" }], onAt: [0.08, 0.08, 1.1, 1.1, 2.25, 2.25] },
+      { kind: "emood", at: 14.5, dur: 5.05, y: 0.5, mood: "rigid", tab: "Il mito", title: "Correre forte", eq: "= contratti e potenti", onAt: [0.1, 2.14, 3.5] },
+      { kind: "etags", at: 19.7, dur: 2.8, y: 0.5, max: 92, rows: [{ a: "Più ti contrai" }, { b: "Più energia consumi", arrow: true }], onAt: [0.1, 0.1, 0.83, 0.83] },
+      // ERRORE 2: inquadratura larga e cartellino appeso a una puntina, che oscilla senza controllo
+      { kind: "emood", at: 22.75, dur: 5.2, y: 0.5, mood: "loose", tab: "Errore 2", title: "Mani troppo rilassate", onAt: [0.04, 1.78] },
+      { kind: "emood", at: 28.2, dur: 5.25, y: 0.48, mood: "loose", title: "Troppo molli", eq: "= meno controllo", max: 104, onAt: [0, 0.1, 1.73] },
+      { kind: "etags", at: 34.9, dur: 2.2, y: 0.5, max: 92, rows: [{ a: "Né rigide", b: "Né molli" }], onAt: [0.19, 1.15] },
+      // LA SOLUZIONE: Daniele adesivo su carta verde per le due inquadrature di «il giusto equilibrio… rilassate ma attive»
+      { kind: "esolve", at: 38.27, dur: 5.25, y: 0.49, cuts: [{ src: "ytcn36/cut/M4_sol1.mov", from: 38.27, dur: 2.83 }, { src: "ytcn36/cut/M4_sol2.mov", from: 41.1, dur: 2.42 }], wall: ["Equilibrio"], small: "la soluzione", title: "Il giusto equilibrio", a: "Rilassate", b: "ma attive", onAt: [1.3, 3.98, 4.1] },
+      { kind: "etags", at: 43.65, dur: 6.55, y: 0.5, max: 92, rows: [{ a: "Rilassate", b: "ma attive" }], hand: "come qualcosa di delicato", onAt: [0.05, 0.15, 1.2] },
     ],
-    zooms: [{ at: s4(196.4), dur: 5.05, scale: 1.07 }, { at: s4(215.3), dur: 5.6, scale: 1.07 }],
+    zooms: [{ at: 6.7, dur: 7.72, scale: 1.12, hard: true }],
     sfx: [
-      { at: 0, word: "due", file: "pop", vol: 0.09 },
-      { at: s4(180.85), word: "primo", file: "tick", vol: 0.09 },
-      { at: s4(187.5), word: "spalle", file: "impatto", vol: 0.07 },
-      { at: s4(193.95), word: "correre", file: "glitch", vol: 0.07 },
-      { at: s4(257.32), word: "secondo", file: "click", vol: 0.1 },
-      { at: s4(269.5), word: "soluzione", file: "swish", vol: 0.08 },
-      { at: s4(276.05), word: "attive", file: "ding", vol: 0.07 },
+      { at: 2.6, file: "whoosh", vol: 0.07 }, // la carta che si sfila
+      { at: 6.85, file: "scatto", vol: 0.08 }, // la morsa
+      { at: 11.18, file: "tick", vol: 0.08 },
+      { at: 20.53, file: "zip", vol: 0.07 },
+      { at: 24.53, file: "swish", vol: 0.07 }, // il cartellino che penzola
+      { at: 39.6, file: "ding", vol: 0.07 }, // in bolla
     ],
-    cta: CTA_COACH("Vuoi correggere i tuoi errori di corsa?"),
+    cta: { word: "NEI COMMENTI", title: "Quale errore riconosci più spesso in te?", ask: { options: ["1 · Mani troppo rigide", "2 · Mani troppo molli"], invite: "Scrivi 1 o 2 nei commenti", action: "comment", typed: "2" } },
   },
   didascalia: CAP(`Ci sono due errori con le mani che Daniele vede spesso nei runner di qualsiasi livello.
 
-Il primo: mani troppo rigide. Una mano rigida crea tensione in tutto il corpo: spalle alte, braccia bloccate ed energia sprecata. È un errore molto comune tra i principianti e nasce dal mito del correre forte: si pensa che per andare forte serva essere più contratti e potenti. In realtà più ti contrai, più consumi energia inutilmente. Il consiglio pratico: osservati durante la corsa.
+Il primo: mani troppo rigide. Una mano rigida crea tensione in tutto il corpo: spalle alte, braccia bloccate ed energia sprecata. Molti runner amatoriali pensano che per correre forte si debba essere più contratti e potenti: in realtà più ti contrai, più consumi energia inutilmente.
 
 Il secondo: mani troppo rilassate, che oscillano senza controllo. Rompono l'equilibrio del corpo e destabilizzano il busto.
 
-La soluzione sta nel giusto equilibrio: mani rilassate ma attive, come se sostenessero qualcosa di delicato, senza stringere troppo e senza lasciarlo cadere.`, COACH("Vuoi correggere gli errori che ti fanno sprecare energia?")),
+La soluzione sta nel giusto equilibrio: mani rilassate ma attive, come se sostenessero qualcosa di delicato, senza stringere troppo e senza lasciarlo cadere.`, "Quale errore riconosci più spesso in te: mani troppo rigide o troppo molli? Scrivi 1 o 2 nei commenti."),
 };
 
 // M5 · il dettaglio che non hai mai considerato (0:17-0:47, da «parliamo di un dettaglio») + la corsa come un'orchestra (4:44-4:55)
@@ -314,6 +314,6 @@ const M6: ReelDef = {
 
 3. La foglia. Immagina di tenere una foglia secca in ogni mano: stringila troppo e si romperà, lasciala troppo libera e volerà via. Per un feedback immediato raccogli una foglia vera durante la prossima corsa e prova a tenerla in mano.`, "Quale proverai alla prossima corsa: uovo, farfalla o foglia? Scrivilo nei commenti."),
 };
-void [s1, s2, s4, s5, s6, CAP, COACH];
+void [s1, s2, s5, s6, CAP, COACH];
 
 export const REELS36: ReelDef[] = [M1, M2, M3, M4, M5, M6];

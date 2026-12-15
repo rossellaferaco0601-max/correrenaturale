@@ -8,7 +8,8 @@ import { KIT, HookCard } from "./Elements57";
 /* Scheda «sportiva» a tutto schermo (M3 v2, 15/12): poche parole, grandi, gerarchia forte. Fondo quasi nero del brand (#181F22) con il muro di
    parole a solo contorno; Daniele è un adesivo finché nel sorgente è nitido, poi esce e la scheda resta: nome dell'atleta in composizione
    tipografica (mai immagini di terzi), finestra «foto col nastro» con uno spezzone VERO di Daniele, due parole giganti. Alla fine la scheda
-   si sfila verso l'alto (bordo netto, nessuna fascia davanti al volto) e sotto c'è il video. */
+   si sfila verso l'alto e sotto c'è il video; con `hard` sparisce di colpo (da usare quando `reveal` cade su uno stacco:
+   nessun bordo passa davanti al volto). */
 const SAIRA = "'Saira Condensed', sans-serif";
 const HAND = "'Nothing You Could Do', cursive";
 const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -29,7 +30,7 @@ export const EBoard: React.FC<P<"eboard">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const t = local / fps, f = (s: number) => Math.round(s * fps);
-  const rF = f(el.reveal), WIPE = 17, wk = interpolate(local, [rF, rF + WIPE], [0, 1], { ...CL, easing: Easing.bezier(0.6, 0, 0.2, 1) });
+  const rF = f(el.reveal), WIPE = 17, wk = el.hard ? (local >= rF ? 1 : 0) : interpolate(local, [rF, rF + WIPE], [0, 1], { ...CL, easing: Easing.bezier(0.6, 0, 0.2, 1) });
   if (wk >= 1) return null;
   const yL = (1 - wk) * (H + 260) - 40, yR = yL - 190;
   const clip = `polygon(0px -40px, ${W}px -40px, ${W}px ${yR.toFixed(1)}px, 0px ${yL.toFixed(1)}px)`;
@@ -88,7 +89,7 @@ export const EBoard: React.FC<P<"eboard">> = ({ el, start }) => {
       {/* finestra «foto col nastro» con uno spezzone vero + cartellini */}
       {cp && t >= cp.at && t < cp.to ? (
         <AbsoluteFill style={{ opacity: io(cp.at, cp.to) }}>
-          <div style={{ position: "absolute", left: 110, top: 230, width: 860, transform: `rotate(${(-2.2 + (1 - up(cp.at)) * 6).toFixed(2)}deg) translateY(${((1 - up(cp.at)) * 90).toFixed(1)}px)` }}>
+          <div style={{ position: "absolute", left: 110, top: 280, width: 860, transform: `rotate(${(-2.2 + (1 - up(cp.at)) * 6).toFixed(2)}deg) translateY(${((1 - up(cp.at)) * 90).toFixed(1)}px)` }}>
             <div style={{ ...paper(), padding: "22px 22px 30px 22px", borderRadius: 8, boxShadow: "0 24px 60px rgba(0,0,0,0.6)" }}>
               <div style={{ position: "relative", width: 816, height: 458, overflow: "hidden", borderRadius: 3, backgroundColor: "#000" }}>
                 <Sequence from={f(cp.at)} layout="none">
@@ -103,7 +104,7 @@ export const EBoard: React.FC<P<"eboard">> = ({ el, start }) => {
             if (t < tg.at) return null;
             const k = up(tg.at, 10), fs = Math.max(64, Math.min(120, Math.floor((864 - 60) / (tg.t.length * 0.47))));
             return (
-              <div key={i} style={{ position: "absolute", left: 108, top: 900 + i * 150, transform: `translateX(${((1 - k) * -30).toFixed(1)}px) rotate(${i % 2 ? 1 : -1.2}deg)`, clipPath: `inset(-30% ${((1 - k) * 100).toFixed(1)}% -30% -5%)` }}>
+              <div key={i} style={{ position: "absolute", left: 108, top: 985 + i * 172, transform: `translateX(${((1 - k) * -30).toFixed(1)}px) rotate(${i % 2 ? 1 : -1.2}deg)`, clipPath: `inset(-30% ${((1 - k) * 100).toFixed(1)}% -30% -5%)` }}>
                 <div style={{ ...(tg.green ? { backgroundColor: KIT.green } : paper()), borderRadius: 6, boxShadow: "0 14px 30px rgba(0,0,0,0.5)", padding: "2px 28px 8px 28px", fontFamily: SAIRA, fontWeight: 900, fontSize: fs, lineHeight: 1.14, color: tg.green ? "#fff" : KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>{tg.t}</div>
               </div>
             );
