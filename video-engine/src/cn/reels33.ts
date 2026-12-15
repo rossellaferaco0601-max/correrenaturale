@@ -102,7 +102,8 @@ const P2: ReelDef = {
       // 29,0-32,8 s: primo piano (mento a 0,58): una riga sola, in basso
       { kind: "swap3", at: s2(139.0), dur: 3.4, y: 0.6, items: ["Una nuova lingua", "Un problema complesso"], cues: ["imparare", "problema"] },
       { kind: "seal", at: s2(142.6), dur: 3.15, y: 0.5, a: "Fai una corsa", b: "Prima del lavoro", cues: ["fare", "prima"] },
-      { kind: "charge", at: s2(145.95), dur: 2.6, y: 0.53, a: "Un boost", b: "Al tuo cervello", cues: ["boost", "tuo"] },
+      // ultima grafica: finisce con il parlato (38,4 s), così non resta sopra la CTA che sale; le due scritte restano 1 s ciascuna
+      { kind: "charge", at: s2(145.95), dur: 2.2, y: 0.53, a: "Un boost", b: "Al tuo cervello", onAt: [0.05, 1.1] },
     ],
     // stacco ravvicinato netto sull'inquadratura del dato (16,87-23,0 s: da stacco a stacco del video di partenza)
     zooms: [{ at: 16.87, dur: 6.13, scale: 1.1, hard: true }],
