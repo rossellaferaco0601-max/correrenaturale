@@ -28,7 +28,7 @@ const base = {
   capShift: 75,
   tailSeconds: 0.7,
   tailSlow: 3,
-  ctaLead: -0.1,
+  ctaLead: 0,
   capQuiet: true,
   look: "pro" as const,
   font2: "serif" as const,
@@ -91,27 +91,31 @@ const M2: ReelDef = {
     ...base,
     master: master("M2-pugno"),
     segments: SEG2,
-    // v2 (secondo giro, 14/12) · identità «test»: titolo d'apertura, il percorso della tensione, il test a passi numerati (a lato: il pugno
-    // alzato resta libero), stacco ravvicinato su «immagina…», CTA a domanda che prosegue l'esperimento
+    // v3 (15/12, parere di Ross sul pilota: «più eleganti e professionali, più rappresentazioni, parole spettacolari»): corredo elegante di
+    // Elements56. Titolo a lettere · conseguenze in elenco · «TENSIONE» che scorre DIETRO la testa con il percorso che si compone sul petto ·
+    // il test con la linea di energia agganciata al braccio vero di Daniele · durata che cresce · misuratori finali
     elements: [
-      { kind: "opener", at: 0, dur: 3.3, y: 0.5, max: 112, lines: ["Stringi il pugno.", "Cosa succede", "al tuo corpo?"], lime: [0] },
-      { kind: "stickers", at: 8.3, dur: 4.3, y: 0.5, items: ["Ti rallenta", "Più fatica", "Infortuni"], cues: ["rallentarti", "fatica", "persino"] },
-      // il percorso della tensione: le parole arrivano quando vengono nominate
-      { kind: "stops3", at: s2(106.9), dur: 5.2, y: 0.5, items: ["Avambraccio", "Spalla", "Mascella"], cues: ["l'avambraccio", "spalla", "mascella"] },
-      { kind: "stepn", at: s2(112.3), dur: 2.5, y: 0.52, n: 1, of: 4, lines: ["Stringi", "il pugno"], cues: ["fallo", "stringi"] },
-      { kind: "pathsteps", at: s2(116.4), dur: 11.8, y: 0.475, items: ["Pugno", "Avambraccio", "Spalla", "Collo"], cues: ["noti", "l'avambraccio", "spalla", "collo"] },
-      { kind: "bump3", at: s2(131.8), dur: 4.9, y: 0.53, items: ["Un'ora", "Due ore", "Una maratona"], cues: ["un'ora", "un'ora", "maratona"] },
-      { kind: "downline", at: s2(136.86), dur: 5.3, y: 0.51, a: "Più fatica", b: "Meno efficienza", cues: ["fatica", "efficienza"] },
+      { kind: "eline", at: 0, dur: 3.6, y: 0.5, max: 112, lines: ["Stringi il pugno.", "Cosa succede", "al tuo corpo?"], lime: [0], onAt: [0.1, 0.55, 0.85] },
+      { kind: "elist", at: 8.2, dur: 4.4, y: 0.5, items: ["Ti rallenta", "Più fatica", "Infortuni"], cues: ["rallentarti", "fatica", "persino"] },
+      // la parola gigante scorre dietro Daniele (scontorno) e sul petto si compone il percorso; «Mascella» entra su «fino alla» (resta 1 s)
+      { kind: "eback", at: 14.5, dur: 5.73, cut: "ytcn36/cut/M2_tensione.mov", cutFrom: 14.5, cy: 0.2, scroll: true, size: 250, lines: ["Tensione", "Tensione"], lime: [0], y: 0.5, sub: ["Avambraccio", "Spalla", "Mascella"], subCur: true, subMax: 100, onAt: [0.47, 1.73, 2.63, 4.7], hardOut: true },
+      { kind: "eline", at: 20.4, dur: 1.3, y: 0.5, small: "fallo con me", rule: true, lines: ["Il test"], lime: [0], max: 150, onAt: [0.1] },
+      // il test: la linea di energia sale lungo il braccio VERO (punti seguiti con scripts/ai/pose.py), ogni tappa alla sua parola
+      { kind: "ebody", at: 21.85, dur: 13.6, y: 0.47, pose: "M2_test", items: ["Pugno", "Avambraccio", "Spalla", "Collo"], anchors: ["mano", "avambraccio", "spalla", "collo"], cues: ["pugno", "l'avambraccio", "spalla", "collo"] },
+      { kind: "elist", at: 39.2, dur: 4.65, y: 0.475, num: false, grow: true, max: 82, items: ["Un'ora", "Una maratona", "Ore e ore"], cues: ["un'ora", "maratona", "ore"] },
+      { kind: "ebars", at: 43.97, dur: 5.4, y: 0.47, rows: [{ label: "Fatica", dir: "up" }, { label: "Efficienza", dir: "down" }, { label: "Rigidità", dir: "up" }, { label: "Energia", dir: "down" }], cues: ["fatica", "efficienza", "rigidità", "perdita"] },
     ],
     // stacco ravvicinato netto dentro l'inquadratura lunga del test (22 s): da «immagina di mantenere questa tensione» allo stacco successivo
+    // (parte DOPO la grafica agganciata al corpo: i punti seguiti sono nelle coordinate del master non ingrandito)
     zooms: [{ at: s2(128.4), dur: s2(136.74) - s2(128.4), scale: 1.1, hard: true }],
     sfx: [
       { at: 0.1, file: "whoosh", vol: 0.07 },
-      { at: 8.3, word: "rallentarti", file: "pop", vol: 0.09 },
-      { at: s2(106.9), word: "l'avambraccio", file: "tick", vol: 0.09 },
-      { at: s2(112.3), word: "stringi", file: "impatto", vol: 0.07 },
-      { at: s2(116.4), word: "l'avambraccio", file: "blip", vol: 0.08 },
-      { at: s2(136.86), word: "fatica", file: "zip", vol: 0.07 },
+      { at: 8.2, word: "rallentarti", file: "pop", vol: 0.08 },
+      { at: 14.5, word: "tensione", file: "swish", vol: 0.07 },
+      { at: 21.85, word: "pugno", file: "impatto", vol: 0.07 },
+      { at: 21.85, word: "l'avambraccio", file: "blip", vol: 0.08 },
+      { at: 39.2, word: "maratona", file: "tick", vol: 0.08 },
+      { at: 43.97, word: "fatica", file: "zip", vol: 0.07 },
     ],
     cta: { word: "NEI COMMENTI", title: "Hai provato il test?", ask: { q: "Dove hai sentito tensione?", options: ["Avambraccio", "Spalla", "Collo"], invite: "Raccontacelo nei commenti", action: "comment", typed: "Io nella spalla…" } },
   },

@@ -1,13 +1,43 @@
-import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate } from "remotion";
+import React from "react";
+import { AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate, Easing } from "remotion";
+import { H } from "./types";
 import { BRAND, W } from "./types";
 import type { CTA as CTAT } from "./types";
 
 const FONT = "Blinker, sans-serif";
 
+/** Ingresso fluido del pannello (Ross 15/12: «l'ingresso della CTA non è mai fluido, sempre a scatti»). Il pannello è un foglio con gli
+ *  angoli alti arrotondati che sale in `rise` fotogrammi con partenza dolce e arrivo lungo; il bordo ha la SFOCATURA DI MOVIMENTO vera
+ *  (quattordici copie del foglio alle posizioni attraversate nel mezzo fotogramma prima, con opacità a scala: dove il foglio corre il bordo
+ *  sfuma, quando rallenta torna netto), così a 30 fps non si vedono i gradini. I contenuti stanno fermi nel fotogramma (non salgono con
+ *  il foglio) ed entrano quando il foglio si è posato. Sotto, il video arretra e si sfoca (`ctaSettle` in CNReel). */
+export const sheetUp = (f: number, rise: number) => interpolate(f, [0, rise], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.3, 0, 0.12, 1) });
+const SHEET_R = 72, COPIES = 14, SHUTTER = 0.6;
+const Sheet: React.FC<{ rise: number; children: React.ReactNode }> = ({ rise, children }) => {
+  const frame = useCurrentFrame();
+  const top = (f: number) => (1 - sheetUp(f, rise)) * (H + 40) - SHEET_R;   // a fine corsa gli angoli escono sopra il fotogramma
+  const settled = frame >= rise + 1;
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT, color: BRAND.white }}>
+      {settled ? <AbsoluteFill style={{ background: BRAND.green }} /> : Array.from({ length: COPIES }, (_, j) => {
+        // j = 0: posizione di adesso (la più avanti, la più trasparente) … j = COPIES-1: posizione di mezzo fotogramma fa (piena)
+        const y = top(frame - (SHUTTER * j) / (COPIES - 1));
+        return <div key={j} style={{ position: "absolute", left: 0, width: W, top: y, height: H + SHEET_R + 80, background: BRAND.green, borderRadius: `${SHEET_R}px ${SHEET_R}px 0 0`, opacity: 1 / (COPIES - j), boxShadow: j === COPIES - 1 ? "0 -18px 70px rgba(0,0,0,0.38)" : "none" }} />;
+      })}
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+/** `rise` = fotogrammi della salita fluida (foglio con sfocatura di movimento); senza, la vecchia salita a pannello rigido */
+type CTAProps = { cta: CTAT; frames: number; soft?: boolean; rise?: number; clickVol?: number };
+const Panel: React.FC<{ rise?: number; up: number; children: React.ReactNode }> = ({ rise, up, children }) =>
+  rise ? <Sheet rise={rise}>{children}</Sheet> : <AbsoluteFill style={{ background: BRAND.green, transform: `translateY(${(1 - up) * 100}%)`, fontFamily: FONT, color: BRAND.white }}>{children}</AbsoluteFill>;
+
 /** CTA coaching: chiara e ordinata (Ross 11/11: «troppo incasinata, troppe cose da leggere in troppo poco tempo»).
  *  Tre passi, uno alla volta, dall'alto in basso: 1) la domanda + «coaching personalizzato di Correre Naturale®» evidenziato;
  *  2) «Commenta» + la parola, scritta e pubblicata (con il suono del tocco); 3) la notifica con il logo. Niente coriandoli, niente «Segui», niente ombre né attenuazioni: tutto pieno e nitido. */
-const CTAClassic: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: number }> = ({ cta, frames, soft, clickVol = 0.8 }) => {
+const CTAClassic: React.FC<CTAProps> = ({ cta, frames, soft, rise, clickVol = 0.8 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = (delay: number, cfg = { damping: 16, stiffness: 130 }) => spring({ frame: frame - delay, fps, config: cfg });
@@ -17,7 +47,7 @@ const CTAClassic: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol
   const up = soft ? (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) : 1 - Math.pow(1 - x, 3);
 
   // tempi (fotogrammi): ogni blocco ha il tempo di essere letto prima del successivo
-  const T_TITLE = 8, T_HL = 34, T_WORD = 72, T_BOX = 96, T_TYPE = 108, T_TAP = 138, T_PUB = 146, T_DM = 166;
+  const T_TITLE = rise ? Math.max(8, rise - 4) : 8, T_HL = 34, T_WORD = 72, T_BOX = 96, T_TYPE = 108, T_TAP = 138, T_PUB = 146, T_DM = 166;
   const toType = cta.typed ?? cta.word, typeF = Math.min(26, Math.max(22, toType.length));
   const typed = cta.save ? toType : toType.slice(0, Math.floor(interpolate(frame, [T_TYPE, T_TYPE + typeF], [0, toType.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
   const offer = cta.offer ?? ["coaching personalizzato", "di Correre Naturale®"], sub = cta.sub ?? "Te lo insegniamo con il";
@@ -25,7 +55,7 @@ const CTAClassic: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol
   const tap = s(T_TAP, { damping: 9, stiffness: 260 });
   const hl = s(T_HL, { damping: 20, stiffness: 90 });
   return (
-    <AbsoluteFill style={{ background: BRAND.green, transform: `translateY(${(1 - up) * 100}%)`, fontFamily: FONT, color: BRAND.white }}>
+    <Panel rise={rise} up={up}>
       {/* suono del tocco su «Pubblica» (unico suono della CTA, discreto) */}
       <Sequence from={T_TAP + 4} layout="none"><Audio src={staticFile("sfx/click.wav")} volume={clickVol} /></Sequence>
 
@@ -79,21 +109,21 @@ const CTAClassic: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol
           </div>
         </div>
       </div>
-    </AbsoluteFill>
+    </Panel>
   );
 };
 
 /** CTA di interazione (secondo giro, 14/12): una domanda a cui è facile rispondere, le opzioni una alla volta, l'invito e il gesto
  *  (commento scritto, «Salva», «Condividi», tag). Stesso pannello verde e stessa salita dal basso; il tocco cade allo stesso fotogramma
  *  della CTA classica (138), così la finitura audio non cambia. Niente notifica finale. */
-const CTAAsk: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: number }> = ({ cta, soft, clickVol = 0.8 }) => {
+const CTAAsk: React.FC<CTAProps> = ({ cta, soft, rise, clickVol = 0.8 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = cta.ask!;
   const s = (delay: number, cfg = { damping: 16, stiffness: 130 }) => spring({ frame: frame - delay, fps, config: cfg });
   const WIPE = soft ? 12 : 9, x = Math.min(1, frame / WIPE);
   const up = soft ? (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) : 1 - Math.pow(1 - x, 3);
-  const opts = a.options ?? [], T_TITLE = 8, T_Q = 30, T_OPT = a.q ? 50 : 40, STEP = 13, T_INV = T_OPT + opts.length * STEP + 8, T_BOX = T_INV + 12, T_TYPE = T_BOX + 10, T_TAP = 138, T_PUB = 146;
+  const opts = a.options ?? [], T_TITLE = rise ? Math.max(8, rise - 4) : 8, T_Q = rise ? 36 : 30, T_OPT = a.q ? 54 : 44, STEP = 13, T_INV = T_OPT + opts.length * STEP + 8, T_BOX = T_INV + 12, T_TYPE = T_BOX + 10, T_TAP = 138, T_PUB = 146;
   const toType = a.typed ?? "", typed = toType.slice(0, Math.floor(interpolate(frame, [T_TYPE, Math.min(T_TAP - 8, T_TYPE + Math.max(14, toType.length))], [0, toType.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
   const done = frame >= T_PUB, tap = s(T_TAP, { damping: 9, stiffness: 260 }), press = 1 - 0.15 * Math.sin(Math.PI * Math.min(1, tap));
   const titleFs = cta.title.length > 44 ? 74 : cta.title.length > 26 ? 84 : 96, optFs = Math.min(66, Math.floor(1330 / Math.max(8, ...opts.map((o) => o.length))));
@@ -105,7 +135,7 @@ const CTAAsk: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: n
     <svg width={54} height={50} viewBox="0 0 54 50"><path d="M4 6 L50 24 L4 44 L13 25 Z M13 25 L50 24" fill={done ? BRAND.ink : "none"} stroke={BRAND.ink} strokeWidth={5} strokeLinejoin="round" strokeLinecap="round" /></svg>
   );
   return (
-    <AbsoluteFill style={{ background: BRAND.green, transform: `translateY(${(1 - up) * 100}%)`, fontFamily: FONT, color: BRAND.white }}>
+    <Panel rise={rise} up={up}>
       <Sequence from={T_TAP + 4} layout="none"><Audio src={staticFile("sfx/click.wav")} volume={clickVol} /></Sequence>
       <div style={{ position: "absolute", top: 240, height: 1100, left: 0, width: W, textAlign: "center", padding: "0 70px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
         {/* 1 · la domanda */}
@@ -143,8 +173,8 @@ const CTAAsk: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: n
         <Img src={staticFile("brand/logo-cn-bianco.png")} style={{ width: 96, height: 96 }} />
         <div style={{ fontWeight: 800, fontSize: 40, color: BRAND.cream }}>Correre Naturale®</div>
       </div>
-    </AbsoluteFill>
+    </Panel>
   );
 };
 
-export const CTA: React.FC<{ cta: CTAT; frames: number; soft?: boolean; clickVol?: number }> = (props) => (props.cta.ask ? <CTAAsk {...props} /> : <CTAClassic {...props} />);
+export const CTA: React.FC<CTAProps> = (props) => (props.cta.ask ? <CTAAsk {...props} /> : <CTAClassic {...props} />);

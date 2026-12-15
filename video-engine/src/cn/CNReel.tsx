@@ -49,6 +49,7 @@ import { Polaroids, AskArrow, Planner, TagCloud, Swap3 } from "./Elements50";
 import { SearchBar, LensClip, Settle2, Emg } from "./Elements51";
 import { FocusIn, StripClip, Weak2, UpArrow, Stops3 } from "./Elements52";
 import { Opener, BigNum, Sprout, PathSteps, Flow3 } from "./Elements55";
+import { ELine, EBack, EList, EBody, EBars } from "./Elements56";
 import { Verdict } from "./Elements53";
 import { SideList, SideSteps } from "./Elements54";
 import { Kick, Donut, Trend, Listen, Unlock, Gate } from "./Elements18";
@@ -64,7 +65,7 @@ loadSerif("italic", { weights: ["400"], subsets: ["latin"] });
 /** elementi che occupano tutto il fotogramma: fuori dallo spostamento/scala della zona grafiche */
 // fuori dalla zona grafiche (non si spostano né si rimpiccioliscono con gfxShift/gfxScale): schede a tutto schermo e, nei selfie, le parole
 // sopra la testa, il richiamo alla CTA, il muro di parole e il pannello laterale
-const FULLSCREEN = new Set<Element["kind"]>(["sidelist", "sidesteps", "orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves", "contro", "minus2", "hinge", "drop", "warm", "lowbars", "tank", "plate", "downline", "slice", "hoursbar", "rings2", "capped", "flame", "winter", "dawn", "clockback", "vise", "resize", "calmline", "todo3", "tabs", "fillword", "daycurve", "kin3", "duelbars", "bolt", "hourtape", "release", "seesaw", "plusburst", "uturn", "stars5", "deep", "zones3", "caution", "swap", "lagword", "surge", "buffer", "askcon", "droop", "sliderdown", "dusk", "slots", "bump3", "snip", "notif", "glitch", "dotsok", "morphfit", "raysdown", "sunbeams", "blinds", "crownq", "poll2", "proscons2", "tags4", "deflate", "numroll", "cracks", "sameboth", "relearn", "sustain", "marquee", "backword", "sparkle", "mirrorflip", "burst", "rewind2", "scribble2", "undervalue", "qring", "shuffle", "duotile", "muscle3", "stampok", "forge", "joint", "relief", "toggle", "steps3", "nerves", "foundation", "improve2", "levelbar", "chip", "offloop", "sonar", "regrid", "plusstack", "steady2", "starfall", "bulboff", "pinmap", "yearroll", "paperscan", "ticklist", "aura", "taiji", "noexpert", "hourglass", "lifeline", "fanclips", "covertitle", "hilite", "notecard", "chatpair", "stickers", "typeback", "polaroids", "askarrow", "planner", "tagcloud", "swap3", "searchbar", "lensclip", "settle2", "emg", "focusin", "stripclip", "weak2", "uparrow", "stops3", "verdict", "opener", "bignum", "sprout", "pathsteps", "flow3"]);
+const FULLSCREEN = new Set<Element["kind"]>(["sidelist", "sidesteps", "orbit", "drill", "guide", "pair", "lifebar", "fulltext", "slides", "renew", "versus", "plan", "topword", "pointer", "wall", "side", "bill", "takeaway", "ambient", "tier", "xlist", "miles", "pillar", "stagepro", "blocks", "formula", "level", "metro", "appcard", "flip", "steady", "rush", "load", "trio", "hop", "coil", "spot", "gauges", "rebound", "ask", "passo", "duetto", "power", "firststep", "slab", "tacho", "cogs", "shifter", "why", "fuel", "pulse", "ramp", "kick", "donut", "trend", "listen", "unlock", "gate", "stretch", "pills3", "silos", "invest", "levels", "plus", "echo", "puzzle", "circled", "scard", "icons3", "neon", "soft2", "route", "dayline", "rewrite", "alarm", "press", "halo", "gopen", "notbut", "beatline", "link2", "loop2", "balance", "study", "sync", "week", "hook5", "stepn", "charge", "dial", "guard", "seal", "swave", "zzz", "bricks", "halves", "contro", "minus2", "hinge", "drop", "warm", "lowbars", "tank", "plate", "downline", "slice", "hoursbar", "rings2", "capped", "flame", "winter", "dawn", "clockback", "vise", "resize", "calmline", "todo3", "tabs", "fillword", "daycurve", "kin3", "duelbars", "bolt", "hourtape", "release", "seesaw", "plusburst", "uturn", "stars5", "deep", "zones3", "caution", "swap", "lagword", "surge", "buffer", "askcon", "droop", "sliderdown", "dusk", "slots", "bump3", "snip", "notif", "glitch", "dotsok", "morphfit", "raysdown", "sunbeams", "blinds", "crownq", "poll2", "proscons2", "tags4", "deflate", "numroll", "cracks", "sameboth", "relearn", "sustain", "marquee", "backword", "sparkle", "mirrorflip", "burst", "rewind2", "scribble2", "undervalue", "qring", "shuffle", "duotile", "muscle3", "stampok", "forge", "joint", "relief", "toggle", "steps3", "nerves", "foundation", "improve2", "levelbar", "chip", "offloop", "sonar", "regrid", "plusstack", "steady2", "starfall", "bulboff", "pinmap", "yearroll", "paperscan", "ticklist", "aura", "taiji", "noexpert", "hourglass", "lifeline", "fanclips", "covertitle", "hilite", "notecard", "chatpair", "stickers", "typeback", "polaroids", "askarrow", "planner", "tagcloud", "swap3", "searchbar", "lensclip", "settle2", "emg", "focusin", "stripclip", "weak2", "uparrow", "stops3", "verdict", "opener", "bignum", "sprout", "pathsteps", "flow3", "eline", "eback", "elist", "ebody", "ebars"]);
 
 const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => {
   switch (el.kind) {
@@ -349,6 +350,11 @@ const AnyElement: React.FC<{ el: Element; start: number }> = ({ el, start }) => 
     case "sprout": return <Sprout el={el} start={start} />;
     case "pathsteps": return <PathSteps el={el} start={start} />;
     case "flow3": return <Flow3 el={el} start={start} />;
+    case "eline": return <ELine el={el} start={start} />;
+    case "eback": return <EBack el={el} start={start} />;
+    case "elist": return <EList el={el} start={start} />;
+    case "ebody": return <EBody el={el} start={start} />;
+    case "ebars": return <EBars el={el} start={start} />;
     case "typeback": return <TypeBack el={el} start={start} />;
     case "chatpair": return <ChatPair el={el} start={start} />;
     case "covertitle": return <CoverTitle el={el} start={start} />;
@@ -383,6 +389,9 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
   const lead = p.ctaLead !== undefined ? Math.round(p.ctaLead * fps) : -1;
   const xfade = p.ctaLead !== undefined ? Math.max(6, tailF + lead) : Math.max(9, tailF - Math.round((p.tailHold ?? 0) * fps));
   const tailPush = 1;
+  // ingresso fluido della CTA (Ross 15/12): mentre il foglio sale, tutta la scena arretra un poco e si sfoca: il passaggio al
+  // rallentatore della coda non si legge più come un blocco e la posa successiva di Daniele non si distingue
+  const settle = p.ctaLead !== undefined && ctaFrames > 0 && p.layer === undefined ? interpolate(frame, [total - xfade, total - 2], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.bezier(0.3, 0, 0.2, 1) }) : 0;
   const videoFade = 1; // niente dissolvenza verde sul video: il pannello della CTA lo copre salendo
   // camera del titolo spezzato: il video scende sotto la scheda a tutta larghezza (la testa resta intera)
   let cam = 0;
@@ -427,6 +436,7 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
     <ProCtx.Provider value={{ serif: p.font2 === "serif" }}>
     <AbsoluteFill style={{ background: L === undefined || L === "video" ? "#2F4D1E" : "transparent", fontFamily: "Blinker, sans-serif" }}>
       <Sequence from={introF} durationInFrames={total} layout="none">
+        <AbsoluteFill style={settle > 0 ? { transform: `scale(${1 - 0.045 * settle})`, transformOrigin: "50% 38%", filter: `blur(${(settle * 9).toFixed(2)}px) brightness(${(1 - 0.22 * settle).toFixed(3)})`, borderRadius: 40 * settle, overflow: "hidden" } : undefined}>
         {cam > 0 ? <AbsoluteFill style={{ background: "#E9E4D2", opacity: cam }} /> : null}
         {orb > 0 || sd > 0 ? <AbsoluteFill style={{ background: "linear-gradient(180deg,#1C3D15 0%,#0B0F0A 100%)" }} /> : null}
         <AbsoluteFill style={{ transform: `translate(${sd * SIDE.x}px, ${sd * SIDE.y}px) scale(${1 - (1 - SIDE.scale) * sd})`, transformOrigin: "0 0", borderRadius: sd > 0 ? 60 * sd : 0, overflow: sd > 0 ? "hidden" : "visible" }}>
@@ -460,11 +470,12 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
           </AbsoluteFill>
         )}
         {p.banner && only("banner") ? <Banner {...p.banner} /> : null}
+        </AbsoluteFill>
       </Sequence>
       {/* ctaSeconds: 0 = reel senza pannello finale (video «spontanei»: la chiusa la dice chi parla) */}
       {ctaFrames > 0 && only("cta") ? (
         <Sequence from={introF + total - xfade} durationInFrames={ctaFrames + xfade} layout="none">
-          <CTA cta={p.cta} frames={ctaFrames} soft={p.ctaLead !== undefined} />
+          <CTA cta={p.cta} frames={ctaFrames} soft={p.ctaLead !== undefined} rise={p.ctaLead !== undefined ? xfade : undefined} />
         </Sequence>
       ) : null}
       {p.intro && only("intro") ? <Intro frames={introF} kicker={p.intro.kicker} lines={p.intro.lines} accent={p.intro.accent} /> : null}

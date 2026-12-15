@@ -22,3 +22,5 @@
 - [Figure realistiche / 3D](feedback-figure-realistiche-3d.md) — 24/11: mai omini disegnati in SVG; persone in 3D (Blender, scripts/b3d) o generate; effetti veri oltre ai pannelli; pilota prima della serie
 - [Sorgente: musica e inquadratura](feedback-sorgente-musica-e-inquadratura.md) — 24/11: togliere la musica dal sorgente prima di montare; foglio delle inquadrature dopo ogni master (volto al centro); una sola parola CTA per serie
 - [Consegna a livelli per CapCut](feedback-consegna-a-livelli.md) — 25/11: ogni reel anche a livelli editabili (video pulito + grafiche trasparenti + SRT + tempi); correzioni piccole le fa Ross
+- [Secondo giro dei 32 reel (brief)](feedback-secondo-giro-reel-14-12.md) — 14/12: brief integrale di Ross; CTA diversa per ogni reel, quattro identità (M, N, P, Q), pilota su M2, N8, P2
+- [Pilota v2: eleganza e CTA a scatti](feedback-pilota-v2-eleganza-cta-15-12.md) — 15/12: v2 bene ma più elegante/professionale, più rappresentazioni e animazioni, effetti con le parole spettacolari; ingresso della CTA mai fluido (grande problema)

@@ -29,7 +29,7 @@ const base = {
   capShift: 75,
   tailSeconds: 0.7,
   tailSlow: 3,
-  ctaLead: -0.1,
+  ctaLead: 0,
   capQuiet: true,
   look: "pro" as const,
   font2: "serif" as const,

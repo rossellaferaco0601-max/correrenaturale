@@ -9,7 +9,7 @@ import path from "node:path";
 import { REELS } from "../src/cn/reels51";
 
 const ids = process.argv.slice(2);
-const PER = 6, WIDE = 360;
+const WIDE = Number(process.env.WIDE ?? 360), PER = WIDE > 400 ? 3 : 6;
 (async () => {
   const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public"), symlinkPublicDir: true } as any);
   const browser = await openBrowser("chrome", { browserExecutable: process.env.REMOTION_BROWSER ?? "/opt/pw-browsers/chromium", chromiumOptions: { gl: "swangle" } });
