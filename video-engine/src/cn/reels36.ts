@@ -40,43 +40,46 @@ const COACH = (domanda: string) => `${domanda} Commenta ${PAROLA} e ti mando tut
 const CTA_COACH = (title: string) => ({ word: PAROLA, title });
 
 // M1 · perché le mani contano: equilibrio, fluidità, efficienza; mani e piedi collegati (0:58-1:39)
-const SEG1 = cut([58.58, 99.74]);
+// v2 (secondo giro): resta solo la prima domanda («come tieni le mani quando corri?»), via «Ci hai mai fatto caso?» (stacco sul cambio di inquadratura a 62,81)
+const SEG1 = cut([58.58, 61.2], [62.81, 99.74]);
 const s1 = (src: number) => fromSrc(src, SEG1);
 const M1: ReelDef = {
   id: "M1-collegati",
   title: "Mani e piedi sono collegati",
-  cover: { frame: 1155, kicker: KICKER, lines: ["Mani e piedi", "sono collegati"], accent: "collegati" },
+  cover: { frame: 1112, kicker: KICKER, lines: ["Mani e piedi", "sono collegati"], accent: "collegati" },
   props: {
     ...base,
     master: master("M1-collegati"),
     segments: SEG1,
+    // v2 (secondo giro, 15/12) · «il collegamento»: apertura su carta VERDE con il muro «mani / piedi», poi cartellini di carta e frecce a mano
+    // (`etags`): tre parole in fila, RIGIDITÀ, e al centro del reel MANI → PIEDI con l'inquadratura stretta e i sottotitoli spenti
     elements: [
-      // aggancio: la domanda si ribalta in avanti (ripete il parlato: sottotitoli spenti)
-      { kind: "ask", at: 0, dur: 2.7, y: 0.5, hideCaps: true, small: "Ti sei mai chiesto", big: "Come tieni le mani?" },
-      { kind: "pills3", at: s1(62.9), dur: 6.9, y: 0.48, items: ["Equilibrio", "Fluidità", "Efficienza"], cues: ["l'equilibrio,", "fluidità", "l'efficienza"] },
-      { kind: "vise", at: s1(70.1), dur: 4.7, y: 0.49, items: ["Mani", "rigide", "Tensione"], small: "e la postura peggiora", cues: ["sono", "rigide", "creano", "tensione"] },
-      { kind: "droop", at: s1(75.0), dur: 4.86, y: 0.49, a: "Rilassate", small: "meno stabilità", b: "Meno armonia", cues: ["rilassate", "stabilità", "l'armonia"] },
-      { kind: "puzzle", at: s1(86.4), dur: 3.3, y: 0.5, small: "strettamente collegati", a: ["le", "Mani"], b: ["i", "Piedi"], cues: ["mani", "piedi"] },
-      { kind: "link2", at: s1(89.85), dur: 5.0, y: 0.5, a: "Mani e polsi rigidi", b: "Piedi rigidi", b2: "Caviglie rigide", cues: ["mani", "piedi", "caviglie"] },
-      { kind: "hilite", at: s1(95.6), dur: 3.7, y: 0.5, a: "Lavori sulle mani", b: "Agisci sui piedi", hiAt: 2.2, ltr: true },
+      { kind: "ehook", at: 0, dur: 6.1, y: 0.458, tone: "green", cut: "ytcn36/cut/M1_apertura.mov", cutFrom: 0, paper: 2.6, wall: ["Mani", "Piedi"], kicker: "facci caso", title: "Le tue", box: "mani", max: 108, sub: "possono influenzare", sub2: "anche i piedi?", under: "piedi?" },
+      { kind: "etags", at: 6.2, dur: 3.45, y: 0.48, rows: [{ a: "Equilibrio" }, { a: "Fluidità" }, { a: "Efficienza" }], stagger: 44, max: 92, onAt: [0.05, 0, 1.1, 0, 2.0, 0] },
+      { kind: "etags", at: 10.7, dur: 3.85, y: 0.48, rows: [{ b: "Rigidità" }], max: 150, hand: "crea tensione", onAt: [0, 0.08, 1.12] },
+      { kind: "etags", at: 15.4, dur: 4.32, y: 0.48, rows: [{ a: "Troppo rilassate" }, { b: "Meno stabilità", arrow: true }, { b: "Meno armonia", arrow: true }], max: 84, onAt: [0.08, 0, 0, 2.4, 0, 3.25] },
+      { kind: "etags", at: 26.35, dur: 3.1, y: 0.52, hideCaps: true, center: true, rows: [{ a: "Mani", b: "Piedi", arrow: true }], max: 150, hand: "strettamente collegati", onAt: [0.1, 0.72, 1.5] },
+      { kind: "etags", at: 29.65, dur: 4.95, y: 0.48, rows: [{ a: "Mani e polsi rigidi" }, { b: "Piedi e caviglie rigidi", arrow: true }], max: 84, onAt: [0.2, 0, 0, 2.85] },
+      { kind: "etags", at: 35.3, dur: 4.12, y: 0.48, rows: [{ a: "Lavori sulle mani" }, { b: "Agisci sui piedi", arrow: true }], max: 92, onAt: [0.2, 0, 0, 2.2] },
     ],
-    zooms: [{ at: s1(80.0), dur: 5.2, scale: 1.08 }],
+    // inquadratura normale / stretta (brief): spinta lenta su «c'è una cosa ancora più importante», stacco ravvicinato su «mani e piedi sono collegati»
+    zooms: [{ at: 19.8, dur: 5.3, scale: 1.07 }, { at: 25.13, dur: 4.44, scale: 1.14, hard: true }],
     sfx: [
-      { at: 0.05, file: "swish", vol: 0.09 },
-      { at: s1(66.4), word: "l'equilibrio,", file: "pop", vol: 0.09 },
-      { at: s1(72.0), word: "tensione", file: "scatto", vol: 0.08 },
-      { at: s1(75.7), word: "rilassate", file: "whoosh", vol: 0.07 },
-      { at: s1(87.3), word: "piedi", file: "click", vol: 0.1 },
-      { at: s1(92.7), word: "piedi", file: "tick", vol: 0.09 },
-      { at: s1(97.8), file: "zip", vol: 0.07 },
+      { at: 2.6, file: "whoosh", vol: 0.07 }, // la carta che si sfila
+      { at: 6.25, word: "l'equilibrio,", file: "pop", vol: 0.08 },
+      { at: 10.78, word: "rigide", file: "scatto", vol: 0.07 },
+      { at: 15.48, word: "rilassate", file: "swish", vol: 0.07 },
+      { at: 27.08, word: "piedi", file: "click", vol: 0.09 },
+      { at: 32.5, word: "piedi", file: "tick", vol: 0.08 },
+      { at: 37.5, word: "agire", file: "zip", vol: 0.07 },
     ],
-    cta: CTA_COACH("Vuoi correre bene, dalle mani ai piedi?"),
+    cta: { word: "NEI COMMENTI", title: "Quando corri, le tue mani sono rilassate o tendi a stringerle?", ask: { options: ["Rilassate", "Le stringo"], invite: "Scrivilo nei commenti", action: "comment", typed: "Le stringo…" } },
   },
   didascalia: CAP(`Ti sei mai chiesto come tieni le mani quando corri?
 
 Anche le mani sono importanti nella corsa: influenzano l'equilibrio, la fluidità e l'efficienza del movimento. Se sono troppo rigide creano tensione e peggiorano la postura. Se sono troppo rilassate compromettono la stabilità e l'armonia del corpo.
 
-E c'è una cosa ancora più importante: mani e piedi sono strettamente collegati. Mani e polsi rigidi possono portare a piedi e caviglie rigidi. Per questo, lavorando sulle mani, puoi agire anche sui tuoi piedi.`, COACH("Vuoi imparare a correre bene, dalle mani ai piedi?")),
+E c'è una cosa ancora più importante: mani e piedi sono strettamente collegati. Mani e polsi rigidi possono portare a piedi e caviglie rigidi. Per questo, lavorando sulle mani, puoi agire anche sui tuoi piedi.`, "Quando corri, le tue mani sono rilassate o tendi a stringerle? Scrivilo nei commenti."),
 };
 
 // M2 · il test del pugno: l'aggancio del video (0:00-0:12) + la tensione che sale dal pugno alla mascella e il test (1:44-2:22)
@@ -129,45 +132,47 @@ const M2: ReelDef = {
 Fai il test del pugno insieme a Daniele: stringi un pugno, adesso. Noti come si tende tutto l'avambraccio? Se continui a tenerlo stretto, dopo un po' anche la spalla si alza e senti tensione nel collo. Ora immagina di mantenere questa tensione per tutta la corsa, per un'ora o per una maratona intera: più fatica, meno efficienza, più rigidità e perdita di energia.`, "Hai provato il test? Dove hai sentito tensione: avambraccio, spalla o collo? Raccontacelo nei commenti."),
 };
 
-// M3 · le mani di Kipchoge (2:22-2:55)
-const SEG3 = cut([142.2, 175.86]);
-const s3 = (src: number) => fromSrc(src, SEG3);
+// M3 · le mani di Kipchoge (2:25-2:55) · v2 del secondo giro: via l'avvio generico «Hai mai osservato i corridori più forti al mondo?»
+const SEG3 = cut([144.9, 175.86]);
 const M3: ReelDef = {
   id: "M3-kipchoge",
   title: "Guarda le mani di Kipchoge",
-  cover: { frame: 902, kicker: KICKER, lines: ["Guarda le mani", "di Kipchoge"], accent: "Kipchoge" },
+  cover: { frame: 821, kicker: KICKER, lines: ["Guarda le mani", "di Kipchoge"], accent: "Kipchoge" },
   props: {
     ...base,
     master: master("M3-kipchoge"),
     segments: SEG3,
     elements: [
-      // aggancio: la corona cade sulla scritta
-      { kind: "crownq", at: 0, dur: 2.75, y: 0.5, small: "hai mai osservato", big: "I più forti al mondo", cues: ["hai", "osservato", "corridori"] },
-      { kind: "seal", at: s3(145.4), dur: 2.65, y: 0.5, a: "Eliud Kipchoge", b: "Guarda le sue mani", cues: ["eliud", "guarda"] },
-      // 4,6-17,0 s: nel sorgente il video è SFOCATO (su YouTube lì sopra c'erano le immagini di Kipchoge, che non abbiamo). Lo sfondo sfocato
-      // resta sfondo (ripulito dalla riga centrale: vedi REGOLE 14/12) e davanti va un primo piano VERO delle mani di Daniele, dal 4K (5:35)
-      { kind: "capped", at: s3(148.2), dur: 4.5, y: 0.5, big: "Velocità irraggiungibili", small: "per quasi tutti noi", cues: ["velocità", "irraggiungibili", "maggior"] },
-      { kind: "stripclip", at: s3(152.85), dur: 4.4, y: 0.33, h: 480, clip: "ytcn36/cut/M3_mani.mp4", small: "le mani: così", items: ["Né chiuse", "Né aperte"], cues: ["completamente", "neanche"] },
-      { kind: "taiji", at: s3(157.4), dur: 3.0, y: 0.5, big: "Mani", a: "Rilassate", b: "Attive", cues: ["sono", "rilassate", "ma", "tempo"] },
-      { kind: "loop2", at: s3(161.1), dur: 5.3, y: 0.5, small: "connessione diretta", a: "Mani", b: "Armonia del corpo", cues: ["mani", "l'armonia"] },
-      { kind: "burst", at: s3(169.2), dur: 3.75, y: 0.5, small: "una maratona", big: "Sotto i 3 min/km", tail: "qualcosa di pazzesco", cues: ["maratona", "sotto", "pazzesco"] },
-      { kind: "soft2", at: s3(173.4), dur: 2.45, y: 0.5, lines: ["mani", "rilassate"], lime: "rilassate", cues: ["farlo", "tenendo"] },
+      // «scheda sportiva» a tutto schermo (Elements59): da 1,9 a 15,55 s nel sorgente il video è SFOCATO (su YouTube lì sopra c'erano le immagini
+      // di Kipchoge, che non abbiamo e che non si possono usare). Daniele è un adesivo finché è nitido, poi la scheda resta: nome dell'atleta in
+      // composizione tipografica, primo piano VERO delle mani di Daniele (dal 4K, 5:35) con i due cartellini, e la schermata più importante
+      // RILASSATE, MA ATTIVE. La scheda si sfila esattamente sullo stacco in cui Daniele torna nitido
+      { kind: "eboard", at: 0, dur: 16.2, y: 0.53, cut: "ytcn36/cut/M3_apertura.mov", cutFrom: 0, stickerOut: 1.9, reveal: 15.55, wall: ["Eliud", "Kipchoge"], card: 6.7,
+        kicker: "quando corri", title: "Come tieni", box: "le mani?", max: 108, sub: "Guarda Kipchoge.", under: "Kipchoge.",
+        name: { at: 2.0, to: 8.0, small: "Eliud", big: "Kipchoge", notes: [{ at: 2.05, t: "guarda le sue mani", hand: true }, { at: 4.44, t: "Velocità irraggiungibili" }] },
+        clip: { at: 8.0, to: 12.45, src: "ytcn36/cut/M3_mani.mp4", hand: "così", tags: [{ at: 9.3, t: "Non chiuse" }, { at: 10.8, t: "Non completamente aperte", green: true }] },
+        big: { at: 12.5, to: 16.2, a: "Rilassate,", b: "ma attive", bAt: 13.56 } },
+      // Daniele torna nitido: ritaglio ravvicinato e la «connessione diretta» a cartellini
+      { kind: "etags", at: 16.2, dur: 5.3, y: 0.5, max: 92, rows: [{ a: "Connessione diretta" }, { a: "Mani", b: "Armonia", arrow: true }], onAt: [0.1, 0.1, 2.85, 3.92] },
+      { kind: "etags", at: 24.5, dur: 3.4, y: 0.5, max: 96, rows: [{ a: "Maratona" }, { b: "Sotto i 3 min/km", arrow: true }], hand: "qualcosa di pazzesco", onAt: [0.1, 0.1, 0.5, 0.5, 2.0] },
+      { kind: "etags", at: 29.2, dur: 1.72, y: 0.5, max: 120, rows: [{ b: "Mani rilassate" }], onAt: [0, 0.05] },
     ],
+    zooms: [{ at: 15.55, dur: 5.95, scale: 1.12, hard: true }],
     sfx: [
-      { at: 0, word: "corridori", file: "brillantini", vol: 0.07 },
-      { at: s3(145.4), word: "eliud", file: "pop", vol: 0.09 },
-      { at: s3(148.2), word: "velocità", file: "whoosh-veloce", vol: 0.07 },
-      { at: s3(152.85), file: "scatto", vol: 0.08 },
-      { at: s3(161.1), word: "mani", file: "click", vol: 0.1 },
-      { at: s3(169.2), word: "sotto", file: "impatto", vol: 0.07 },
+      { at: 1.9, file: "whoosh-veloce", vol: 0.06 }, // l'adesivo esce, resta la scheda
+      { at: 9.3, file: "scatto", vol: 0.08 },
+      { at: 12.6, file: "impatto", vol: 0.07 }, // RILASSATE,
+      { at: 15.55, file: "swish", vol: 0.07 }, // la scheda si sfila
+      { at: 19.05, file: "click", vol: 0.1 },
+      { at: 25.0, file: "tick", vol: 0.08 },
     ],
-    cta: CTA_COACH("Vuoi correre rilassato anche quando spingi?"),
+    cta: { word: "SALVA", title: "Quando corri, osserva le tue mani: sono rilassate ma attive?", ask: { invite: "Salva il Reel e controllale alla prossima corsa", action: "save" } },
   },
-  didascalia: CAP(`Hai mai osservato le mani dei corridori più forti al mondo?
+  didascalia: CAP(`Come tieni le mani quando corri? Guarda Eliud Kipchoge.
 
-Pensa a Eliud Kipchoge. Anche quando corre a velocità irraggiungibili per la maggior parte degli esseri umani, le sue mani non sono completamente chiuse e nemmeno completamente aperte: sono rilassate e, allo stesso tempo, attive. C'è una connessione diretta tra il modo in cui muove le mani e l'armonia del suo corpo.
+Anche quando corre a velocità irraggiungibili per la maggior parte degli esseri umani, le sue mani non sono completamente chiuse e nemmeno completamente aperte: sono rilassate e, allo stesso tempo, attive. C'è una connessione diretta tra il modo in cui muove le mani e l'armonia del suo corpo.
 
-Il punto è questo: i più forti corrono una maratona sotto i 3 minuti al chilometro e ci riescono tenendo le mani rilassate.`, COACH("Vuoi imparare a correre rilassato, anche quando spingi?")),
+Il punto è questo: i più forti corrono una maratona sotto i 3 minuti al chilometro e ci riescono tenendo le mani rilassate.`, "Quando corri, osserva le tue mani: sono rilassate ma attive? Salva il Reel e controllale alla prossima corsa."),
 };
 
 // M4 · i due errori e la soluzione (2:56-3:44 senza la frase sui principianti ripetuta, poi 4:17-4:44; in mezzo c'è la promo del manuale)
@@ -309,6 +314,6 @@ const M6: ReelDef = {
 
 3. La foglia. Immagina di tenere una foglia secca in ogni mano: stringila troppo e si romperà, lasciala troppo libera e volerà via. Per un feedback immediato raccogli una foglia vera durante la prossima corsa e prova a tenerla in mano.`, "Quale proverai alla prossima corsa: uovo, farfalla o foglia? Scrivilo nei commenti."),
 };
-void [s1, s2, s3, s4, s5, s6, CAP, COACH];
+void [s1, s2, s4, s5, s6, CAP, COACH];
 
 export const REELS36: ReelDef[] = [M1, M2, M3, M4, M5, M6];

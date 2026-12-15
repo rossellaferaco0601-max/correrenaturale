@@ -161,3 +161,56 @@ export const EProp: React.FC<P<"eprop">> = ({ el, start }) => {
     </AbsoluteFill>
   );
 };
+
+/** Cartellini di carta con frecce a mano (M1 v2, «mani → piedi»): righe impilate, ogni riga cartellino chiaro → freccia → cartellino verde. */
+const HandArrow: React.FC<{ k: number; w: number; h: number }> = ({ k, w: rw, h: rh }) => { const w = 104, h = 104 * (rh / rw); return (
+  <svg width={rw} height={rh} viewBox={`0 0 ${w} ${h}`} style={{ overflow: "visible", filter: "drop-shadow(0 3px 5px rgba(0,0,0,0.55))" }}>
+    <path d={`M6 ${h * 0.62} C ${w * 0.3} ${h * 0.3}, ${w * 0.6} ${h * 0.34}, ${w - 10} ${h * 0.5}`} fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.min(1, k * 1.5)} />
+    <path d={`M${w - 30} ${h * 0.5 - 20} L${w - 8} ${h * 0.5} L${w - 34} ${h * 0.5 + 18}`} fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.max(0, Math.min(1, (k - 0.55) * 2.4))} />
+  </svg>
+); };
+export const ETags: React.FC<P<"etags">> = ({ el, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - start, durF = Math.round(el.dur * fps);
+  if (local < 0 || local >= durF) return null;
+  const T = H * el.y, n = el.rows.length, out = interpolate(local, [durF - 8, durF], [0, 1], CL), AW = 104;
+  // corpo unico per tutte le righe: quello che fa stare la riga più lunga (mai sotto 64)
+  const need = Math.max(...el.rows.map((r) => ((r.a?.length ?? 0) + (r.b?.length ?? 0)) * 0.47)), fixed = Math.max(...el.rows.map((r) => (r.a ? 52 : 0) + (r.b ? 56 : 0) + (r.a && r.b ? (r.arrow ? AW + 20 : 18) : !r.a && r.arrow ? 92 : 0)));
+  const hasArrow = el.rows.some((r) => r.a && r.b && r.arrow), fs = Math.max(64, Math.min(el.max ?? 96, Math.floor((WID - fixed - (el.stagger ?? 0) * (n - 1)) / (need + (hasArrow ? 0.55 : 0))))), rowH = fs * 1.14 + 14, gap = el.gap ?? 16, AWs = Math.max(AW, fs * 1.15);
+  const hF = cueF(el, 2 * n, fps, 2), hk = interpolate(local - hF, [0, 14], [0, 1], CL);
+  return (
+    <AbsoluteFill style={{ opacity: 1 - out, transform: `translateY(${(out * 30).toFixed(1)}px)` }}>
+      {el.rows.map((r, i) => {
+        const aF = cueF(el, 2 * i, fps, i * 0.6), bF = cueF(el, 2 * i + 1, fps, i * 0.6 + 0.4);
+        const ak = interpolate(local - aF, [0, 9], [0, 1], { ...CL, easing: EX }), bk = interpolate(local - bF, [0, 10], [0, 1], { ...CL, easing: EX }), rk = interpolate(local - bF, [-6, 6], [0, 1], CL);
+        return (
+          <div key={i} style={{ position: "absolute", left: L + (el.center ? 0 : (el.stagger ?? 0) * i), width: el.center ? WID : undefined, top: T + i * (rowH + gap), height: rowH, display: "flex", alignItems: "center", justifyContent: el.center ? "center" : "flex-start", gap: r.arrow ? 10 : 18 }}>
+            {r.a ? (
+              <div style={{ opacity: local >= aF ? 1 : 0, transform: `translateX(${((1 - ak) * -24).toFixed(1)}px) rotate(${i % 2 ? 0.9 : -1.1}deg)`, clipPath: `inset(-30% ${((1 - ak) * 100).toFixed(1)}% -30% -5%)` }}>
+                <div style={{ ...paper(), borderRadius: 6, boxShadow: SHADOW, padding: "2px 26px 8px 26px", fontFamily: SAIRA, fontWeight: 900, fontSize: fs, lineHeight: 1.14, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>{r.a}</div>
+              </div>
+            ) : null}
+            {r.a && r.b && r.arrow ? <div style={{ width: AWs, height: AWs * 0.62, flexShrink: 0, opacity: local >= bF - 6 ? 1 : 0 }}><HandArrow k={rk} w={AWs} h={AWs * 0.62} /></div> : null}
+            {!r.a && r.b && r.arrow ? (
+              <svg width={74} height={rowH} viewBox={`0 0 74 ${rowH}`} style={{ flexShrink: 0, overflow: "visible", filter: "drop-shadow(0 3px 5px rgba(0,0,0,0.55))", opacity: local >= bF - 6 ? 1 : 0 }}>
+                <path d={`M12 4 C 10 ${rowH * 0.42}, 20 ${rowH * 0.56}, 60 ${rowH * 0.56}`} fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.min(1, rk * 1.5)} />
+                <path d={`M42 ${rowH * 0.56 - 20} L64 ${rowH * 0.56} L40 ${rowH * 0.56 + 18}`} fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.max(0, Math.min(1, (rk - 0.55) * 2.4))} />
+              </svg>
+            ) : null}
+            {r.b ? (
+              <div style={{ opacity: local >= bF ? Math.min(1, bk * 3) : 0, transform: `scale(${(0.7 + 0.3 * bk).toFixed(3)}) rotate(${i % 2 ? -1 : 1.2}deg)`, transformOrigin: "0 50%" }}>
+                <div style={{ backgroundColor: KIT.green, borderRadius: 6, boxShadow: "0 14px 30px rgba(0,0,0,0.42)", padding: "2px 28px 8px 28px", fontFamily: SAIRA, fontWeight: 900, fontSize: fs, lineHeight: 1.14, color: "#fff", textTransform: "uppercase", whiteSpace: "nowrap" }}>{r.b}</div>
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+      {el.hand && local >= hF ? (
+        <div style={{ position: "absolute", left: L, width: WID, top: T + n * (rowH + gap) + 4, display: "flex", justifyContent: el.center ? "center" : "flex-start", transform: "rotate(-1.4deg)" }}>
+          <div style={{ ...paper(), borderRadius: 8, boxShadow: SHADOW, padding: "2px 22px 12px 22px", fontFamily: HAND, fontSize: 66, lineHeight: 1.25, color: KIT.green, WebkitTextStroke: `1.6px ${KIT.green}`, whiteSpace: "nowrap", clipPath: `inset(-30% ${((1 - hk) * 100).toFixed(1)}% -30% -5%)` }}>{el.hand}</div>
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};

@@ -43,68 +43,15 @@ const Arrow: React.FC<{ k: number }> = ({ k }) => (
   </svg>
 );
 
-export const EHook: React.FC<P<"ehook">> = ({ el, start }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const local = frame - start, durF = Math.round(el.dur * fps);
-  if (local < 0 || local >= durF) return null;
-  const pF = Math.round(el.paper * fps), WIPE = 17, wk = interpolate(local, [pF, pF + WIPE], [0, 1], { ...CL, easing: Easing.bezier(0.6, 0, 0.2, 1) });
-  // bordo della carta che sale: linea inclinata (a destra più alta di 190 px)
-  const yL = (1 - wk) * (H + 260) - 40, yR = yL - 190, onPaper = wk < 1;
-  const clip = `polygon(0px -40px, ${W}px -40px, ${W}px ${yR.toFixed(1)}px, 0px ${yL.toFixed(1)}px)`;
-  const band = (a: number, b: number) => `polygon(0px ${(yL + a).toFixed(1)}px, ${W}px ${(yR + a).toFixed(1)}px, ${W}px ${(yR + b).toFixed(1)}px, 0px ${(yL + b).toFixed(1)}px)`;
-  const wfs = el.wallSize ?? 236, rowH = wfs * 0.9, rows = Math.ceil(H / rowH) + 1;
-  // cartoncino del titolo
+/** cartoncino del titolo (usato da `ehook` e dalla scheda a tutto schermo `eboard`): leggibile dal fotogramma 0, esce negli ultimi 9 fotogrammi */
+export type HookCardP = { y: number; kicker?: string; title?: string; box: string; sub?: string; sub2?: string; under?: string; max?: number; subMax?: number };
+export const HookCard: React.FC<{ el: HookCardP; local: number; durF: number }> = ({ el, local, durF }) => {
   const fsT = el.max ?? 104, fsS = el.subMax ?? 66, fsK = 64, set = interpolate(local, [0, 14], [1.035, 1], { ...CL, easing: EX });
   const out = interpolate(local, [durF - 9, durF], [0, 1], CL), bx = 1, uk = interpolate(local, [16, 32], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }), ak = interpolate(local, [6, 22], [0, 1], CL);
   const subW = el.sub ? el.sub.split(" ") : [];
+  if (local >= durF) return null;
   return (
-    <AbsoluteFill>
-      {onPaper ? (
-        <>
-          <AbsoluteFill style={{ clipPath: clip, backgroundColor: KIT.paper, overflow: "hidden" }}>
-            <AbsoluteFill style={{ backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", opacity: 0.9 }} />
-            {Array.from({ length: rows }, (_, i) => {
-              const dir = i % 2 === 0 ? -1 : 1, txt = el.wall[i % el.wall.length], shift = (dir < 0 ? -local * 2.2 : -900 + local * 2.2) - (i % 3) * 140;
-              return (
-                <div key={i} style={{ position: "absolute", left: 0, top: i * rowH - 46, height: rowH, whiteSpace: "nowrap", transform: `translateX(${shift.toFixed(1)}px)`, fontFamily: SAIRA, fontWeight: 900, fontSize: wfs, lineHeight: `${rowH}px`, color: "rgba(24,31,34,0.115)", textTransform: "uppercase", letterSpacing: -2 }}>
-                  {Array.from({ length: 8 }, (_, j) => <span key={j} style={{ marginRight: wfs * 0.2 }}>{txt}</span>)}
-                </div>
-              );
-            })}
-            {/* variante «quaderno» (M6): carta a quadretti, numero gigante a destra e disegni a matita a sinistra, tutto DIETRO Daniele */}
-            {el.grid ? <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(73,118,46,0.16) 3px, transparent 3px), linear-gradient(90deg, rgba(73,118,46,0.16) 3px, transparent 3px)", backgroundSize: "72px 72px", backgroundPosition: "18px 30px" }} /> : null}
-            {el.num ? (
-              <div style={{ position: "absolute", left: 742, top: -10, fontFamily: SAIRA, fontWeight: 900, fontSize: 640, lineHeight: 1, color: KIT.green, textShadow: `16px 14px 0 ${KIT.mint}`, transform: `rotate(5deg) scale(${interpolate(local, [0, 16], [1.1, 1], { ...CL, easing: EX }).toFixed(4)})`, transformOrigin: "50% 60%" }}>{el.num}</div>
-            ) : null}
-            {(el.stickers ?? []).map((k, i) => {
-              const pos = [[44, 96, -9], [118, 326, 7], [36, 548, -5]][i % 3], wob = Math.sin((local + i * 11) / 13) * 2.2;
-              return (
-                <div key={i} style={{ position: "absolute", left: pos[0], top: pos[1], transform: `rotate(${(pos[2] + wob).toFixed(2)}deg)` }}>
-                  <Doodle kind={k} size={200} flap={k === "butterfly" ? Math.max(0, Math.sin(local / 4.5)) * 0.5 : 0} />
-                </div>
-              );
-            })}
-            <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, rgba(255,255,255,0) 45%, rgba(24,31,34,0.1) 100%)" }} />
-          </AbsoluteFill>
-          {/* mentre la carta si sfila: fascia verde DIETRO Daniele (scontorno senza bordo sopra la fascia: davanti al volto non passa niente) */}
-          {wk > 0 ? (
-            <>
-              <AbsoluteFill style={{ clipPath: band(0, 30), backgroundColor: KIT.green }} />
-              <AbsoluteFill style={{ clipPath: band(30, 42), backgroundColor: KIT.mint }} />
-              <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
-                <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />
-              </Sequence>
-            </>
-          ) : null}
-          <AbsoluteFill style={{ clipPath: clip }}>
-            <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
-              <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: `${GRADE} ${STICK}` }} />
-            </Sequence>
-          </AbsoluteFill>
-        </>
-      ) : null}
-      <div style={{ position: "absolute", left: 108, width: 864, top: H * el.y, transform: `rotate(-1.3deg) scale(${set.toFixed(4)}) translateY(${(out * 40).toFixed(1)}px)`, opacity: 1 - out, transformOrigin: "50% 50%" }}>
+    <div style={{ position: "absolute", left: 108, width: 864, top: H * el.y, transform: `rotate(-1.3deg) scale(${set.toFixed(4)}) translateY(${(out * 40).toFixed(1)}px)`, opacity: 1 - out, transformOrigin: "50% 50%" }}>
         <div style={{ position: "relative", backgroundColor: KIT.paper, backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", borderRadius: 10, boxShadow: "0 3px 0 rgba(24,31,34,0.12), 0 20px 44px rgba(0,0,0,0.42)", padding: "16px 34px 30px 34px", textAlign: "center" }}>
           {/* nastro adesivo in alto */}
           <div style={{ position: "absolute", left: "50%", top: -22, width: 170, height: 44, marginLeft: -85, transform: "rotate(2.4deg)", backgroundColor: "rgba(212,255,186,0.86)", boxShadow: "0 2px 6px rgba(0,0,0,0.18)" }} />
@@ -131,9 +78,80 @@ export const EHook: React.FC<P<"ehook">> = ({ el, start }) => {
               ))}
             </div>
           ) : null}
-          {el.sub2 ? <div style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: fsS, lineHeight: 1.12, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap", marginTop: 2 }}>{el.sub2}</div> : null}
+          {el.sub2 ? (
+            <div style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: fsS, lineHeight: 1.12, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap", marginTop: 2 }}>
+              {el.sub2.split(" ").map((wd, i, arr) => (
+                <span key={i} style={{ position: "relative", display: "inline-block", marginRight: i < arr.length - 1 ? fsS * 0.24 : 0, color: wd === el.under ? KIT.green : KIT.ink }}>
+                  {wd}
+                  {wd === el.under ? <Under w={fsS * 0.46 * wd.length} k={uk} /> : null}
+                </span>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
+  );
+};
+
+export const EHook: React.FC<P<"ehook">> = ({ el, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - start, durF = Math.round(el.dur * fps);
+  if (local < 0 || local >= durF) return null;
+  const pF = Math.round(el.paper * fps), WIPE = 17, wk = interpolate(local, [pF, pF + WIPE], [0, 1], { ...CL, easing: Easing.bezier(0.6, 0, 0.2, 1) });
+  // bordo della carta che sale: linea inclinata (a destra più alta di 190 px)
+  const yL = (1 - wk) * (H + 260) - 40, yR = yL - 190, onPaper = wk < 1;
+  const clip = `polygon(0px -40px, ${W}px -40px, ${W}px ${yR.toFixed(1)}px, 0px ${yL.toFixed(1)}px)`;
+  const band = (a: number, b: number) => `polygon(0px ${(yL + a).toFixed(1)}px, ${W}px ${(yR + a).toFixed(1)}px, ${W}px ${(yR + b).toFixed(1)}px, 0px ${(yL + b).toFixed(1)}px)`;
+  const wfs = el.wallSize ?? 236, rowH = wfs * 0.9, rows = Math.ceil(H / rowH) + 1;
+  const green = el.tone === "green";
+  return (
+    <AbsoluteFill>
+      {onPaper ? (
+        <>
+          <AbsoluteFill style={{ clipPath: clip, backgroundColor: green ? KIT.green : KIT.paper, overflow: "hidden" }}>
+            <AbsoluteFill style={{ backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", opacity: green ? 0.55 : 0.9, mixBlendMode: green ? "multiply" : "normal" }} />
+            {Array.from({ length: rows }, (_, i) => {
+              const dir = i % 2 === 0 ? -1 : 1, txt = el.wall[i % el.wall.length], shift = (dir < 0 ? -local * 2.2 : -900 + local * 2.2) - (i % 3) * 140;
+              return (
+                <div key={i} style={{ position: "absolute", left: 0, top: i * rowH - 46, height: rowH, whiteSpace: "nowrap", transform: `translateX(${shift.toFixed(1)}px)`, fontFamily: SAIRA, fontWeight: 900, fontSize: wfs, lineHeight: `${rowH}px`, color: green ? "rgba(212,255,186,0.2)" : "rgba(24,31,34,0.115)", textTransform: "uppercase", letterSpacing: -2 }}>
+                  {Array.from({ length: 8 }, (_, j) => <span key={j} style={{ marginRight: wfs * 0.2 }}>{txt}</span>)}
+                </div>
+              );
+            })}
+            {/* variante «quaderno» (M6): carta a quadretti, numero gigante a destra e disegni a matita a sinistra, tutto DIETRO Daniele */}
+            {el.grid ? <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(73,118,46,0.16) 3px, transparent 3px), linear-gradient(90deg, rgba(73,118,46,0.16) 3px, transparent 3px)", backgroundSize: "72px 72px", backgroundPosition: "18px 30px" }} /> : null}
+            {el.num ? (
+              <div style={{ position: "absolute", left: 742, top: -10, fontFamily: SAIRA, fontWeight: 900, fontSize: 640, lineHeight: 1, color: KIT.green, textShadow: `16px 14px 0 ${KIT.mint}`, transform: `rotate(5deg) scale(${interpolate(local, [0, 16], [1.1, 1], { ...CL, easing: EX }).toFixed(4)})`, transformOrigin: "50% 60%" }}>{el.num}</div>
+            ) : null}
+            {(el.stickers ?? []).map((k, i) => {
+              const pos = [[44, 96, -9], [118, 326, 7], [36, 548, -5]][i % 3], wob = Math.sin((local + i * 11) / 13) * 2.2;
+              return (
+                <div key={i} style={{ position: "absolute", left: pos[0], top: pos[1], transform: `rotate(${(pos[2] + wob).toFixed(2)}deg)` }}>
+                  <Doodle kind={k} size={200} flap={k === "butterfly" ? Math.max(0, Math.sin(local / 4.5)) * 0.5 : 0} />
+                </div>
+              );
+            })}
+            <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, rgba(255,255,255,0) 45%, rgba(24,31,34,0.1) 100%)" }} />
+          </AbsoluteFill>
+          {/* mentre la carta si sfila: fascia verde DIETRO Daniele (scontorno senza bordo sopra la fascia: davanti al volto non passa niente) */}
+          {wk > 0 ? (
+            <>
+              <AbsoluteFill style={{ clipPath: band(0, 30), backgroundColor: green ? KIT.mint : KIT.green }} />
+              <AbsoluteFill style={{ clipPath: band(30, 42), backgroundColor: green ? "#fff" : KIT.mint }} />
+              <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
+                <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />
+              </Sequence>
+            </>
+          ) : null}
+          <AbsoluteFill style={{ clipPath: clip }}>
+            <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
+              <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: `${GRADE} ${STICK}` }} />
+            </Sequence>
+          </AbsoluteFill>
+        </>
+      ) : null}
+      <HookCard el={el} local={local} durF={durF} />
     </AbsoluteFill>
   );
 };
