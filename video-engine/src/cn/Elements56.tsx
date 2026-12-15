@@ -131,7 +131,7 @@ export const EBack: React.FC<P<"eback">> = ({ el, start }) => {
   const { fps } = useVideoConfig();
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
-  const k = Math.min(el.hardIn ? 1 : clamp01((local + 1) / 9), el.hardOut ? 1 : clamp01((durF - local) / 9)), dim = el.dim ?? 0.5;
+  const k = Math.min(el.hardIn ? 1 : clamp01((local + 1) / 9), el.hardOut ? 1 : clamp01((durF - local) / 9)), dim = el.dim ?? 0.44;
   const w = el.w ?? 1010, max = el.max ?? 330, G = el.gap ?? 0, WG = el.wgap ?? 0, fss = el.lines.map((ln) => (G || WG ? max : fit(ln, w, max))), limes = el.lime ?? [0], LH = 0.9, th = fss.reduce((a, b) => a + b * LH, 0);
   const n = el.lines.length, ls = el.lines.map((_, i) => local - cueF(el, i, fps, 0.04 + i * 0.16));
   const SC = !!el.scroll, sfs = el.size ?? 230, sp = el.speed ?? 12;
@@ -141,6 +141,8 @@ export const EBack: React.FC<P<"eback">> = ({ el, start }) => {
   const tw = Math.max(...sub.map((t, i) => em(t) * fsub[i]), el.small ? em(el.small) * fsS * 0.5 : 0, 300), fh = (el.small ? fsS * 1.1 : 0) + fsub.reduce((a, b) => a + b * 1.06, 0);
   return (
     <AbsoluteFill>
+      {/* il fondo si scurisce E si ammorbidisce (sfocatura del solo sfondo: le luci bruciate tra gli alberi non restano a chiazze grigie) */}
+      <AbsoluteFill style={{ backdropFilter: `blur(${(k * (el.soft ?? 9)).toFixed(1)}px) saturate(${1 - 0.25 * k})`, WebkitBackdropFilter: `blur(${(k * (el.soft ?? 9)).toFixed(1)}px) saturate(${1 - 0.25 * k})` }} />
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(8,12,8,${dim}) 0%, rgba(8,12,8,${dim * 0.86}) 55%, rgba(8,12,8,${dim * 0.5}) 100%)`, opacity: k }} />
       <AbsoluteFill style={{ opacity: k }}>
         {ring ? (
@@ -404,12 +406,12 @@ export const EGrid: React.FC<P<"egrid">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const per = el.perRow ?? 2, CW = (el.w ?? 900) / per, fs = Math.min(el.max ?? 84, ...el.items.map((t) => fit(t, CW - 50, el.max ?? 84))), RH = fs * 1.06 + 30, rows = Math.ceil(el.items.length / per), tw = CW * per;
-  const ls = el.items.map((_, i) => local - cueF(el, i, fps, 0.15 + i * 0.8)), cur = ls.reduce((a, l, i) => (l >= 0 ? i : a), -1), kk = ez(local - 2, 22);
+  const ls = el.items.map((_, i) => local - cueF(el, i, fps, 0.15 + i * 0.8)), cur = ls.reduce((a, l, i) => (l >= 0 ? i : a), -1);
   return (
     <div style={{ position: "absolute", left: (W - tw) / 2, top: H * el.y, width: tw, height: rows * RH, ...outStyle(local, durF) }}>
       <Scrim w={tw} h={rows * RH} k={ez(local, 10)} cx={tw / 2} />
-      {Array.from({ length: per - 1 }, (_, c) => <div key={"v" + c} style={{ position: "absolute", left: CW * (c + 1) - 2, top: (rows * RH * (1 - kk)) / 2, width: 3, height: rows * RH * kk, background: "rgba(244,241,229,0.55)", borderRadius: 2, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />)}
-      {Array.from({ length: rows - 1 }, (_, r) => <div key={"h" + r} style={{ position: "absolute", top: RH * (r + 1) - 2, left: (tw * (1 - kk)) / 2, height: 3, width: tw * kk, background: "rgba(244,241,229,0.55)", borderRadius: 2, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />)}
+      {Array.from({ length: per - 1 }, (_, c) => { const k1 = ez(ls[c + 1] ?? -1, 16), k2 = rows > 1 ? ez(ls[per + c + 1] ?? -1, 16) : 0; return <div key={"v" + c} style={{ position: "absolute", left: CW * (c + 1) - 2, top: 10, width: 3, height: (RH - 20) * k1 + RH * (rows - 1) * k2, background: "rgba(244,241,229,0.55)", borderRadius: 2, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />; })}
+      {Array.from({ length: rows - 1 }, (_, r) => { const kh = ez(ls[(r + 1) * per] ?? -1, 18); return <div key={"h" + r} style={{ position: "absolute", top: RH * (r + 1) - 2, left: (tw * (1 - kh)) / 2, height: 3, width: tw * kh, background: "rgba(244,241,229,0.55)", borderRadius: 2, boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />; })}
       {el.items.map((t, i) => (
         <div key={i} style={{ position: "absolute", left: (i % per) * CW, top: Math.floor(i / per) * RH + 15, width: CW, textAlign: "center" }}>
           <Chars text={t} l={ls[i]} fs={fs} lime={i === cur} />
