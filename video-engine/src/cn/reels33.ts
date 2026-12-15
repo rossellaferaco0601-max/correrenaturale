@@ -95,7 +95,8 @@ const P2: ReelDef = {
       { kind: "eline", at: 0, dur: 2.6, y: 0.47, max: 112, lines: ["E se una corsa fosse", "il fertilizzante", "del tuo cervello?"], lime: [1], onAt: [0.1, 0.5, 0.8] },
       { kind: "eback", at: 3.3, dur: 6.2, cut: "ytcn33/cut/P2_rete.mov", cutFrom: 3.3, cy: 0.2, wgap: 430, max: 235, lines: ["BD NF"], net: { cx: 0.5, cy: 0.2, n: 6, seed: 11, grow: 2.6, at: 0.9 }, y: 0.5, sub: ["Il fertilizzante", "del cervello"], subLime: [0], subMax: 100, onAt: [0.1, 3.67, 4.6] },
       { kind: "eback", at: 9.67, dur: 4.1, cut: "ytcn33/cut/P2_rete.mov", cutFrom: 3.3, cy: 0.2, lines: [], net: { cx: 0.5, cy: 0.21, n: 9, seed: 23, reach: 560, grow: 2.4, at: 0.5 }, y: 0.5, small: "crescono", sub: ["Nuovi neuroni", "nell'ippocampo"], subLime: [0], subMax: 104, onAt: [2.26, 2.9] },
-      { kind: "eline", at: 14.75, dur: 2.5, y: 0.5, small: "regola", rule: true, lines: ["Memoria", "Apprendimento"], lime: [1], cues: ["memoria", "apprendimento"] },
+      // (inquadratura ravvicinata dall'alto, vedi `zooms`: il mento scende a 0,48, quindi solo le due parole, più in basso)
+      { kind: "eline", at: 14.75, dur: 2.5, y: 0.53, lines: ["Memoria", "Apprendimento"], lime: [1], cues: ["memoria", "apprendimento"] },
       // il dato: il quadrante con i 60 minuti dietro Daniele, l'arco lime ne percorre 20; davanti la fonte e il numero
       { kind: "eback", at: 17.5, dur: 5.4, cut: "ytcn33/cut/P2_venti.mov", cutFrom: 17.5, cy: 0.2, lines: [], ring: { cx: 0.44, cy: 0.25, r: 430, to: 1 / 3, draw: 0.9 }, y: 0.5, small: "Journal of Physiology", sub: ["20 minuti", "di corsa"], subLime: [0], subMax: 124, onAt: [3.95, 4.3] },
       { kind: "elist", at: 23.7, dur: 5.2, y: 0.47, small: "dopo la corsa", items: ["Risolvi problemi", "Ricordi dettagli"], then: "Migliorano", thenMax: 96, cues: ["risolvere", "ricordare", "migliora"] },
@@ -107,6 +108,9 @@ const P2: ReelDef = {
       { kind: "eline", at: 36.15, dur: 2.2, y: 0.55, lines: ["Un boost", "al tuo cervello"], lime: [0], max: 124, onAt: [0.05, 1.1] },
     ],
     // (v3: niente più stacco ravvicinato sul dato: lì c'è il quadrante dietro Daniele, e lo scontorno non si ingrandisce)
+    // 13,87-16,87 s: il video di partenza ha una scritta BRUCIATA in basso («APPRENDIMENTO», da 16,0 s a fine inquadratura, tra 0,80 e 0,92
+    // dell'altezza): stacco ravvicinato netto per tutta l'inquadratura, fermo sul bordo alto, così la scritta esce dal fotogramma
+    zooms: [{ at: 13.87, dur: 3.0, scale: 1.28, hard: true, oy: 0 }],
     sfx: [
       { at: 0.1, file: "whoosh", vol: 0.07 },
       { at: 3.4, file: "brillantini", vol: 0.07 },

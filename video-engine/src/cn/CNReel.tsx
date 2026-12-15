@@ -406,8 +406,8 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
 
   // avvicinamenti lenti nei passaggi senza grafica; `hard` = stacco ravvicinato netto (entra ed esce di colpo: cambio di inquadratura
   // nei passaggi di concetto e sui tagli interni, secondo giro del 14/12)
-  let zoom = 1;
-  (p.zooms ?? []).forEach((z) => { const a = Math.round(z.at * fps), b = a + Math.round(z.dur * fps); const k = z.hard ? (frame >= a && frame < b ? 1 : 0) : interpolate(frame, [a, b - 14, b], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }); zoom = Math.max(zoom, 1 + (z.scale - 1) * k); });
+  let zoom = 1, zoomDy = 0;
+  (p.zooms ?? []).forEach((z) => { const a = Math.round(z.at * fps), b = a + Math.round(z.dur * fps); const k = z.hard ? (frame >= a && frame < b ? 1 : 0) : interpolate(frame, [a, b - 14, b], [0, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.quad) }); if (1 + (z.scale - 1) * k > zoom) { zoom = 1 + (z.scale - 1) * k; zoomDy = z.oy !== undefined ? (0.3 - z.oy) * (zoom - 1) * H : 0; } });
 
   // schianto: scossa della camera sull'urto della parola
   let shake = { dx: 0, dy: 0, sc: 1 };
@@ -444,7 +444,7 @@ export const CNReel: React.FC<CNReelProps> = (p) => {
         {orb > 0 || sd > 0 ? <AbsoluteFill style={{ background: "linear-gradient(180deg,#1C3D15 0%,#0B0F0A 100%)" }} /> : null}
         <AbsoluteFill style={{ transform: `translate(${sd * SIDE.x}px, ${sd * SIDE.y}px) scale(${1 - (1 - SIDE.scale) * sd})`, transformOrigin: "0 0", borderRadius: sd > 0 ? 60 * sd : 0, overflow: sd > 0 ? "hidden" : "visible" }}>
         <AbsoluteFill style={{ transform: `scale(${orbScale})`, transformOrigin: "50% 100%", borderRadius: 44 * orb, overflow: "hidden", boxShadow: orb > 0 ? "0 -20px 80px rgba(0,0,0,0.6)" : "none" }}>
-        <AbsoluteFill style={{ opacity: videoFade, transform: `translate(${shake.dx}px, ${camShift + shake.dy}px) scale(${hookZoom * shake.sc * tailPush * zoom})`, transformOrigin: "50% 30%" }}>
+        <AbsoluteFill style={{ opacity: videoFade, transform: `translate(${shake.dx}px, ${camShift + shake.dy + zoomDy}px) scale(${hookZoom * shake.sc * tailPush * zoom})`, transformOrigin: "50% 30%" }}>
           {only("video") ? <Master src={p.master} total={total} fade={p.ctaLead !== undefined ? Math.min(tailF, 15) : undefined} grade={pro ? GRADE : undefined} /> : null}
         </AbsoluteFill>
         </AbsoluteFill>

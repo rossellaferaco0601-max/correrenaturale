@@ -383,7 +383,9 @@ export type CNReelProps = {
   capQuiet?: boolean;
   /** avvicinamenti lenti della camera sul video nei passaggi senza grafica (Ross 24/11: «non vedo nessun effetto», «poco dinamico»):
    *  da `at` (secondi del reel) per `dur` secondi il video arriva a `scale` e torna a 1 negli ultimi 14 fotogrammi; perno sul volto */
-  zooms?: { at: number; dur: number; scale: number; hard?: boolean }[];
+  /** `oy` = altezza (0-1) del punto fermo dello zoom, al posto di 0,3: con 0 il bordo alto resta dov'è e tutto scende (serve per far uscire dal
+   *  fotogramma una scritta bruciata nel sorgente in basso: P2, «APPRENDIMENTO») */
+  zooms?: { at: number; dur: number; scale: number; hard?: boolean; oy?: number }[];
   /** apertura a tutto schermo PRIMA del video (Ross 24/11, G9: «metti un'introduzione tipo "quando corriamo al freddo" e poi parti con il video») */
   intro?: { seconds: number; kicker?: string; lines: string[]; accent?: string };
   /** export a livelli per CapCut (Ross 25/11: «ogni cosa deve essere editabile»): con `layer` il reel si rende su fondo TRASPARENTE e

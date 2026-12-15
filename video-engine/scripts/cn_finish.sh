@@ -7,7 +7,7 @@ ID="$1"; V="${2:-v2}"; OUT="${OUT:-out/ytcn51}"; WK="${WK:-work/ytcn51}"; mkdir 
 RAW="$OUT/${ID}_${V}_raw.mp4"; FIN="$OUT/consegna/${ID}_${V}.mp4"
 [ -f "$RAW" ] || npx remotion render "$ID" "$RAW" --codec=h264 --crf=18 --log=error
 # audio in un solo passaggio (una sola codifica AAC, 48 kHz): loudness, clic di «Pubblica» tenuto discreto (la normalizzazione lo alzerebbe), limitatore sui picchi
-D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$RAW"); CA=$(python3 -c "print(round($D-${CTA_S:-8}-0.5+142/30-0.03,3))"); CB=$(python3 -c "print(round($D-${CTA_S:-8}-0.5+142/30+0.3,3))")
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$RAW"); CA=$(python3 -c "print(round($D-${CTA_S:-8}-0.5+142/30-0.15,3))"); CB=$(python3 -c "print(round($D-${CTA_S:-8}-0.5+142/30+0.3,3))")
 ffmpeg -loglevel error -y -i "$RAW" -af "loudnorm=I=${LUFS:--13}:TP=-1.5:LRA=11,volume=volume=0.3:enable='between(t,$CA,$CB)',alimiter=limit=0.75:level=disabled:attack=3:release=40,aresample=48000" -c:v copy -c:a aac -b:a 256k -movflags +faststart "$FIN"
 ffmpeg -loglevel error -y -i "$FIN" -vf scale=540:-2 -c:v libx264 -crf 28 -preset fast -c:a aac -b:a 96k -movflags +faststart "$OUT/consegna/${ID}_${V}_anteprima.mp4"
 # copertina: formato unico con logo (composizione «ID-copertina», se il reel ha `cover`), altrimenti il fotogramma 40 come prima
