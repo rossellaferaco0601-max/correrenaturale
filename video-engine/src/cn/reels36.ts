@@ -95,7 +95,10 @@ const M2: ReelDef = {
     // Elements56. Titolo a lettere · conseguenze in elenco · «TENSIONE» che scorre DIETRO la testa con il percorso che si compone sul petto ·
     // il test con la linea di energia agganciata al braccio vero di Daniele · durata che cresce · misuratori finali
     elements: [
-      { kind: "eline", at: 0, dur: 3.6, y: 0.5, max: 112, lines: ["Stringi il pugno.", "Cosa succede", "al tuo corpo?"], lime: [0], onAt: [0.1, 0.55, 0.85] },
+      // v4 (15/12 sera, Ross: «titolo poco leggibile, scompare subito, serve qualcosa di identitario»): apertura «adesivo su carta» del
+      // restyling di novembre (Elements57): Daniele ritagliato su carta con il muro di parole, titolo su cartoncino leggibile dal fotogramma 0,
+      // la carta si sfila a 2,9 s e il cartoncino resta fino a 7,4 s (prima: 3,6 s)
+      { kind: "ehook", at: 0, dur: 7.4, y: 0.515, cut: "ytcn36/cut/M2_apertura.mov", cutFrom: 0, paper: 2.9, kicker: "fai questo test", title: "Stringi il", box: "pugno.", sub: "Cosa succede al tuo corpo?", under: "corpo?", wall: ["Stringi", "il pugno"] },
       { kind: "elist", at: 8.2, dur: 4.4, y: 0.5, items: ["Ti rallenta", "Più fatica", "Infortuni"], cues: ["rallentarti", "fatica", "persino"] },
       // la parola gigante scorre dietro Daniele (scontorno) e sul petto si compone il percorso; «Mascella» entra su «fino alla» (resta 1 s)
       { kind: "eback", at: 14.5, dur: 5.73, cut: "ytcn36/cut/M2_tensione.mov", cutFrom: 14.5, cy: 0.2, scroll: true, size: 250, lines: ["Tensione", "Tensione"], lime: [0], y: 0.5, sub: ["Avambraccio", "Spalla", "Mascella"], subCur: true, subMax: 100, onAt: [0.47, 1.73, 2.63, 4.7], hardOut: true },
@@ -109,7 +112,7 @@ const M2: ReelDef = {
     // (parte DOPO la grafica agganciata al corpo: i punti seguiti sono nelle coordinate del master non ingrandito)
     zooms: [{ at: s2(128.4), dur: s2(136.74) - s2(128.4), scale: 1.1, hard: true }],
     sfx: [
-      { at: 0.1, file: "whoosh", vol: 0.07 },
+      { at: 2.9, file: "whoosh", vol: 0.07 }, // la carta che si sfila
       { at: 8.2, word: "rallentarti", file: "pop", vol: 0.08 },
       { at: 14.5, word: "tensione", file: "swish", vol: 0.07 },
       { at: 21.85, word: "pugno", file: "impatto", vol: 0.07 },

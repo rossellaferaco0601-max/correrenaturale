@@ -24,3 +24,4 @@
 - [Consegna a livelli per CapCut](feedback-consegna-a-livelli.md) — 25/11: ogni reel anche a livelli editabili (video pulito + grafiche trasparenti + SRT + tempi); correzioni piccole le fa Ross
 - [Secondo giro dei 32 reel (brief)](feedback-secondo-giro-reel-14-12.md) — 14/12: brief integrale di Ross; CTA diversa per ogni reel, quattro identità (M, N, P, Q), pilota su M2, N8, P2
 - [Pilota v2: eleganza e CTA a scatti](feedback-pilota-v2-eleganza-cta-15-12.md) — 15/12: v2 bene ma più elegante/professionale, più rappresentazioni e animazioni, effetti con le parole spettacolari; ingresso della CTA mai fluido (grande problema)
+- [Titolo d'apertura e identità](feedback-titolo-apertura-identita-15-12.md) — 15/12 sera: titolo di M2 poco leggibile e troppo breve; apertura identitaria dal brand kit di novembre 2026 (adesivo su carta), pilota M2 v4
