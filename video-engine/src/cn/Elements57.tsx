@@ -5,6 +5,7 @@ import { loadFont as loadHand } from "@remotion/google-fonts/NothingYouCouldDo";
 import { W, H } from "./types";
 import { GRADE } from "./Elements11";
 import type { P } from "./Elements11";
+import { Doodle } from "./doodles";
 
 /* Apertura «adesivo su carta» (Ross 15/12 sera, su M2 v3: «non mi piace come compare il titolo, troppo poco leggibile e scompare subito…
    deve esserci qualcosa di identitario, che attiri l'attenzione e faccia fermare lo spettatore»). Viene dal restyling del brand di
@@ -71,6 +72,19 @@ export const EHook: React.FC<P<"ehook">> = ({ el, start }) => {
                 </div>
               );
             })}
+            {/* variante «quaderno» (M6): carta a quadretti, numero gigante a destra e disegni a matita a sinistra, tutto DIETRO Daniele */}
+            {el.grid ? <AbsoluteFill style={{ backgroundImage: "linear-gradient(rgba(73,118,46,0.16) 3px, transparent 3px), linear-gradient(90deg, rgba(73,118,46,0.16) 3px, transparent 3px)", backgroundSize: "72px 72px", backgroundPosition: "18px 30px" }} /> : null}
+            {el.num ? (
+              <div style={{ position: "absolute", left: 742, top: -10, fontFamily: SAIRA, fontWeight: 900, fontSize: 640, lineHeight: 1, color: KIT.green, textShadow: `16px 14px 0 ${KIT.mint}`, transform: `rotate(5deg) scale(${interpolate(local, [0, 16], [1.1, 1], { ...CL, easing: EX }).toFixed(4)})`, transformOrigin: "50% 60%" }}>{el.num}</div>
+            ) : null}
+            {(el.stickers ?? []).map((k, i) => {
+              const pos = [[44, 96, -9], [118, 326, 7], [36, 548, -5]][i % 3], wob = Math.sin((local + i * 11) / 13) * 2.2;
+              return (
+                <div key={i} style={{ position: "absolute", left: pos[0], top: pos[1], transform: `rotate(${(pos[2] + wob).toFixed(2)}deg)` }}>
+                  <Doodle kind={k} size={200} flap={k === "butterfly" ? Math.max(0, Math.sin(local / 4.5)) * 0.5 : 0} />
+                </div>
+              );
+            })}
             <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, rgba(255,255,255,0) 45%, rgba(24,31,34,0.1) 100%)" }} />
           </AbsoluteFill>
           {/* mentre la carta si sfila: fascia verde DIETRO Daniele (scontorno senza bordo sopra la fascia: davanti al volto non passa niente) */}
@@ -117,6 +131,7 @@ export const EHook: React.FC<P<"ehook">> = ({ el, start }) => {
               ))}
             </div>
           ) : null}
+          {el.sub2 ? <div style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: fsS, lineHeight: 1.12, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap", marginTop: 2 }}>{el.sub2}</div> : null}
         </div>
       </div>
     </AbsoluteFill>

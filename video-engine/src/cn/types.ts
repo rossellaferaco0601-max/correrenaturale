@@ -216,7 +216,16 @@ export type Element = ElementBase &
     /** corredo «elegante» del 15/12 (Elements56): blocco di testo a lettere · scritta gigante DIETRO Daniele (ferma o che scorre) · elenco pulito ·
         grafica agganciata al corpo (punti di scripts/ai/pose.py, chiave in poses.ts) · misuratori che salgono/scendono */
     | { kind: "eline"; y: number; lines: string[]; lime?: number[]; small?: string; rule?: boolean; max?: number; x?: number; w?: number; scrim?: boolean }
-    | { kind: "ehook"; cut: string; cutFrom: number; paper: number; y: number; kicker?: string; title?: string; box: string; sub?: string; under?: string; wall: string[]; wallSize?: number; max?: number; subMax?: number }
+    | { kind: "ehook"; cut: string; cutFrom: number; paper: number; y: number; kicker?: string; title?: string; box: string; sub?: string; under?: string; wall: string[]; wallSize?: number; max?: number; subMax?: number; sub2?: string; grid?: boolean; num?: string; stickers?: ("egg" | "butterfly" | "leaf")[] }
+    /** «quaderno degli esercizi» (M6 v2, 15/12): capitolo su cartoncino (numero + nome + disegno a matita + riga a mano) che dopo `big` secondi
+        si riduce a linguetta; sotto, una nota alla volta (`onAt[2i]` = riga, `onAt[2i+1]` = esito nel riquadro verde, con l'effetto sul disegno) */
+    | { kind: "echap"; y: number; n: string; name: string; icon?: "egg" | "butterfly" | "leaf"; right?: boolean; rot?: number; hand: string; big?: number; notes: { t: string; r?: string; fx?: "crack" | "slip" | "ok" | "flap" | "fly" }[] }
+    /** riepilogo: adesivi di carta in fila (disegno + nome), uno per cue; `hand` = riga a mano sull'ultimo cue */
+    /** oggetto 3D «in bilico» (reference di Ross del 15/12, il bicchiere che non si riempie mai): uovo vero (Blender, scripts/b3d/prop_egg.py) che dondola
+        sul bordo dei cartoncini e non cade mai. `y` = punto più ALTO dell'uovo (per il controllo del volto), `x` = centro, `h` = altezza in px;
+        `keys` = [secondi dall'inizio, gradi] (estremi del dondolio, raccordati a pendolo); `hops` = saltelli; `ok` = secondo della spunta */
+    | { kind: "eprop"; y: number; x: number; h?: number; keys: [number, number][]; hops?: number[]; ok?: number }
+    | { kind: "etrio"; y: number; items: { icon: "egg" | "butterfly" | "leaf"; name: string }[]; hand?: string }
     | { kind: "eback"; cut: string; cutFrom: number; cy: number; lines: string[]; lime?: number[]; max?: number; w?: number; gap?: number; wgap?: number; net?: { cx: number; cy: number; n?: number; seed?: number; reach?: number; grow?: number; at?: number }; scroll?: boolean; size?: number; speed?: number; dim?: number; soft?: number; ring?: { cx: number; cy: number; r: number; to?: number; draw?: number }; y: number; small?: string; sub?: string[]; subLime?: number[]; subCur?: boolean; subMax?: number; hardIn?: boolean; hardOut?: boolean }
     | { kind: "elist"; y: number; items: string[]; small?: string; num?: boolean; grow?: boolean; strike?: boolean; then?: string; thenMax?: number; max?: number; x?: number; w?: number }
     | { kind: "ebody"; y: number; pose: string; items: string[]; anchors: ("mano" | "polso" | "avambraccio" | "spalla" | "collo")[]; side?: "dx" | "sx"; x?: number; w?: number; max?: number }

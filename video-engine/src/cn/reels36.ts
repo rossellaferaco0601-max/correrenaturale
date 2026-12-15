@@ -257,43 +257,49 @@ Pensa alla corsa come a un'orchestra in movimento: ogni parte del corpo deve ess
 
 // M6 · tre esercizi: l'uovo, le farfalle, la foglia, fino a «scrivimi nei commenti quale ti ha aiutato di più» (4:55-6:20).
 // Parte da «vediamo» (via «E ora»: un reel non comincia a metà discorso, regola del 6/12)
-const SEG6 = cut([295.62, 380.82]);
+// v2 (15/12, brief del secondo giro): via l'introduzione (il titolo d'apertura la sostituisce: si parte dal primo esercizio), via «Voglio
+// condividere con te anche un terzo esercizio» (lo dice il capitolo 03), «Hai capito il concetto», «E ora, ora tocca a te» e la ripetizione
+// «nelle tue prossime corse». Tagli da stacco a stacco, tranne l'ultimo (dentro l'inquadratura: coperto da uno stacco ravvicinato)
+const SEG6 = cut([302.72, 349.05], [351.94, 358.64], [359.66, 370.70], [371.92, 376.12], [377.72, 380.80]);
 const s6 = (src: number) => fromSrc(src, SEG6);
 const M6: ReelDef = {
   id: "M6-esercizi",
   title: "Tre esercizi per le mani",
-  cover: { frame: 822, kicker: KICKER, lines: ["Tre esercizi", "per le mani"], accent: "Tre esercizi" },
+  cover: { frame: 2108, kicker: KICKER, lines: ["Tre esercizi", "per le mani"], accent: "Tre esercizi" },
   props: {
     ...base,
     master: master("M6-esercizi"),
     segments: SEG6,
+    // v2 (secondo giro, 15/12) · «quaderno degli esercizi»: apertura su carta a quadretti con il 3 gigante e i tre disegni dietro Daniele,
+    // un capitolo su cartoncino per esercizio (numero, nome, disegno a matita, riga a mano → linguetta + una nota alla volta) e il riepilogo dei tre.
+    // Prova della reference di Ross del 15/12 (il bicchiere che non si riempie mai): un uovo VERO in 3D sta in bilico sul bordo dei cartoncini
+    // dal primo fotogramma, più volte sta per cadere e non cade mai; si ferma dritto su «giusto equilibrio».
     elements: [
-      { kind: "tagcloud", at: 0.05, dur: 7.0, y: 0.47, small: "tre esercizi pratici", big: "Per le mani", items: ["Giusta posizione", "Corretto utilizzo"], cues: ["tre", "posizione", "utilizzo"] },
-      // i tre esercizi: lo stesso bollino con il numero che si ribalta
-      { kind: "numroll", at: s6(302.9), dur: 5.7, y: 0.52, from: 1, small: "esercizio", items: ["L'uovo"], cues: ["primo", "l'uovo"] },
-      { kind: "minus2", at: s6(308.9), dur: 5.7, y: 0.52, items: ["Stretto: si rompe", "Molle: lo perdi"], cues: ["troppo", "molle"] },
-      { kind: "balance", at: s6(316.2), dur: 3.2, y: 0.52, small: "controllo e rilassamento", big: "Giusto equilibrio", cues: ["giusto"] },
-      { kind: "numroll", at: s6(325.8), dur: 2.9, y: 0.52, from: 2, small: "esercizio", items: ["Le farfalle"], cues: ["secondo", "chiamiamo"] },
-      { kind: "calmline", at: s6(335.2), dur: 4.9, y: 0.52, small: "chiudi la mano", a: "Quel tanto che basta", b: "Senza schiacciarla", cues: ["tanto", "volare"] },
-      { kind: "plusstack", at: s6(340.9), dur: 3.5, y: 0.5, small: "allena", a: "Sensibilità", b: "Leggerezza", cues: ["allena", "sensibilità", "leggerezza"] },
-      { kind: "forge", at: s6(345.0), dur: 4.0, y: 0.5, a: "Più delicatezza", b: "Più fluidità", small: "nella tua corsa", cues: ["delicatezza", "fluidità"] },
-      { kind: "numroll", at: s6(350.3), dur: 5.0, y: 0.52, from: 3, small: "esercizio", items: ["La foglia"], cues: ["terzo", "la"] },
-      { kind: "slice", at: s6(355.4), dur: 2.05, y: 0.5, small: "se la stringi troppo", a: "La foglia", b: "Si rompe", cues: ["stringila", "romperà"] },
-      { kind: "offloop", at: s6(357.62), dur: 2.0, y: 0.5, big: "Vola via", outAt: 0.5, cues: ["libera"] },
-      { kind: "stampok", at: s6(360.4), dur: 5.3, y: 0.5, small: "feedback immediato", big: "Raccogli una foglia", cues: ["feedback", "raccogli"] },
-      { kind: "stops3", at: s6(372.2), dur: 5.2, y: 0.5, items: ["L'uovo", "Le farfalle", "La foglia"], cues: ["uno", "tutti", "tre"] },
+      { kind: "ehook", at: 0, dur: 6.5, y: 0.5104, cut: "ytcn36/cut/M6_apertura.mov", cutFrom: 0, paper: 2.6, grid: true, num: "3", stickers: ["egg", "butterfly", "leaf"], wall: [], kicker: "quando corri", title: "3 esercizi", box: "semplici", max: 88, sub: "per rilassare le mani", under: "mani" },
+      { kind: "eprop", at: 0, dur: 16.55, y: 0.4177, x: 880, h: 170, hops: [6.22], ok: 14.15, keys: [
+        [0, -12], [0.5, 14], [1.0, -12], [1.5, 22], [2.0, -16], [2.45, 28], [2.95, -18], [3.75, 40], [4.3, 43], [4.95, -22], [5.4, 15], [5.85, -11], [6.25, 7], [6.8, -9],
+        [7.3, 9], [7.8, -7], [8.3, 6], [8.72, -5], [8.8, 7], [8.88, -7], [8.96, 7], [9.04, -6], [9.12, 5], [9.2, -4], [9.32, 3], [9.8, -9], [10.3, 10], [10.8, -13],
+        [11.75, 41], [12.45, 44], [13.1, -16], [13.5, 9], [13.9, -4], [14.25, 2], [14.6, 0], [16.55, 0]] },
+      { kind: "echap", at: 6.6, dur: 9.95, y: 0.5104, rot: -0.6, right: true, n: "01", name: "L'uovo", hand: "non romperlo", big: 1.7, onAt: [2.15, 2.2, 3.4, 4.7, 7.15, 8.5],
+        notes: [{ t: "Troppo stretto: si rompe" }, { t: "Troppo molle: lo perdi" }, { t: "Giusto equilibrio", r: "controllo + rilassamento" }] },
+      { kind: "echap", at: 24.8, dur: 21.4, y: 0.47, n: "02", name: "La farfalla", icon: "butterfly", hand: "non schiacciarla", big: 1.7, onAt: [3.3, 3.3, 7.65, 10.3, 11.6, 11.6, 14.1, 15.4, 17.45, 19.7],
+        notes: [{ t: "Gioca con l'immaginazione" }, { t: "Chiudi quanto basta", r: "non vola via", fx: "flap" }, { t: "Senza schiacciarla", fx: "ok" }, { t: "Sensibilità", r: "leggerezza", fx: "flap" }, { t: "Più delicatezza", r: "più fluidità" }] },
+      { kind: "echap", at: 46.4, dur: 17.55, y: 0.47, n: "03", name: "La foglia", icon: "leaf", hand: "non romperla", big: 1.7, onAt: [3.3, 4.2, 4.67, 6.0, 8.4, 8.4, 14.1, 14.1],
+        notes: [{ t: "Troppo stretta: si rompe", fx: "crack" }, { t: "Troppo libera: vola via", fx: "fly" }, { t: "Raccogli una foglia vera", fx: "ok" }, { t: "Più consapevolezza" }] },
+      { kind: "etrio", at: 64.1, dur: 7.3, y: 0.47, items: [{ icon: "egg", name: "Uovo" }, { icon: "butterfly", name: "Farfalla" }, { icon: "leaf", name: "Foglia" }], hand: "quale ti ha aiutato di più?", onAt: [0.22, 1.95, 2.4, 5.6] },
     ],
-    zooms: [{ at: s6(319.6), dur: 5.8, scale: 1.07 }, { at: s6(366.0), dur: 4.6, scale: 1.07 }],
+    // la battuta della frittata si stringe (stacco netto), e lo stacco a 68,27 dentro la stessa frase diventa un cambio di campo
+    zooms: [{ at: 16.67, dur: 6.2, scale: 1.1, hard: true }, { at: 68.27, dur: 3.76, scale: 1.08, hard: true }],
     sfx: [
-      { at: 0.05, word: "tre", file: "pop", vol: 0.09 },
-      { at: s6(302.9), word: "primo", file: "tick", vol: 0.09 },
-      { at: s6(316.2), word: "giusto", file: "ding", vol: 0.07 },
-      { at: s6(325.8), word: "secondo", file: "click", vol: 0.1 },
-      { at: s6(345.0), word: "fluidità", file: "impatto", vol: 0.07 },
-      { at: s6(350.3), word: "terzo", file: "blip", vol: 0.08 },
-      { at: s6(355.4), word: "romperà", file: "zip", vol: 0.07 },
+      { at: 2.6, file: "whoosh", vol: 0.07 }, // la carta che si sfila
+      { at: 6.6, file: "pop", vol: 0.08 },
+      { at: 13.9, word: "giusto", file: "ding", vol: 0.06 },
+      { at: 24.8, word: "le", file: "swish", vol: 0.07 },
+      { at: 46.4, word: "La", file: "zip", vol: 0.07 },
+      { at: 50.6, word: "romperà.", file: "scatto", vol: 0.07 },
+      { at: 64.32, word: "uno", file: "blip", vol: 0.08 },
     ],
-    cta: { word: "NEI COMMENTI", title: "Quale esercizio ti ha aiutato di più?", sub: "", offer: ["Uovo, farfalle o foglia?"], label: "Scrivilo", typed: "A me ha aiutato…", dm: "Grazie, ti leggiamo!" },
+    cta: { word: "NEI COMMENTI", title: "Quale proverai alla prossima corsa?", ask: { options: ["Uovo", "Farfalla", "Foglia"], invite: "Scrivilo nei commenti", action: "comment", typed: "La foglia" } },
   },
   didascalia: CAP(`Tre esercizi pratici per allenare la giusta posizione e il corretto utilizzo delle mani nella corsa.
 
@@ -301,7 +307,7 @@ const M6: ReelDef = {
 
 2. Le farfalle. Immagina di avere una farfalla in ogni mano: chiudi la mano quel tanto che basta per non farla volare via, senza schiacciarla. Allena la sensibilità e la leggerezza delle mani: più delicatezza significa più fluidità nella tua corsa.
 
-3. La foglia. Immagina di tenere una foglia secca in ogni mano: stringila troppo e si romperà, lasciala troppo libera e volerà via. Per un feedback immediato raccogli una foglia vera durante la prossima corsa e prova a tenerla in mano.`, "Prova uno di questi esercizi, o anche tutti e tre, nelle tue prossime corse e scrivici nei commenti quale ti ha aiutato di più."),
+3. La foglia. Immagina di tenere una foglia secca in ogni mano: stringila troppo e si romperà, lasciala troppo libera e volerà via. Per un feedback immediato raccogli una foglia vera durante la prossima corsa e prova a tenerla in mano.`, "Quale proverai alla prossima corsa: uovo, farfalla o foglia? Scrivilo nei commenti."),
 };
 void [s1, s2, s3, s4, s5, s6, CAP, COACH];
 
