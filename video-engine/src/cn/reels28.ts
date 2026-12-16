@@ -55,7 +55,7 @@ const s1 = (src: number) => fromSrc(src, SEG1);
 const Q1: ReelDef = {
   id: "Q1-prima",
   title: "Prima del pranzo di Natale, un momento per te",
-  cover: { kicker: KICKER, lines: ["Prima del pranzo,", "un momento per te"], accent: "per te", frame: 290 },
+  cover: { kicker: KICKER, lines: ["Prima del pranzo,", "un momento per te"], accent: "per te", frame: 223 },
   props: { ...base, master: master("Q1-prima"), segments: SEG1,
     elements: [
       { kind: "efesta", mode: "title", motif: "luci", tone: "paper", at: 0, dur: 6.6, y: 0.46, hardIn: true, lines: ["Prima del pranzo", "di Natale, ritagliati"], box: "un momento per te" },
@@ -86,19 +86,19 @@ const s2 = (src: number) => fromSrc(src, SEG2);
 const Q2: ReelDef = {
   id: "Q2-dopo",
   title: "Dopo il pranzo delle feste, rimettiti in movimento",
-  cover: { kicker: KICKER, lines: ["Dopo il pranzo,", "rimettiti in movimento"], accent: "in movimento", frame: 226 },
+  cover: { kicker: KICKER, lines: ["Dopo il pranzo,", "rimettiti in movimento"], accent: "in movimento", frame: 624 },
   props: { ...base, master: master("Q2-dopo"), segments: SEG2,
     elements: [
       { kind: "efesta", mode: "title", motif: "tag", tone: "ink", at: 0, dur: 6.9, y: 0.47, hardIn: true, lines: ["Dopo il pranzo delle feste,", "hai voglia di rimetterti"], box: "in movimento?" },
       { kind: "efesta", mode: "word", at: s2(99.1), dur: 2.6, y: 0.47, small: "riattivare", big: "corpo e circolazione", onAt: [0.05, 0.8] },
-      { kind: "efesta", mode: "tag", at: s2(102.0), dur: 3.85, y: 0.49, lines: ["Il movimento", "una punizione"], box: "non è", onAt: [0.9] },
+      { kind: "efesta", mode: "tag", at: s2(102.0), dur: 3.85, y: 0.49, lines: ["Il movimento", "una punizione"], box: "non è", onAt: [0.2] },
       { kind: "efesta", mode: "glow", at: s2(108.22), dur: 3.31, y: 0.47, hardIn: true, hardOut: true, cut: "ytcn28/cut/Q2_calore.mov", cutFrom: s2(108.22), small: "già dopo la corsa", big: "più energico", onAt: [2.3, 0.6] },
-      { kind: "efesta", mode: "word", at: s2(114.4), dur: 2.65, y: 0.47, small: "molto utile e", big: "appagante", onAt: [0.6, 1.6] },
+      { kind: "efesta", mode: "word", at: s2(114.4), dur: 2.65, y: 0.5, small: "molto utile e", big: "appagante", onAt: [0.6, 1.6] },
     ],
     zooms: [{ at: s2(99.06), dur: 2.75, scale: 1.08, hard: true }],
     sfx: [
       { at: 0.1, file: "pop", vol: 0.08 },
-      { at: s2(102.9), file: "scatto", vol: 0.08 },
+      { at: s2(102.2), file: "scatto", vol: 0.08 },
       { at: s2(108.25), file: "riser", vol: 0.06 },
     ],
     cta: ASK("Dopo un pranzo importante preferisci riposarti o fare due passi?", "Raccontacelo nei commenti", "Due passi", ["Riposarmi", "Fare due passi"]),
@@ -151,22 +151,22 @@ const s4 = (src: number) => fromSrc(src, SEG4);
 const Q4: ReelDef = {
   id: "Q4-pianifica",
   title: "Come non perdere la routine di allenamento durante le feste",
-  cover: { kicker: KICKER, lines: ["Feste: pianifica", "i tuoi allenamenti"], accent: "pianifica", frame: 1342 },
+  cover: { kicker: KICKER, lines: ["Feste: pianifica", "i tuoi allenamenti"], accent: "pianifica", frame: 778 },
   props: { ...base, master: master("Q4-pianifica"), segments: SEG4,
     elements: [
       { kind: "efesta", mode: "title", motif: "calendario", tone: "paper", at: 0, dur: 6.9, y: 0.48, hardIn: true, lines: ["Come non perdere la tua", "routine di allenamento"], box: "durante le feste" },
       { kind: "efesta", mode: "caps", at: s4(172.55), dur: 2.4, y: 0.48, lines: ["Pianifica"], box: "in anticipo", onAt: [0.05, 0.8] },
       { kind: "efesta", mode: "word", at: s4(178.9), dur: 2.0, y: 0.48, small: "non devi", big: "far saltare tutto", onAt: [0.05, 0.7] },
-      { kind: "efesta", mode: "week", at: s4(181.3), dur: 3.25, y: 0.49, on: [1, 3, 5], big: "2–3", small: "uscite a settimana", onAt: [0.3, 2.0] },
+      { kind: "efesta", mode: "week", at: s4(182.2), dur: 2.35, y: 0.49, on: [1, 3, 5], big: "2–3", small: "uscite a settimana", onAt: [0.15, 1.15] },
       { kind: "efesta", mode: "tags", at: s4(184.6), dur: 5.4, y: 0.5, items: ["Corsa", "Camminata", "Corsa-camminata"], onAt: [0.05, 0.6, 1.85] },
       { kind: "efesta", mode: "caps", at: s4(203.62), dur: 2.04, y: 0.53, hardIn: true, hardOut: true, lines: ["Allenamenti"], box: "più brevi", onAt: [0.45, 0.95] },
-      { kind: "efesta", mode: "times", at: s4(208.4), dur: 3.48, y: 0.6, hideCaps: true, hardOut: true, rows: [["2", "30", "minuti"], ["3", "20", "minuti"]], onAt: [0.4, 2.4] },
+      { kind: "efesta", mode: "times", at: s4(208.4), dur: 3.48, y: 0.6, hideCaps: true, hardOut: true, small: "allenamenti più brevi", rows: [["2", "30", "minuti"], ["3", "20", "minuti"]], onAt: [0.4, 2.4] },
       { kind: "efesta", mode: "word", at: s4(213.6), dur: 2.8, y: 0.47, small: "serve", big: "voglia e disciplina", onAt: [0.05, 0.4] },
     ],
     sfx: [
       { at: 0.1, file: "scatto", vol: 0.08 },
       { at: s4(172.6), file: "swish", vol: 0.08 },
-      { at: s4(183.6), file: "click", vol: 0.09 },
+      { at: s4(183.35), file: "click", vol: 0.09 },
       { at: s4(208.8), file: "tick", vol: 0.1 },
       { at: s4(210.8), file: "pop", vol: 0.08 },
     ],
@@ -187,7 +187,7 @@ const s5 = (src: number) => fromSrc(src, SEG5);
 const Q5: ReelDef = {
   id: "Q5-sveglia",
   title: "Non riesci a trovare il tempo per correre?",
-  cover: { kicker: KICKER, lines: ["Non hai tempo?", "Metti la sveglia presto"], accent: "sveglia presto", frame: 398 },
+  cover: { kicker: KICKER, lines: ["Non hai tempo?", "Metti la sveglia presto"], accent: "sveglia presto", frame: 542 },
   props: { ...base, master: master("Q5-sveglia"), segments: SEG5,
     elements: [
       { kind: "efesta", mode: "title", motif: "sveglia", tone: "paper", at: 0, dur: 7.4, y: 0.46, hardIn: true, lines: ["Non riesci", "a trovare il tempo"], box: "per correre?", onAt: [4.15] },
@@ -248,7 +248,7 @@ const s7 = (src: number) => fromSrc(src, SEG7);
 const Q7: ReelDef = {
   id: "Q7-cibo",
   title: "Come goderti i pasti delle feste senza perdere l'equilibrio",
-  cover: { kicker: KICKER, lines: ["I pasti delle feste:", "mangia con consapevolezza"], accent: "consapevolezza", frame: 1392 },
+  cover: { kicker: KICKER, lines: ["I pasti delle feste:", "mangia con consapevolezza"], accent: "consapevolezza", frame: 796 },
   props: { ...base, master: master("Q7-cibo"), segments: SEG7,
     elements: [
       { kind: "efesta", mode: "title", motif: "piatto", tone: "paper", at: 0, dur: 7.0, y: 0.455, hardIn: true, lines: ["Come goderti i pasti", "delle feste senza perdere"], box: "l'equilibrio" },
@@ -279,7 +279,7 @@ const s8 = (src: number) => fromSrc(src, SEG8);
 const Q8: ReelDef = {
   id: "Q8-mentalita",
   title: "Non sono le feste a definire la tua forma fisica",
-  cover: { kicker: KICKER, lines: ["Non sono le feste:", "sono le abitudini"], accent: "le abitudini", frame: 116 },
+  cover: { kicker: KICKER, lines: ["Non sono le feste:", "sono le abitudini"], accent: "le abitudini", frame: 63 },
   props: { ...base, master: master("Q8-mentalita"), segments: SEG8,
     elements: [
       { kind: "efesta", mode: "title", motif: "righe", tone: "deep", at: 0, dur: 7.0, y: 0.52, hardIn: true, lines: ["Non sono le feste", "a definire"], box: "la tua forma fisica" },
@@ -310,7 +310,7 @@ const s9 = (src: number) => fromSrc(src, SEG9);
 const Q9: ReelDef = {
   id: "Q9-epifania",
   title: "Come vivere le feste senza rinunciare al piacere e al benessere",
-  cover: { kicker: KICKER, lines: ["In forma a Natale", "senza rinunce"], accent: "senza rinunce", frame: 372 },
+  cover: { kicker: KICKER, lines: ["In forma a Natale", "senza rinunce"], accent: "senza rinunce", frame: 306 },
   props: { ...base, master: master("Q9-epifania"), segments: SEG9,
     elements: [
       { kind: "efesta", mode: "title", motif: "anno", tone: "paper", at: 0, dur: 6.17, y: 0.46, hardIn: true, hardOut: true, lines: ["Come vivere le feste", "senza rinunciare al piacere"], box: "e al benessere?" },

@@ -316,7 +316,8 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
     const k = interpolate(local, [0, durF * 0.75], [0.25, 1], CL) * inK * (1 - outK), c0 = cue(0, 0.3), cx = el.fx ?? 0.5, cy = el.fy ?? 0.42;
     return (
       <AbsoluteFill>
-        <AbsoluteFill style={{ background: `radial-gradient(circle at ${cx * 100}% ${cy * 100}%, rgba(255,210,130,${(0.78 * k).toFixed(3)}) 0%, rgba(255,170,90,${(0.4 * k).toFixed(3)}) 28%, rgba(255,170,90,0) 62%)` }} />
+        <AbsoluteFill style={{ backgroundColor: `rgba(30,18,8,${(0.52 * inK * (1 - outK)).toFixed(3)})` }} />
+        <AbsoluteFill style={{ background: `radial-gradient(circle at ${cx * 100}% ${cy * 100}%, rgba(255,214,140,${(0.92 * k).toFixed(3)}) 0%, rgba(255,170,90,${(0.55 * k).toFixed(3)}) 26%, rgba(255,170,90,0) 60%)` }} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
           {[0, 1, 2].map((i) => { const u = ((t * 0.55 + i / 3) % 1 + 1) % 1; return <circle key={i} cx={cx * W} cy={cy * H} r={260 + u * 620} fill="none" stroke={WARM} strokeWidth={7 - u * 5} opacity={(1 - u) * 0.6 * k} />; })}
         </svg>
@@ -418,11 +419,11 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
           <div style={{ height: 40, backgroundColor: KIT.green }} />
           <div style={{ display: "flex", justifyContent: "center", gap: 12, padding: "16px 0 4px 0" }}>
             {["L", "M", "M", "G", "V", "S", "D"].map((d, i) => {
-              const o = on.indexOf(i), c = o >= 0 ? c0 - o * 7 : -1, a = o >= 0 ? interpolate(c, [0, 3, 8], [0, 1.15, 1], CL) : 0;
+              const o = on.indexOf(i), c = o >= 0 ? c0 - o * 14 : -1, a = o >= 0 ? interpolate(c, [0, 3, 8], [0, 1.15, 1], CL) : 0;
               return (
                 <div key={i} style={{ position: "relative", width: 112, height: 112, borderRadius: 16, boxSizing: "border-box", border: "3px solid rgba(24,31,34,0.3)", display: "flex", alignItems: "flex-start", justifyContent: "flex-start" }}>
                   <span style={{ margin: "2px 0 0 10px", fontFamily: SAIRA, fontWeight: 900, fontSize: 44, lineHeight: 1.1, color: "rgba(24,31,34,0.55)" }}>{d}</span>
-                  {a > 0 ? <div style={{ position: "absolute", left: 18, top: 26, width: 76, height: 76, borderRadius: "50%", backgroundColor: KIT.green, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${a.toFixed(3)}) rotate(-8deg)` }}><svg width={44} height={44} viewBox="0 0 44 44"><path d="M8 23 L18 33 L36 12" fill="none" stroke={CREAM} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></svg></div> : null}
+                  {a > 0 ? <div style={{ position: "absolute", left: 40, top: 40, width: 62, height: 62, borderRadius: "50%", backgroundColor: KIT.green, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${a.toFixed(3)}) rotate(-8deg)` }}><svg width={36} height={36} viewBox="0 0 44 44"><path d="M8 23 L18 33 L36 12" fill="none" stroke={CREAM} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></svg></div> : null}
                 </div>
               );
             })}
@@ -452,8 +453,8 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
     return (
       <AbsoluteFill style={{ ...paper(), clipPath: `inset(${((1 - wipe) * 100).toFixed(1)}% 0 0 0)`, opacity: 1 - outK }}>
         <div style={{ position: "absolute", left: 0, top: 0, right: 0, height: 60, backgroundColor: KIT.green }} />
-        <div style={{ position: "absolute", left: 0, top: 150, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 70 }}>
-          {el.small ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 96, lineHeight: 1.0, color: KIT.green, whiteSpace: "nowrap" }}>{el.small}</div> : null}
+        <div style={{ position: "absolute", left: 0, top: el.small ? 330 : 150, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 70 }}>
+          {el.small ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 104, lineHeight: 1.0, color: KIT.green, whiteSpace: "nowrap" }}>{el.small}</div> : null}
           {rows.map(([n, m, u], i) => {
             const c = cue(i, 0.3 + i * 1.4), cnt = parseInt(n, 10) || 1, a = fade(c, 6);
             return (
