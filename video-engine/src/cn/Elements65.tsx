@@ -114,7 +114,7 @@ export const ETech: React.FC<P<"etech">> = ({ el, start }) => {
   const outK = el.hardOut ? 0 : interpolate(local, [durF - 8, durF], [0, 1], { ...CL, easing: Easing.in(Easing.quad) });
   const bigs = Array.isArray(el.big) ? el.big : [el.big], T = H * el.y, mode = el.mode;
   const TXW = mode === "duo" ? CW - 72 : CW - 36 - IC - 26 - 36;
-  const fsBig = mode === "duo" ? Math.max(64, Math.min(el.max ?? 128, Math.floor((TXW / 2 - 50) / (Math.max(...bigs.map((s) => s.length)) * 0.47)))) : Math.max(64, Math.min(el.max ?? 116, Math.floor((TXW - (el.box || mode === "choice" ? 40 : 0)) / (Math.max(...bigs.map((s) => s.length), (el.boxT ?? "").length, (el.b ?? "").length) * 0.47))));
+  const fsBig = mode === "duo" ? Math.max(64, Math.min(el.max ?? 128, Math.floor((TXW / 2 - 50) / ((Math.max(...bigs.map((s) => s.length)) + 2.2) * 0.47)))) : Math.max(64, Math.min(el.max ?? 116, Math.floor((TXW - (el.box || mode === "choice" ? 40 : 0)) / (Math.max(...bigs.map((s) => s.length), (el.boxT ?? "").length, (el.b ?? "").length) * 0.47))));
   const smallH = el.small || el.num ? 74 : 0, subs = el.subs ?? [], subH = el.sub || subs.length ? 76 : 0;
   const nBig = mode === "duo" ? 1 : bigs.length + (el.boxT ? 1 : 0) + (el.b ? 1 : 0);
   const PH = Math.max(IC + 44, 26 + smallH + nBig * fsBig * 1.12 + (el.boxT || mode === "choice" ? 14 : 0) + subH + 26);
@@ -176,8 +176,9 @@ export const ETech: React.FC<P<"etech">> = ({ el, start }) => {
               <Up l={local - c2}><div style={{ height: subH, display: "flex", alignItems: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: Math.max(64, Math.min(72, Math.floor(TXW / (el.sub.length * 0.385)))), color: KIT.mint, whiteSpace: "nowrap" }}>{el.sub}</div></Up>
             ) : null}
             {subs.length ? (
-              <div style={{ height: subH, display: "flex", alignItems: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: Math.max(64, Math.min(72, Math.floor(TXW / (subs.join(" · ").length * 0.385)))), color: KIT.mint, whiteSpace: "pre" }}>
-                {subs.map((s, i) => { const a = interpolate(local - cueF(el, 2 + i, fps, 1.6 + i), [0, 8], [0, 1], CL); return <span key={i} style={{ opacity: a, display: "inline-block", transform: `translateY(${((1 - a) * 18).toFixed(1)}px)` }}>{(i ? " · " : "") + s}</span>; })}
+              <div style={{ height: subH, display: "flex", alignItems: "center", fontFamily: SERIF, fontStyle: "italic", fontSize: Math.max(64, Math.min(72, Math.floor(TXW / (Math.max(...subs.map((s, i) => (i % 2 ? subs[i - 1] + " · " + s : s).length)) * 0.385)))), color: KIT.mint, whiteSpace: "pre" }}>
+                {/* due voci alla volta: la coppia nuova prende il posto di quella prima (quattro voci in fila uscivano dal cartello) */}
+                {subs.map((s, i) => { const g = Math.floor(i / 2), gNow = Math.max(0, ...subs.map((_, j) => (j % 2 === 0 && local >= cueF(el, 2 + j, fps, 1.6 + j) ? j / 2 : 0))); if (g !== gNow) return null; const a = interpolate(local - cueF(el, 2 + i, fps, 1.6 + i), [0, 8], [0, 1], CL); return <span key={i} style={{ opacity: a, display: "inline-block", transform: `translateY(${((1 - a) * 18).toFixed(1)}px)` }}>{(i % 2 ? " · " : "") + s}</span>; })}
               </div>
             ) : null}
           </div>
