@@ -82,7 +82,8 @@ export const ENight: React.FC<P<"enight">> = ({ el, start }) => {
   if (mode === "screen") {
     const light = el.tone === "light", ink = light ? KIT.ink : "#fff", acc = light ? KIT.green : KIT.mint, lines = el.lines ?? [];
     const c0 = local - cueF(el, 0, fps, 0.4), c1 = local - cueF(el, 1, fps, 1.6), draw = el.draw ?? "moon";
-    const fs = Math.min(...lines.map((s) => fit(s, 930, 200)));
+    // due righe: oggetto più piccolo e testo più su, così l'ultima riga resta a 150 px dai sottotitoli (N6, 16/12)
+    const two = lines.length > 1, fs = Math.min(...lines.map((s) => fit(s, 930, two ? 164 : 200)));
     const slow = interpolate(local, [0, durF], [1, 0.45], CL);
     return (
       <AbsoluteFill style={{ background: light ? "#F3F3F0" : DUSK }}>
@@ -93,7 +94,7 @@ export const ENight: React.FC<P<"enight">> = ({ el, start }) => {
           <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, fontSize: 80, color: ink, opacity: 0.75 }}>di 3</div>
         </div>
         {/* oggetto */}
-        <div style={{ position: "absolute", left: W / 2 - 280, top: 440, width: 560, height: 560, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ position: "absolute", left: W / 2 - 280, top: two ? 330 : 440, width: 560, height: 560, display: "flex", alignItems: "center", justifyContent: "center", transform: two ? "scale(0.78)" : undefined }}>
           {draw === "breath" ? (
             <svg width={560} height={560} viewBox="0 0 560 560" style={{ overflow: "visible" }}>
               {[0, 1, 2, 3].map((i) => { const f = (((t * 0.42 * (0.6 + 0.4 * slow)) + i / 4) % 1); return <circle key={i} cx={280} cy={280} r={90 + f * 190} fill="none" stroke={KIT.green} strokeWidth={7 - f * 4} opacity={0.75 * (1 - f)} />; })}
@@ -116,7 +117,7 @@ export const ENight: React.FC<P<"enight">> = ({ el, start }) => {
             </svg>
           ) : null}
         </div>
-        <div style={{ position: "absolute", left: 0, top: 1040, width: W, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ position: "absolute", left: 0, top: two ? 846 : 1040, width: W, display: "flex", flexDirection: "column", alignItems: "center" }}>
           {lines.map((s, i) => {
             const a = interpolate(c0 - i * 4, [0, 11], [0, 1], { ...CL, easing: EX }), boxed = i === lines.length - 1 && el.boxed;
             return (
