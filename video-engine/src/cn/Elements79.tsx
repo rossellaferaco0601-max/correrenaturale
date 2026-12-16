@@ -122,8 +122,8 @@ const Year: React.FC<{ size: number; k0: number; k1: number; ink?: string }> = (
       {Array.from({ length: 12 }, (_, i) => { const q = (i * Math.PI) / 6; return <line key={i} x1={50 + 31 * Math.sin(q)} y1={50 - 31 * Math.cos(q)} x2={50 + 34.5 * Math.sin(q)} y2={50 - 34.5 * Math.cos(q)} stroke={ink} strokeWidth={1.6} strokeLinecap="round" opacity={0.5} />; })}
       {k1 > 0 ? <path d={arc(50, 50, 40, B0, B0 + (A0 - B0) * Math.min(1, k1))} fill="none" stroke={KIT.green} strokeWidth={9} strokeLinecap="round" /> : null}
       {k0 > 0 ? <path d={arc(50, 50, 40, A0, A0 + (A1 - A0) * Math.min(1, k0))} fill="none" stroke="#E0A23C" strokeWidth={9} strokeLinecap="round" /> : null}
-      <circle cx={50 + 40 * Math.sin(A0)} cy={50 - 40 * Math.cos(A0)} r={5.2} fill={ink} />
-      <circle cx={50 + 40 * Math.sin(B0)} cy={50 - 40 * Math.cos(B0)} r={5.2} fill={ink} />
+      {/* due tacche sottili ai due giorni: il tratto breve (12 giorni) deve restare visibile fra l'una e l'altra */}
+      {[A0, B0].map((q, i) => <line key={`d${i}`} x1={50 + 33 * Math.sin(q)} y1={50 - 33 * Math.cos(q)} x2={50 + 47.5 * Math.sin(q)} y2={50 - 47.5 * Math.cos(q)} stroke={ink} strokeWidth={2.4} strokeLinecap="round" />)}
     </svg>
   );
 };
@@ -188,7 +188,7 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
     const tone = el.tone ?? "paper", motif = el.motif ?? "luci", ink = tone === "paper" ? KIT.ink : "#fff";
     const bg: React.CSSProperties = tone === "paper" ? paper() : tone === "deep" ? { background: `linear-gradient(165deg, ${KIT.green} 0%, ${KIT.deep} 72%)` } : { background: "linear-gradient(160deg, rgba(38,30,22,0.96) 0%, rgba(20,17,14,0.97) 100%)", border: "2px solid rgba(255,213,138,0.34)" };
     const boxS: React.CSSProperties = tone === "paper" ? { backgroundColor: KIT.green, color: CREAM } : tone === "deep" ? { backgroundColor: KIT.mint, color: KIT.deep } : { backgroundColor: WARM, color: KIT.ink };
-    const side = motif === "sveglia", ribbon = motif === "regalo";
+    const side = motif === "sveglia" || motif === "piatto" || motif === "anno", ribbon = motif === "regalo";
     const TW = side ? CW - 300 : ribbon ? CW - 176 : CW - 96, c0 = cue(0, 99), ring = c0 >= 0 ? interpolate(c0, [0, 3, 40, 52], [0, 1, 1, 0], CL) : 0;
     const text = (
       <div style={{ display: "flex", flexDirection: "column", alignItems: side || ribbon ? "flex-start" : "center", gap: 2 }}>
@@ -223,8 +223,8 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
             ) : null}
             {motif === "righe" ? <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 9, margin: "10px 0 4px 0" }}><div style={{ width: interpolate(local, [0, 14], [60, 250], { ...CL, easing: EX }), height: 7, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.45)" }} /><div style={{ width: interpolate(local, [6, 22], [60, 560], { ...CL, easing: EX }), height: 7, borderRadius: 4, backgroundColor: WARM }} /></div> : null}
             {motif === "sveglia" ? <Alarm size={220} ring={ring} t={t} hh={-0.9 + t * 0.02} mm={t * 0.5} ink={tone === "paper" ? KIT.ink : "#0f1412"} /> : null}
-            {motif === "piatto" ? <div style={{ margin: "4px 0 -4px 0" }}><Plate size={118} k={interpolate(local, [durF - 50, durF - 30], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) })} ink={KIT.ink} /></div> : null}
-            {motif === "anno" ? <div style={{ margin: "6px 0 0 0" }}><Year size={112} k0={1} k1={interpolate(local, [10, durF - 20], [0, 1], CL)} ink={ink} /></div> : null}
+            {motif === "piatto" ? <div style={{ margin: "0 -6px 0 -10px", flexShrink: 0 }}><Plate size={216} k={interpolate(local, [durF - 50, durF - 30], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) })} ink={KIT.ink} /></div> : null}
+            {motif === "anno" ? <div style={{ margin: "0 -4px 0 -8px", flexShrink: 0 }}><Year size={200} k0={1} k1={interpolate(local, [10, durF - 20], [0, 1], CL)} ink={ink} /></div> : null}
             {text}
           </div>
           {ribbon ? (
@@ -249,7 +249,7 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
         {all.map((s, i) => {
           const c = cue(i, 0.1 + i * 0.35), k = interpolate(c, [0, 9], [0, 1], { ...CL, easing: EX }), isBox = !!el.box && i === all.length - 1, fs = fit(s, isBox ? 880 : 960, el.max ?? 150);
           return (
-            <div key={i} style={{ clipPath: `inset(${((1 - k) * 100).toFixed(1)}% -30px -30px -30px)`, transform: `translateY(${((1 - k) * 30).toFixed(1)}px)` }}>
+            <div key={i} style={{ visibility: k <= 0 ? "hidden" : "visible", clipPath: `inset(${((1 - k) * 100).toFixed(1)}% -30px -30px -30px)`, transform: `translateY(${((1 - k) * 30).toFixed(1)}px)` }}>
               <div style={isBox ? { backgroundColor: CREAM, color: KIT.ink, padding: "0 24px 8px 24px", borderRadius: 16, boxShadow: SHADOW, fontFamily: SAIRA, fontWeight: 900, fontSize: fs, lineHeight: 1.08, textTransform: "uppercase", whiteSpace: "nowrap" } : { fontFamily: SAIRA, fontWeight: 900, fontSize: fs, lineHeight: 1.02, color: el.hi === s ? "#95FF00" : "#fff", textShadow: SOFT, textTransform: "uppercase", whiteSpace: "nowrap" }}>{s}</div>
             </div>
           );
@@ -480,8 +480,10 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
     // Q5: pagina dell'alba con la sveglia che suona; le lancette girano senza fermarsi su un'ora precisa
     const sun = interpolate(local, [0, durF], [0, 1], CL), wipe = el.hardOut ? 0 : interpolate(local, [durF - 10, durF], [0, 1], { ...CL, easing: Easing.in(Easing.cubic) });
     const ring = interpolate(local, [2, 6, durF - 16, durF - 8], [0, 1, 1, 0], CL), all = el.box ? [...lines, el.box] : lines;
+    // entra salendo dal basso (mai in dissolvenza: la sveglia non deve vedersi in trasparenza sul volto)
+    const rise = el.hardIn ? 1 : interpolate(local, [0, 8], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) });
     return (
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, #1c2a44 0%, #5a4a6e 38%, #e08f5a 64%, #ffd08a 78%, #1b2a20 78.1%, #121b15 100%)", opacity: el.hardIn ? 1 : fade(local, 5), clipPath: `inset(0 0 ${(wipe * 100).toFixed(1)}% 0)` }}>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, #1c2a44 0%, #5a4a6e 38%, #e08f5a 64%, #ffd08a 78%, #1b2a20 78.1%, #121b15 100%)", clipPath: `inset(${((1 - rise) * 100).toFixed(1)}% 0 ${(wipe * 100).toFixed(1)}% 0)` }}>
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
           <defs><clipPath id="q5sky"><rect x={0} y={0} width={W} height={H * 0.78} /></clipPath></defs>
           <g clipPath="url(#q5sky)">
@@ -545,12 +547,12 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
   if (mode === "blocks") {
     // Q8: la frase centrale occupa lo schermo, in due blocchi; Daniele resta in una finestra tonda in basso
     const c0 = cue(0, 0.15), c1 = cue(1, 2.4), k1 = interpolate(c1, [0, 10], [0, 1], { ...CL, easing: EX }), wipe = el.hardIn ? 1 : interpolate(local, [0, 9], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) });
-    const sc = el.scale ?? 1.0, fx = el.fx ?? 0.5, fy = el.fy ?? 0.25, R = 200, CYW = 1200;
+    const sc = el.scale ?? 1.0, fx = el.fx ?? 0.5, fy = el.fy ?? 0.215, R = 182, CYW = 1252; // la testa sta TUTTA nel tondo (scala ~0,46) e il tondo sta sotto l'ultima riga
     return (
       <AbsoluteFill style={{ clipPath: `inset(0 0 ${((1 - wipe) * 100).toFixed(1)}% 0)`, opacity: 1 - outK }}>
         <AbsoluteFill style={{ background: `linear-gradient(170deg, ${KIT.green} 0%, ${KIT.deep} 62%)` }} />
         <AbsoluteFill style={{ backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", mixBlendMode: "multiply", opacity: 0.5 }} />
-        <div style={{ position: "absolute", left: 0, top: 150 - k1 * 40, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: 1 - 0.55 * k1, transform: `scale(${(1 - 0.3 * k1).toFixed(3)})`, transformOrigin: "50% 0" }}>
+        <div style={{ position: "absolute", left: 0, top: 330 - k1 * 220, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: 1 - 0.55 * k1, transform: `scale(${(1 - 0.3 * k1).toFixed(3)})`, transformOrigin: "50% 0" }}>
           <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
             {lines.map((s, i) => { const k = interpolate(c0 - i * 7, [0, 8], [0, 1], { ...CL, easing: EX }); return <div key={i} style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fit(s, 960, 240), lineHeight: 0.98, color: "#fff", textTransform: "uppercase", whiteSpace: "nowrap", opacity: Math.min(1, k * 2), transform: `translateY(${((1 - k) * 40).toFixed(1)}px)` }}>{s}</div>; })}
             <div style={{ position: "absolute", left: "-3%", top: "50%", width: `${(k1 * 106).toFixed(1)}%`, height: 16, borderRadius: 8, backgroundColor: WARM, transform: "rotate(-4deg)" }} />
@@ -572,20 +574,22 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
   }
 
   if (mode === "venn") {
-    // Q9: due cerchi che si avvicinano; dove si incontrano nasce la parola
-    const c0 = cue(0, 0.4), c1 = cue(1, 1.6), k = interpolate(c0, [0, 22], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }), off = 200 - 126 * k, r = 96, big = el.big ?? "";
+    // Q9: la parola in alto, poi i due cerchi (ognuno quando Daniele lo nomina) che si avvicinano; dove si incontrano si accende il centro.
+    // onAt: [parola, cerchio a, cerchio b, incontro]
+    const cE = cue(0, 0.1), cA = cue(1, 0.9), cB = cue(2, 1.8), cM = cue(3, 2.0), k = interpolate(cM, [0, 16], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }), off = 270 - 204 * k, r = 88, big = el.big ?? "";
+    const pop = (c: number) => interpolate(c, [0, 5, 9], [0, 1.08, 1], CL);
     return (
-      <div style={{ position: "absolute", left: 0, top: T, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: (1 - outK) * Math.min(1, inK * 1.6) }}>
-        <div style={{ width: 940, display: "flex", justifyContent: "space-between" }}>
-          {[el.a, el.b].map((s, i) => <div key={i} style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 72, lineHeight: 1.1, color: i ? KIT.mint : WARM, textTransform: "uppercase", textShadow: SOFT, whiteSpace: "nowrap", opacity: fade(local - 2 - i * 6) }}>{s}</div>)}
+      <div style={{ position: "absolute", left: 0, top: T, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: 1 - outK }}>
+        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: Math.min(150, Math.floor(900 / (Math.max(1, big.length) * 0.4))), lineHeight: 1.0, color: CREAM, textShadow: SOFT, whiteSpace: "nowrap", opacity: fade(cE, 6), transform: `translateY(${((1 - fade(cE, 9)) * 26).toFixed(1)}px)` }}>{big}</div>
+        <div style={{ width: 940, display: "flex", justifyContent: "space-between", marginTop: 14 }}>
+          {[el.a, el.b].map((s, i) => { const c = i ? cB : cA; return <div key={i} style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 72, lineHeight: 1.1, color: i ? KIT.mint : WARM, textTransform: "uppercase", textShadow: SOFT, whiteSpace: "nowrap", opacity: fade(c, 5), transform: `translateY(${((1 - fade(c, 8)) * 18).toFixed(1)}px)` }}>{s}</div>; })}
         </div>
-        <svg width={700} height={r * 2 + 16} viewBox={`0 0 700 ${r * 2 + 16}`} style={{ overflow: "visible", marginTop: 4, filter: "drop-shadow(0 6px 18px rgba(0,0,0,0.6))" }}>
+        <svg width={700} height={r * 2 + 16} viewBox={`0 0 700 ${r * 2 + 16}`} style={{ overflow: "visible", marginTop: 6 }}>
           <defs><clipPath id="q9lens"><circle cx={350 + off} cy={r + 8} r={r} /></clipPath></defs>
-          <circle cx={350 - off} cy={r + 8} r={r} fill="rgba(255,213,138,0.2)" stroke={WARM} strokeWidth={8} />
-          <circle cx={350 + off} cy={r + 8} r={r} fill="rgba(212,255,186,0.2)" stroke={KIT.mint} strokeWidth={8} />
-          <circle cx={350 - off} cy={r + 8} r={r} fill="#95FF00" opacity={0.9 * fade(c0 - 16, 8)} clipPath="url(#q9lens)" />
+          <g opacity={fade(cA, 4)} transform={`translate(${350 - off} ${r + 8}) scale(${pop(cA).toFixed(3)})`}><circle r={r} fill="rgba(60,44,20,0.62)" stroke={WARM} strokeWidth={8} /><circle r={r - 4} fill="rgba(255,213,138,0.3)" /></g>
+          <g opacity={fade(cB, 4)} transform={`translate(${350 + off} ${r + 8}) scale(${pop(cB).toFixed(3)})`}><circle r={r} fill="rgba(24,52,30,0.62)" stroke={KIT.mint} strokeWidth={8} /><circle r={r - 4} fill="rgba(212,255,186,0.3)" /></g>
+          <circle cx={350 - off} cy={r + 8} r={r - 4} fill="#95FF00" opacity={0.95 * fade(cM - 11, 7)} clipPath="url(#q9lens)" />
         </svg>
-        <div style={{ marginTop: 2, fontFamily: SERIF, fontStyle: "italic", fontSize: Math.min(150, Math.floor(900 / (Math.max(1, big.length) * 0.4))), lineHeight: 1.0, color: CREAM, textShadow: SOFT, whiteSpace: "nowrap", opacity: fade(c1), transform: `scale(${(0.9 + 0.1 * fade(c1, 10)).toFixed(3)})` }}>{big}</div>
       </div>
     );
   }
