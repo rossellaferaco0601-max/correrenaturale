@@ -245,7 +245,7 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
     const all = el.box ? [...lines, el.box] : lines;
     return (
       <div style={{ position: "absolute", left: 0, top: T, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 4, opacity: 1 - outK }}>
-        {el.small ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 78, lineHeight: 1.0, color: CREAM, textShadow: SOFT, whiteSpace: "nowrap", opacity: fade(cue(0, 0.05)) }}>{el.small}</div> : null}
+        {el.small ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 78, lineHeight: 1.0, color: CREAM, textShadow: SOFT, whiteSpace: "nowrap", opacity: fade(local - 1) }}>{el.small}</div> : null}
         {all.map((s, i) => {
           const c = cue(i, 0.1 + i * 0.35), k = interpolate(c, [0, 9], [0, 1], { ...CL, easing: EX }), isBox = !!el.box && i === all.length - 1, fs = fit(s, isBox ? 880 : 960, el.max ?? 150);
           return (
@@ -354,7 +354,7 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
     const wipe = el.hardOut ? 0 : interpolate(local, [durF - 10, durF], [0, 1], { ...CL, easing: Easing.in(Easing.cubic) });
     return (
       <AbsoluteFill style={{ ...paper(), opacity: el.hardIn ? 1 : fade(local, 5), clipPath: `inset(0 0 ${(wipe * 100).toFixed(1)}% 0)` }}>
-        <div style={{ position: "absolute", left: 0, top: 150, width: W, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ position: "absolute", left: 0, top: 236, width: W, display: "flex", flexDirection: "column", alignItems: "center" }}>
           <div style={{ position: "relative", width: 700, height: 770 }}>
             <Stopwatch size={700} frac={frac} />
             <div style={{ position: "absolute", left: 0, top: 70, width: 700, height: 700, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SAIRA, fontWeight: 900, fontSize: 380, lineHeight: 1, color: KIT.ink, transform: `scale(${(1 + 0.05 * Math.sin(Math.PI * Math.min(1, k))).toFixed(3)})` }}>{big}</div>
@@ -457,7 +457,7 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
           {rows.map(([n, m, u], i) => {
             const c = cue(i, 0.3 + i * 1.4), cnt = parseInt(n, 10) || 1, a = fade(c, 6);
             return (
-              <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, opacity: 0.16 + 0.84 * a }}>
+              <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, opacity: a }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 22, transform: `scale(${(c >= 0 ? pop(c) : 1).toFixed(3)})` }}>
                   <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 250, lineHeight: 0.95, color: KIT.ink }}>{n}</span>
                   <span style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: 150, lineHeight: 0.95, color: KIT.green }}>×</span>
