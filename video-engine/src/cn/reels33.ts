@@ -41,44 +41,41 @@ const COACH = (domanda: string) => `${domanda} Commenta ${PAROLA} e ti mando tut
 const CTA_COACH = (title: string) => ({ word: PAROLA, title });
 
 // P1 · il vero segreto del runner's high: non le endorfine ma gli endocannabinoidi (1:03-1:44)
-const SEG1 = cut([63.47, 104.0]);
+const SEG1 = cut([63.47, 96.9]);
 const s1 = (src: number) => fromSrc(src, SEG1);
+// v2 (16/12, secondo giro) «l'occhio di bue»: una sola conclusione («questo potente meccanismo naturale»), via la frase sulla droga; nessuna grafica sul paragone con la marijuana
 const P1: ReelDef = {
   id: "P1-runnershigh",
-  title: "Il vero segreto del runner's high",
+  title: "Il benessere dopo la corsa ha un protagonista inaspettato",
   cover: { kicker: KICKER, lines: ["Il vero segreto", "del runner's high"], accent: "runner's high", frame: 736 },
-  props: { ...base, master: master("P1-runnershigh"), segments: SEG1, 
+  props: { ...base, master: master("P1-runnershigh"), segments: SEG1,
     elements: [
-      // aggancio: le due righe cadono sulla base (ripete il parlato: sottotitoli spenti)
-      { kind: "slab", at: 0, dur: 2.05, y: 0.5, hideCaps: true, small: "il vero segreto del", big: "Runner's", big2: "high", cues: ["vero", "runner's"] },
-      { kind: "glitch", at: s1(65.7), dur: 4.6, y: 0.5, small: "per anni abbiamo pensato", big: "Endorfine", cues: ["anni", "endorfine"] },
-      { kind: "paperscan", at: s1(70.42), dur: 4.0, y: 0.5, a: "Studi recenti", b: "Heidelberg", cues: ["recenti", "heidelberg"] },
-      { kind: "sparkle", at: s1(74.7), dur: 3.75, y: 0.5, small: "il vero protagonista", big: "Endocannabinoidi", cues: ["vero", "endocannabinoidi"] },
-      { kind: "soft2", at: s1(79.6), dur: 2.15, y: 0.5, lines: ["prodotti dal", "nostro corpo"], lime: "corpo", cues: ["prodotti", "naturalmente"] },
-      { kind: "chip", at: s1(81.9), dur: 2.75, y: 0.5, big: "Recettori", small: "cerebrali", cues: ["recettori", "cerebrali"] },
-      // 23,1-29,5 s: mento più basso, grafica più giù
-      { kind: "kin3", at: s1(87.7), dur: 4.6, y: 0.56, small: "una sensazione di", items: ["Euforia", "Relax", "Benessere"], cues: ["euforia", "relax", "benessere"] },
-      { kind: "cogs", at: s1(94.4), dur: 2.5, y: 0.48, small: "", big: "Meccanismo naturale", cues: ["meccanismo"] },
-      // 33,4-37,6 s: primo piano stretto (mento a 0,68), niente grafiche
-      { kind: "hilite", at: s1(101.3), dur: 3.1, y: 0.56, b: "Senza effetti collaterali", hiAt: 1.2, ltr: true },
+      { kind: "espot", at: 0, dur: 6.47, y: 0.47, mode: "title", lines: ["Il benessere dopo la corsa", "ha un protagonista"], box: "inaspettato", cx: 0.5, cyP: 0.26, r: 400, hardIn: true, hardOut: true },
+      { kind: "espot", at: 10.5, dur: 2.86, y: 0.47, mode: "line", small: "il vero protagonista", big: "è un altro", from: 0.42, cx: 0.5, cyP: 0.26, r: 380, hardOut: true, onAt: [0.5, 1.6] },
+      { kind: "espot", at: 13.36, dur: 1.75, y: 0.5, mode: "word", pre: "Endo", big: "cannabinoidi", hardIn: true, hardOut: true, hideCaps: true, onAt: [0.05] },
+      { kind: "espot", at: 15.9, dur: 2.5, y: 0.51, mode: "equal", pre: "Endo", lines: ["prodotti dal", "tuo corpo"], onAt: [0.35] },
+      { kind: "espot", at: 18.45, dur: 2.79, y: 0.51, mode: "brain", small: "agiscono sui", big: "Recettori", hardOut: true, onAt: [0.4] },
+      // 23,1-29,5 s: mento più basso (0,57): una parola alla volta, più giù
+      { kind: "espot", at: 24.8, dur: 4.3, y: 0.585, mode: "swap", items: ["Euforia", "Relax", "Benessere"], max: 132, onAt: [0.2, 1.15, 2.23] },
+      { kind: "espot", at: 30.6, dur: 2.75, y: 0.47, mode: "line", small: "un potente", big: "Meccanismo naturale", cx: 0.5, cyP: 0.26, r: 380, onAt: [0.4, 1.0] },
     ],
-    zooms: [{ at: s1(84.8), dur: 1.7, scale: 1.07 }],
+    zooms: [],
     sfx: [
-      { at: 0.05, file: "swish", vol: 0.09 },
-      { at: s1(65.7), word: "endorfine", file: "glitch", vol: 0.06 },
-      { at: s1(70.42), word: "recenti", file: "tick", vol: 0.09 },
-      { at: s1(74.7), word: "endocannabinoidi", file: "impatto", vol: 0.07 },
-      { at: s1(87.7), word: "euforia", file: "pop", vol: 0.09 },
-      { at: s1(94.4), word: "meccanismo", file: "click", vol: 0.1 },
-      { at: s1(102.5), file: "zip", vol: 0.07 },
+      { at: 0.05, file: "scatto", vol: 0.08 },
+      { at: 11.2, file: "swish", vol: 0.08 },
+      { at: 13.4, file: "impatto", vol: 0.1 },
+      { at: 16.25, file: "click", vol: 0.1 },
+      { at: 18.85, file: "pop", vol: 0.09 },
+      { at: 25.0, file: "tick", vol: 0.09 },
+      { at: 31.6, file: "ding", vol: 0.07 },
     ],
-    cta: CTA_COACH("Vuoi scoprire il piacere di correre?"),
+    cta: { word: "NEI COMMENTI", title: "Avevi mai sentito parlare di\u00a0endocannabinoidi?", ask: { invite: "Scrivilo nei commenti", action: "comment", typed: "No, mai!" } },
   },
-  didascalia: CAP(`Il vero segreto del runner's high.
+  didascalia: CAP(`Il benessere dopo la corsa ha un protagonista inaspettato.
 
 Per anni abbiamo pensato che il runner's high fosse causato dalle endorfine. Ma studi recenti, come quello condotto dall'Università di Heidelberg, hanno dimostrato che il vero protagonista è un altro: gli endocannabinoidi.
 
-Sono composti prodotti naturalmente dal nostro corpo, che agiscono su recettori cerebrali. La sensazione di euforia, di relax e di benessere che provi dopo una corsa è il risultato di questo potente meccanismo naturale, senza effetti collaterali negativi.`, COACH("Vuoi scoprire il piacere di correre nel modo giusto?")),
+Sono composti prodotti naturalmente dal nostro corpo, che agiscono su recettori cerebrali. La sensazione di euforia, di relax e di benessere che provi dopo una corsa è il risultato di questo potente meccanismo naturale.`, "Avevi mai sentito parlare di endocannabinoidi? Scrivilo nei commenti."),
 };
 
 // P2 · BDNF, il fertilizzante del cervello: una corsa prima di metterti al lavoro (1:49-2:28)
