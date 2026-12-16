@@ -236,6 +236,7 @@ box("porta", (0.0026, 0.0004, 0.0058), (hx, hy - 0.0061, hz + 0.003), legno_s)
 box("camino", (0.0022, 0.0022, 0.006), (hx + 0.004, hy + 0.002, hz + 0.0175), muro)
 pl = bpy.data.lights.new("lume", "POINT"); pl.energy = 0.012; pl.color = (1.0, 0.7, 0.35); pl.shadow_soft_size = 0.002
 po = bpy.data.objects.new("lume", pl); col.objects.link(po); po.location = (hx, hy - 0.010, hz + 0.006)
+po.visible_camera = False; po.visible_glossy = False; po.visible_transmission = False   # in Blender 4 il punto luce si vede come una pallina
 for (x, y, s, rot) in [(0.023, 0.016, 0.040, 0.4), (0.010, 0.027, 0.031, 2.1), (-0.008, 0.031, 0.026, 4.0)]:
     t = fir_snow.copy(); col.objects.link(t); t.location = (x, y, FLOOR - 0.001); t.scale = (s, s, s); t.rotation_euler = (0, 0, rot)
 bpy.data.objects.remove(fir_snow)
