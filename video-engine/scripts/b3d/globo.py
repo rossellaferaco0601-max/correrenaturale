@@ -329,7 +329,7 @@ elif PASS in ("B", "P0", "P1"):
 elif PASS == "fiocchi":
     # sequenza dei soli fiocchi: rosso = dietro Daniele, verde = davanti. Il resto è nero ma copre e rifrange come nella scena vera.
     import numpy as np
-    rng = np.random.default_rng(opt("--seed", 3, int)); N = opt("--flakes", 900, int)
+    rng = np.random.default_rng(opt("--seed", 3, int)); N = opt("--flakes", 1500, int)
     nero = principled("nero", (0, 0, 0), 1.0); nero.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0
     for o in list(bpy.data.objects):
         if o.type == "LIGHT": bpy.data.objects.remove(o)
@@ -348,7 +348,7 @@ elif PASS == "fiocchi":
         while len(out) < n:
             c = rng.uniform(-1, 1, (n * 3, 3)) * (RI - 0.003); c = c[(np.linalg.norm(c, axis=1) < RI - 0.003) & (c[:, 2] + ZC > FLOOR + 0.004)]; out = np.vstack([out, c])
         return out[:n]
-    pos = rand_in(N); pos = pos[~((pos[:, 1] < DY + 0.002) & (np.hypot(pos[:, 0] - FACE[0], pos[:, 2] + ZC - FACE[1]) < FACE[2] * 1.2))]; N = len(pos); rad = rng.uniform(0.00030, 0.00080, N); fall = rng.uniform(0.5, 1.5, N) * 0.0065; alive = np.ones(N, bool)
+    pos = rand_in(N); pos = pos[~((pos[:, 1] < DY + 0.002) & (np.hypot(pos[:, 0] - FACE[0], pos[:, 2] + ZC - FACE[1]) < FACE[2] * 1.2))]; N = len(pos); rad = rng.uniform(0.00016, 0.00046, N) * np.where(rng.random(N) < 0.12, 1.5, 1.0); fall = rng.uniform(0.5, 1.5, N) * 0.0065; alive = np.ones(N, bool)
     ph = rng.uniform(0, 6.28, (N, 3)); vel = np.zeros((N, 3))
     axis = np.array([0.25, 0.15, 1.0]); axis /= np.linalg.norm(axis)
     T0 = opt("--t0", 0.0, float); TAU = opt("--tau", 2.6, float); SUB = 4; dt = 1 / FPS / SUB

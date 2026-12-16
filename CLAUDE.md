@@ -70,6 +70,8 @@ npx tsx scripts/cn_layers.ts G3-mani && bash out/ytcn26/livelli/G3-mani/lista.sh
 ../.claude/skills/effects/.venv/bin/python scripts/ai/cutout.py master.mp4 22.5 2 out/x.mov   # Daniele ritagliato dallo sfondo (RVM, gratis, ~0,5-0,9 s a fotogramma): scritte DIETRO la persona
 ../.claude/skills/effects/.venv/bin/python scripts/ai/depth.py master.mp4 23.5 out/d.png      # mappa di profondità (Depth Anything V2): parallasse 3D, sfocatura del solo sfondo
 work/venv_img/bin/python scripts/ai/image.py "frost on a green glove, no text" out/i.png 512 512   # immagini generate QUI gratis (SD-Turbo, ~1-2 min): materiali e atmosfere, non persone
+python3 scripts/b3d/globo_fetch.py && for P in B P0 P1; do blender -b -P scripts/b3d/globo.py -- work/globo/p1080/$P --pass $P --w 1080 --samples 160; done   # PALLA DI NEVE (16/12): lastre della scena, una volta sola; fotogramma di prova: blender -b -P scripts/b3d/globo.py -- out/globo/prova.png
+blender -b -P scripts/b3d/globo.py -- out/globo/fiocchi --pass fiocchi --w 1080 --dur 12 && python3 scripts/globo_comp.py work/globo/p1080 out/globo/fiocchi out/globo/palla.mp4 --daniele daniele.mov --zoom 1,1.06   # neve animata + video di Daniele scontornato dietro il vetro (curva di resa: blender -b -P scripts/b3d/globo_lut.py)
 ```
 
 ## Clienti
