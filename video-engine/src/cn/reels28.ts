@@ -80,7 +80,7 @@ Correre prima del pasto: non serve fare una corsa intensa. 30-40 minuti a ritmo 
 };
 
 // Q2 · «il bigliettino»: tolti «smaltire tossine e a», «detossificare il corpo e» e «Non sarà facile correre dopo un pasto impegnativo ma,»
-const SEG2 = cut([90.1, 97.26], [98.94, 106.84], [108.2, 111.53], [114.24, 117.08]);
+const SEG2 = cut([90.1, 97.27], [99.06, 106.85], [108.22, 111.53], [114.26, 117.08]);
 const s2 = (src: number) => fromSrc(src, SEG2);
 const Q2: ReelDef = {
   id: "Q2-dopo",
@@ -91,10 +91,10 @@ const Q2: ReelDef = {
       { kind: "efesta", mode: "title", motif: "tag", tone: "ink", at: 0, dur: 6.9, y: 0.47, hardIn: true, lines: ["Dopo il pranzo delle feste,", "hai voglia di rimetterti"], box: "in movimento?" },
       { kind: "efesta", mode: "word", at: s2(99.1), dur: 2.6, y: 0.47, small: "riattivare", big: "corpo e circolazione", onAt: [0.05, 0.8] },
       { kind: "efesta", mode: "tag", at: s2(102.0), dur: 3.85, y: 0.49, lines: ["Il movimento", "una punizione"], box: "non è", onAt: [0.9] },
-      { kind: "efesta", mode: "glow", at: s2(108.2), dur: 3.33, y: 0.47, hardIn: true, hardOut: true, cut: "ytcn28/cut/Q2_calore.mov", cutFrom: s2(108.2), small: "già dopo la corsa", big: "più energico", onAt: [1.9, 0.6] },
+      { kind: "efesta", mode: "glow", at: s2(108.22), dur: 3.31, y: 0.47, hardIn: true, hardOut: true, cut: "ytcn28/cut/Q2_calore.mov", cutFrom: s2(108.22), small: "già dopo la corsa", big: "più energico", onAt: [1.9, 0.6] },
       { kind: "efesta", mode: "word", at: s2(114.4), dur: 2.6, y: 0.47, small: "molto utile e", big: "appagante", onAt: [0.6, 1.2] },
     ],
-    zooms: [{ at: s2(98.94), dur: 2.87, scale: 1.08, hard: true }],
+    zooms: [{ at: s2(99.06), dur: 2.75, scale: 1.08, hard: true }],
     sfx: [
       { at: 0.1, file: "pop", vol: 0.08 },
       { at: s2(102.9), file: "scatto", vol: 0.08 },
@@ -181,7 +181,7 @@ Se non riesci a dedicarti un'ora, prediligi allenamenti più brevi: due sessioni
 };
 
 // Q5 · «la sveglia»: tolte le ripetizioni «non hai più scuse» e la coda sulla mancanza di tempo; si chiude su «nelle tue giornate»
-const SEG5 = cut([216.65, 233.9], [241.7, 254.6]);
+const SEG5 = cut([216.65, 233.9], [241.7, 254.57]);
 const s5 = (src: number) => fromSrc(src, SEG5);
 const Q5: ReelDef = {
   id: "Q5-sveglia",
@@ -241,7 +241,7 @@ Sfrutta il periodo natalizio per esplorare nuovi percorsi, per correre in mezzo 
 };
 
 // Q7 · «il piatto»: tolti il primo consiglio (moderare le calorie nel resto della giornata) e «il secondo consiglio che mi sento di darti è»
-const SEG7 = cut([325.5, 336.45], [355.94, 374.92]);
+const SEG7 = cut([325.5, 336.45], [356.0, 374.92]);
 const s7 = (src: number) => fromSrc(src, SEG7);
 const Q7: ReelDef = {
   id: "Q7-cibo",
@@ -251,7 +251,7 @@ const Q7: ReelDef = {
     elements: [
       { kind: "efesta", mode: "title", motif: "piatto", tone: "paper", at: 0, dur: 7.0, y: 0.455, hardIn: true, lines: ["Come goderti i pasti", "delle feste senza perdere"], box: "l'equilibrio" },
       { kind: "efesta", mode: "word", at: s7(334.6), dur: 1.8, y: 0.47, small: "trovare", big: "un equilibrio", onAt: [0.05, 0.5] },
-      { kind: "efesta", mode: "caps", at: s7(355.94), dur: 2.05, y: 0.46, hideCaps: true, hardIn: true, small: "mangia con", lines: ["Consapevolezza"], onAt: [0.1] },
+      { kind: "efesta", mode: "caps", at: s7(356.0), dur: 1.99, y: 0.46, hideCaps: true, hardIn: true, small: "mangia con", lines: ["Consapevolezza"], onAt: [0.1] },
       { kind: "efesta", mode: "caps", at: s7(358.05), dur: 2.55, y: 0.48, hideCaps: true, lines: ["Gusta"], box: "senza fretta", onAt: [0.05, 1.6] },
       { kind: "efesta", mode: "word", at: s7(362.6), dur: 2.85, y: 0.5, small: "un rapporto", big: "più consapevole", onAt: [0.05, 0.9] },
       { kind: "efesta", mode: "plate", at: s7(365.95), dur: 5.3, y: 0.48, lines: ["Appoggia", "le posate"], small: "fai due respiri", onAt: [1.9, 4.0] },
