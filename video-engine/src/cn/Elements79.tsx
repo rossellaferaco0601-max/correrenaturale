@@ -188,8 +188,8 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
     const tone = el.tone ?? "paper", motif = el.motif ?? "luci", ink = tone === "paper" ? KIT.ink : "#fff";
     const bg: React.CSSProperties = tone === "paper" ? paper() : tone === "deep" ? { background: `linear-gradient(165deg, ${KIT.green} 0%, ${KIT.deep} 72%)` } : { background: "linear-gradient(160deg, rgba(38,30,22,0.96) 0%, rgba(20,17,14,0.97) 100%)", border: "2px solid rgba(255,213,138,0.34)" };
     const boxS: React.CSSProperties = tone === "paper" ? { backgroundColor: KIT.green, color: CREAM } : tone === "deep" ? { backgroundColor: KIT.mint, color: KIT.deep } : { backgroundColor: WARM, color: KIT.ink };
-    const side = motif === "sveglia" || motif === "piatto" || motif === "anno", ribbon = motif === "regalo";
-    const TW = side ? CW - 300 : ribbon ? CW - 200 : CW - 96, c0 = cue(0, 99), ring = c0 >= 0 ? interpolate(c0, [0, 3, 40, 52], [0, 1, 1, 0], CL) : 0;
+    const side = motif === "sveglia", ribbon = motif === "regalo";
+    const TW = side ? CW - 300 : ribbon ? CW - 176 : CW - 96, c0 = cue(0, 99), ring = c0 >= 0 ? interpolate(c0, [0, 3, 40, 52], [0, 1, 1, 0], CL) : 0;
     const text = (
       <div style={{ display: "flex", flexDirection: "column", alignItems: side || ribbon ? "flex-start" : "center", gap: 2 }}>
         {lines.map((s, i) => <div key={i} style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fit(s, TW, 96), lineHeight: 1.05, color: ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>{s}</div>)}
@@ -203,7 +203,7 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
         <div style={{ position: "relative", borderRadius: motif === "calendario" ? 22 : 34, overflow: "hidden", boxShadow: SHADOW, ...bg }}>
           {motif === "calendario" ? <div style={{ height: 34, backgroundColor: KIT.green }} /> : null}
           {ribbon ? <div style={{ position: "absolute", left: 66, top: 0, bottom: 0, width: 46, backgroundColor: KIT.green, boxShadow: "inset 6px 0 0 rgba(255,255,255,0.14), inset -6px 0 0 rgba(0,0,0,0.14)" }} /> : null}
-          <div style={{ display: "flex", flexDirection: side ? "row" : "column", alignItems: "center", gap: side ? 30 : 6, padding: side ? "24px 34px 28px 34px" : ribbon ? "26px 30px 30px 150px" : motif === "tag" ? "44px 0 28px 0" : "16px 0 28px 0" }}>
+          <div style={{ display: "flex", flexDirection: side ? "row" : "column", alignItems: "center", gap: side ? 30 : 6, padding: side ? "24px 34px 28px 34px" : ribbon ? "26px 20px 30px 136px" : motif === "tag" ? "44px 0 28px 0" : "16px 0 28px 0" }}>
             {motif === "luci" ? <Festoon w={CW - 70} sag={26} n={11} t={t} wire={tone === "paper" ? "rgba(24,31,34,0.6)" : "rgba(255,255,255,0.5)"} lit={(i) => interpolate(local - 3 - i * 3, [0, 8], [0, 1], CL)} /> : null}
             {motif === "tag" ? <div style={{ position: "absolute", left: CW / 2 - 17, top: 10, width: 34, height: 34, borderRadius: "50%", backgroundColor: "rgba(20,16,12,0.78)", border: `4px solid ${WARM}`, boxSizing: "border-box" }} /> : null}
             {motif === "passi" ? (() => {
@@ -223,8 +223,8 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
             ) : null}
             {motif === "righe" ? <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 9, margin: "10px 0 4px 0" }}><div style={{ width: interpolate(local, [0, 14], [60, 250], { ...CL, easing: EX }), height: 7, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.45)" }} /><div style={{ width: interpolate(local, [6, 22], [60, 560], { ...CL, easing: EX }), height: 7, borderRadius: 4, backgroundColor: WARM }} /></div> : null}
             {motif === "sveglia" ? <Alarm size={220} ring={ring} t={t} hh={-0.9 + t * 0.02} mm={t * 0.5} ink={tone === "paper" ? KIT.ink : "#0f1412"} /> : null}
-            {motif === "piatto" ? <Plate size={220} k={0} ink={tone === "paper" ? KIT.ink : "#0f1412"} /> : null}
-            {motif === "anno" ? <Year size={210} k0={1} k1={interpolate(local, [10, durF - 20], [0, 1], CL)} ink={ink} /> : null}
+            {motif === "piatto" ? <div style={{ margin: "4px 0 -4px 0" }}><Plate size={118} k={interpolate(local, [durF - 50, durF - 30], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) })} ink={KIT.ink} /></div> : null}
+            {motif === "anno" ? <div style={{ margin: "6px 0 0 0" }}><Year size={112} k0={1} k1={interpolate(local, [10, durF - 20], [0, 1], CL)} ink={ink} /></div> : null}
             {text}
           </div>
           {ribbon ? (
@@ -337,8 +337,12 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
         <svg width={120} height={80} viewBox="0 0 120 80" style={{ position: "absolute", left: (CW - 120) / 2 - 60, top: -52, overflow: "visible" }}><path d="M60 0 L44 70 M60 0 L76 70" stroke={WARM} strokeWidth={5} strokeLinecap="round" fill="none" /></svg>
         <div style={{ position: "relative", borderRadius: 30, ...paper(), boxShadow: SHADOW, padding: "52px 0 30px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
           <div style={{ position: "absolute", left: (CW - 120) / 2 - 17, top: 12, width: 34, height: 34, borderRadius: "50%", backgroundColor: "rgba(20,16,12,0.78)", border: `4px solid ${KIT.green}`, boxSizing: "border-box" }} />
-          {lines.map((s, i) => <div key={i} style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fit(s, CW - 220, 104), lineHeight: 1.05, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>{s}</div>)}
-          {el.box ? <div style={{ backgroundColor: KIT.green, color: CREAM, marginTop: 6, padding: "0 22px 8px 22px", borderRadius: 14, fontFamily: SAIRA, fontWeight: 900, fontSize: fit(el.box, CW - 270, 112), lineHeight: 1.1, textTransform: "uppercase", whiteSpace: "nowrap", transform: `scale(${pop(cue(0, 0.5)).toFixed(3)})` }}>{el.box}</div> : null}
+          {lines.map((s, i) => (
+            <React.Fragment key={i}>
+              <div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fit(s, CW - 220, 104), lineHeight: 1.05, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>{s}</div>
+              {i === 0 && el.box ? <div style={{ backgroundColor: KIT.green, color: CREAM, margin: "4px 0 2px 0", padding: "0 22px 8px 22px", borderRadius: 14, fontFamily: SAIRA, fontWeight: 900, fontSize: fit(el.box, CW - 270, 112), lineHeight: 1.1, textTransform: "uppercase", whiteSpace: "nowrap", transform: `scale(${pop(cue(0, 0.5)).toFixed(3)})` }}>{el.box}</div> : null}
+            </React.Fragment>
+          ))}
         </div>
       </div>
     );
@@ -578,7 +582,7 @@ export const EFesta: React.FC<P<"efesta">> = ({ el, start }) => {
           <defs><clipPath id="q9lens"><circle cx={350 + off} cy={r + 8} r={r} /></clipPath></defs>
           <circle cx={350 - off} cy={r + 8} r={r} fill="rgba(255,213,138,0.2)" stroke={WARM} strokeWidth={8} />
           <circle cx={350 + off} cy={r + 8} r={r} fill="rgba(212,255,186,0.2)" stroke={KIT.mint} strokeWidth={8} />
-          <circle cx={350 - off} cy={r + 8} r={r} fill="#95FF00" opacity={0.9 * fade(c1, 6)} clipPath="url(#q9lens)" />
+          <circle cx={350 - off} cy={r + 8} r={r} fill="#95FF00" opacity={0.9 * fade(c0 - 16, 8)} clipPath="url(#q9lens)" />
         </svg>
         <div style={{ marginTop: 2, fontFamily: SERIF, fontStyle: "italic", fontSize: Math.min(150, Math.floor(900 / (Math.max(1, big.length) * 0.4))), lineHeight: 1.0, color: CREAM, textShadow: SOFT, whiteSpace: "nowrap", opacity: fade(c1), transform: `scale(${(0.9 + 0.1 * fade(c1, 10)).toFixed(3)})` }}>{big}</div>
       </div>

@@ -70,7 +70,7 @@ export const EQuarter: React.FC<P<"equarter">> = ({ el, start }) => {
   // secondo tempo: il blocco dei 15 minuti si rimpicciolisce in una riga; puntini e numero prendono la scena
   const m = interpolate(c1, [0, 9], [0, 1], { ...CL, easing: Easing.bezier(0.6, 0, 0.2, 1) });
   const slam = interpolate(c2, [0, 5], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) });
-  const COLS = 25, ROWS = 4, PITCH = 33, DOT = 23, gone = el.gone ?? 26, DX = (W - COLS * PITCH + (PITCH - DOT)) / 2, DY = 1172;
+  const COLS = 25, ROWS = 4, PITCH = 33, DOT = 23, gone = el.gone ?? 26, DX = (W - COLS * PITCH + (PITCH - DOT)) / 2, DY = 1262;
   return (
     <AbsoluteFill style={{ backgroundColor: KIT.paper }}>
       <Paper o={0.7} />
@@ -82,7 +82,7 @@ export const EQuarter: React.FC<P<"equarter">> = ({ el, start }) => {
         </div>
       </div>
       {/* primo tempo: 15 minuti al giorno */}
-      <div style={{ position: "absolute", left: 0, top: 760 - m * 62, width: W, display: "flex", justifyContent: "center", alignItems: "center", gap: 44 - m * 22, transform: `scale(${(1 - m * 0.74).toFixed(3)})`, transformOrigin: "50% 0%" }}>
+      <div style={{ position: "absolute", left: 0, top: 760 - m * 40, width: W, display: "flex", justifyContent: "center", alignItems: "center", gap: 44, transform: `scale(${(1 - m * 0.5).toFixed(3)})`, transformOrigin: "50% 0%", opacity: 1 - Math.min(1, m * 1.6) }}>
         <Dial size={330} k={sweep} pulse={hit} />
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
           <div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 330, lineHeight: 0.84, color: KIT.green, transform: `scale(${(1 + hit * 0.06).toFixed(3)})`, transformOrigin: "0% 60%" }}>{el.big ?? "15"}</div>
@@ -90,21 +90,28 @@ export const EQuarter: React.FC<P<"equarter">> = ({ el, start }) => {
           {el.small ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 92, lineHeight: 1.0, color: KIT.ink }}>{el.small}</div> : null}
         </div>
       </div>
-      {/* secondo tempo: il numero grande, la riga che lo spiega, i cento puntini */}
+      {/* secondo tempo: i 15 minuti restano in una riga sola (mai sotto i 64 px), poi la riga che spiega, il numero grande, i cento puntini */}
+      {m > 0 ? (
+        <div style={{ position: "absolute", left: 0, top: 712, width: W, display: "flex", justifyContent: "center", alignItems: "center", gap: 20, opacity: interpolate(m, [0.4, 1], [0, 1], CL) }}>
+          <Dial size={92} k={1} />
+          <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 80, lineHeight: 1.0, color: KIT.green, textTransform: "uppercase", whiteSpace: "nowrap" }}>{el.big ?? "15"} {el.unit ?? "minuti"}</span>
+          {el.small ? <span style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 80, lineHeight: 1.0, color: KIT.ink, whiteSpace: "nowrap" }}>{el.small}</span> : null}
+        </div>
+      ) : null}
       {c2 >= 0 ? (
-        <div style={{ position: "absolute", left: 0, top: 800, width: W, textAlign: "center", fontFamily: SAIRA, fontWeight: 900, fontSize: 318, lineHeight: 0.92, color: KIT.ink, whiteSpace: "nowrap", transform: `scale(${(1.35 - 0.35 * slam).toFixed(3)})`, transformOrigin: "50% 55%", opacity: Math.min(1, slam * 2) }}>
-          <span style={{ backgroundColor: KIT.ink, color: "#95FF00", padding: "0 30px 14px 22px", borderRadius: 26 }}>{el.num ?? "−26%"}</span>
+        <div style={{ position: "absolute", left: 0, top: 952, width: W, textAlign: "center", fontFamily: SAIRA, fontWeight: 900, fontSize: 318, lineHeight: 0.92, color: KIT.ink, whiteSpace: "nowrap", transform: `scale(${(1.35 - 0.35 * slam).toFixed(3)})`, transformOrigin: "50% 55%", opacity: Math.min(1, slam * 2) }}>
+          <span style={{ display: "inline-block", lineHeight: 0.92, backgroundColor: KIT.ink, color: "#95FF00", padding: "0 30px 16px 22px", borderRadius: 26 }}>{el.num ?? "−26%"}</span>
         </div>
       ) : null}
       {el.label && c1 >= 0 ? (
-        <div style={{ position: "absolute", left: 0, top: c2 >= 0 ? 1092 : 930, width: W, textAlign: "center", fontFamily: SAIRA, fontWeight: 700, fontSize: c2 >= 0 ? 66 : 96, lineHeight: 1.05, color: KIT.ink, textTransform: "uppercase", letterSpacing: 3, whiteSpace: "nowrap", opacity: interpolate(c1, [3, 10], [0, 1], CL) }}>{el.label}</div>
+        <div style={{ position: "absolute", left: 0, top: 824, width: W, textAlign: "center", fontFamily: SAIRA, fontWeight: 700, fontSize: 96, lineHeight: 1.05, color: KIT.ink, textTransform: "uppercase", letterSpacing: 3, whiteSpace: "nowrap", opacity: interpolate(c1, [3, 10], [0, 1], CL) }}>{el.label}</div>
       ) : null}
       {c1 >= 0 ? Array.from({ length: COLS * ROWS }, (_, i) => {
         const col = i % COLS, row = Math.floor(i / COLS), pop = interpolate(c1 - 4 - col * 0.45 - row, [0, 5], [0, 1], { ...CL, easing: EX });
         // i ventisei che cadono: le ultime colonne, dall'alto in basso
         const order = (COLS - 1 - col) * ROWS + row, out = order < gone;
         const fall = out ? interpolate(c2 - 1 - order * 0.32, [0, 12], [0, 1], { ...CL, easing: Easing.in(Easing.quad) }) : 0;
-        return <div key={i} style={{ position: "absolute", left: DX + col * PITCH, top: DY + row * PITCH + fall * 150, width: DOT, height: DOT, borderRadius: "50%", backgroundColor: out && c2 >= 0 ? "transparent" : KIT.green, border: out && c2 >= 0 ? `3px solid ${KIT.green}` : undefined, boxSizing: "border-box", opacity: pop * (1 - fall * 0.75), transform: `scale(${pop.toFixed(3)})` }} />;
+        return <div key={i} style={{ position: "absolute", left: DX + col * PITCH, top: DY + row * PITCH + fall * 58, width: DOT, height: DOT, borderRadius: "50%", backgroundColor: out && c2 >= 0 ? "transparent" : KIT.green, border: out && c2 >= 0 ? `3px solid ${KIT.green}` : undefined, boxSizing: "border-box", opacity: pop * (1 - fall * 0.6), transform: `scale(${pop.toFixed(3)})` }} />;
       }) : null}
     </AbsoluteFill>
   );

@@ -270,13 +270,13 @@ const N6: ReelDef = {
     elements: [
       { kind: "enight", at: 0, dur: 7.2, y: 0.5, mode: "open", lines: ["Correre può aiutarti a"], box: "dormire meglio", hardIn: true, onAt: [2.3] },
       // 10,8-18,4 s: mento basso (0,55): solo la piccola etichetta, più giù
-      { kind: "enight", at: 16.2, dur: 2.23, y: 0.585, mode: "tag", big: "Stress", hardOut: true },
-      { kind: "enight", at: 18.43, dur: 4.84, y: 0.5, mode: "screen", tone: "light", num: "1", draw: "breath", lines: ["Rilassamento"], small: "più facile addormentarsi", hardIn: true, hardOut: true, onAt: [1.6, 3.5] },
-      { kind: "enight", at: 36.2, dur: 3.17, y: 0.5, mode: "screen", tone: "dark", num: "2", draw: "moon", lines: ["Sonno", "profondo"], boxed: true, small: "recupero fisico e mentale", hardIn: true, hardOut: true, onAt: [0.1, 1.35] },
-      { kind: "enight", at: 39.55, dur: 2.78, y: 0.5, mode: "bar", big: "Meno risvegli", hardOut: true, onAt: [1.2] },
-      { kind: "enight", at: 47.84, dur: 2.96, y: 0.5, mode: "screen", tone: "light", num: "3", draw: "clock", lines: ["Ritmo", "circadiano"], small: "l'orologio biologico", hardIn: true, hardOut: true, onAt: [0.1, 0.9] },
-      { kind: "enight", at: 51.0, dur: 2.3, y: 0.5, mode: "toggle", a: "Sonno", b: "Veglia", hardOut: true, onAt: [0.4, 1.75] },
-      { kind: "enight", at: 56.2, dur: 3.9, y: 0.55, mode: "rise", a: "Più energici", b: "e produttivi", onAt: [1.2, 2.35] },
+      { kind: "enight", at: 16.2, dur: 2.2, y: 0.585, mode: "tag", big: "Stress", hardOut: true },
+      { kind: "enight", at: 18.4, dur: 4.87, y: 0.5, mode: "screen", tone: "light", num: "1", draw: "breath", lines: ["Rilassamento"], small: "più facile addormentarsi", hardIn: true, hardOut: true, onAt: [1.57, 3.0] },
+      { kind: "enight", at: 36.17, dur: 3.2, y: 0.5, mode: "screen", tone: "dark", num: "2", draw: "moon", lines: ["Sonno", "profondo"], boxed: true, small: "recupero fisico e mentale", hardIn: true, hardOut: true, onAt: [0.1, 1.35] },
+      { kind: "enight", at: 39.5, dur: 2.83, y: 0.5, mode: "bar", big: "Meno risvegli", hardOut: true, onAt: [1.2] },
+      { kind: "enight", at: 47.83, dur: 2.97, y: 0.5, mode: "screen", tone: "light", num: "3", draw: "clock", lines: ["Ritmo", "circadiano"], small: "l'orologio biologico", hardIn: true, hardOut: true, onAt: [0.1, 0.8] },
+      { kind: "enight", at: 51.0, dur: 2.37, y: 0.5, mode: "toggle", a: "Sonno", b: "Veglia", hardOut: true, onAt: [0.4, 1.75] },
+      { kind: "enight", at: 56.2, dur: 4.0, y: 0.55, mode: "rise", a: "Più energici", b: "e produttivi", onAt: [1.3, 2.33] },
     ],
     zooms: [],
     sfx: [
