@@ -20,6 +20,7 @@ export const EIndex: React.FC<P<"eindex">> = ({ el, start }) => {
   const local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   const oF = Math.round(el.open * fps), k = interpolate(local, [oF, durF - 1], [0, 1], { ...CL, easing: Easing.bezier(0.65, 0, 0.3, 1) });
+  if (k >= 1) return null; // ultimo fotogramma: la cornice coincide con il video vero, non si disegna più niente (16/12: restava la pagina verde per un fotogramma)
   const tk = interpolate(local, [oF, oF + 6], [1, 0], CL); // titolo e indice se ne vanno subito
   const cropH = el.cropH ?? 0.68, IW0 = el.w ?? 640, IH0 = IW0 * (H / W) * cropH, X0 = (W - IW0) / 2, Y0 = 70;
   const iw = IW0 + (W - IW0) * k, ih = IH0 + (H - IH0) * k, ix = X0 * (1 - k), iy = Y0 * (1 - k), s = iw / W;
@@ -53,7 +54,7 @@ export const EIndex: React.FC<P<"eindex">> = ({ el, start }) => {
         ) : null}
       </div>
       {/* cornice di carta + nastro */}
-      <div style={{ position: "absolute", left: ix - 16 * (1 - k), top: iy - 16 * (1 - k), width: iw + 32 * (1 - k), height: ih + 32 * (1 - k), backgroundColor: KIT.paper, boxShadow: "0 24px 60px rgba(0,0,0,0.5)", transform: `rotate(${(-1.4 * (1 - k)).toFixed(2)}deg)`, opacity: k < 1 ? 1 : 0 }}>
+      <div style={{ position: "absolute", left: ix - 16 * (1 - k), top: iy - 16 * (1 - k), width: iw + 32 * (1 - k), height: ih + 32 * (1 - k), backgroundColor: KIT.paper, boxShadow: "0 24px 60px rgba(0,0,0,0.5)", transform: `rotate(${(-1.4 * (1 - k)).toFixed(2)}deg)` }}>
         <div style={{ position: "absolute", left: 16 * (1 - k), top: 16 * (1 - k), width: iw, height: ih, overflow: "hidden", backgroundColor: "#000" }}>
           <OffthreadVideo muted src={staticFile(el.clip)} style={{ position: "absolute", left: 0, top: 0, width: W * s, height: H * s, filter: GRADE }} />
         </div>

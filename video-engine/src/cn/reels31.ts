@@ -41,50 +41,46 @@ const COACH = (domanda: string) => `${domanda} Commenta ${PAROLA} e ti mando tut
 const CTA_COACH = (title: string) => ({ word: PAROLA, title });
 
 // N1 · perché correre migliora l'umore: endorfine, runner's high, endocannabinoidi (domanda del video 0:33-0:40 + 0:46-1:42)
-const SEG1 = cut([33.0, 40.62], [46.36, 102.05]);
+const SEG1 = cut([46.3, 94.21], [96.64, 102.05]);
 const s1 = (src: number) => fromSrc(src, SEG1);
+// v2 (16/12, secondo giro) «dal grigio al colore»: via l'introduzione e «Eh sì, tutto legale»; due mondi: l'umore (sportwatch) e il meccanismo (dentro il corpo)
 const N1: ReelDef = {
   id: "N1-felice",
   title: "Corri 30 minuti e sei più felice",
-  cover: { kicker: KICKER, lines: ["Corri 30 minuti", "e sei più felice"], accent: "più felice", frame: 356 },
+  cover: { kicker: KICKER, lines: ["Corri 30 minuti", "e sei più felice"], accent: "più felice", frame: 129 },
   props: {
     ...base,
     master: master("N1-felice"),
     segments: SEG1,
     elements: [
-      // aggancio: la domanda si ribalta in avanti (ripete il parlato: sottotitoli spenti)
-      { kind: "ask", at: 0, dur: 2.6, y: 0.5, hideCaps: true, small: "nel corpo e nella mente", big: "Che cosa cambia?" },
-      { kind: "stampok", at: s1(38.35), dur: 2.15, y: 0.5, small: "anche solo", big: "30 minuti al giorno", cues: ["anche", "30"] },
-      { kind: "sparkle", at: s1(46.5), dur: 2.05, y: 0.5, small: "innanzitutto", big: "Sarai più felice", cues: ["innanzitutto", "sarai"] },
-      { kind: "paperscan", at: s1(48.7), dur: 4.85, y: 0.5, a: "Secondo gli studi", b: "Umore migliore", cues: ["secondo", "migliorare"] },
-      // 19,2-23,4 s: primo piano con il mento basso, niente grafiche
-      { kind: "sliderdown", at: s1(62.4), dur: 3.4, y: 0.5, big: "Velocità", small: "simile a una camminata", cues: ["corre", "velocità"] },
-      { kind: "uparrow", at: s1(65.95), dur: 2.45, y: 0.5, small: "puoi percepire un gran", big: "Miglioramento", cues: ["gran"] },
-      { kind: "burst", at: s1(71.1), dur: 4.05, y: 0.5, small: "il tuo corpo produce", big: "Endorfine", tail: "sensazione di benessere", cues: ["produce", "endorfine", "danno"] },
-      { kind: "seal", at: s1(75.7), dur: 4.35, y: 0.5, a: "Runner's high", b: "Sballo da corridore", cues: ["runner's", "sballo"] },
-      { kind: "typeback", at: s1(84.6), dur: 2.7, y: 0.5, text: "Endocannabinoidi" },
-      { kind: "calmline", at: s1(90.6), dur: 4.5, y: 0.55, small: "una sensazione di", a: "Benessere", b: "Relax", cues: ["benessere", "relax"] },
-      { kind: "hilite", at: s1(97.9), dur: 4.1, y: 0.52, a: "Si muove il corpo", b: "Vola la mente", hiAt: 2.9, ltr: true },
+      { kind: "ewatch", at: 0, dur: 7.3333, y: 0.5, lines: ["30 minuti di corsa", "possono cambiare"], box: "il tuo umore?", answer: "Sì: benessere", hardOut: true, onAt: [4.2, 5.9] },
+      // 11,6-15,8 s: primo piano con il mento basso (0,55), niente grafiche
+      { kind: "etiles", at: 16.0, dur: 6.0, y: 0.5, tiles: [{ label: "Velocità", viz: "bars", from: 5, to: 1, lines: ["Camminata"] }, { label: "Umore", viz: "trend", lines: ["Migliora"] }], onAt: [0.15, 3.85] },
+      { kind: "elab", at: 24.4, dur: 4.6, y: 0.5, draw: "chain", big: "Endorfine", sub: "sensazione di benessere", cut: "ytcn31/cut/N1_endorfine.mov", cutFrom: 24.4, cx: 0.5, cyP: 0.42, hardOut: true, onAt: [0.9, 1.5, 3.1] },
+      { kind: "elab", at: 29.9, dur: 3.95, y: 0.5, draw: "eq", big: "Runner's high", bigSerif: true, sub: "= benessere post-corsa", subCaps: true, onAt: [0, 0.3, 1.7] },
+      { kind: "elab", at: 37.7, dur: 6.5, y: 0.5, draw: "dock", big: "Endocannabinoidi", sub: "agiscono sui recettori", hardOut: true, onAt: [0.2, 0.85, 2.8] },
+      { kind: "elab", at: 44.2, dur: 3.7, y: 0.53, draw: "waves", big: "Benessere e relax", hardIn: true, hardOut: true, onAt: [0.2, 1.9] },
+      { kind: "ewords", at: 49.2, dur: 4.0, y: 0.52, a: "Si muove il corpo", b: "vola la mente", maxB: 150, onAt: [0.4, 2.3] },
     ],
-    zooms: [{ at: s1(56.3), dur: 1.6, scale: 1.07 }, { at: s1(86.7), dur: 3.7, scale: 1.07 }],
+    zooms: [{ at: 40.3, dur: 3.9, scale: 1.07, hard: true }],
     sfx: [
-      { at: 0.05, file: "swish", vol: 0.09 },
-      { at: s1(38.35), word: "30", file: "impatto", vol: 0.07 },
-      { at: s1(46.5), word: "felice", file: "brillantini", vol: 0.07 },
-      { at: s1(48.55), word: "secondo", file: "tick", vol: 0.09 },
-      { at: s1(71.1), word: "endorfine", file: "whoosh", vol: 0.07 },
-      { at: s1(75.7), word: "runner's", file: "pop", vol: 0.09 },
-      { at: s1(100.6), file: "zip", vol: 0.07 },
+      { at: 0.05, file: "bip-start", vol: 0.07 },
+      { at: 4.2, file: "brillantini", vol: 0.07 },
+      { at: 16.2, file: "click", vol: 0.09 },
+      { at: 19.85, file: "pop", vol: 0.08 },
+      { at: 24.5, file: "whoosh", vol: 0.06 },
+      { at: 41.75, file: "blip", vol: 0.08 },
+      { at: 51.5, file: "swish", vol: 0.07 },
     ],
-    cta: CTA_COACH("Vuoi iniziare a correre bene?"),
+    cta: { word: "NEI COMMENTI", title: "Dopo una\u00a0corsa ti\u00a0senti\u00a0davvero di\u00a0umore\u00a0migliore?", ask: { options: ["Sì", "Non ci ho mai fatto caso"], invite: "Raccontacelo nei commenti", action: "comment", typed: "Sì" } },
   },
-  didascalia: CAP(`Che cosa cambia nel tuo corpo e nella tua mente se inizi a correre con regolarità, anche solo 30 minuti al giorno?
+  didascalia: CAP(`30 minuti di corsa possono cambiare il tuo umore?
 
 Innanzitutto sarai più felice. Secondo gli studi, una corsa di 30 minuti è sufficiente per migliorare l'umore. E non devi correre veloce: anche chi corre a una velocità simile a una camminata può percepire un gran miglioramento.
 
 Durante una corsa prolungata il corpo produce endorfine, che danno una sensazione di benessere nota come runner's high, il cosiddetto sballo da corridore. E produce anche gli endocannabinoidi, che inducono benessere e relax.
 
-Quando corri non è solo il tuo corpo a muoversi: anche la tua mente vola.`, COACH("Vuoi iniziare a correre nel modo giusto?")),
+Quando corri non è solo il tuo corpo a muoversi: anche la tua mente vola.`, "Dopo una corsa ti senti davvero di umore migliore? Sì, o non ci hai mai fatto caso: raccontacelo nei commenti."),
 };
 
 // N2 · correre è l'attività che brucia più calorie a parità di tempo; 366 in 30 minuti; nato per correre (1:45-2:32)
@@ -132,8 +128,9 @@ Anche se oggi magari non ti sembra così, credimi: anche tu sei nato per correre
 };
 
 // N3 · l'impatto con il terreno rinforza muscoli, tendini, legamenti e ossa, se lo sai sfruttare (2:35-3:37)
-const SEG3 = cut([155.0, 216.92]);
+const SEG3 = cut([155.0, 206.2]);
 const s3 = (src: number) => fromSrc(src, SEG3);
+// v2 (16/12, secondo giro) «la tavola tecnica»: si chiude su «e non subirlo» (via la coda promozionale); impatto → stimolo → adattamento
 const N3: ReelDef = {
   id: "N3-ginocchia",
   title: "Correre fa bene alle ginocchia",
@@ -143,87 +140,77 @@ const N3: ReelDef = {
     master: master("N3-ginocchia"),
     segments: SEG3,
     elements: [
-      // aggancio: la freccia fa inversione (ripete il parlato: sottotitoli spenti)
-      { kind: "uturn", at: 0, dur: 1.95, y: 0.5, hideCaps: true, big: "Contrariamente", small: "a quanto si pensa", cues: ["contrariamente", "a"] },
-      { kind: "joint", at: s3(157.1), dur: 2.55, y: 0.5, small: "correre", big: "Fa bene alle ginocchia", cues: ["correre", "fa"] },
-      { kind: "downline", at: s3(162.3), dur: 5.3, y: 0.5, a: "Chi corre bene", b: "Meno dolori al ginocchio", cues: ["corrono", "meno"] },
-      { kind: "plusstack", at: s3(167.9), dur: 5.35, y: 0.48, small: "correre aiuta", a: "Peso sano", b: "Muscoli e ossa", b2: "più forti", cues: ["aiuta", "peso", "rafforzare"] },
-      { kind: "muscle3", at: s3(173.5), dur: 7.8, y: 0.485, items: ["Muscoli", "Tendini", "Legamenti"], tail: "e anche le ossa", cues: ["muscoli", "tendini", "legamenti", "ossa", "più"] },
-      { kind: "bricks", at: s3(181.6), dur: 6.4, y: 0.5, small: "con il terreno", a: "Nell'impatto", b: "Massa ossea", cues: ["nell'impatto", "ricostruzione"] },
-      { kind: "slab", at: s3(188.3), dur: 3.3, y: 0.5, small: "dopotutto siamo", big: "Animali", big2: "gravitazionali", cues: ["animali", "gravitazionali"] },
+      { kind: "etech", at: 0, dur: 7.0, y: 0.5, mode: "title", icon: "joint", big: ["Correre fa", "davvero male"], boxT: "alle ginocchia?", max: 78, hardIn: true },
+      { kind: "etech", at: 7.3, dur: 5.4, y: 0.5, mode: "note", icon: "down", small: "chi corre bene", big: ["Meno dolori", "al ginocchio"], max: 84, onAt: [0.2, 1.6] },
+      { kind: "etech", at: 15.9, dur: 2.4, y: 0.5, mode: "duo", small: "correre rafforza", big: ["Muscoli", "Ossa"], onAt: [0.1, 1.0, 1.1] },
+      { kind: "etech", at: 18.4, dur: 1.5, y: 0.5, mode: "note", icon: "print", num: "01", step: [0, 3], big: "Impatto", onAt: [0, 0.1] },
+      { kind: "etech", at: 19.9, dur: 4.7, y: 0.5, mode: "note", icon: "pulse", num: "02", step: [1, 3], big: "Stimolo", subs: ["muscoli", "tendini", "legamenti", "ossa"], hardIn: true, onAt: [0, 0, 0.45, 0.95, 1.85, 3.4] },
+      { kind: "etech", at: 24.6, dur: 1.7, y: 0.5, mode: "note", icon: "thick", num: "03", step: [2, 3], big: "Adattamento", sub: "molto più forti", hardIn: true, hardOut: true, onAt: [0, 0, 0.3] },
+      { kind: "etech", at: 28.6, dur: 4.6, y: 0.5, mode: "note", icon: "cells", small: "il corpo avvia la", big: "Ricostruzione", sub: "di massa ossea", onAt: [0.1, 1.6, 3.2] },
+      { kind: "etech", at: 33.5, dur: 5.3, y: 0.5, mode: "note", icon: "g", small: "dopotutto siamo", big: ["Animali", "gravitazionali"], max: 84, onAt: [0, 0.6] },
       // 39,0-45,4 s: primi piani con il mento basso, niente grafiche
-      { kind: "tabs", at: s3(200.5), dur: 5.6, y: 0.5, big: "Quell'impatto", a: "Sfruttarlo", b: "Subirlo", cues: ["quell'impatto", "sfruttare"] },
-      { kind: "yearroll", at: s3(207.9), dur: 5.4, y: 0.56, from: 2026, to: 2016, big: "Da più di 10 anni", small: "", cues: ["dieci", "insegno"] },
+      { kind: "etech", at: 46.8, dur: 4.35, y: 0.5, mode: "choice", icon: "up", big: "Sfruttarlo", b: "Non subirlo", onAt: [0, 1.1, 3.4] },
     ],
-    zooms: [{ at: s3(159.8), dur: 2.4, scale: 1.07 }],
+    zooms: [],
     sfx: [
-      { at: 0.05, file: "swish", vol: 0.09 },
-      { at: s3(157.0), word: "fa", file: "scatto", vol: 0.08 },
-      { at: s3(162.3), word: "meno", file: "zip", vol: 0.07 },
-      { at: s3(173.5), word: "muscoli", file: "pop", vol: 0.09 },
-      { at: s3(181.6), word: "ricostruzione", file: "impatto", vol: 0.07 },
-      { at: s3(188.3), word: "animali", file: "click", vol: 0.1 },
-      { at: s3(207.9), word: "dieci", file: "rullo", vol: 0.07 },
+      { at: 0.1, file: "scatto", vol: 0.07 },
+      { at: 7.35, file: "swish", vol: 0.07 },
+      { at: 18.55, file: "impatto", vol: 0.08 },
+      { at: 19.95, file: "tick", vol: 0.09 },
+      { at: 24.65, file: "click", vol: 0.09 },
+      { at: 30.2, file: "ding", vol: 0.06 },
+      { at: 46.85, file: "whoosh", vol: 0.06 },
     ],
-    cta: CTA_COACH("Vuoi imparare a correre correttamente?"),
+    cta: { word: "NEI COMMENTI", title: "Hai mai evitato di\u00a0correre\u00a0per\u00a0paura delle\u00a0ginocchia?", ask: { invite: "Raccontaci la tua esperienza nei\u00a0commenti", action: "comment", typed: "A me è successo…" } },
   },
-  didascalia: CAP(`Contrariamente a quanto si pensa, correre fa bene alle ginocchia.
+  didascalia: CAP(`Correre fa davvero male alle ginocchia? Contrariamente a quanto si pensa, correre fa bene alle ginocchia.
 
-Gli studi dimostrano che i runner, soprattutto se corrono bene, soffrono meno di dolori al ginocchio rispetto a chi non corre. Correre aiuta a mantenere un peso corporeo sano e a rafforzare muscoli e ossa: ogni impatto con il terreno stimola muscoli, tendini e legamenti, oltre che le ossa, rendendoli molto più forti. È nell'impatto con il terreno che il corpo avvia il processo di ricostruzione di massa ossea.
+Gli studi dimostrano che i runner, soprattutto se corrono bene, soffrono meno di dolori al ginocchio rispetto a chi non corre. Correre aiuta a mantenere un peso corporeo sano e a rafforzare muscoli e ossa: ogni impatto con il terreno stimola muscoli, tendini e legamenti, oltre che le ossa, rendendoli molto più forti.
 
-Siamo animali gravitazionali: abbiamo bisogno dell'impatto a terra dato dalla camminata e dalla corsa per vivere bene, forti, sani e in forma. Quell'impatto, però, dobbiamo saperlo sfruttare a nostro vantaggio e non subirlo.
-
-Per questo da più di dieci anni, con Correre Naturale, insegniamo alle persone a correre correttamente.`, COACH("Vuoi imparare a correre correttamente?")),
+Siamo animali gravitazionali: abbiamo bisogno dell'impatto a terra dato dalla camminata e dalla corsa per vivere bene, forti, sani e in forma. Quell'impatto, però, dobbiamo saperlo sfruttare a nostro vantaggio e non subirlo.`, "Hai mai evitato di correre per paura delle ginocchia? Raccontaci la tua esperienza nei commenti."),
 };
 
 // N4 · muscolo cardiaco, colesterolo, pressione; bastano 10 minuti al giorno (4:00-5:06)
-const SEG4 = cut([240.76, 306.44]);
+const SEG4 = cut([248.5, 283.4], [288.24, 306.44]);
 const s4 = (src: number) => fromSrc(src, SEG4);
+// v2 (16/12, secondo giro) «il battito»: via l'introduzione e «questi sono solo alcuni dei benefici»; il cuore protagonista, quattro etichette dal lato, 10 minuti in grande
 const N4: ReelDef = {
   id: "N4-cuore",
   title: "Che cosa fa la corsa al tuo cuore",
-  cover: { kicker: KICKER, lines: ["Che cosa fa la corsa", "al tuo cuore"], accent: "cuore", frame: 1572 },
+  cover: { kicker: KICKER, lines: ["Che cosa fa la corsa", "al tuo cuore"], accent: "cuore", frame: 300 },
   props: {
     ...base,
     master: master("N4-cuore"),
     segments: SEG4,
     elements: [
-      // aggancio: le due parole si scontrano al centro
-      { kind: "kick", at: 0.1, dur: 4.5, y: 0.55, small: "la corsa migliora", a: "La salute", b: "del cuore" },
-      { kind: "stepn", at: s4(248.6), dur: 2.4, y: 0.5, n: 1, of: 3, lines: ["Rafforza", "il muscolo cardiaco"], cues: ["rafforza", "muscolo"] },
-      { kind: "invest", at: s4(251.2), dur: 5.8, y: 0.48, a: "Flusso sanguigno", b: "Efficienza", big: "Cuore più forte", cues: ["flusso", "l'efficienza", "rendendolo"] },
-      { kind: "stepn", at: s4(260.0), dur: 2.9, y: 0.5, n: 2, of: 3, lines: ["Riduce il rischio", "cardiovascolare"], cues: ["riduce", "malattie"] },
-      { kind: "sliderdown", at: s4(263.1), dur: 4.6, y: 0.5, big: "Colesterolo LDL", small: "quello «cattivo»", cues: ["abbassa", "colesterolo"] },
-      { kind: "uparrow", at: s4(268.0), dur: 3.4, y: 0.5, small: "aumenta quello «buono»", big: "Colesterolo HDL", cues: ["hdl"] },
-      { kind: "stepn", at: s4(274.2), dur: 3.5, y: 0.5, n: 3, of: 3, lines: ["Favorisce", "la circolazione"], cues: ["favorisce", "circolazione"] },
-      { kind: "relief", at: s4(277.9), dur: 5.4, y: 0.5, big: "Vasi più elastici", small: "pressione più bassa", cues: ["migliora", "l'elasticità", "pressione"] },
-      // 42,6-47,4 s: mento basso, niente grafiche; nelle due successive le grafiche stanno più giù
-      { kind: "circled", at: s4(289.3), dur: 4.0, y: 0.57, small: "anche solo", big: "10 minuti al giorno", ring: "10 minuti", cues: ["10"] },
-      { kind: "tank", at: s4(293.4), dur: 3.7, y: 0.57, big: "Rischio cardiaco", tail: "ridotto", cues: ["riduzione", "rischio"] },
-      { kind: "lifeline", at: s4(297.3), dur: 4.2, y: 0.5, a: "Vita più lunga", b: "E più sana", cues: ["vita", "sana"] },
-      { kind: "plusburst", at: s4(302.9), dur: 3.7, y: 0.5, small: "figurati con", big: "30 minuti", cues: ["correre", "30"] },
+      { kind: "eheart", at: 0, dur: 6.9333, y: 0.5, mode: "title", lines: ["Cosa succede al tuo cuore"], box: "quando corri?", cut: "ytcn31/cut/N4_apertura.mov", cutFrom: 0, cx: 0.5, cyP: 0.36, hardIn: true, hardOut: true },
+      { kind: "eheart", at: 7.1, dur: 4.1, y: 0.52, mode: "tab", num: "1", step: [0, 4], lines: ["Cuore più", "efficiente"] },
+      { kind: "eheart", at: 11.5, dur: 2.95, y: 0.52, mode: "tab", num: "2", step: [1, 4], lines: ["Salute", "cardiovascolare"] },
+      { kind: "eheart", at: 16.6, dur: 6.5, y: 0.5, mode: "duo", a: ["LDL", "«cattivo»"], b: ["HDL", "«buono»"], onAt: [0.3, 3.6] },
+      { kind: "eheart", at: 26.2, dur: 3.05, y: 0.52, mode: "tab", num: "3", step: [2, 4], lines: ["Circolazione"] },
+      { kind: "eheart", at: 32.3, dur: 2.55, y: 0.52, mode: "tab", num: "4", step: [3, 4], lines: ["Pressione", "arteriosa"], arrow: "down" },
+      { kind: "eheart", at: 36.7, dur: 2.3, y: 0.53, mode: "num", big: "10", box: "minuti al giorno", hideCaps: true, onAt: [0.1, 0.45] },
+      { kind: "eheart", at: 40.4, dur: 3.4, y: 0.54, mode: "tab", lines: ["Rischio", "cardiaco"], arrow: "down" },
+      { kind: "eheart", at: 44.9, dur: 2.4, y: 0.52, mode: "line", big: "Vita più lunga e sana", onAt: [0.1, 0.4] },
+      { kind: "eheart", at: 51.0, dur: 2.1, y: 0.52, mode: "num", size: 230, big: "30", box: "minuti", onAt: [0.1, 0.5] },
     ],
-    zooms: [{ at: s4(257.3), dur: 2.4, scale: 1.07 }],
+    zooms: [],
     sfx: [
-      { at: 0.15, file: "battito", vol: 0.1 },
-      { at: s4(248.6), word: "rafforza", file: "tick", vol: 0.09 },
-      { at: s4(251.2), word: "flusso", file: "pop", vol: 0.09 },
-      { at: s4(263.1), word: "abbassa", file: "zip", vol: 0.07 },
-      { at: s4(274.2), word: "favorisce", file: "click", vol: 0.1 },
-      { at: s4(289.3), word: "10", file: "scatto", vol: 0.08 },
-      { at: s4(297.3), word: "vita", file: "ding", vol: 0.07 },
+      { at: 0.05, file: "battito", vol: 0.1 },
+      { at: 7.15, file: "swish", vol: 0.07 },
+      { at: 16.9, file: "click", vol: 0.09 },
+      { at: 26.25, file: "whoosh-veloce", vol: 0.06 },
+      { at: 36.8, file: "impatto", vol: 0.08 },
+      { at: 45.0, file: "blip", vol: 0.07 },
+      { at: 51.1, file: "pop", vol: 0.08 },
     ],
-    cta: CTA_COACH("Vuoi iniziare a correre per la tua salute?"),
+    cta: { word: "NEI COMMENTI", title: "Qual è il beneficio per\u00a0il\u00a0cuore che\u00a0ti\u00a0ha\u00a0sorpreso\u00a0di\u00a0più?", ask: { invite: "Scrivilo nei commenti", action: "comment", typed: "La pressione" } },
   },
-  didascalia: CAP(`La corsa è un'attività eccellente per migliorare la salute del cuore.
+  didascalia: CAP(`Cosa succede al tuo cuore quando corri?
 
-1. Rafforza il muscolo cardiaco: aumenta il flusso sanguigno e l'efficienza del cuore, che diventa più forte e più capace di pompare sangue con meno sforzo.
+La corsa rafforza il muscolo cardiaco: aumenta il flusso sanguigno e l'efficienza del cuore, rendendolo più forte e più capace di pompare sangue con meno sforzo. Riduce il rischio di malattie cardiovascolari: correre regolarmente abbassa i livelli di colesterolo LDL, quello «cattivo», e aumenta quelli di HDL, quello «buono», migliorando la salute delle arterie. E poi favorisce la circolazione, perché migliora l'elasticità dei vasi sanguigni e riduce la pressione arteriosa.
 
-2. Riduce il rischio di malattie cardiovascolari: correre regolarmente abbassa i livelli di colesterolo LDL, quello «cattivo», e aumenta quelli di HDL, quello «buono», migliorando la salute delle arterie.
-
-3. Favorisce la circolazione sanguigna: migliora l'elasticità dei vasi sanguigni e riduce la pressione arteriosa.
-
-E il bello è che anche solo 10 minuti al giorno di corsa leggera possono portare a una significativa riduzione del rischio di malattie cardiache, promuovendo una vita più lunga e sana. Figurati di quanti benefici potrai godere se inizi a correre per almeno 30 minuti.`, COACH("Vuoi iniziare a correre per la tua salute?")),
+E sai qual è il bello? Anche solo 10 minuti al giorno di corsa leggera possono portare a una significativa riduzione del rischio di malattie cardiache, promuovendo una vita più lunga e sana. Figurati di quanti benefici potrai godere se inizi a correre per almeno 30 minuti.`, "Qual è il beneficio per il cuore che ti ha sorpreso di più? Scrivilo nei commenti."),
 };
 
 // N5 · neuroplasticità, BDNF, ippocampo, memoria e concentrazione (5:12-6:13, senza «Eh sì»)
