@@ -9,7 +9,7 @@ import { KIT } from "./Elements57";
    e cento puntini dai quali ne cadono ventisei. Carta chiara, inchiostro, verde del marchio: divulgazione pulita, nessuna citazione in grafica.
    Modi di `equarter`:
    "title" = cartoncino del titolo sotto il mento, leggibile dal fotogramma 0: quadrante + righe + parola chiave in riquadro.
-   "page"  = pagina di carta a tutto schermo con Daniele dentro una finestra tonda (`clip` = il master, `fx`,`fy` = centro del volto, `scale`):
+   "page"  = pagina di carta a tutto schermo con Daniele dentro una finestra a foto (`clip` = il master, `fx`,`fy` = centro del volto, `scale`):
              prima «15 minuti al giorno» con il quadrante che si riempie (finisce a `onAt[0]`), poi (`onAt[1]`) i cento puntini e (`onAt[2]`) il numero grande `num`. */
 const SAIRA = "'Saira Condensed', sans-serif";
 const SERIF = "'Instrument Serif', serif";
@@ -74,10 +74,12 @@ export const EQuarter: React.FC<P<"equarter">> = ({ el, start }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: KIT.paper }}>
       <Paper o={0.7} />
-      {/* finestra tonda */}
-      <div style={{ position: "absolute", left: WX - R - 14, top: WY - R - 14, width: 2 * R + 28, height: 2 * R + 28, borderRadius: "50%", border: `5px solid ${KIT.green}` }} />
-      <div style={{ position: "absolute", left: WX - R, top: WY - R, width: 2 * R, height: 2 * R, borderRadius: "50%", overflow: "hidden", boxShadow: "0 14px 40px rgba(24,31,34,0.28)" }}>
-        <OffthreadVideo muted src={staticFile(el.clip ?? "")} style={{ position: "absolute", left: R - fx * W * s, top: R - fy * H * s, width: W * s, height: H * s, filter: GRADE }} />
+      {/* finestra: una foto appoggiata sulla pagina, appena ruotata */}
+      <div style={{ position: "absolute", left: WX - R, top: WY - R, width: 2 * R, height: 2 * R, transform: "rotate(-2deg)" }}>
+        <div style={{ position: "absolute", left: 14, top: 16, width: 2 * R, height: 2 * R, borderRadius: 46, backgroundColor: KIT.green }} />
+        <div style={{ position: "absolute", left: 0, top: 0, width: 2 * R, height: 2 * R, borderRadius: 46, overflow: "hidden", boxShadow: "0 14px 40px rgba(24,31,34,0.28)" }}>
+          <OffthreadVideo muted src={staticFile(el.clip ?? "")} style={{ position: "absolute", left: R - fx * W * s, top: R - fy * H * s, width: W * s, height: H * s, filter: GRADE }} />
+        </div>
       </div>
       {/* primo tempo: 15 minuti al giorno */}
       <div style={{ position: "absolute", left: 0, top: 760 - m * 62, width: W, display: "flex", justifyContent: "center", alignItems: "center", gap: 44 - m * 22, transform: `scale(${(1 - m * 0.74).toFixed(3)})`, transformOrigin: "50% 0%" }}>
