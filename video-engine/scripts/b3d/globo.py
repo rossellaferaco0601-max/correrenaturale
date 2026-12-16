@@ -16,6 +16,7 @@ W = opt("--w", 720, int); SAMPLES = opt("--samples", 300, int); IMG = opt("--img
 SHELL = "--shell" in argv; random.seed(opt("--seed", 3, int))
 PASS = opt("--pass", "beauty")     # beauty | B (senza Daniele né fiocchi) | P0 (piano nero) | P1 (piano = 1,u,v) | fiocchi (sequenza)
 FPS = opt("--fps", 30, int); DUR = opt("--dur", 5.0, float)
+MOUND = opt("--mound", 0.0045, float)   # cumulo di neve davanti al soggetto (basso se si devono vedere i piedi)
 BORDER = (0.07, 0.385, 0.93, 0.805)   # zona della sfera nel fotogramma (x0, y0 dal basso, x1, y1)
 LOGO = os.path.join(ROOT, "public", "brand", "logo-cn-orizzontale-bianco.png")
 
@@ -193,7 +194,7 @@ if SHELL:
 # ---------- neve dentro la sfera ----------
 def snow_h(x, y):
     h = 0.0022 * noise.noise(Vector((x * 70, y * 70, 1.3))) + 0.0008 * noise.noise(Vector((x * 260, y * 260, 4.1)))
-    h += 0.0045 * math.exp(-((x) ** 2 / (2 * 0.016 ** 2) + (y + 0.013) ** 2 / (2 * 0.008 ** 2)))     # cumulo davanti a Daniele
+    h += MOUND * math.exp(-((x) ** 2 / (2 * 0.016 ** 2) + (y + 0.013) ** 2 / (2 * 0.008 ** 2)))     # cumulo davanti a Daniele
     h += 0.004 * math.exp(-((x + 0.02) ** 2 + (y - 0.018) ** 2) / (2 * 0.009 ** 2))
     return h
 bm = bmesh.new(); NR, NS = 48, 128; rings = []
@@ -246,7 +247,7 @@ bpy.data.objects.remove(fir_snow)
 
 # ---------- Daniele vero (foto o fotogramma scontornato) ----------
 dimg = bpy.data.images.load(IMG); dimg.alpha_mode = "STRAIGHT"; dar = dimg.size[0] / dimg.size[1]
-DW = opt("--dw", 0.062, float); DH = DW / dar; DY = 0.004; DZ = opt("--dz", FLOOR - 0.0085, float)
+DW = opt("--dw", 0.062, float); DH = opt("--dh", DW / dar, float); DY = 0.004; DZ = opt("--dz", FLOOR - 0.0085, float)
 bm = bmesh.new(); uv = bm.loops.layers.uv.new()
 vs = [bm.verts.new(p) for p in [(-DW / 2, DY, DZ), (DW / 2, DY, DZ), (DW / 2, DY, DZ + DH), (-DW / 2, DY, DZ + DH)]]
 f = bm.faces.new(vs)
@@ -320,7 +321,7 @@ if PASS == "beauty":
 elif PASS in ("B", "P0", "P1"):
     # lastre in luce lineare (EXR → .npy): si compongono fuori da Blender con scripts/globo_comp.py
     import numpy as np
-    sc.cycles.use_adaptive_sampling = False; sc.cycles.seed = 7
+    sc.cycles.use_adaptive_sampling = (PASS == "B"); sc.cycles.seed = 7      # P0 e P1 con gli stessi campioni: il rumore si annulla nella differenza
     if PASS != "B": set_border()
     sc.render.image_settings.file_format = "OPEN_EXR"; sc.render.image_settings.color_depth = "32"; sc.render.image_settings.color_mode = "RGB"
     exr = OUT + ".exr"; sc.render.filepath = exr; bpy.ops.render.render(write_still=True)
@@ -348,7 +349,7 @@ elif PASS == "fiocchi":
         while len(out) < n:
             c = rng.uniform(-1, 1, (n * 3, 3)) * (RI - 0.003); c = c[(np.linalg.norm(c, axis=1) < RI - 0.003) & (c[:, 2] + ZC > FLOOR + 0.004)]; out = np.vstack([out, c])
         return out[:n]
-    pos = rand_in(N); pos = pos[~((pos[:, 1] < DY + 0.002) & (np.hypot(pos[:, 0] - FACE[0], pos[:, 2] + ZC - FACE[1]) < FACE[2] * 1.2))]; N = len(pos); rad = rng.uniform(0.00016, 0.00046, N) * np.where(rng.random(N) < 0.12, 1.5, 1.0); fall = rng.uniform(0.5, 1.5, N) * 0.0065; alive = np.ones(N, bool)
+    pos = rand_in(N); pos = pos[~((pos[:, 1] < DY + 0.002) & (np.hypot(pos[:, 0] - FACE[0], pos[:, 2] + ZC - FACE[1]) < FACE[2] * 1.2))]; N = len(pos); rad = rng.uniform(0.00016, 0.00046, N) * np.where(rng.random(N) < 0.12, 1.5, 1.0); fall = rng.uniform(0.5, 1.5, N) * opt("--fall", 0.0065, float); alive = np.ones(N, bool)
     ph = rng.uniform(0, 6.28, (N, 3)); vel = np.zeros((N, 3))
     axis = np.array([0.25, 0.15, 1.0]); axis /= np.linalg.norm(axis)
     T0 = opt("--t0", 0.0, float); TAU = opt("--tau", 2.6, float); SUB = 4; dt = 1 / FPS / SUB
@@ -372,12 +373,12 @@ elif PASS == "fiocchi":
             t = T0 + (f * SUB + _) * dt; vel = field(pos, t); pos = pos + vel * dt * alive[:, None]
             r = np.linalg.norm(pos, axis=1); out = r > RI - 0.0025; pos[out] *= ((RI - 0.0025) / r[out])[:, None]
             # volto libero: davanti al piano di Daniele una spinta morbida allontana i fiocchi dalla colonna del volto
-            dx = pos[:, 0] - FACE[0]; dz = pos[:, 2] + ZC - FACE[1]; d = np.maximum(np.hypot(dx, dz), 1e-6); push = np.clip(1 - d / (FACE[2] * 1.5), 0, 1) * (pos[:, 1] < DY + 0.002) * alive
+            dx = pos[:, 0] - FACE[0]; dz = pos[:, 2] + ZC - FACE[1]; d = np.maximum(np.hypot(dx, dz), 1e-6); push = np.clip(1 - d / max(FACE[2] * 1.5, 1e-9), 0, 1) * (pos[:, 1] < DY + 0.002) * alive
             pos[:, 0] += dx / d * push * 0.09 * dt; pos[:, 2] += dz / d * push * 0.09 * dt
             alive &= ~(pos[:, 2] < floor_h(pos) + 0.0006)
         back = [(Vector(pos[i]) + Vector((0, 0, ZC)), rad[i], Vector(vel[i])) for i in range(N) if alive[i] and pos[i, 1] >= DY]
         dface = np.hypot(pos[:, 0] - FACE[0], pos[:, 2] + ZC - FACE[1])
-        front = [(Vector(pos[i]) + Vector((0, 0, ZC)), rad[i] * min(1.0, max(0.0, (dface[i] - FACE[2] * 0.75) / (FACE[2] * 0.25))), Vector(vel[i])) for i in range(N) if alive[i] and pos[i, 1] < DY and dface[i] > FACE[2] * 0.75]
+        front = [(Vector(pos[i]) + Vector((0, 0, ZC)), rad[i] * min(1.0, max(0.0, (dface[i] - FACE[2] * 0.75) / max(FACE[2] * 0.25, 1e-9))), Vector(vel[i])) for i in range(N) if alive[i] and pos[i, 1] < DY and dface[i] > FACE[2] * 0.75]
         objs = [flake_mesh("fb", back, m_back), flake_mesh("ff", front, m_front)]
         sc.render.filepath = os.path.join(OUT, f"f{f:04d}.png"); bpy.ops.render.render(write_still=True)
         for o in objs:
