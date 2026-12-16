@@ -25,6 +25,10 @@ const Swoosh: React.FC<{ w: number; k: number; color?: string; seed?: number }> 
   return <svg width={w} height={34} viewBox={`0 0 ${w} 34`} style={{ display: "block", overflow: "visible" }}><path d={d} fill="none" stroke={color} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} /></svg>;
 };
 
+const Shade: React.FC<{ top: number; op: number }> = ({ top, op }) => (
+  <div style={{ position: "absolute", left: 0, top: top - 70, width: W, height: 500, background: "radial-gradient(ellipse 58% 50% at 50% 50%, rgba(6,10,6,0.66) 0%, rgba(6,10,6,0.4) 45%, rgba(6,10,6,0) 100%)", opacity: op }} />
+);
+
 export const EFace: React.FC<P<"eface">> = ({ el, start }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -72,23 +76,25 @@ export const EFace: React.FC<P<"eface">> = ({ el, start }) => {
     const c = local - cueF(el, cur, fps, cur * 1.4), word = items[cur], size = fitS(word, 960, el.max ?? 190, 110);
     const k = interpolate(c, [0, 10], [0, 1], { ...CL, easing: EX });
     return (
+      <><Shade top={T} op={(1 - outK) * interpolate(local, [0, 8], [0, 1], CL)} />
       <div style={{ position: "absolute", left: 0, top: T, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: 1 - outK }}>
         <div style={{ display: "flex", gap: 14, marginBottom: 6 }}>
           {items.map((_, i) => <div key={i} style={{ width: i === cur ? 64 : 22, height: 10, borderRadius: 5, backgroundColor: i <= cur ? KIT.mint : "rgba(255,255,255,0.45)", boxShadow: "0 2px 8px rgba(0,0,0,0.5)" }} />)}
         </div>
         <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: size, lineHeight: 1.02, color: "#fff", textShadow: SOFT, whiteSpace: "nowrap", opacity: Math.min(1, k * 2.5), transform: `translateY(${((1 - k) * 34).toFixed(1)}px)` }}>{word}</div>
         <Swoosh w={Math.min(900, word.length * size * 0.4 + 40)} k={interpolate(c, [4, 20], [0, 1], { ...CL, easing: EX })} seed={cur} />
-      </div>
+      </div></>
     );
   }
 
   // line
   const c0 = local - cueF(el, 0, fps, 0.2), c1 = local - cueF(el, 1, fps, 0.9), big = el.big ?? "", size = fitS(big, 960, 180, 110);
   return (
+    <><Shade top={T} op={(1 - outK) * interpolate(c0, [0, 8], [0, 1], CL)} />
     <div style={{ position: "absolute", left: 0, top: T, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: 1 - outK }}>
       {el.small ? <div style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: 76, lineHeight: 1.1, color: "#fff", textTransform: "uppercase", letterSpacing: 4, textShadow: SOFT, whiteSpace: "nowrap", opacity: interpolate(c0, [0, 8], [0, 1], CL) }}>{el.small}</div> : null}
       <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: size, lineHeight: 1.02, color: KIT.mint, textShadow: SOFT, whiteSpace: "nowrap", opacity: interpolate(c1, [0, 8], [0, 1], CL), transform: `translateY(${((1 - interpolate(c1, [0, 10], [0, 1], { ...CL, easing: EX })) * 30).toFixed(1)}px)` }}>{big}</div>
       <Swoosh w={Math.min(900, big.length * size * 0.4 + 40)} k={interpolate(c1, [5, 22], [0, 1], { ...CL, easing: EX })} color="#fff" />
-    </div>
+    </div></>
   );
 };

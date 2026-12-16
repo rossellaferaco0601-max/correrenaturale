@@ -20,7 +20,6 @@ const EX = Easing.bezier(0.16, 1, 0.3, 1);
 const CW = 924, CX = (W - CW) / 2;
 const GLASS: React.CSSProperties = { background: "linear-gradient(160deg, rgba(24,31,34,0.96) 0%, rgba(16,22,24,0.97) 100%)", border: "2px solid rgba(232,248,254,0.3)", boxShadow: "0 22px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3)" };
 const LIGHT: React.CSSProperties = { backgroundColor: KIT.sky, border: `3px solid ${KIT.ink}`, boxShadow: "0 20px 54px rgba(0,0,0,0.42), 0 4px 12px rgba(0,0,0,0.28)" };
-const SOFT = "0 3px 0 rgba(8,12,8,0.3), 0 8px 30px rgba(0,0,0,0.66), 0 0 4px rgba(8,12,8,0.75)";
 const fit = (t: string, w: number, max: number, em = 0.48) => Math.max(64, Math.min(max, Math.floor(w / (Math.max(1, t.length) * em))));
 const SUN = ["#FFC24D", "#FFE27A", "#FF9A5A"];
 const SKY = [
@@ -131,18 +130,18 @@ export const EDay: React.FC<P<"eday">> = ({ el, start }) => {
           <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 150, lineHeight: 1.0, color: KIT.green, whiteSpace: "nowrap" }}>{pv ? pv.big : el.big}</span>
           <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 84, lineHeight: 1.0, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>{pv ? pv.small : el.small}</span>
         </div>
-        {el.note ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 76, lineHeight: 1.0, color: KIT.ink, whiteSpace: "nowrap", opacity: interpolate(local - cueF(el, 2, fps, 2.2), [0, 9], [0, 1], CL) }}>{el.note}</div> : null}
+        {el.note ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 76, lineHeight: 1.0, color: KIT.ink, whiteSpace: "nowrap", overflow: "hidden", height: interpolate(local - cueF(el, 2, fps, 2.2), [-7, 1], [0, 84], { ...CL, easing: EX }), marginTop: interpolate(local - cueF(el, 2, fps, 2.2), [-7, 1], [-10, 0], CL), opacity: interpolate(local - cueF(el, 2, fps, 2.2), [0, 9], [0, 1], CL) }}>{el.note}</div> : null}
       </div>
     );
   }
 
-  // close
-  const c0 = local - cueF(el, 0, fps, 0.2), c1 = local - cueF(el, 1, fps, 1.0), big = el.big ?? "";
+  // close: stesso cartello scuro del titolo (la giornata si chiude), così la riga in corsivo non si perde sul logo della maglietta
+  const c0 = local - cueF(el, 0, fps, 0.2), c1 = local - cueF(el, 1, fps, 1.0), big = el.big ?? "", kin = interpolate(c0, [0, 10], [0, 1], { ...CL, easing: EX });
   return (
-    <div style={{ position: "absolute", left: 0, top: T, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: 1 - outK }}>
-      <div style={{ opacity: interpolate(c0, [0, 8], [0, 1], CL) }}><Arc w={520} h={84} u={interpolate(c0, [0, durF], [0.1, 0.9], CL)} color="#fff" sun={SUN[1]} r={13} /></div>
-      {el.small ? <div style={{ marginTop: 8, fontFamily: SAIRA, fontWeight: 700, fontSize: 72, lineHeight: 1.1, color: "#fff", textTransform: "uppercase", letterSpacing: 4, textShadow: SOFT, whiteSpace: "nowrap", opacity: interpolate(c0, [0, 8], [0, 1], CL) }}>{el.small}</div> : null}
-      <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: Math.max(96, Math.min(170, Math.floor(960 / (big.length * 0.4)))), lineHeight: 1.0, color: "#fff", textShadow: SOFT, whiteSpace: "nowrap", clipPath: `inset(-10px ${((1 - interpolate(c1, [0, 16], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) })) * 100).toFixed(1)}% -24px -10px)` }}>{big}</div>
+    <div style={{ position: "absolute", left: CX, top: T, width: CW, borderRadius: 36, padding: "16px 0 30px 0", display: "flex", flexDirection: "column", alignItems: "center", ...GLASS, opacity: Math.min(1, kin * 1.6) * (1 - outK), transform: `translateY(${((1 - kin) * 46).toFixed(1)}px)` }}>
+      <Arc w={520} h={84} u={interpolate(c0, [0, durF], [0.1, 0.9], CL)} color="#fff" sun={SUN[1]} r={13} />
+      {el.small ? <div style={{ marginTop: 8, fontFamily: SAIRA, fontWeight: 700, fontSize: 72, lineHeight: 1.1, color: KIT.sky, textTransform: "uppercase", letterSpacing: 4, whiteSpace: "nowrap" }}>{el.small}</div> : null}
+      <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: Math.max(72, Math.min(170, Math.floor((CW - 80) / (big.length * 0.4)))), lineHeight: 1.05, color: "#fff", whiteSpace: "nowrap", clipPath: `inset(-10px ${((1 - interpolate(c1, [0, 16], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) })) * 100).toFixed(1)}% -24px -10px)` }}>{big}</div>
     </div>
   );
 };

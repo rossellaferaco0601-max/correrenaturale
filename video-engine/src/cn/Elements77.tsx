@@ -72,7 +72,7 @@ export const EMeter: React.FC<P<"emeter">> = ({ el, start }) => {
   if (mode === "screen") {
     // schermata a tutto schermo del primo blocco: due righe, la seconda si accende a `onAt[0]` mentre la barra va da 10 a 30
     const c0 = local - cueF(el, 0, fps, 2.3), f = 1 / 3 + interpolate(c0, [0, 22], [0, 2 / 3], { ...CL, easing: EX }), rows = [el.a ?? ["", "", ""], el.b ?? ["", "", ""]];
-    const SBW = W - 156;
+    const SBW = W - 214;   // il «30'» finisce a 938 px: dentro la zona sicura (972)
     return (
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, backgroundColor: KIT.paper, clipPath: el.hardIn ? undefined : `inset(0 0 ${((1 - interpolate(local, [0, 9], [0, 1], { ...CL, easing: EX })) * 100).toFixed(1)}% 0)` }}>
         <Paper />
@@ -172,15 +172,14 @@ export const EMeter: React.FC<P<"emeter">> = ({ el, start }) => {
     );
   }
 
-  // end
-  const c0 = local - cueF(el, 0, fps, 0.2), c1 = local - cueF(el, 1, fps, 1.0), big = el.big ?? "";
-  const SOFT = "0 3px 0 rgba(8,12,8,0.3), 0 8px 30px rgba(0,0,0,0.66), 0 0 4px rgba(8,12,8,0.75)";
+  // end: sul cartoncino del reel (come le altre schede), così la riga in corsivo non si perde su maglietta e mani
+  const c0 = local - cueF(el, 0, fps, 0.2), c1 = local - cueF(el, 1, fps, 1.0), big = el.big ?? "", kin = interpolate(c0, [0, 10], [0, 1], { ...CL, easing: EX });
   return (
-    <div style={{ position: "absolute", left: 0, top: T, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: 1 - outK }}>
-      {el.small ? <div style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: 72, lineHeight: 1.1, color: "#fff", textTransform: "uppercase", letterSpacing: 4, textShadow: SOFT, whiteSpace: "nowrap", opacity: interpolate(c0, [0, 8], [0, 1], CL) }}>{el.small}</div> : null}
-      <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: Math.max(96, Math.min(170, Math.floor(960 / (big.length * 0.4)))), lineHeight: 1.0, color: "#fff", textShadow: SOFT, whiteSpace: "nowrap", clipPath: `inset(-10px ${((1 - interpolate(c1, [0, 16], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) })) * 100).toFixed(1)}% -24px -10px)` }}>{big}</div>
-      <div style={{ marginTop: 16, width: 560, height: 14, borderRadius: 7, backgroundColor: "rgba(255,255,255,0.35)", overflow: "hidden", opacity: interpolate(c0, [0, 8], [0, 1], CL) }}>
-        <div style={{ width: `${(27 + 3.5 * Math.sin(t * 1.9)).toFixed(1)}%`, height: "100%", borderRadius: 7, backgroundColor: KIT.mint }} />
+    <div style={{ position: "absolute", left: CX, top: T, width: CW, borderRadius: 34, padding: "18px 0 30px 0", display: "flex", flexDirection: "column", alignItems: "center", ...CARD, opacity: Math.min(1, kin * 1.6) * (1 - outK), transform: `translateY(${((1 - kin) * 46).toFixed(1)}px)` }}>
+      {el.small ? <div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 72, lineHeight: 1.1, color: KIT.green, textTransform: "uppercase", letterSpacing: 4, whiteSpace: "nowrap" }}>{el.small}</div> : null}
+      <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: Math.max(72, Math.min(170, Math.floor((CW - 80) / (big.length * 0.4)))), lineHeight: 1.05, color: KIT.ink, whiteSpace: "nowrap", clipPath: `inset(-10px ${((1 - interpolate(c1, [0, 16], [0, 1], { ...CL, easing: Easing.out(Easing.cubic) })) * 100).toFixed(1)}% -24px -10px)` }}>{big}</div>
+      <div style={{ marginTop: 18, width: 560, height: 14, borderRadius: 7, backgroundColor: "rgba(24,31,34,0.16)", overflow: "hidden" }}>
+        <div style={{ width: `${(27 + 3.5 * Math.sin(t * 1.9)).toFixed(1)}%`, height: "100%", borderRadius: 7, backgroundColor: KIT.green }} />
       </div>
     </div>
   );
