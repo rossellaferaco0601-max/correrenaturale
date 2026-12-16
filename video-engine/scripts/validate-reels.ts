@@ -36,7 +36,7 @@ for (const r of REELS) {
       const y = iv[j];
       const full = (n: string) => /\.(orbit|drill|guide|pair|lifebar|fulltext|slides|renew|versus|plan)/.test(n);
       const edge = (n: string) => /\.(ambient|eprop|esprout)/.test(n);   // effetto sui bordi dello schermo: convive con la grafica della zona centrale (`esprout`, P2: il cartello del titolo sta sotto il mento mentre la sigla è ai lati della testa)
-      const chain = (n: string) => /\.(elab|etech|eneuro|enight|escan|einst|ecount|espot|equarter|ering|eday|emeter|eface)/.test(n);   // stessa scena che continua oltre uno stacco (hardOut → hardIn): attaccate ma mai sovrapposte
+      const chain = (n: string) => /\.(elab|etech|eneuro|enight|escan|einst|ecount|espot|equarter|ering|eday|emeter|eface|efesta)/.test(n);   // stessa scena che continua oltre uno stacco (hardOut → hardIn): attaccate ma mai sovrapposte
       if (chain(x.name) && chain(y.name) && (x.a >= y.b || y.a >= x.b)) continue;
       if (!(full(x.name) && full(y.name)) && !edge(x.name) && !edge(y.name) && x.a < y.b + 3 && y.a < x.b + 3) problems.push(`si sovrappone a ${y.name} (${(y.a / 30).toFixed(2)}-${(y.b / 30).toFixed(2)})`);
     }
