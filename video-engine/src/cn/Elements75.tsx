@@ -48,9 +48,13 @@ export const ERing: React.FC<P<"ering">> = ({ el, start }) => {
   if (mode === "open") {
     const oF = Math.round((el.open ?? el.dur - 0.6) * fps), k = interpolate(local, [oF, durF - 1], [0, 1], { ...CL, easing: Easing.bezier(0.65, 0, 0.3, 1) });
     if (k >= 1) return null;   // ultimo fotogramma: il tondo coincide con il video vero
-    const R0 = 272, WX = W / 2, WY = 468, s0 = el.scale ?? 1, fx = el.fx ?? 0.5, fy = el.fy ?? 0.33;
-    const R = R0 + (1560 - R0) * k, cx = WX + (W / 2 - WX) * k, cy = WY + (H / 2 - WY) * k, s = s0 + (1 - s0) * k;
-    const vx = (WX - fx * W * s0) * (1 - k), vy = (WY - fy * H * s0) * (1 - k), tk = 1 - interpolate(k, [0, 0.4], [0, 1], CL);
+    // `shots`: [da (s dall'inizio), fx, fy, scala] per ogni inquadratura sotto il tondo: la testa resta INTERA nel tondo anche quando cambia la ripresa (P4, 16/12)
+    const sh = [...(el.shots ?? [])].reverse().find((q) => local >= Math.round(q[0] * fps));
+    const R0 = 272, WX = W / 2, WY = 468, s0 = sh ? sh[3] : el.scale ?? 1, fx = sh ? sh[1] : el.fx ?? 0.5, fy = sh ? sh[2] : el.fy ?? 0.33;
+    // due tempi: prima il video cresce DENTRO il tondo fino alla grandezza vera (kA), poi il tondo si apre (kB): il bordo del video non si vede mai
+    const kA = interpolate(k, [0, 0.45], [0, 1], CL), kB = interpolate(k, [0.45, 1], [0, 1], CL);
+    const R = R0 + (1560 - R0) * kB, cx = WX + (W / 2 - WX) * kB, cy = WY + (H / 2 - WY) * kB, s = s0 + (1 - s0) * kA;
+    const vx = (WX - fx * W * s0) * (1 - kA), vy = (WY - fy * H * s0) * (1 - kA), tk = 1 - interpolate(k, [0, 0.4], [0, 1], CL);
     const big = Math.min(...lines.map((l) => fit(l, 960, 100)));
     return (
       <AbsoluteFill>

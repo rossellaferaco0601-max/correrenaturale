@@ -101,7 +101,7 @@ export const ESpot: React.FC<P<"espot">> = ({ el, start }) => {
   }
 
   if (mode === "equal") {
-    const pre = el.pre ?? "", c0 = local - cueF(el, 0, fps, 0.5), fl = Math.min(...lines.map((s) => fit(s, CW - 400, 96)));
+    const pre = el.pre ?? "", c0 = local - cueF(el, 0, fps, 0.5), fl = Math.min(...lines.map((s) => fit(s, CW - 480, 96)));
     return (
       <AbsoluteFill style={{ opacity: Math.min(1, inK * 1.6) * (1 - outK), transform: `translateY(${((1 - inK) * 60 + outK * 36).toFixed(1)}px)` }}>
         <div style={{ position: "absolute", left: CX, top: T, width: CW, height: 268, borderRadius: 40, display: "flex", alignItems: "center", ...GLASS }}>

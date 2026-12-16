@@ -168,7 +168,7 @@ const P4: ReelDef = {
   cover: { kicker: KICKER, lines: ["La corsa tiene giovane", "il tuo cervello"], accent: "giovane", frame: 506 },
   props: { ...base, master: master("P4-giovane"), segments: SEG4,
     elements: [
-      { kind: "ering", at: 0, dur: 7.4, y: 0.6, mode: "open", clip: master("P4-giovane"), fx: 0.5, fy: 0.33, scale: 1, open: 6.8, lines: ["Il tuo cervello può", "continuare a cambiare"], small: "anche dopo i", box: "60", unit: "anni", hardIn: true },
+      { kind: "ering", at: 0, dur: 7.4, y: 0.6, mode: "open", clip: master("P4-giovane"), fx: 0.5, fy: 0.235, scale: 0.66, shots: [[0, 0.5, 0.235, 0.66], [3.4, 0.53, 0.28, 0.54]], open: 6.8, lines: ["Il tuo cervello può", "continuare a cambiare"], small: "anche dopo i", box: "60", unit: "anni", hardIn: true },
       { kind: "ering", at: 8.3, dur: 2.6, y: 0.5, mode: "flow", big: "Flusso sanguigno", small: "al cervello", onAt: [0.7] },
       { kind: "ering", at: 12.07, dur: 3.33, y: 0.5, mode: "sigla", big: "VEGF", small: "Fattore di crescita vascolare", hardOut: true, onAt: [0.23, 1.63] },
       { kind: "ering", at: 23.85, dur: 4.85, y: 0.62, mode: "page", num: "6", unit: "mesi", n: 6, lines: ["correre regolarmente"], big: "Ippocampo", small: "più volume", hardOut: true, onAt: [1.65, 2.9] },

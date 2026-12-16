@@ -262,7 +262,7 @@ const s6 = (src: number) => fromSrc(src, SEG6);
 const N6: ReelDef = {
   id: "N6-sonno",
   title: "Correre può aiutarti a dormire meglio",
-  cover: { kicker: KICKER, lines: ["Correre può aiutarti", "a dormire meglio"], accent: "dormire meglio", frame: 180 },
+  cover: { kicker: KICKER, lines: ["Correre può aiutarti", "a dormire meglio"], accent: "dormire meglio", frame: 86 },
   props: {
     ...base,
     master: master("N6-sonno"),
