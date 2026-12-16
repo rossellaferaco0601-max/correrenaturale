@@ -47,3 +47,7 @@ video-engine/public/ytcn32/
 video-engine/public/ytcn30/
 video-engine/public/ytcn27/
 video-engine/work/sorgenti_drive.txt
+
+# palla di neve: modelli e texture scaricati (Poly Haven), si riscaricano
+video-engine/work/globo/assets/
+video-engine/work/globo/*.blend*
