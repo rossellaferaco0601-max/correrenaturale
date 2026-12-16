@@ -124,7 +124,7 @@ const Q3: ReelDef = {
       { kind: "efesta", mode: "timer", at: s3(134.47), dur: 2.8, y: 0.6, hideCaps: true, hardIn: true, big: "20", unit: "minuti", small: "di cammino dopo aver mangiato", frac: 1 / 3, onAt: [0.15, 0.7, 1.15] },
       { kind: "efesta", mode: "stops", at: s3(137.4), dur: 7.1, y: 0.46, items: ["Picchi glicemici", "Digestione", "Pesantezza"], dirs: ["down", "up", "down"], onAt: [0.35, 2.05, 3.6] },
       { kind: "efesta", mode: "timer3", at: s3(145.6), dur: 5.4, y: 0.47, lines: ["20, 45 o 60 minuti?"], marks: ["20", "45", "60"], note: "inizia da quello che riesci a fare", onAt: [0.2, 1.55, 3.15, 3.9] },
-      { kind: "efesta", mode: "word", at: s3(153.85), dur: 2.85, y: 0.47, small: "il resto della giornata", big: "senza sensi di colpa", onAt: [0.05, 1.5] },
+      { kind: "efesta", mode: "word", at: s3(153.85), dur: 2.85, y: 0.47, small: "sentendoti meglio", big: "senza sensi di colpa", onAt: [0.05, 1.5] },
     ],
     sfx: [
       { at: 0.1, file: "passi-corsa", vol: 0.06 },
