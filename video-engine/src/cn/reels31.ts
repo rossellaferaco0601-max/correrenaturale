@@ -216,141 +216,132 @@ E sai qual è il bello? Anche solo 10 minuti al giorno di corsa leggera possono 
 // N5 · neuroplasticità, BDNF, ippocampo, memoria e concentrazione (5:12-6:13, senza «Eh sì»)
 const SEG5 = cut([312.0, 373.3]);
 const s5 = (src: number) => fromSrc(src, SEG5);
+// v2 (16/12, secondo giro) «la rete»: rete di neuroni dietro Daniele, sigla BDNF, lenti a capsula; nel finale niente doppioni tra grafica e sottotitoli
 const N5: ReelDef = {
   id: "N5-cervello",
-  title: "Se corri il cervello lavora meglio",
-  cover: { kicker: KICKER, lines: ["Se corri il cervello", "lavora meglio"], accent: "cervello", frame: 1456 },
+  title: "Correre allena anche il tuo cervello",
+  cover: { kicker: KICKER, lines: ["Correre allena", "anche il tuo cervello"], accent: "cervello", frame: 1456 },
   props: {
     ...base,
     master: master("N5-cervello"),
     segments: SEG5,
     elements: [
-      // aggancio: il processore con il nucleo che pulsa
-      { kind: "chip", at: 0.1, dur: 4.15, y: 0.54, big: "Neuroplasticità", small: "e crescita cerebrale", cues: ["correre", "crescita"] },
-      { kind: "trend", at: s5(316.5), dur: 4.5, y: 0.5, small: "durante la corsa", big: "Più BDNF", cues: ["aumenta", "produzione"] },
-      { kind: "soft2", at: s5(321.3), dur: 2.55, y: 0.5, size: 100, lines: ["Brain Derived", "Neurotrophic Factor"], lime: "Neurotrophic", cues: ["brain", "neurotrophic"] },
-      // 12,0-18,3 s: mento basso; una riga sola, in basso
-      { kind: "swap3", at: s5(325.3), dur: 4.0, y: 0.585, items: ["Crescita", "Riparazione", "Sopravvivenza"], cues: ["crescita", "riparazione", "sopravvivenza"] },
-      { kind: "plusburst", at: s5(330.5), dur: 3.7, y: 0.56, small: "la corsa forma", big: "Nuovi neuroni", cues: ["favorisce", "nuovi"] },
-      { kind: "pinmap", at: s5(334.4), dur: 5.4, y: 0.56, a: "Ippocampo", b: "Memoria", cues: ["nell'ippocampo", "memoria"] },
-      { kind: "link2", at: s5(340.8), dur: 9.0, y: 0.5, a: "Sinapsi più forti", b: "Apprendimento", b2: "Adattamento", cues: ["connessioni", "l'apprendimento", "adattarsi"] },
-      { kind: "plus", at: s5(352.6), dur: 4.6, y: 0.5, small: "se corri nel modo corretto", a: "Memoria", b: "Concentrazione", cues: ["memoria", "e", "concentrazione"] },
-      { kind: "gauges", at: s5(357.4), dur: 3.1, y: 0.5, rows: ["A breve termine", "A lungo termine"], big: "Memoria", cues: ["breve", "lungo", "aumenterà"] },
-      { kind: "forge", at: s5(360.6), dur: 3.8, y: 0.5, a: "Flusso sanguigno", b: "Neurogenesi", small: "grazie a", cues: ["flusso", "neurogenesi"] },
-      { kind: "toggle", at: s5(365.5), dur: 4.9, y: 0.5, small: "anche la tua capacità di", big: "Concentrazione", cues: ["capacità", "concentrazione", "controllo"] },
-      { kind: "regrid", at: s5(370.7), dur: 3.0, y: 0.52, big: "Compiti complessi", small: "più facili da affrontare", cues: ["affrontare", "compiti", "complessi"] },
+      { kind: "eneuro", at: 0, dur: 7.5, y: 0.5, mode: "open", lines: ["Correre allena anche"], box: "il tuo cervello", cut: "ytcn31/cut/N5_rete.mov", cutFrom: 0, cx: 0.5, cyP: 0.3, hardIn: true, hardOut: true, onAt: [7.1] },
+      { kind: "eneuro", at: 7.5, dur: 4.5, y: 0.5, mode: "acro", letters: "BDNF", words: ["Brain", "Derived", "Neurotrophic", "Factor"], cut: "ytcn31/cut/N5_rete.mov", cutFrom: 0, cx: 0.5, cyP: 0.3, hardIn: true, hardOut: true, hideCaps: true, onAt: [0.15, 1.82, 2.26, 2.94, 3.74] },
+      // 12,0-18,3 s: mento basso; la formula sta più giù e sostituisce i sottotitoli
+      { kind: "eneuro", at: 12.0, dur: 5.25, y: 0.585, mode: "list", big: "BDNF", head: "= proteina fondamentale per", rows: ["Crescita", "Riparazione", "Sopravvivenza"], foot: "dei neuroni", hardIn: true, hideCaps: true, onAt: [1.75, 2.42, 3.36, 4.5] },
+      { kind: "eneuro", at: 20.4, dur: 7.3, y: 0.53, mode: "brain", labels: ["Nuovi neuroni", "Ippocampo", "Memoria", "Apprendimento"], onAt: [0.7, 2.86, 0.6, 2.86, 5.38, 6.44] },
+      { kind: "eneuro", at: 29.2, dur: 3.8, y: 0.5, mode: "link", small: "connessioni sinaptiche", big: "Più forti", onAt: [0.2, 1.5] },
+      { kind: "eneuro", at: 42.4, dur: 2.33, y: 0.5, mode: "duo", a: "Memoria", b: "Concentrazione", hardOut: true, onAt: [0.2, 1.1] },
+      { kind: "eneuro", at: 44.9, dur: 3.3, y: 0.5, mode: "mem", big: "Memoria", small: "a breve e a lungo termine", hardOut: true, hideCaps: true, onAt: [0.3, 1.1] },
+      { kind: "eneuro", at: 55.5, dur: 3.0, y: 0.52, mode: "focus", big: "Concentrazione", small: "e controllo dell'attenzione", cx: 0.5, cyP: 0.3, r: 330, hardOut: true, hideCaps: true, onAt: [0.1, 0.2, 1.45] },
+      { kind: "eneuro", at: 58.5, dur: 2.7, y: 0.52, mode: "focus", cx: 0.5, cyP: 0.3, r: 330, hardIn: true },
     ],
     zooms: [],
     sfx: [
-      { at: 0.15, file: "blip", vol: 0.08 },
-      { at: s5(316.5), word: "bdnf", file: "swish", vol: 0.08 },
-      { at: s5(334.4), word: "nell'ippocampo", file: "pop", vol: 0.09 },
-      { at: s5(340.8), word: "connessioni", file: "click", vol: 0.1 },
-      { at: s5(352.6), word: "concentrazione", file: "ding", vol: 0.07 },
-      { at: s5(365.5), word: "controllo", file: "scatto", vol: 0.08 },
-      { at: s5(370.7), word: "compiti", file: "tick", vol: 0.09 },
+      { at: 0.1, file: "swish", vol: 0.07 },
+      { at: 7.65, file: "impatto", vol: 0.1 },
+      { at: 13.75, file: "click", vol: 0.1 },
+      { at: 23.26, file: "pop", vol: 0.09 },
+      { at: 30.7, file: "blip", vol: 0.08 },
+      { at: 43.5, file: "ding", vol: 0.07 },
+      { at: 55.66, file: "scatto", vol: 0.09 },
     ],
-    cta: CTA_COACH("Vuoi correre nel modo corretto?"),
+    cta: { word: "NEI COMMENTI", title: "Conoscevi già il\u00a0BDNF?", ask: { options: ["Sì", "No"], invite: "Scrivi «sì» oppure «no» nei\u00a0commenti", action: "comment", typed: "No" } },
   },
-  didascalia: CAP(`Correre stimola la neuroplasticità e la crescita cerebrale.
+  didascalia: CAP(`Correre allena anche il tuo cervello.
 
-Durante la corsa il cervello aumenta la produzione di BDNF (Brain Derived Neurotrophic Factor), una proteina fondamentale per la crescita, la riparazione e la sopravvivenza dei neuroni. Non solo: la corsa favorisce la formazione di nuovi neuroni, specialmente nell'ippocampo, una regione chiave per la memoria e per l'apprendimento. E grazie a connessioni sinaptiche più forti diventano più facili l'apprendimento e la capacità di adattarsi a nuove situazioni.
+Correre stimola la neuroplasticità e la crescita cerebrale. Durante la corsa il cervello aumenta la produzione di BDNF (Brain Derived Neurotrophic Factor), una proteina fondamentale per la crescita, la riparazione e la sopravvivenza dei neuroni.
 
-Correre, e farlo nel modo corretto, potenzia la memoria e la concentrazione: la memoria a breve e a lungo termine aumenta grazie all'aumento del flusso sanguigno e alla neurogenesi. E lo stesso succede alla capacità di concentrazione e di controllo dell'attenzione, utile per affrontare compiti complessi.`, COACH("Vuoi imparare a correre nel modo corretto?")),
+Non solo: la corsa favorisce la formazione di nuovi neuroni, specialmente nell'ippocampo, una regione chiave per la memoria e per l'apprendimento. E grazie a connessioni sinaptiche più forti diventano più facili l'apprendimento e la capacità di adattarsi a nuove situazioni.
+
+Correre, e farlo nel modo corretto, potenzia la memoria e la concentrazione: la memoria a breve e a lungo termine aumenta grazie all'aumento del flusso sanguigno e alla neurogenesi. E lo stesso succede alla capacità di concentrazione e di controllo dell'attenzione, utile per affrontare compiti complessi.`, "Conoscevi già il BDNF? Scrivi «sì» oppure «no» nei commenti."),
 };
 
 // N6 · cortisolo, sonno profondo, ritmi circadiani e luce naturale (6:16-7:35, senza la frase sul sistema nervoso autonomo)
-const SEG6 = cut([376.36, 420.42], [426.42, 455.06]);
+const SEG6 = cut([378.09, 420.42], [426.42, 437.44], [448.2, 455.06]);
 const s6 = (src: number) => fromSrc(src, SEG6);
+// v2 (16/12, secondo giro) «le tre schermate»: parte da «La corsa infatti…», via la frase sulla luce naturale (ripete i ritmi circadiani);
+// apertura tutta in grafica che diventa cartello, poi tre schermate (1 rilassamento · 2 sonno profondo · 3 ritmo circadiano) al posto di tre inquadrature intere
 const N6: ReelDef = {
   id: "N6-sonno",
-  title: "Se corri dormi meglio",
-  cover: { kicker: KICKER, lines: ["Se corri", "dormi meglio"], accent: "dormi meglio", frame: 180 },
+  title: "Correre può aiutarti a dormire meglio",
+  cover: { kicker: KICKER, lines: ["Correre può aiutarti", "a dormire meglio"], accent: "dormire meglio", frame: 180 },
   props: {
     ...base,
     master: master("N6-sonno"),
     segments: SEG6,
     elements: [
-      // 0-1,7 s: primo piano stretto (mento basso), parlano i sottotitoli; la luna arriva sull'inquadratura dopo
-      { kind: "zzz", at: s6(378.1), dur: 3.5, y: 0.5, a: "Se corri", b: "Dormi meglio", cues: ["corsa", "migliorare"] },
-      { kind: "pills3", at: s6(383.3), dur: 5.6, y: 0.48, items: ["Fisiologici", "Neurologici", "Psicologici"], cues: ["fisiologici", "neurologici", "psicologici"] },
-      // 12,5-20,1 s: mento basso, una riga sola in basso
-      { kind: "press", at: s6(392.9), dur: 3.5, y: 0.565, small: "l'ormone dello stress", big: "Cortisolo", cues: ["livelli", "cortisolo"] },
-      { kind: "balance", at: s6(396.7), dur: 4.45, y: 0.5, small: "una sensazione di", big: "Rilassamento", cues: ["rilassamento"] },
-      // 25,0-41,0 s: primi piani con il mento basso; solo una riga, in basso, sul sonno profondo
-      { kind: "typeback", at: s6(412.6), dur: 2.9, y: 0.61, text: "Sonno profondo" },
-      { kind: "lowbars", at: s6(417.6), dur: 2.75, y: 0.5, big: "Meno risvegli", cues: ["riduce"] },
-      { kind: "sync", at: s6(427.0), dur: 4.7, y: 0.5, a: "Routine di corsa", b: "Ritmi circadiani", cues: ["routine", "regolare", "ritmi"] },
-      { kind: "loop2", at: s6(432.7), dur: 4.6, y: 0.5, small: "orologio biologico", a: "Sonno", b: "Veglia", cues: ["biologico", "ciclo"] },
-      { kind: "dawn", at: s6(443.6), dur: 4.5, y: 0.5, a: "Luce naturale", b: "Equilibrio", cues: ["fattore", "mantenere"] },
-      { kind: "charge", at: s6(448.3), dur: 6.4, y: 0.53, a: "Dormi meglio", b: "Più energia", cues: ["dormire", "energici"] },
+      { kind: "enight", at: 0, dur: 7.2, y: 0.5, mode: "open", lines: ["Correre può aiutarti a"], box: "dormire meglio", hardIn: true, onAt: [2.3] },
+      // 10,8-18,4 s: mento basso (0,55): solo la piccola etichetta, più giù
+      { kind: "enight", at: 16.2, dur: 2.23, y: 0.585, mode: "tag", big: "Stress", hardOut: true },
+      { kind: "enight", at: 18.43, dur: 4.84, y: 0.5, mode: "screen", tone: "light", num: "1", draw: "breath", lines: ["Rilassamento"], small: "più facile addormentarsi", hardIn: true, hardOut: true, onAt: [1.6, 3.5] },
+      { kind: "enight", at: 36.2, dur: 3.17, y: 0.5, mode: "screen", tone: "dark", num: "2", draw: "moon", lines: ["Sonno", "profondo"], boxed: true, small: "recupero fisico e mentale", hardIn: true, hardOut: true, onAt: [0.1, 1.35] },
+      { kind: "enight", at: 39.55, dur: 2.78, y: 0.5, mode: "bar", big: "Meno risvegli", hardOut: true, onAt: [1.2] },
+      { kind: "enight", at: 47.84, dur: 2.96, y: 0.5, mode: "screen", tone: "light", num: "3", draw: "clock", lines: ["Ritmo", "circadiano"], small: "l'orologio biologico", hardIn: true, hardOut: true, onAt: [0.1, 0.9] },
+      { kind: "enight", at: 51.0, dur: 2.3, y: 0.5, mode: "toggle", a: "Sonno", b: "Veglia", hardOut: true, onAt: [0.4, 1.75] },
+      { kind: "enight", at: 56.2, dur: 3.9, y: 0.55, mode: "rise", a: "Più energici", b: "e produttivi", onAt: [1.2, 2.35] },
     ],
     zooms: [],
     sfx: [
-      { at: s6(378.1), word: "migliorare", file: "brillantini", vol: 0.06 },
-      { at: s6(383.3), word: "fisiologici", file: "pop", vol: 0.09 },
-      { at: s6(392.9), word: "cortisolo", file: "zip", vol: 0.07 },
-      { at: s6(417.6), word: "riduce", file: "swish", vol: 0.08 },
-      { at: s6(427.0), word: "regolare", file: "tick", vol: 0.09 },
-      { at: s6(443.6), word: "fattore", file: "ding", vol: 0.07 },
-      { at: s6(448.3), word: "energici", file: "blip", vol: 0.08 },
+      { at: 2.3, file: "whoosh", vol: 0.07 },
+      { at: 16.25, file: "pop", vol: 0.09 },
+      { at: 36.3, file: "brillantini", vol: 0.06 },
+      { at: 47.9, file: "tick", vol: 0.09 },
+      { at: 52.75, file: "click", vol: 0.1 },
+      { at: 57.4, file: "ding", vol: 0.07 },
     ],
-    cta: CTA_COACH("Vuoi allenarti nel modo corretto?"),
+    cta: { word: "NEI COMMENTI", title: "Tu dormi meglio quando\u00a0corri con\u00a0regolarità?", ask: { invite: "Raccontaci cosa hai\u00a0notato", action: "comment", typed: "Ho notato che…" } },
   },
-  didascalia: CAP(`Se corri dormirai anche meglio.
+  didascalia: CAP(`Correre può aiutarti a dormire meglio.
 
 La corsa può migliorare significativamente la qualità del sonno, grazie a una combinazione di benefici fisiologici, neurologici e psicologici. Se ci si allena nel modo corretto, riduce i livelli di cortisolo, l'ormone dello stress, creando una sensazione di rilassamento che facilita l'addormentamento. Correre male e allenarsi male, invece, ha addirittura l'effetto opposto.
 
 Diversi studi scientifici dimostrano che la corsa in modalità aerobica aumenta il tempo trascorso nella fase di sonno profondo, essenziale per il recupero fisico e mentale, e riduce i risvegli notturni.
 
-Una routine di corsa aiuta anche a regolare i ritmi circadiani, l'orologio biologico interno che regola il ciclo sonno-veglia. E l'attività fisica all'aperto espone il corpo alla luce naturale, un fattore cruciale per mantenerli equilibrati.
+Una routine di corsa aiuta anche a regolare i ritmi circadiani, l'orologio biologico interno che regola il ciclo sonno-veglia.
 
-Ricorda: dormire meglio significa anche sentirsi più energici e produttivi durante il giorno.`, COACH("Vuoi allenarti nel modo corretto?")),
+Ricorda: dormire meglio significa anche sentirsi più energici e produttivi durante il giorno.`, "Tu dormi meglio quando corri con regolarità? Raccontaci cosa hai notato."),
 };
 
 // N7 · difese immunitarie, gambe, addominali e schiena: l'allenamento naturale e completo (7:38-8:29)
-const SEG7 = cut([458.8, 508.94]);
+const SEG7 = cut([472.85, 508.94]);
 const s7 = (src: number) => fromSrc(src, SEG7);
+// v2 (16/12, secondo giro) «lo scanner»: via l'apertura su malattie e cancro; la sagoma è il corridore 3D con le zone che si accendono una alla volta
 const N7: ReelDef = {
   id: "N7-completo",
-  title: "Correre è un allenamento completo",
-  cover: { kicker: KICKER, lines: ["Un allenamento", "completo"], accent: "completo", frame: 830 },
+  title: "La corsa non allena solo le gambe",
+  cover: { kicker: KICKER, lines: ["La corsa non allena", "solo le gambe"], accent: "solo le gambe", frame: 60 },
   props: {
     ...base,
     master: master("N7-completo"),
     segments: SEG7,
     elements: [
-      // aggancio: i sette giorni che si spuntano
-      { kind: "week", at: 0.05, dur: 3.2, y: 0.56, big: "Corri 30 minuti", tail: "Ogni giorno", cues: ["correre", "30"] },
-      { kind: "guard", at: s7(462.2), dur: 6.3, y: 0.56, items: ["Rischio di malattie"], cues: ["malattie"] },
-      { kind: "stars5", at: s7(472.8), dur: 3.7, y: 0.5, big: "Gambe bellissime", cues: ["gambe", "forma"] },
-      { kind: "tags4", at: s7(479.2), dur: 4.2, y: 0.54, items: ["Fianchi", "Polpacci", "Glutei", "Gambe"], cues: ["fianchi", "polpacci", "glutei", "gambe"] },
-      { kind: "steady", at: s7(485.3), dur: 4.4, y: 0.52, a: "Addominali", b: "e schiena", cues: ["addominali", "stabilizzare"] },
-      // 31,0-34,2 s: mento basso, una riga sola in basso
-      { kind: "focusin", at: s7(491.0), dur: 2.0, y: 0.6, text: "Allenamento completo", hiAt: 1.0 },
-      { kind: "plusstack", at: s7(493.1), dur: 4.4, y: 0.51, small: "aggiungici", a: "Snack motori", b: "Parte alta", cues: ["aggiungici", "snack", "parte"] },
-      { kind: "seal", at: s7(497.8), dur: 3.7, y: 0.56, a: "Naturale", b: "e completo", cues: ["allenamento", "completo"] },
-      { kind: "plusburst", at: s7(503.9), dur: 4.9, y: 0.55, small: "sono solo alcuni dei", big: "Benefici della corsa", cues: ["questi", "benefici"] },
+      { kind: "escan", at: 0, dur: 3.75, y: 0.5, mode: "title", lines: ["La corsa non allena"], box: "solo le gambe", hardIn: true, hardOut: true },
+      { kind: "escan", at: 3.75, dur: 6.25, y: 0.5, mode: "page", lines: ["La corsa non allena"], box: "solo le gambe", small: "i muscoli più grandi del corpo", zones: ["fianchi", "polpacci", "glutei", "gambe"], labels: ["Fianchi", "Polpacci", "Glutei", "Gambe"], turn: [35, 35, 150, 205, 300], hardIn: true, hideCaps: true, onAt: [2.72, 3.24, 4.26, 5.46] },
+      { kind: "escan", at: 12.5, dur: 4.51, y: 0.51, mode: "window", zones: ["addominali", "schiena"], labels: ["Addominali", "Schiena"], big: "Stabilità", turn: [20, 20, 200], hardOut: true, hideCaps: true, onAt: [0.43, 1.31, 2.75] },
+      { kind: "escan", at: 17.81, dur: 2.33, y: 0.5, mode: "full", lines: ["Un allenamento"], box: "completo", zones: ["gambe", "glutei", "fianchi", "addominali", "schiena", "alto"], turn: [20], hardIn: true, hardOut: true, hideCaps: true, onAt: [0.5] },
+      { kind: "escan", at: 21.0, dur: 3.6, y: 0.5, mode: "mini", crop: "alto", zones: ["alto"], big: "+ Snack motori", small: "per la parte alta del corpo", turn: [25], onAt: [0.25, 1.7] },
+      { kind: "escan", at: 25.2, dur: 3.58, y: 0.52, mode: "mini", crop: "tutto", zones: ["gambe", "glutei", "fianchi", "addominali", "schiena", "alto"], big: "Naturale e completo", small: "a tua disposizione", turn: [30], hardOut: true, onAt: [0.3, 2.3] },
     ],
-    zooms: [{ at: s7(468.8), dur: 3.9, scale: 1.07 }],
+    zooms: [{ at: 30.69, dur: 5.4, scale: 1.06 }],
     sfx: [
-      { at: 0.1, word: "30", file: "tick", vol: 0.09 },
-      { at: s7(462.2), word: "malattie", file: "impatto", vol: 0.07 },
-      { at: s7(472.8), word: "forma", file: "brillantini", vol: 0.07 },
-      { at: s7(479.2), word: "fianchi", file: "pop", vol: 0.09 },
-      { at: s7(485.3), word: "stabilizzare", file: "click", vol: 0.1 },
-      { at: s7(493.1), word: "snack", file: "blip", vol: 0.08 },
-      { at: s7(497.8), word: "completo", file: "ding", vol: 0.07 },
+      { at: 0.05, file: "bip-start", vol: 0.06 },
+      { at: 6.47, file: "tick", vol: 0.09 },
+      { at: 12.93, file: "blip", vol: 0.08 },
+      { at: 18.3, file: "impatto", vol: 0.1 },
+      { at: 21.25, file: "pop", vol: 0.09 },
+      { at: 25.5, file: "ding", vol: 0.07 },
     ],
-    cta: CTA_COACH("Vuoi un allenamento naturale e completo?"),
+    cta: { word: "NEI COMMENTI", title: "Secondo te la\u00a0corsa allena solo le\u00a0gambe?", ask: { invite: "Scrivi cosa pensavi prima di\u00a0vedere questo\u00a0Reel", action: "comment", typed: "Pensavo che…" } },
   },
-  didascalia: CAP(`Correre regolarmente per almeno 30 minuti al giorno rafforza il sistema immunitario e riduce il rischio di malattie.
+  didascalia: CAP(`La corsa non allena solo le gambe.
 
-E se questo non ti ha ancora convinto: avrai gambe bellissime e migliorerai la tua forma fisica. Correre allena i muscoli più grandi del corpo: fianchi, polpacci, glutei, gambe. Ma non solo: coinvolge anche i muscoli addominali e della schiena, che ti aiutano a stabilizzare il corpo.
+Avrai gambe bellissime e migliorerai la tua forma fisica. Correre allena i muscoli più grandi del corpo: fianchi, polpacci, glutei, gambe. Ma non solo: coinvolge anche i muscoli addominali e della schiena, che ti aiutano a stabilizzare il corpo.
 
 Il risultato? Un allenamento completo. Aggiungici qualche snack motorio dedicato alla parte alta del corpo e avrai un allenamento naturale e completo a tua disposizione, ogni volta che lo desideri.
 
-E questi sono solo alcuni dei benefici che la corsa può offrirti fin da subito.`, COACH("Vuoi costruire il tuo allenamento naturale e completo?")),
+E questi sono solo alcuni dei benefici che la corsa può offrirti fin da subito.`, "Secondo te la corsa allena solo le gambe? Scrivi cosa pensavi prima di vedere questo Reel."),
 };
 
 // N8 · medicina o veleno; tre consigli: impara a correre, aumenta il carico gradualmente, cura il corpo dai piedi (8:38-10:06, senza la promo del manuale)
