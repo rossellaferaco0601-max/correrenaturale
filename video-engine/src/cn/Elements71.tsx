@@ -122,10 +122,13 @@ export const ECount: React.FC<P<"ecount">> = ({ el, start }) => {
         })}
         {/* il numero grande */}
         <div style={{ position: "absolute", left: 0, top: 270 + rows.length * 168 + 44, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: cn >= -4 ? 1 : 0.0 }}>
-          <div style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: 76, color: KIT.mint, textTransform: "uppercase", letterSpacing: 6, marginBottom: 18 }}>{el.small}</div>
+          {/* «Consumo circa» sopra il numero: così si legge «consumo: circa 366 kcal», nell'ordine giusto */}
+          <div style={{ display: "flex", alignItems: "baseline", gap: 22, marginBottom: 18 }}>
+            <span style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: 76, color: KIT.mint, textTransform: "uppercase", letterSpacing: 6 }}>{el.small}</span>
+            {el.pre ? <span style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 88, color: "#fff" }}>{el.pre}</span> : null}
+          </div>
           <div style={{ transform: `scale(${bump.toFixed(3)})` }}><Cells v={v} digits={nd} h={BHc} /></div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 22, marginTop: 22, opacity: interpolate(landed, [-8, 2], [0, 1], CL) }}>
-            {el.pre ? <span style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 104, color: "#fff" }}>{el.pre}</span> : null}
             <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 150, lineHeight: 1, color: "#fff", textTransform: "uppercase", letterSpacing: 3 }}>{el.unit}</span>
           </div>
         </div>
@@ -138,7 +141,7 @@ export const ECount: React.FC<P<"ecount">> = ({ el, start }) => {
   const ka = interpolate(c0, [0, 11], [0, 1], { ...CL, easing: EX }), fb = Math.max(110, Math.min(200, Math.floor(950 / (b.length * 0.4))));
   return (
     <AbsoluteFill style={{ opacity: 1 - outK }}>
-      <div style={{ position: "absolute", left: 0, top: T - 130, width: W, height: 600, background: "linear-gradient(180deg, rgba(15,38,6,0) 0%, rgba(15,38,6,0.72) 30%, rgba(10,22,8,0.8) 100%)", opacity: inK }} />
+      <div style={{ position: "absolute", left: 0, top: T - 130, width: W, height: 600, background: "linear-gradient(180deg, rgba(15,38,6,0) 0%, rgba(15,38,6,0.7) 28%, rgba(12,30,7,0.7) 58%, rgba(12,30,7,0) 100%)", opacity: inK }} />
       <div style={{ position: "absolute", left: 0, top: T, width: W, textAlign: "center" }}>
         <div style={{ clipPath: ka < 1 ? "inset(-10px -60px -6px -60px)" : undefined }}><div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fit(a, 900, 96), lineHeight: 1.06, color: "#fff", textShadow: SOFT, textTransform: "uppercase", letterSpacing: 3, whiteSpace: "nowrap", opacity: c0 >= 0 ? 1 : 0, transform: `translateY(${((1 - ka) * 105).toFixed(1)}%)` }}>{a}</div></div>
         <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: fb, lineHeight: 1.0, color: KIT.mint, textShadow: SOFT, whiteSpace: "nowrap" }}>

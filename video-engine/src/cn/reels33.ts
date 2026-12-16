@@ -84,7 +84,7 @@ const s2 = (src: number) => fromSrc(src, SEG2);
 const P2: ReelDef = {
   id: "P2-boost",
   title: "Un boost per il tuo cervello",
-  cover: { kicker: KICKER, lines: ["Un boost", "per il tuo cervello"], accent: "boost", frame: 132 },
+  cover: { kicker: KICKER, lines: ["Un boost", "per il tuo cervello"], accent: "boost", frame: 237 },
   props: { ...base, master: master("P2-boost"), segments: SEG2, 
     elements: [
       // v3 (15/12, corredo elegante di Elements56): titolo a lettere · «BD NF» gigante ai lati della testa con la RETE che si ramifica DIETRO

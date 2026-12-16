@@ -115,15 +115,15 @@ const s3 = (src: number) => fromSrc(src, SEG3);
 const Q3: ReelDef = {
   id: "Q3-camminata",
   title: "20 minuti di cammino dopo aver mangiato",
-  cover: { kicker: KICKER, lines: ["20 minuti di cammino", "dopo aver mangiato"], accent: "20 minuti", frame: 362 },
+  cover: { kicker: KICKER, lines: ["20 minuti di cammino", "dopo aver mangiato"], accent: "20 minuti", frame: 358 },
   props: { ...base, master: master("Q3-camminata"), segments: SEG3,
     elements: [
       { kind: "efesta", mode: "title", motif: "passi", tone: "paper", at: 0, dur: 6.9, y: 0.47, hardIn: true, lines: ["Dopo aver mangiato", "non hai voglia di correre?"], box: "Cammina." },
       { kind: "efesta", mode: "caps", at: s3(124.42), dur: 2.29, y: 0.47, hideCaps: true, hardIn: true, hardOut: true, lines: ["Camminata"], box: "post-pasto", onAt: [0.1, 0.55] },
       { kind: "efesta", mode: "word", at: s3(132.2), dur: 2.2, y: 0.46, small: "una breve camminata", big: "può fare miracoli", onAt: [0.05, 1.1] },
       { kind: "efesta", mode: "timer", at: s3(134.47), dur: 2.8, y: 0.6, hideCaps: true, hardIn: true, big: "20", unit: "minuti", small: "di cammino dopo aver mangiato", frac: 1 / 3, onAt: [0.15, 0.7, 1.15] },
-      { kind: "efesta", mode: "stops", at: s3(137.4), dur: 7.1, y: 0.46, items: ["Picchi glicemici", "Digestione", "Pesantezza"], dirs: ["down", "up", "down"], onAt: [0.35, 2.05, 3.6] },
-      { kind: "efesta", mode: "timer3", at: s3(145.6), dur: 5.4, y: 0.47, lines: ["20, 45 o 60 minuti?"], marks: ["20", "45", "60"], note: "inizia da quello che riesci a fare", onAt: [0.2, 1.55, 3.15, 3.9] },
+      { kind: "efesta", mode: "stops", at: s3(137.4), dur: 7.1, y: 0.46, items: ["Picchi glicemici", "Digestione", "Pesantezza"], dirs: ["down", "up", "down"], onAt: [0.35, 2.05, 4.4] },
+      { kind: "efesta", mode: "timer3", at: s3(146.9), dur: 4.1, y: 0.47, lines: ["20, 45 o 60 minuti?"], marks: ["20", "45", "60"], note: "inizia da quello che riesci a fare", onAt: [0.1, 0.25, 1.85, 2.6] },
       { kind: "efesta", mode: "word", at: s3(153.85), dur: 2.85, y: 0.47, small: "sentendoti meglio", big: "senza sensi di colpa", onAt: [0.05, 1.5] },
     ],
     sfx: [
@@ -131,7 +131,7 @@ const Q3: ReelDef = {
       { at: s3(124.45), file: "swish", vol: 0.08 },
       { at: s3(134.5), file: "tick", vol: 0.1 },
       { at: s3(137.75), file: "click", vol: 0.09 },
-      { at: s3(145.8), file: "pop", vol: 0.08 },
+      { at: s3(147.0), file: "pop", vol: 0.08 },
     ],
     cta: ASK("Dopo i pasti ti capita di fare una passeggiata?", "Vota nei commenti", "Sì, spesso", ["Sì, spesso", "Quasi mai"]),
   },
@@ -211,12 +211,13 @@ Usa la corsa e la camminata come strumenti strategici, pianifica e organizza i m
 };
 
 // Q6 · «il regalo»: reel emozionale, pochi testi; le atmosfere (percorsi, lucine, compagnia) stanno DIETRO Daniele
-const SEG6 = cut([262.94, 296.92]);
+// si chiude su «ritrovare il piacere di muovere il corpo» (il brief: «conservare la conclusione sul piacere di muovere il corpo»); resta fuori «Sfruttalo come tale e non come momento di frustrazione o obbligo»
+const SEG6 = cut([262.94, 292.04]);
 const s6 = (src: number) => fromSrc(src, SEG6);
 const Q6: ReelDef = {
   id: "Q6-festa",
   title: "E se la corsa fosse un regalo che fai a te stesso?",
-  cover: { kicker: KICKER, lines: ["La corsa:", "un regalo per te"], accent: "un regalo", frame: 562 },
+  cover: { kicker: KICKER, lines: ["La corsa:", "un regalo per te"], accent: "un regalo", frame: 278 },
   props: { ...base, master: master("Q6-festa"), segments: SEG6,
     elements: [
       { kind: "efesta", mode: "title", motif: "regalo", tone: "paper", at: 0, dur: 6.0, y: 0.46, hardIn: true, lines: ["E se durante le feste", "la corsa fosse un regalo"], box: "che fai a te stesso?" },

@@ -92,14 +92,14 @@ const KCAL = 366;
 const N2: ReelDef = {
   id: "N2-calorie",
   title: "Quante calorie bruci in 30 minuti di corsa?",
-  cover: { kicker: KICKER, lines: ["Quante calorie bruci", "in 30 minuti di corsa?"], accent: "30 minuti", frame: 300 },
+  cover: { kicker: KICKER, lines: ["Quante calorie bruci", "in 30 minuti di corsa?"], accent: "30 minuti", frame: 1002 },
   props: {
     ...base,
     master: master("N2-calorie"),
     segments: SEG2,
     elements: [
       { kind: "ecount", at: 0, dur: 7.0, y: 0.548, mode: "title", lines: ["Quante calorie bruci"], a: "in", num: 30, b: "minuti di corsa?", hardIn: true },
-      { kind: "ecount", at: 7.0, dur: 2.39, y: 0.5, mode: "text", lines: ["Seconda solo", "allo sci di fondo"], hardOut: true, hideCaps: true },
+      { kind: "ecount", at: 7.0, dur: 2.39, y: 0.555, mode: "text", lines: ["Seconda solo", "allo sci di fondo"], hardOut: true, hideCaps: true },
       { kind: "ecount", at: 10.2, dur: 2.9, y: 0.5, mode: "chip", a: "Runner", num: 70, b: "kg", onAt: [0.6] },
       { kind: "ecount", at: 16.98, dur: 5.09, y: 0.5, mode: "board", rows: [["Runner", "70", "kg"], ["Durata", "30", "minuti"]], small: "Consumo", num: KCAL, pre: "circa", unit: "kcal", hardIn: true, hardOut: true, hideCaps: true, onAt: [0.1, 0.7, 2.72] },
       { kind: "ecount", at: 35.0, dur: 2.2, y: 0.5, mode: "close", a: "Anche tu sei", b: "nato per correre", onAt: [0.2, 1.0] },
