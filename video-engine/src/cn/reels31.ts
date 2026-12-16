@@ -307,7 +307,7 @@ const s7 = (src: number) => fromSrc(src, SEG7);
 const N7: ReelDef = {
   id: "N7-completo",
   title: "La corsa non allena solo le gambe",
-  cover: { kicker: KICKER, lines: ["La corsa non allena", "solo le gambe"], accent: "solo le gambe", frame: 60 },
+  cover: { kicker: KICKER, lines: ["La corsa non allena", "solo le gambe"], accent: "solo le gambe", frame: 144 },
   props: {
     ...base,
     master: master("N7-completo"),
@@ -445,7 +445,7 @@ const s10 = (src: number) => fromSrc(src, SEG10);
 const N10: ReelDef = {
   id: "N10-inizia",
   title: "E se iniziare a correre cambiasse il tuo modo di vivere?",
-  cover: { kicker: KICKER, lines: ["Iniziare a correre", "può cambiarti la vita"], accent: "cambiarti la vita", frame: 620 },
+  cover: { kicker: KICKER, lines: ["Iniziare a correre", "può cambiarti la vita"], accent: "cambiarti la vita", frame: 791 },
   props: {
     ...base,
     master: master("N10-inizia"),
