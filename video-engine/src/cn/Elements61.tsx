@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
+import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
 import { W, H } from "./types";
 import { cueF } from "./Elements11";
 import type { P } from "./Elements11";
@@ -40,24 +40,25 @@ export const EPage: React.FC<P<"epage">> = ({ el, start }) => {
     <AbsoluteFill>
       {/* quattro pezzi di carta attorno alla finestra */}
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: Math.max(0, y0), ...carta(0, 0) }} />
-      <div style={{ position: "absolute", left: 0, top: y1, width: W, height: Math.max(0, H - y1), ...carta(0, y1) }} />
+      <div style={{ position: "absolute", left: 0, top: y1, width: W, height: Math.max(0, H - y1), overflow: "hidden", ...carta(0, y1) }}>
+      {/* titolo in pagina: tutto leggibile dal fotogramma 0 */}
+        <div style={{ position: "absolute", left: 84, top: H * el.y + 26 - y1, width: 912 }}>
+          {el.kicker ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 92, lineHeight: 1.02, color: KIT.green, whiteSpace: "nowrap" }}>{el.kicker}</div> : null}
+          <div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fsB, lineHeight: 1.08, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap", marginTop: 2 }}>{el.title}</div>
+          <div style={{ display: "inline-block", backgroundColor: KIT.green, padding: "0 26px 8px 26px", marginTop: 6, marginLeft: -6, transform: "rotate(-1.2deg)", fontFamily: SAIRA, fontWeight: 900, fontSize: fsC, lineHeight: 1.1, color: "#fff", textTransform: "uppercase", whiteSpace: "nowrap" }}>{el.box}</div>
+          {el.sub ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 14 }}>
+              <div style={{ width: 120 * uk, height: 5, backgroundColor: KIT.ink }} />
+              <div style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: 70, lineHeight: 1.1, color: KIT.ink, textTransform: "uppercase", letterSpacing: 4, whiteSpace: "nowrap" }}>{el.sub}</div>
+            </div>
+          ) : null}
+        </div>
+      </div>
       <div style={{ position: "absolute", left: 0, top: y0, width: Math.max(0, x0), height: y1 - y0, ...carta(0, y0) }} />
       <div style={{ position: "absolute", left: x1, top: y0, width: Math.max(0, W - x1), height: y1 - y0, ...carta(x1, y0) }} />
       {/* filetto della finestra + nastro */}
       <div style={{ position: "absolute", left: x0 - 4, top: y0 - 4, width: x1 - x0 + 8, height: y1 - y0 + 8, border: `4px solid ${KIT.ink}`, boxSizing: "border-box", opacity: 1 - k }} />
       <div style={{ position: "absolute", left: x1 - 150, top: y0 - 26, width: 190, height: 50, transform: "rotate(4deg)", backgroundColor: "rgba(73,118,46,0.85)", boxShadow: "0 2px 6px rgba(0,0,0,0.25)", opacity: 1 - k * 2 }} />
-      {/* titolo in pagina: tutto leggibile dal fotogramma 0 */}
-      <div style={{ position: "absolute", left: 84, top: y1 + 26, width: 912, opacity: 1 - k * 1.6 }}>
-        {el.kicker ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 92, lineHeight: 1.02, color: KIT.green, whiteSpace: "nowrap" }}>{el.kicker}</div> : null}
-        <div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fsB, lineHeight: 1.08, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap", marginTop: 2 }}>{el.title}</div>
-        <div style={{ display: "inline-block", backgroundColor: KIT.green, padding: "0 26px 8px 26px", marginTop: 6, marginLeft: -6, transform: "rotate(-1.2deg)", fontFamily: SAIRA, fontWeight: 900, fontSize: fsC, lineHeight: 1.1, color: "#fff", textTransform: "uppercase", whiteSpace: "nowrap" }}>{el.box}</div>
-        {el.sub ? (
-          <div style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 14 }}>
-            <div style={{ width: 120 * uk, height: 5, backgroundColor: KIT.ink }} />
-            <div style={{ fontFamily: SAIRA, fontWeight: 700, fontSize: 70, lineHeight: 1.1, color: KIT.ink, textTransform: "uppercase", letterSpacing: 4, whiteSpace: "nowrap" }}>{el.sub}</div>
-          </div>
-        ) : null}
-      </div>
     </AbsoluteFill>
   );
 };
@@ -79,7 +80,7 @@ export const ESpread: React.FC<P<"espread">> = ({ el, start }) => {
   );
   return (
     <AbsoluteFill style={{ opacity: 1 - out, filter: out > 0 ? `blur(${(out * 8).toFixed(1)}px)` : undefined }}>
-      <div style={{ position: "absolute", left: 0, top: T - 90, width: W, height: lh * 2 + 76 + 200, background: "radial-gradient(ellipse at 50% 50%, rgba(8,12,8,0.5) 0%, rgba(8,12,8,0.28) 45%, rgba(8,12,8,0) 72%)", opacity: Math.min(1, rk * 2) }} />
+      <div style={{ position: "absolute", left: 0, top: T - 90, width: W, height: lh * 2 + 76 + 200, background: "radial-gradient(ellipse at 50% 50%, rgba(8,12,8,0.62) 0%, rgba(8,12,8,0.36) 45%, rgba(8,12,8,0) 72%)", opacity: Math.min(1, rk * 2) }} />
       <div style={{ position: "absolute", left: CX - 2, top: T + 6, width: 4, height: (lh * 2 + 70) * rk, backgroundColor: "#fff", boxShadow: "0 0 12px rgba(0,0,0,0.6)" }} />
       {col(el.a, el.as, aF, true)}
       {col(el.b, el.bs, bF, false)}
@@ -95,8 +96,8 @@ export const EHarmony: React.FC<P<"eharmony">> = ({ el, start }) => {
   const T = H * el.y, sF = cueF(el, 0, fps, 0.1), wF = cueF(el, 1, fps, 2), hF = cueF(el, 2, fps, 3.2), out = interpolate(local, [durF - 9, durF], [0, 1], CL);
   const n = el.n ?? 11, GAP = 62, BW = 12, AH = 132, t = local / fps;
   const sync = interpolate(local - wF, [0, 22], [0, 1], { ...CL, easing: Easing.inOut(Easing.cubic) }), hi = interpolate(local - hF, [0, 10], [0, 1], CL);
-  const sw = interpolate(local - hF, [-6, 0, 0, 8], [1, 0, 0, 1], CL), second = local >= hF;
-  const fsW = Math.max(64, Math.min(el.max ?? 128, Math.floor(860 / (el.word.length * 0.47 + (el.word.length - 1) * 0.11))));
+  const second = local >= hF, sw = second ? interpolate(local - hF, [0, 8], [0, 1], CL) : interpolate(local - hF, [-6, 0], [1, 0], CL);
+  const fsW = Math.max(64, Math.min(el.max ?? 128, Math.floor(860 / (el.big.length * 0.47 + (el.big.length - 1) * 0.11))));
   const bars0 = W / 2 - ((n - 1) * GAP) / 2, bk = interpolate(local - sF, [0, 14], [0, 1], { ...CL, easing: EX });
   return (
     <AbsoluteFill style={{ opacity: 1 - out, filter: out > 0 ? `blur(${(out * 8).toFixed(1)}px)` : undefined }}>
@@ -112,11 +113,76 @@ export const EHarmony: React.FC<P<"eharmony">> = ({ el, start }) => {
       })}
       {local >= wF ? (
         <div style={{ position: "absolute", left: 0, width: W, top: T + 96 + AH + 14, display: "flex", justifyContent: "center" }}>
-          {[...el.word].map((ch, i) => (
+          {[...el.big].map((ch, i) => (
             <Rise key={i} l={local - wF - i * 1.6} d={18}><div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fsW, lineHeight: 1.06, color: "#fff", textShadow: SOFT, textTransform: "uppercase", margin: `0 ${(fsW * 0.055).toFixed(1)}px` }}>{ch}</div></Rise>
           ))}
         </div>
       ) : null}
+    </AbsoluteFill>
+  );
+};
+
+/** `ebehind` = una parola sola, enorme, in corsivo con grazie, che passa piano DIETRO la persona (scontorno dell'inquadratura); sul petto una riga piccola.
+    `onAt`: riga piccola, parola. */
+export const EBehind: React.FC<P<"ebehind">> = ({ el, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - start, durF = Math.round(el.dur * fps);
+  if (local < 0 || local >= durF) return null;
+  const k = Math.min(interpolate(local, [0, 10], [0, 1], CL), el.hardOut ? 1 : interpolate(durF - local, [0, 8], [0, 1], CL));
+  const lS = local - cueF(el, 0, fps, 0.1), lW = local - cueF(el, 1, fps, 0.9), fs = el.size ?? 340, n = el.big.length;
+  // la parola è più larga del fotogramma: entra da destra e continua a scivolare piano verso sinistra
+  const drift = interpolate(lW, [0, durF], [el.from ?? 70, el.to ?? -210], { ...CL, easing: Easing.out(Easing.quad) });
+  const fsS = Math.max(64, Math.min(80, Math.floor(900 / ((el.small ?? " ").length * 0.4))));
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ backdropFilter: `blur(${(k * 7).toFixed(1)}px) saturate(${1 - 0.3 * k})`, WebkitBackdropFilter: `blur(${(k * 7).toFixed(1)}px) saturate(${1 - 0.3 * k})` }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(24,60,9,${0.62 * k}) 0%, rgba(24,31,34,${0.5 * k}) 60%, rgba(24,31,34,${0.3 * k}) 100%)` }} />
+      <div style={{ position: "absolute", left: drift, top: H * el.cy - fs * 0.62, whiteSpace: "nowrap", fontFamily: SERIF, fontStyle: "italic", fontSize: fs, lineHeight: 1.2, color: KIT.mint, opacity: k, textShadow: "0 10px 60px rgba(0,0,0,0.45)" }}>
+        {el.big.split("").map((ch, i) => {
+          const a = interpolate(lW - i * 1.6, [0, 14], [0, 1], { ...CL, easing: EX });
+          return <span key={i} style={{ display: "inline-block", opacity: a, transform: `translateY(${((1 - a) * 46).toFixed(1)}px)`, filter: a < 0.98 ? `blur(${((1 - a) * 10).toFixed(1)}px)` : undefined }}>{ch}</span>;
+        })}
+        {/* filetto sotto la parola, come una riga di pentagramma */}
+        <div style={{ position: "absolute", left: 0, top: fs * 1.08, height: 5, width: `${(interpolate(lW - n * 1.6, [0, 26], [0, 100], { ...CL, easing: EX })).toFixed(1)}%`, background: KIT.paper, opacity: 0.85 }} />
+      </div>
+      <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
+        <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} />
+      </Sequence>
+      {el.small ? (
+        <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, textAlign: "center", opacity: k }}>
+          <Rise l={lS} d={16}>
+            <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: fsS, lineHeight: 1.15, color: "#fff", textShadow: SOFT }}>{el.small}</div>
+          </Rise>
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+/** `ewords` = due righe composte come in pagina: la prima in bastone bianco, la seconda GRANDE in corsivo con grazie color menta, con un filetto che si disegna sotto.
+    `onAt`: riga a, riga b. */
+export const EWords: React.FC<P<"ewords">> = ({ el, start }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - start, durF = Math.round(el.dur * fps);
+  if (local < 0 || local >= durF) return null;
+  const T = H * el.y, aF = cueF(el, 0, fps, 0.2), bF = cueF(el, 1, fps, 1.4), out = interpolate(local, [durF - 6, durF], [0, 1], CL);
+  const fsA = Math.max(64, Math.min(el.max ?? 112, Math.floor(900 / (el.a.length * 0.47)))), fsB = Math.max(96, Math.min(el.maxB ?? 190, Math.floor(940 / (el.b.length * 0.4))));
+  const rk = interpolate(local - bF - 4, [0, 14], [0, 1], { ...CL, easing: EX }), sk = interpolate(local - aF, [0, 12], [0, 1], CL);
+  return (
+    <AbsoluteFill style={{ opacity: 1 - out, filter: out > 0 ? `blur(${(out * 8).toFixed(1)}px)` : undefined }}>
+      <div style={{ position: "absolute", left: 0, top: T - 90, width: W, height: fsA * 1.1 + fsB * 1.1 + 200, background: "radial-gradient(ellipse at 50% 50%, rgba(8,12,8,0.62) 0%, rgba(8,12,8,0.36) 45%, rgba(8,12,8,0) 72%)", opacity: sk }} />
+      <div style={{ position: "absolute", left: 0, top: T, width: W, textAlign: "center" }}>
+        <Rise l={local - aF}><div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fsA, lineHeight: 1.08, color: "#fff", textShadow: SOFT, textTransform: "uppercase", whiteSpace: "nowrap", letterSpacing: 1 }}>{el.a}</div></Rise>
+        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: fsB, lineHeight: 1.02, color: KIT.mint, textShadow: SOFT, whiteSpace: "nowrap", marginTop: -6 }}>
+          {el.b.split("").map((ch, i) => {
+            const a = interpolate(local - bF - i * 0.8, [0, 8], [0, 1], { ...CL, easing: EX });
+            return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: a, transform: `translateY(${((1 - a) * 30).toFixed(1)}px)`, filter: a < 0.98 ? `blur(${((1 - a) * 8).toFixed(1)}px)` : undefined }}>{ch}</span>;
+          })}
+        </div>
+        <div style={{ margin: "10px auto 0", height: 5, width: (el.b.length * fsB * 0.36) * rk, backgroundColor: "#fff", boxShadow: "0 0 12px rgba(0,0,0,0.6)" }} />
+      </div>
     </AbsoluteFill>
   );
 };

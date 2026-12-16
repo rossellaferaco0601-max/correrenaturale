@@ -245,7 +245,9 @@ export type Element = ElementBase &
         `eharmony` = parola + aste che entrano in sincronia (`onAt`: aste, parola, le due esterne accese + `small2`) */
     | { kind: "epage"; y: number; open: number; kicker?: string; title: string; box: string; sub?: string; max?: number }
     | { kind: "espread"; y: number; a: [string, string]; b: [string, string]; as?: string; bs?: string; max?: number }
-    | { kind: "eharmony"; y: number; small: string; small2?: string; word: string; n?: number; max?: number }
+    | { kind: "eharmony"; y: number; small: string; small2?: string; big: string; n?: number; max?: number }
+    | { kind: "ebehind"; cut: string; cutFrom: number; cy: number; big: string; size?: number; from?: number; to?: number; y: number; small?: string; hardOut?: boolean }
+    | { kind: "ewords"; y: number; a: string; b: string; max?: number; maxB?: number }
     | { kind: "etrio"; y: number; items: { icon: "egg" | "butterfly" | "leaf"; name: string }[]; hand?: string }
     | { kind: "eback"; cut: string; cutFrom: number; cy: number; lines: string[]; lime?: number[]; max?: number; w?: number; gap?: number; wgap?: number; net?: { cx: number; cy: number; n?: number; seed?: number; reach?: number; grow?: number; at?: number }; scroll?: boolean; size?: number; speed?: number; dim?: number; soft?: number; ring?: { cx: number; cy: number; r: number; to?: number; draw?: number }; y: number; small?: string; sub?: string[]; subLime?: number[]; subCur?: boolean; subMax?: number; hardIn?: boolean; hardOut?: boolean }
     | { kind: "elist"; y: number; items: string[]; small?: string; num?: boolean; grow?: boolean; strike?: boolean; then?: string; thenMax?: number; max?: number; x?: number; w?: number }

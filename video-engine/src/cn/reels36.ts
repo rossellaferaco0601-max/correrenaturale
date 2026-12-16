@@ -233,21 +233,21 @@ const M5: ReelDef = {
     master: master("M5-dettaglio"),
     segments: SEG5,
     elements: [
-      // «la pagina»: apertura a pagina di rivista, il video vero in una finestra e sotto il titolo; a 6,3 s la finestra si allarga a tutto schermo
-      { kind: "epage", at: 0, dur: 6.85, y: 0.468, open: 6.3, kicker: "Il dettaglio", title: "che potresti stare", box: "trascurando", sub: "quando corri" },
-      { kind: "eline", at: 7.4, dur: 3.05, y: 0.5, small: "mentre corri", lines: ["Ogni movimento", "è connesso"], lime: [1], max: 120, onAt: [0.4, 1.9] },
+      // «la pagina»: apertura a pagina di rivista, il video vero in una finestra e sotto il titolo; a 6,65 s la finestra si allarga a tutto schermo
+      { kind: "epage", at: 0, dur: 7.25, y: 0.468, open: 6.65, kicker: "Il dettaglio", title: "che potresti stare", box: "trascurando", sub: "quando corri" },
+      { kind: "ewords", at: 7.4, dur: 3.8, y: 0.5, a: "Ogni movimento", b: "è connesso", onAt: [0.37, 2.5] },
       // due etichette contrapposte ai lati di un filetto
-      { kind: "espread", at: 10.65, dur: 5.6, y: 0.5, a: ["Troppa", "tensione"], as: "mani rigide", b: ["Poco", "controllo"], bs: "troppo rilassate", onAt: [0.55, 3.9] },
-      // l'orchestra: la parola scorre DIETRO Daniele (scontorno dell'inquadratura 16,36-19,40)
-      { kind: "eback", at: 16.46, dur: 2.84, cut: "ytcn36/cut/M5_orchestra.mov", cutFrom: 16.46, cy: 0.2, scroll: true, size: 250, lines: ["Orchestra", "Orchestra"], lime: [0], y: 0.5, sub: ["in movimento"], subMax: 100, onAt: [0.1, 1.9] },
-      { kind: "eharmony", at: 19.55, dur: 7.0, y: 0.485, small: "ogni parte del corpo", small2: "le mani: un ruolo essenziale", word: "Armonia", onAt: [0.1, 2.15, 3.14] },
+      { kind: "espread", at: 11.3, dur: 4.95, y: 0.5, a: ["Troppa", "tensione"], as: "mani rigide", b: ["Poco", "controllo"], bs: "troppo rilassate", onAt: [0.13, 3.3] },
+      // l'orchestra: la parola passa DIETRO Daniele (scontorno dell'inquadratura 16,37-19,40)
+      { kind: "ebehind", at: 16.4, dur: 2.95, cut: "ytcn36/cut/M5_orchestra.mov", cutFrom: 16.4, cy: 0.2, big: "Orchestra", size: 320, from: 110, to: -300, y: 0.5, small: "pensa alla corsa come a", onAt: [0.12, 1.3] },
+      { kind: "eharmony", at: 19.5, dur: 7.05, y: 0.485, small: "ogni parte del corpo", small2: "le mani: un ruolo essenziale", big: "Armonia", onAt: [0.1, 2.37, 3.13] },
     ],
     sfx: [
-      { at: 6.3, file: "swish", vol: 0.06 }, // la pagina si apre
-      { at: 9.3, file: "tick", vol: 0.07 },
-      { at: 11.2, file: "click", vol: 0.08 },
-      { at: 16.56, file: "whoosh", vol: 0.06 },
-      { at: 21.7, file: "brillantini", vol: 0.06 }, // le aste entrano in sincronia
+      { at: 6.65, file: "swish", vol: 0.06 }, // la pagina si apre
+      { at: 9.97, file: "tick", vol: 0.07 },
+      { at: 11.43, file: "click", vol: 0.08 },
+      { at: 17.7, file: "whoosh", vol: 0.06 },
+      { at: 21.87, file: "brillantini", vol: 0.06 }, // le aste entrano in sincronia
     ],
     cta: { word: "CONDIVIDI", title: "Avevi mai pensato che le mani potessero influenzare il modo in cui corri?", ask: { invite: "Condividilo con un runner che cura ogni dettaglio della tecnica", action: "share" } },
   },
