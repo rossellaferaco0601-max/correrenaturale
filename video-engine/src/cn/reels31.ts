@@ -84,47 +84,43 @@ Quando corri non è solo il tuo corpo a muoversi: anche la tua mente vola.`, "Do
 };
 
 // N2 · correre è l'attività che brucia più calorie a parità di tempo; 366 in 30 minuti; nato per correre (1:45-2:32)
-const SEG2 = cut([105.6, 152.1]);
+const SEG2 = cut([105.57, 136.74], [146.03, 152.1]);
 const s2 = (src: number) => fromSrc(src, SEG2);
+// v2 (16/12, secondo giro) «il contatore»: parte da «Correre richiede molta energia», della riflessione finale resta «Correre è una nostra forma di locomozione» + «anche tu sei nato per correre».
+// DA CONFERMARE CON ROSS PRIMA DEL RENDER: il numero al centro (nel parlato 366; 12 × 30 = 360)
+const KCAL = 366;
 const N2: ReelDef = {
   id: "N2-calorie",
-  title: "Quante calorie bruci correndo",
-  cover: { kicker: KICKER, lines: ["Quante calorie", "bruci correndo"], accent: "calorie", frame: 532 },
+  title: "Quante calorie bruci in 30 minuti di corsa?",
+  cover: { kicker: KICKER, lines: ["Quante calorie bruci", "in 30 minuti di corsa?"], accent: "30 minuti", frame: 300 },
   props: {
     ...base,
     master: master("N2-calorie"),
     segments: SEG2,
     elements: [
-      // aggancio: il fulmine cade sulla scritta (prima inquadratura con il mento basso: grafiche più giù)
-      { kind: "bolt", at: 0, dur: 2.15, y: 0.56, a: "Richiede", b: "Molta energia", cues: ["richiede", "molta"], hideCaps: true },
-      { kind: "rush", at: s2(108.8), dur: 4.0, y: 0.56, small: "a parità di tempo", big: "Più calorie", big2: "in assoluto", cues: ["bruciare", "assoluto"] },
-      { kind: "notecard", at: s2(115.0), dur: 5.6, y: 0.5, a: "Runner di 70 kg", b: "12 calorie al minuto", hi: "12 calorie", cues: ["runner", "bruciare", "12"] },
-      { kind: "burst", at: s2(122.7), dur: 4.75, y: 0.5, small: "in soli 30 minuti", big: "366 calorie", cues: ["soli", "366"] },
-      { kind: "notbut", at: s2(128.6), dur: 4.75, y: 0.535, small: "", a: "Quante calorie", b: "Come le bruci", cues: ["calorie", "bensì"] },
-      { kind: "route", at: s2(133.6), dur: 3.7, y: 0.56, small: "una nostra forma di", big: "Locomozione", lime: "Locomozione", cues: ["locomozione"] },
-      { kind: "kin3", at: s2(138.3), dur: 4.3, y: 0.56, small: "uno dei gesti più", items: ["Utili", "Trasformativi", "Potenti"], cues: ["utili", "trasformativi", "potenti"] },
-      { kind: "hourglass", at: s2(142.9), dur: 3.5, y: 0.52, small: "", big: "2 milioni di anni", cues: ["disposizione", "2"] },
-      { kind: "soft2", at: s2(150.1), dur: 2.3, y: 0.55, lines: ["sei nato", "per correre"], lime: "correre", cues: ["sei", "per"] },
+      { kind: "ecount", at: 0, dur: 7.0, y: 0.548, mode: "title", lines: ["Quante calorie bruci"], a: "in", num: 30, b: "minuti di corsa?", hardIn: true },
+      { kind: "ecount", at: 7.0, dur: 2.39, y: 0.5, mode: "text", lines: ["Seconda solo", "allo sci di fondo"], hardOut: true, hideCaps: true },
+      { kind: "ecount", at: 10.2, dur: 2.9, y: 0.5, mode: "chip", a: "Runner", num: 70, b: "kg", onAt: [0.6] },
+      { kind: "ecount", at: 16.98, dur: 5.09, y: 0.5, mode: "board", rows: [["Runner", "70", "kg"], ["Durata", "30", "minuti"]], small: "Consumo", num: KCAL, pre: "circa", unit: "kcal", hardIn: true, hardOut: true, hideCaps: true, onAt: [0.1, 0.7, 2.72] },
+      { kind: "ecount", at: 35.0, dur: 2.2, y: 0.5, mode: "close", a: "Anche tu sei", b: "nato per correre", onAt: [0.2, 1.0] },
     ],
-    zooms: [{ at: s2(146.6), dur: 2.9, scale: 1.07 }],
+    zooms: [{ at: 22.07, dur: 4.21, scale: 1.08, hard: true }],
     sfx: [
-      { at: 0.05, word: "molta", file: "scatto", vol: 0.08 },
-      { at: s2(108.8), word: "bruciare", file: "whoosh-veloce", vol: 0.07 },
-      { at: s2(115.0), word: "12", file: "tick", vol: 0.09 },
-      { at: s2(122.7), word: "366", file: "impatto", vol: 0.07 },
-      { at: s2(128.6), word: "bensì", file: "click", vol: 0.1 },
-      { at: s2(138.3), word: "utili", file: "pop", vol: 0.09 },
-      { at: s2(150.1), word: "sei", file: "brillantini", vol: 0.07 },
+      { at: 0.1, file: "tick", vol: 0.08 },
+      { at: 7.0, file: "whoosh-veloce", vol: 0.07 },
+      { at: 10.86, file: "click", vol: 0.1 },
+      { at: 20.95, file: "impatto", vol: 0.1 },
+      { at: 36.06, file: "brillantini", vol: 0.06 },
     ],
-    cta: CTA_COACH("Vuoi imparare a correre nel modo corretto?"),
+    cta: { word: "NEI COMMENTI", title: "Ti aspettavi questo consumo in\u00a030\u00a0minuti?", ask: { invite: "Scrivi la tua stima nei\u00a0commenti", action: "comment", typed: "Io pensavo…" } },
   },
-  didascalia: CAP(`Correre richiede molta energia: è l'attività fisica che, a parità di tempo, fa bruciare più calorie in assoluto. Seconda solo allo sci di fondo.
+  didascalia: CAP(`Quante calorie bruci in 30 minuti di corsa?
 
-Un esempio: un runner di 70 chili può bruciare circa 12 calorie al minuto correndo a ritmo moderato. In soli 30 minuti sono 366 calorie.
+Correre richiede molta energia: è l'attività fisica che, a parità di tempo, fa bruciare più calorie in assoluto. Seconda solo allo sci di fondo.
 
-Ma non conta solo quante calorie bruci: conta come le bruci. Correre è una nostra forma di locomozione e, se fatta correttamente, è uno dei gesti più utili, trasformativi e potenti che la natura ci ha messo a disposizione da circa 2 milioni di anni.
+Un esempio: un runner di 70 chili può bruciare circa 12 calorie al minuto correndo a ritmo moderato. In soli 30 minuti sono circa ${KCAL} calorie.
 
-Anche se oggi magari non ti sembra così, credimi: anche tu sei nato per correre.`, COACH("Vuoi imparare a correre nel modo corretto?")),
+Ma non conta solo quante calorie bruci: conta come le bruci. Correre è una nostra forma di locomozione. E anche se oggi magari non ti sembra così, credimi: anche tu sei nato per correre.`, "Ti aspettavi questo consumo in 30 minuti? Scrivi la tua stima nei commenti."),
 };
 
 // N3 · l'impatto con il terreno rinforza muscoli, tendini, legamenti e ossa, se lo sai sfruttare (2:35-3:37)
@@ -441,46 +437,42 @@ Solo così potrai sfruttare la potenza della corsa. Poi, mano a mano, anche la t
 };
 
 // N10 · l'apertura del video (0:00-0:31) + il metodo Correre Naturale (10:34-10:57)
-const SEG10 = cut([0.04, 31.58], [634.52, 656.7]);
+const SEG10 = cut([9.76, 31.58], [634.52, 651.88]);
 const s10 = (src: number) => fromSrc(src, SEG10);
+// v2 (16/12, secondo giro) «il manifesto»: via l'introduzione teorica e la coda «in modo sostenibile, concreto, garantendoti risultati»;
+// apertura a manifesto (Daniele in una finestra ad arco), schermata «un piccolo passo», schermata del nome, parole grandi; CTA commerciale del brief
 const N10: ReelDef = {
   id: "N10-inizia",
-  title: "Correre può cambiarti la vita",
-  cover: { kicker: KICKER, lines: ["Correre può", "cambiarti la vita"], accent: "cambiarti la vita", frame: 1558 },
+  title: "E se iniziare a correre cambiasse il tuo modo di vivere?",
+  cover: { kicker: KICKER, lines: ["Iniziare a correre", "può cambiarti la vita"], accent: "cambiarti la vita", frame: 620 },
   props: {
     ...base,
     master: master("N10-inizia"),
     segments: SEG10,
     elements: [
-      // 0-9,7 s: primo piano stretto (mento basso): solo una riga, in basso
-      { kind: "swap3", at: 1.9, dur: 2.85, y: 0.62, items: ["Uno sport", "Locomozione naturale"], cues: ["sport", "locomozione"] },
-      { kind: "hilite", at: s10(7.6), dur: 2.1, y: 0.62, b: "Accessibile a tutti", hiAt: 1.05, ltr: true },
-      { kind: "glitch", at: s10(11.95), dur: 2.8, y: 0.57, small: "iniziare può essere", big: "Difficile", cues: ["può", "difficile"] },
-      { kind: "circled", at: s10(15.7), dur: 4.3, y: 0.57, small: "a causa di uno", big: "Stile di vita innaturale", ring: "innaturale", cues: ["innaturale"] },
-      { kind: "gate", at: s10(21.3), dur: 7.3, y: 0.53, small: "se inizi a correre", a: "I benefici", b: "Valgono ogni sforzo", cues: ["benefici", "renderanno"] },
-      { kind: "sparkle", at: s10(28.9), dur: 2.6, y: 0.56, small: "potrebbero addirittura", big: "Cambiarti la vita", cues: ["potrebbero", "addirittura"] },
-      { kind: "yearroll", at: s10(634.75), dur: 3.3, y: 0.5, from: 2026, to: 2016, big: "Da più di 10 anni", small: "con il nostro metodo", cues: ["dieci", "metodo"] },
-      { kind: "dotsok", at: s10(638.2), dur: 3.7, y: 0.5, big: "Migliaia di persone", cues: ["miglioriamo", "migliaia"] },
-      { kind: "invest", at: s10(643.0), dur: 5.0, y: 0.53, a: "Salute", b: "Benessere", big: "Performance di vita", cues: ["salute", "benessere", "performance"] },
-      { kind: "ticklist", at: s10(652.1), dur: 4.9, y: 0.53, items: ["Sostenibile", "Concreto", "Risultati garantiti"], cAt: 3.8, cues: ["sostenibile", "concreto", "garantendoti"] },
+      { kind: "einst", at: 0, dur: 7.3, y: 0.5, mode: "poster", clip: "ytcn31/cut/N10_apertura.mp4", open: 6.7, scale: 0.8, fx: 0.5, fy: 0.38, small: "E se iniziare a correre", lines: ["cambiasse il tuo", "modo di vivere?"], hardIn: true },
+      { kind: "einst", at: 15.89, dur: 3.13, y: 0.5, mode: "screen", small: "Un piccolo passo,", lines: ["una grande", "differenza"], hardIn: true, hardOut: true, onAt: [0.25, 1.1] },
+      { kind: "einst", at: 19.6, dur: 2.22, y: 0.545, mode: "plate", small: "potrebbero addirittura", big: "Cambiarti la vita", hardOut: true, onAt: [0.3, 1.3] },
+      { kind: "einst", at: 23.7, dur: 1.85, y: 0.5, mode: "name", small: "il metodo", big: "Correre Naturale®", onAt: [0.2] },
+      { kind: "einst", at: 26.8, dur: 2.56, y: 0.5, mode: "plate", small: "miglioriamo la vita di", big: "Migliaia di persone", hardOut: true, onAt: [0.15, 0.3] },
+      { kind: "einst", at: 31.2, dur: 3.9, y: 0.56, mode: "word", items: ["Salute", "Benessere", "Performance"], onAt: [0.18, 1.08, 2.26] },
     ],
-    zooms: [],
+    zooms: [{ at: 21.82, dur: 7.54, scale: 1.08, hard: true }, { at: 35.2, dur: 3.9, scale: 1.05 }],
     sfx: [
-      { at: 1.95, word: "locomozione", file: "scatto", vol: 0.08 },
-      { at: s10(11.95), word: "difficile", file: "glitch", vol: 0.06 },
-      { at: s10(21.3), word: "renderanno", file: "click", vol: 0.1 },
-      { at: s10(28.9), word: "addirittura", file: "brillantini", vol: 0.07 },
-      { at: s10(634.75), word: "dieci", file: "rullo", vol: 0.07 },
-      { at: s10(643.0), word: "salute", file: "pop", vol: 0.09 },
-      { at: s10(652.1), word: "sostenibile", file: "tick", vol: 0.09 },
+      { at: 6.7, file: "whoosh", vol: 0.07 },
+      { at: 15.95, file: "swish", vol: 0.08 },
+      { at: 20.9, file: "ding", vol: 0.07 },
+      { at: 23.75, file: "impatto", vol: 0.09 },
+      { at: 27.0, file: "pop", vol: 0.09 },
+      { at: 31.38, file: "click", vol: 0.1 },
     ],
-    cta: CTA_COACH("Vuoi investire sulla tua salute?"),
+    cta: { word: PAROLA, title: "Vuoi capire da\u00a0dove partire per\u00a0imparare a\u00a0correre\u00a0bene?", sub: "Ti spieghiamo come funziona il percorso di", dm: "Ti spieghiamo come funziona" },
   },
-  didascalia: CAP(`Lo sapevi che correre, prima di essere uno sport, è una nostra forma di locomozione naturale? È un'attività fisica incredibilmente benefica e accessibile a tutti.
+  didascalia: CAP(`E se iniziare a correre cambiasse il tuo modo di vivere?
 
 Iniziare a correre regolarmente può essere difficile per molte persone, soprattutto a causa dello stile di vita innaturale che oggi la maggior parte di noi ha. Ma i benefici che otterrai iniziando a correre con regolarità renderanno ogni tuo sforzo più che valido. Potrebbero addirittura cambiarti la vita.
 
-Da più di dieci anni, con il metodo Correre Naturale, miglioriamo la vita di migliaia di persone ogni anno. Se vuoi investire sulla tua salute, sul tuo benessere e sulle tue performance di vita, siamo qui per aiutarti a raggiungere questi obiettivi in modo sostenibile e concreto.`, COACH("Vuoi investire sulla tua salute e sul tuo benessere?")),
+Da più di dieci anni, con il metodo Correre Naturale, miglioriamo la vita di migliaia di persone ogni anno. Se vuoi investire sulla tua salute, sul tuo benessere e sulle tue performance di vita, siamo qui per aiutarti a raggiungere tutti questi obiettivi.`, `Vuoi capire da dove partire per imparare a correre bene? Scrivi ${PAROLA} e ti spieghiamo come funziona il percorso di coaching personalizzato di Correre Naturale®.`),
 };
 void [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, CAP, COACH];
 
