@@ -203,24 +203,24 @@ const P5: ReelDef = {
   cover: { kicker: KICKER, lines: ["Quando correre", "e quanto spesso"], accent: "Quando correre", frame: 112 },
   props: { ...base, master: master("P5-quando"), segments: SEG5,
     elements: [
-      { kind: "eday", at: 0, dur: 6.99, y: 0.5, mode: "title", lines: ["Quando è meglio"], box: "andare a correre?", hardIn: true, hardOut: true },
-      { kind: "eday", at: 9.83, dur: 3.17, y: 0.51, mode: "slot", phase: 0, big: "Mattina", small: "energia", cut: "ytcn33/cut/P5_giorno.mov", cutFrom: 9.83, hardIn: true, hardOut: true, onAt: [0.45, 1.2] },
-      { kind: "eday", at: 13.0, dur: 2.17, y: 0.51, mode: "slot", phase: 1, big: "Pausa pranzo", small: "ricaricarsi", cut: "ytcn33/cut/P5_giorno.mov", cutFrom: 9.83, hardIn: true, hardOut: true, onAt: [0.4, 1.0] },
-      { kind: "eday", at: 15.17, dur: 2.25, y: 0.51, mode: "slot", phase: 2, big: "Sera", small: "liberare lo stress", cut: "ytcn33/cut/P5_giorno.mov", cutFrom: 9.83, hardIn: true, hardOut: true, onAt: [0.3, 0.9] },
-      { kind: "eday", at: 20.42, dur: 2.4, y: 0.5, mode: "ask", lines: ["Quante volte a settimana?"], hardIn: true, hardOut: true },
-      { kind: "eday", at: 22.84, dur: 4.5, y: 0.5, mode: "week", on: [0, 3], maybe: [5], big: "2–3", small: "volte a settimana", hardIn: true, hardOut: true, onAt: [0.9, 0.95] },
-      { kind: "eday", at: 27.35, dur: 4.7, y: 0.48, mode: "week", on: [0, 1, 3, 5], maybe: [6], big: "4–5", small: "sessioni", note: "se riesci, senza stress", hardIn: true, hardOut: true, onAt: [1.55, 1.69, 3.0] },
-      { kind: "eday", at: 32.3, dur: 3.5, y: 0.52, mode: "close", small: "l'obiettivo", big: "Un'abitudine sostenibile", onAt: [0.1, 1.3] },
+      { kind: "eday", at: 0, dur: 6.97, y: 0.5, mode: "title", lines: ["Quando è meglio"], box: "andare a correre?", hardIn: true, hardOut: true },
+      { kind: "eday", at: 9.8, dur: 3.17, y: 0.51, mode: "slot", phase: 0, big: "Mattina", small: "energia", cut: "ytcn33/cut/P5_giorno.mov", cutFrom: 9.8, hardIn: true, hardOut: true, onAt: [0.45, 2.45] },
+      { kind: "eday", at: 12.97, dur: 2.2, y: 0.51, mode: "slot", phase: 1, big: "Pausa pranzo", small: "ricaricarsi", cut: "ytcn33/cut/P5_giorno.mov", cutFrom: 9.8, hardIn: true, hardOut: true, onAt: [0.4, 1.45] },
+      { kind: "eday", at: 15.17, dur: 2.23, y: 0.51, mode: "slot", phase: 2, big: "Sera", small: "liberare lo stress", cut: "ytcn33/cut/P5_giorno.mov", cutFrom: 9.8, hardIn: true, hardOut: true, onAt: [0.25, 0.9] },
+      { kind: "eday", at: 20.4, dur: 2.43, y: 0.5, mode: "ask", lines: ["Quante volte a settimana?"], hardIn: true, hardOut: true },
+      { kind: "eday", at: 22.83, dur: 4.5, y: 0.5, mode: "week", on: [0, 3], maybe: [5], big: "2–3", small: "volte a settimana", hardIn: true, hardOut: true, onAt: [0.85, 0.9] },
+      { kind: "eday", at: 27.33, dur: 4.7, y: 0.48, mode: "week", on: [0, 1, 3, 5], maybe: [6], prev: { on: [0, 3], maybe: [5], big: "2–3", small: "volte a settimana" }, big: "4–5", small: "sessioni", note: "se riesci, senza stress", hardIn: true, hardOut: true, onAt: [1.6, 1.64, 3.1] },
+      { kind: "eday", at: 32.03, dur: 3.1, y: 0.52, mode: "close", small: "l'obiettivo", big: "Un'abitudine sostenibile", hardIn: true, onAt: [0.05, 1.5] },
     ],
     zooms: [],
     sfx: [
       { at: 0.1, file: "swish", vol: 0.07 },
-      { at: 10.3, file: "ding", vol: 0.07 },
-      { at: 13.45, file: "pop", vol: 0.09 },
-      { at: 15.5, file: "blip", vol: 0.08 },
+      { at: 10.25, file: "ding", vol: 0.07 },
+      { at: 13.4, file: "pop", vol: 0.09 },
+      { at: 15.45, file: "blip", vol: 0.08 },
       { at: 20.45, file: "whoosh-veloce", vol: 0.07 },
-      { at: 23.8, file: "tick", vol: 0.09 },
-      { at: 29.0, file: "click", vol: 0.1 },
+      { at: 23.7, file: "tick", vol: 0.09 },
+      { at: 28.95, file: "click", vol: 0.1 },
     ],
     cta: { word: "NEI COMMENTI", title: "Tu quando preferisci correre?", ask: { options: ["Mattina", "Pausa pranzo", "Sera"], invite: "Scrivilo nei commenti", action: "comment", typed: "Mattina" } },
   },
@@ -232,7 +232,7 @@ Quanto spesso correre? Anche correre due o tre volte a settimana può fare una g
 };
 
 // P6 · per quanto tempo e a che ritmo (4:42-5:19); v2: via «E in ultimo» e la ripetizione «Un'intensità che resti all'interno di sensazioni comode»
-const SEG6 = cut([282.46, 294.28], [295.3, 309.02], [312.23, 319.58]);
+const SEG6 = cut([282.46, 294.28], [295.3, 309.02], [312.31, 319.58]);   // 312.31 = lo stacco del sorgente (prima c'erano due fotogrammi dell'inquadratura larga)
 const s6 = (src: number) => fromSrc(src, SEG6);
 // v2 (16/12, secondo giro) «le due barre»: due blocchi riconoscibili, 1 DURATA (barra del tempo) e 2 RITMO (zone e cursore dell'intensità comoda).
 const P6: ReelDef = {
@@ -241,12 +241,12 @@ const P6: ReelDef = {
   cover: { kicker: KICKER, lines: ["Per quanto tempo", "e a che ritmo"], accent: "a che ritmo", frame: 530 },
   props: { ...base, master: master("P6-intensita"), segments: SEG6,
     elements: [
-      { kind: "emeter", at: 0, dur: 6.66, y: 0.47, mode: "title", tab: 1, bar: true, lines: ["Quanto tempo devi correre"], box: "per ottenere benefici?", hardIn: true, hardOut: true, onAt: [2.5] },
-      { kind: "emeter", at: 6.66, dur: 5.16, y: 0.62, mode: "screen", tab: 1, a: ["10", "minuti", "anche una corsa breve è utile"], b: ["30", "minuti", "l'obiettivo, quando puoi"], hardIn: true, hardOut: true, onAt: [2.3] },
-      { kind: "emeter", at: 11.82, dur: 1.87, y: 0.5, mode: "title", tab: 2, lines: ["A che ritmo"], box: "correre?", hardIn: true, hardOut: true },
+      { kind: "emeter", at: 0, dur: 6.63, y: 0.47, mode: "title", tab: 1, bar: true, lines: ["Quanto tempo devi correre"], box: "per ottenere benefici?", hardIn: true, hardOut: true, onAt: [2.5] },
+      { kind: "emeter", at: 6.63, dur: 5.2, y: 0.62, mode: "screen", tab: 1, a: ["10", "minuti", "anche una corsa breve è utile"], b: ["30", "minuti", "l'obiettivo, quando puoi"], hardIn: true, hardOut: true, onAt: [2.3] },
+      { kind: "emeter", at: 11.83, dur: 1.87, y: 0.5, mode: "title", tab: 2, lines: ["A che ritmo"], box: "correre?", hardIn: true, hardOut: true },
       { kind: "emeter", at: 14.0, dur: 6.0, y: 0.5, mode: "zone", zone: 2, big: "Zona 2", small: "corsa rigenerante", onAt: [2.1, 4.3] },
-      { kind: "emeter", at: 20.2, dur: 5.3, y: 0.5, mode: "ease", a: ["comodo", "affanno"], big: "Bassa o moderata", box: "Respiro comodo", hardOut: true, onAt: [0.1, 1.9] },
-      { kind: "emeter", at: 30.3, dur: 3.2, y: 0.52, mode: "end", small: "corsa rigenerante", big: "senza stressare il corpo", onAt: [0.1, 0.4] },
+      { kind: "emeter", at: 20.2, dur: 5.37, y: 0.5, mode: "ease", a: ["comodo", "affanno"], big: "Bassa o moderata", box: "Respiro comodo", hardOut: true, onAt: [0.1, 1.9] },
+      { kind: "emeter", at: 30.02, dur: 2.85, y: 0.52, mode: "end", small: "corsa rigenerante", big: "senza stressare il corpo", onAt: [0.2, 0.6] },
     ],
     zooms: [],
     sfx: [
@@ -277,18 +277,18 @@ const P7: ReelDef = {
   cover: { kicker: KICKER, lines: ["La corsa cambia", "il tuo cervello"], accent: "cervello", frame: 60 },
   props: { ...base, master: master("P7-investimento"), segments: SEG7,
     elements: [
-      { kind: "eface", at: 0, dur: 5.3, y: 0.62, mode: "open", clip: master("P7-investimento"), fx: 0.5, fy: 0.4, scale: 0.94, small: "Perché dopo una corsa", lines: ["ti senti come se potessi", "conquistare il mondo?"], hardIn: true, hardOut: true, hideCaps: true },
-      { kind: "eface", at: 7.77, dur: 2.81, y: 0.5, mode: "big", lines: ["La corsa cambia"], box: "il tuo cervello", hardIn: true, hardOut: true, hideCaps: true, onAt: [0.1, 1.5] },
-      { kind: "eface", at: 10.75, dur: 2.55, y: 0.5, mode: "line", small: "un investimento", big: "per la tua vita", onAt: [0.1, 1.3] },
-      { kind: "eface", at: 14.8, dur: 5.03, y: 0.585, mode: "words", items: ["Concentrazione", "Umore", "Mente giovane"], hardOut: true, onAt: [0.15, 1.77, 3.33] },
-      { kind: "eface", at: 20.3, dur: 4.2, y: 0.5, mode: "line", small: "la corsa è", big: "lo strumento", onAt: [0.2, 0.6] },
+      { kind: "eface", at: 0, dur: 5.27, y: 0.62, mode: "open", clip: master("P7-investimento"), fx: 0.5, fy: 0.4, scale: 0.94, small: "Perché dopo una corsa", lines: ["ti senti come se potessi", "conquistare il mondo?"], hardIn: true, hardOut: true, hideCaps: true },
+      { kind: "eface", at: 7.73, dur: 2.84, y: 0.5, mode: "big", lines: ["La corsa cambia"], box: "il tuo cervello", hardIn: true, hardOut: true, hideCaps: true, onAt: [0.1, 1.95] },
+      { kind: "eface", at: 10.7, dur: 2.63, y: 0.5, mode: "line", small: "un investimento", big: "per la tua vita", hardOut: true, onAt: [0.13, 1.85] },
+      { kind: "eface", at: 14.8, dur: 5.0, y: 0.585, mode: "words", items: ["Concentrazione", "Umore", "Mente giovane"], hardOut: true, onAt: [0.2, 1.68, 3.25] },
+      { kind: "eface", at: 19.95, dur: 4.2, y: 0.5, mode: "line", small: "la corsa è", big: "lo strumento", onAt: [0.1, 0.75] },
     ],
-    zooms: [{ at: 7.77, dur: 2.81, scale: 1.1, hard: true }],
+    zooms: [{ at: 7.73, dur: 2.84, scale: 1.1, hard: true }],
     sfx: [
       { at: 0.1, file: "swish", vol: 0.07 },
-      { at: 7.8, file: "impatto", vol: 0.09 },
+      { at: 7.78, file: "impatto", vol: 0.09 },
       { at: 15.0, file: "tick", vol: 0.08 },
-      { at: 20.9, file: "ding", vol: 0.07 },
+      { at: 20.7, file: "ding", vol: 0.07 },
     ],
     cta: { word: "NEI COMMENTI", title: "Qual è il cambiamento che vorresti ottenere correndo?", ask: { options: ["Più energia", "Più concentrazione", "Più benessere"], invite: "Scrivilo nei commenti", action: "comment", typed: "Più energia" } },
   },

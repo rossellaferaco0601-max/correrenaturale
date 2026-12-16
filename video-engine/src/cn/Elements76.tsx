@@ -120,14 +120,16 @@ export const EDay: React.FC<P<"eday">> = ({ el, start }) => {
 
   if (mode === "week") {
     const on = el.on ?? [], maybe = el.maybe ?? [], c0 = local - cueF(el, 0, fps, 0.3), c1 = local - cueF(el, 1, fps, 1.2);
-    const k = (i: number) => { const order = [...on, ...maybe].indexOf(i); return interpolate(c0 - order * 4, [0, 8], [0, 1], CL); };
+    // `prev`: la scheda continua da quella prima (stessi tondi accesi e stesso numero) finché non arriva la parola nuova
+    const pv = el.prev && c0 < 0 ? el.prev : null, held = el.prev?.on ?? [];
+    const k = (i: number) => { if (pv || held.includes(i)) return 1; const order = [...on, ...maybe].filter((j) => !held.includes(j)).indexOf(i); return interpolate(c0 - order * 4, [0, 8], [0, 1], CL); };
     const hit = interpolate(c1, [0, 4, 10], [0, 1, 0], CL);
     return (
       <div style={{ position: "absolute", left: CX, top: T, width: CW, borderRadius: 36, padding: "20px 0 24px 0", display: "flex", flexDirection: "column", alignItems: "center", gap: 10, ...LIGHT, ...cardT }}>
-        <Week on={on} maybe={maybe} k={k} />
-        <div style={{ display: "flex", alignItems: "baseline", gap: 18, opacity: c1 >= 0 ? 1 : 0, transform: `scale(${(1 + hit * 0.06).toFixed(3)})` }}>
-          <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 150, lineHeight: 1.0, color: KIT.green, whiteSpace: "nowrap" }}>{el.big}</span>
-          <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 84, lineHeight: 1.0, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>{el.small}</span>
+        <Week on={pv ? pv.on : on} maybe={pv ? pv.maybe : maybe} k={k} />
+        <div style={{ display: "flex", alignItems: "baseline", gap: 18, opacity: pv || c1 >= 0 ? 1 : 0, transform: `scale(${(1 + hit * 0.06).toFixed(3)})` }}>
+          <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 150, lineHeight: 1.0, color: KIT.green, whiteSpace: "nowrap" }}>{pv ? pv.big : el.big}</span>
+          <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 84, lineHeight: 1.0, color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>{pv ? pv.small : el.small}</span>
         </div>
         {el.note ? <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 76, lineHeight: 1.0, color: KIT.ink, whiteSpace: "nowrap", opacity: interpolate(local - cueF(el, 2, fps, 2.2), [0, 9], [0, 1], CL) }}>{el.note}</div> : null}
       </div>

@@ -125,7 +125,7 @@ export const ERing: React.FC<P<"ering">> = ({ el, start }) => {
       return `M${RX + R * Math.sin(a0)} ${RY - R * Math.cos(a0)} A${R} ${R} 0 0 1 ${RX + R * Math.sin(a1)} ${RY - R * Math.cos(a1)}`;
     };
     return (
-      <AbsoluteFill style={{ backgroundColor: KIT.mint, clipPath: el.hardIn ? undefined : `circle(${interpolate(local, [0, 10], [0, 1700], { ...CL, easing: Easing.in(Easing.quad) }).toFixed(0)}px at ${RX}px ${RY}px)` }}>
+      <AbsoluteFill style={{ backgroundColor: KIT.mint, clipPath: el.hardIn ? undefined : `circle(${interpolate(local, [0, 9], [400, 2520], { ...CL, easing: Easing.bezier(0.5, 0, 0.3, 1) }).toFixed(0)}px at ${RX}px ${H + 400}px)` }}>
         <AbsoluteFill style={{ backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", mixBlendMode: "multiply", opacity: 0.5 }} />
         <Rings cx={RX} cy={RY} r0={R + 40} t={t} n={5} step={90} op={0.55} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
