@@ -173,7 +173,7 @@ const s4 = (src: number) => fromSrc(src, SEG4);
 const N4: ReelDef = {
   id: "N4-cuore",
   title: "Che cosa fa la corsa al tuo cuore",
-  cover: { kicker: KICKER, lines: ["Che cosa fa la corsa", "al tuo cuore"], accent: "cuore", frame: 300 },
+  cover: { kicker: KICKER, lines: ["Che cosa fa la corsa", "al tuo cuore"], accent: "cuore", frame: 590 },
   props: {
     ...base,
     master: master("N4-cuore"),
