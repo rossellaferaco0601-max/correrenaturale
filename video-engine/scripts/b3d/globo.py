@@ -14,6 +14,9 @@ def opt(k, d=None, f=str):
 OUT = argv[0] if argv and not argv[0].startswith("--") else os.path.join(ROOT, "out", "globo", "prova.png")
 W = opt("--w", 720, int); SAMPLES = opt("--samples", 300, int); IMG = opt("--img", os.path.join(A, "daniele_cut.png"))
 SHELL = "--shell" in argv; random.seed(opt("--seed", 3, int))
+PASS = opt("--pass", "beauty")     # beauty | B (senza Daniele né fiocchi) | P0 (piano nero) | P1 (piano = 1,u,v) | fiocchi (sequenza)
+FPS = opt("--fps", 30, int); DUR = opt("--dur", 5.0, float)
+BORDER = (0.07, 0.385, 0.93, 0.805)   # zona della sfera nel fotogramma (x0, y0 dal basso, x1, y1)
 LOGO = os.path.join(ROOT, "public", "brand", "logo-cn-orizzontale-bianco.png")
 
 R = 0.05                      # raggio del vetro (metri veri: la sfocatura dello sfondo dipende dalle misure)
@@ -138,7 +141,7 @@ def snowy(mat_src, amount):
     nt.links.new(mr.outputs[0], mixc.inputs["Factor"]); nt.links.new(mixc.outputs["Result"], b.inputs["Base Color"])
     return m
 
-fir = load_fir()
+fir = load_fir(); fir.name = "sfondo_abete"
 plain = list(fir.data.materials)
 fir_snow = fir.copy(); fir_snow.data = fir.data.copy(); col.objects.link(fir_snow)
 for i, m in enumerate(plain): fir_snow.data.materials[i] = snowy(m, 0.75)
@@ -238,7 +241,7 @@ pl = bpy.data.lights.new("lume", "POINT"); pl.energy = 0.012; pl.color = (1.0, 0
 po = bpy.data.objects.new("lume", pl); col.objects.link(po); po.location = (hx, hy - 0.010, hz + 0.006)
 po.visible_camera = False; po.visible_glossy = False; po.visible_transmission = False   # in Blender 4 il punto luce si vede come una pallina
 for (x, y, s, rot) in [(0.023, 0.016, 0.040, 0.4), (0.010, 0.027, 0.031, 2.1), (-0.008, 0.031, 0.026, 4.0)]:
-    t = fir_snow.copy(); col.objects.link(t); t.location = (x, y, FLOOR - 0.001); t.scale = (s, s, s); t.rotation_euler = (0, 0, rot)
+    t = fir_snow.copy(); t.name = "abete_in"; col.objects.link(t); t.location = (x, y, FLOOR - 0.001); t.scale = (s, s, s); t.rotation_euler = (0, 0, rot)
 bpy.data.objects.remove(fir_snow)
 
 # ---------- Daniele vero (foto o fotogramma scontornato) ----------
@@ -256,17 +259,39 @@ df = nt.nodes.new("ShaderNodeBsdfDiffuse"); nt.links.new(t.outputs["Color"], df.
 mx = nt.nodes.new("ShaderNodeMixShader"); mx.inputs[0].default_value = 0.3; nt.links.new(em.outputs[0], mx.inputs[1]); nt.links.new(df.outputs[0], mx.inputs[2])
 tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mx2 = nt.nodes.new("ShaderNodeMixShader"); out = nt.nodes.new("ShaderNodeOutputMaterial")
 nt.links.new(t.outputs["Alpha"], mx2.inputs[0]); nt.links.new(tr.outputs[0], mx2.inputs[1]); nt.links.new(mx.outputs[0], mx2.inputs[2]); nt.links.new(mx2.outputs[0], out.inputs[0])
-m.blend_method = "HASHED"; dan.data.materials.append(m)
+m.blend_method = "HASHED"
+if PASS in ("P0", "P1"):       # piano pieno, visto solo dalla camera: serve a ricavare dove cade ogni punto del video dietro il vetro
+    m = bpy.data.materials.new("daniele_mappa"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    em = nt.nodes.new("ShaderNodeEmission"); em.inputs[1].default_value = 1.0; out = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(em.outputs[0], out.inputs[0])
+    if PASS == "P0": em.inputs[0].default_value = (0, 0, 0, 1)
+    else:
+        tcn = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); cb = nt.nodes.new("ShaderNodeCombineColor")
+        nt.links.new(tcn.outputs["UV"], sp.inputs[0]); cb.inputs[0].default_value = 1.0; nt.links.new(sp.outputs["X"], cb.inputs[1]); nt.links.new(sp.outputs["Y"], cb.inputs[2]); nt.links.new(cb.outputs[0], em.inputs[0])
+    dan.visible_diffuse = False; dan.visible_glossy = False; dan.visible_shadow = False
+dan.data.materials.append(m)
+if PASS in ("B", "fiocchi"): dan.hide_render = True
 
-# ---------- fiocchi sospesi (mai davanti al volto) ----------
-bm = bmesh.new(); n = 0
-while n < opt("--flakes", 520, int):
-    p = Vector((random.uniform(-1, 1), random.uniform(-1, 1), random.uniform(-1, 1))) * (RI - 0.002)
-    if p.length > RI - 0.002 or p.z + ZC < FLOOR + 0.006: continue
-    if p.y < DY + 0.002 and abs(p.x) < 0.021 and DZ + DH * 0.22 < p.z + ZC < DZ + DH * 1.05: continue     # volto libero
-    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=random.uniform(0.00028, 0.00075), matrix=Matrix.Translation(p + Vector((0, 0, ZC)))); n += 1
-me = bpy.data.meshes.new("fiocchi"); bm.to_mesh(me); bm.free(); fl = new_obj("fiocchi", me); smooth(fl, 180)
-fl.data.materials.append(principled("fiocco", (0.95, 0.97, 1.0), 0.4, **{"Emission Color": (0.9, 0.95, 1.0, 1), "Emission Strength": 0.35}))
+
+# ---------- fiocchi ----------
+FACE = (0.0, DZ + DH * 0.62, opt("--face-r", 0.017, float))      # colonna davanti al volto (x, z, raggio): lì i fiocchi non passano
+def flake_mesh(name, pts, mat):
+    bm = bmesh.new()
+    for p, r, v in pts:
+        sp = v.length * (1 / 110)                      # scia: il fiocco si allunga lungo il moto (finto mosso)
+        M = Matrix.Translation(p)
+        if sp > r * 0.5:
+            M = M @ v.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Diagonal((1, 1, 1 + sp / r, 1))
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r, matrix=M)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = new_obj(name, me); smooth(o, 180); o.data.materials.append(mat); return o
+
+if PASS == "beauty":
+    pts = []
+    while len(pts) < opt("--flakes", 520, int):
+        p = Vector((random.uniform(-1, 1), random.uniform(-1, 1), random.uniform(-1, 1))) * (RI - 0.002)
+        if p.length > RI - 0.002 or p.z + ZC < FLOOR + 0.006: continue
+        if p.y < DY + 0.002 and abs(p.x) < 0.021 and DZ + DH * 0.22 < p.z + ZC < DZ + DH * 1.05: continue     # volto libero
+        pts.append((p + Vector((0, 0, ZC)), random.uniform(0.00028, 0.00075), Vector((0, 0, 0))))
+    flake_mesh("fiocchi", pts, principled("fiocco", (0.95, 0.97, 1.0), 0.4, **{"Emission Color": (0.9, 0.95, 1.0, 1), "Emission Strength": 0.35}))
 
 # ---------- luci e camera ----------
 def area(name, loc, target, energy, size, color):
@@ -282,7 +307,80 @@ cam.location = (0.0, opt("--camy", -0.54, float), 0.112); tgt = Vector((0, 0, 0.
 cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler(); cam_d.dof.focus_distance = (Vector((0, DY, ZC)) - cam.location).length
 cam_d.clip_start = 0.01
 
-os.makedirs(os.path.dirname(OUT), exist_ok=True); sc.render.filepath = OUT
+
+os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
 if "--save" in argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "work", "globo", "globo.blend"))
-bpy.ops.render.render(write_still=True)
-print("RESO", OUT, "denoise", sc.cycles.use_denoising)
+
+def set_border():
+    sc.render.use_border = True; sc.render.use_crop_to_border = True
+    sc.render.border_min_x, sc.render.border_min_y, sc.render.border_max_x, sc.render.border_max_y = BORDER
+
+if PASS == "beauty":
+    sc.render.filepath = OUT; bpy.ops.render.render(write_still=True)
+elif PASS in ("B", "P0", "P1"):
+    # lastre in luce lineare (EXR → .npy): si compongono fuori da Blender con scripts/globo_comp.py
+    import numpy as np
+    sc.cycles.use_adaptive_sampling = False; sc.cycles.seed = 7
+    if PASS != "B": set_border()
+    sc.render.image_settings.file_format = "OPEN_EXR"; sc.render.image_settings.color_depth = "32"; sc.render.image_settings.color_mode = "RGB"
+    exr = OUT + ".exr"; sc.render.filepath = exr; bpy.ops.render.render(write_still=True)
+    im = bpy.data.images.load(exr); w, h = im.size; buf = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(buf)
+    np.save(OUT + ".npy", buf.reshape(h, w, 4)[::-1, :, :3].copy()); os.remove(exr)
+elif PASS == "fiocchi":
+    # sequenza dei soli fiocchi: rosso = dietro Daniele, verde = davanti. Il resto è nero ma copre e rifrange come nella scena vera.
+    import numpy as np
+    rng = np.random.default_rng(opt("--seed", 3, int)); N = opt("--flakes", 900, int)
+    nero = principled("nero", (0, 0, 0), 1.0); nero.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0
+    for o in list(bpy.data.objects):
+        if o.type == "LIGHT": bpy.data.objects.remove(o)
+        elif o.type == "MESH" and o.name.startswith("Sphere"): pass                     # vetro (e vetro interno con --shell)
+        elif o.type == "MESH" and o.name.startswith(("neve", "casa", "tetto", "camino", "finestra", "porta", "abete_in")):
+            o.data = o.data.copy(); o.data.materials.clear(); o.data.materials.append(nero)   # copre i fiocchi ma non emette
+        elif o.type == "MESH": o.hide_render = True
+    sc.world.node_tree.nodes.clear()
+    m_back = emission("f_dietro", (1, 0, 0), 1.0); m_front = emission("f_davanti", (0, 1, 0), 1.0)
+    sc.cycles.samples = opt("--samples", 24, int); sc.cycles.use_adaptive_sampling = False; sc.cycles.max_bounces = 8; sc.cycles.transmission_bounces = 8
+    sc.view_settings.view_transform = "Raw"; sc.view_settings.look = "None"; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGB"; sc.render.image_settings.color_depth = "8"
+    sc.render.use_persistent_data = True; set_border()
+    # --- moto: vortice che si spegne + turbolenza + caduta lenta; chi tocca la neve si posa ---
+    def rand_in(n):
+        out = np.zeros((0, 3))
+        while len(out) < n:
+            c = rng.uniform(-1, 1, (n * 3, 3)) * (RI - 0.003); c = c[(np.linalg.norm(c, axis=1) < RI - 0.003) & (c[:, 2] + ZC > FLOOR + 0.004)]; out = np.vstack([out, c])
+        return out[:n]
+    pos = rand_in(N); pos = pos[~((pos[:, 1] < DY + 0.002) & (np.hypot(pos[:, 0] - FACE[0], pos[:, 2] + ZC - FACE[1]) < FACE[2] * 1.2))]; N = len(pos); rad = rng.uniform(0.00030, 0.00080, N); fall = rng.uniform(0.5, 1.5, N) * 0.0065; alive = np.ones(N, bool)
+    ph = rng.uniform(0, 6.28, (N, 3)); vel = np.zeros((N, 3))
+    axis = np.array([0.25, 0.15, 1.0]); axis /= np.linalg.norm(axis)
+    T0 = opt("--t0", 0.0, float); TAU = opt("--tau", 2.6, float); SUB = 4; dt = 1 / FPS / SUB
+    KNOCK = [float(x) for x in opt("--knock", "", str).split(",") if x]      # istanti dei colpi sul vetro: i fiocchi vicini sussultano
+    def field(p, t):
+        S = math.exp(-t / TAU)
+        v = np.cross(axis, p) * (2 * math.pi * 0.38) * S                              # vortice: 0,38 giri al secondo all'inizio
+        k = 55.0; w = 1.7
+        tur = np.stack([np.sin(k * p[:, 1] + w * t + ph[:, 0]) + np.cos(1.7 * k * p[:, 2] - w * t), np.sin(k * p[:, 2] - 1.3 * w * t + ph[:, 1]) + np.cos(1.6 * k * p[:, 0] + w * t), np.sin(k * p[:, 0] + w * t + ph[:, 2]) + np.cos(1.5 * k * p[:, 1] + 0.7 * w * t)], 1)
+        v += tur * (0.022 * S + 0.0022)
+        v[:, 2] -= fall * (1 - 0.6 * S)
+        for tk in KNOCK:
+            if 0 <= t - tk < 0.18:
+                near = np.exp(-((p[:, 1] + RI) ** 2 + p[:, 0] ** 2 + (p[:, 2]) ** 2) / (2 * 0.02 ** 2)); v[:, 1] += 0.10 * near * math.exp(-(t - tk) / 0.05)
+        return v
+    def floor_h(p):
+        return np.array([FLOOR + snow_h(x, y) for x, y in p[:, :2]]) - ZC
+    nfr = int(round(DUR * FPS))
+    for f in range(nfr):
+        for _ in range(SUB):
+            t = T0 + (f * SUB + _) * dt; vel = field(pos, t); pos = pos + vel * dt * alive[:, None]
+            r = np.linalg.norm(pos, axis=1); out = r > RI - 0.0025; pos[out] *= ((RI - 0.0025) / r[out])[:, None]
+            # volto libero: davanti al piano di Daniele una spinta morbida allontana i fiocchi dalla colonna del volto
+            dx = pos[:, 0] - FACE[0]; dz = pos[:, 2] + ZC - FACE[1]; d = np.maximum(np.hypot(dx, dz), 1e-6); push = np.clip(1 - d / (FACE[2] * 1.5), 0, 1) * (pos[:, 1] < DY + 0.002) * alive
+            pos[:, 0] += dx / d * push * 0.09 * dt; pos[:, 2] += dz / d * push * 0.09 * dt
+            alive &= ~(pos[:, 2] < floor_h(pos) + 0.0006)
+        back = [(Vector(pos[i]) + Vector((0, 0, ZC)), rad[i], Vector(vel[i])) for i in range(N) if alive[i] and pos[i, 1] >= DY]
+        dface = np.hypot(pos[:, 0] - FACE[0], pos[:, 2] + ZC - FACE[1])
+        front = [(Vector(pos[i]) + Vector((0, 0, ZC)), rad[i] * min(1.0, max(0.0, (dface[i] - FACE[2] * 0.75) / (FACE[2] * 0.25))), Vector(vel[i])) for i in range(N) if alive[i] and pos[i, 1] < DY and dface[i] > FACE[2] * 0.75]
+        objs = [flake_mesh("fb", back, m_back), flake_mesh("ff", front, m_front)]
+        sc.render.filepath = os.path.join(OUT, f"f{f:04d}.png"); bpy.ops.render.render(write_still=True)
+        for o in objs:
+            me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+        print(f"FIOCCHI {f + 1}/{nfr} vivi {int(alive.sum())}", flush=True)
+print("RESO", PASS, OUT)
