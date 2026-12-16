@@ -223,15 +223,15 @@ const N5: ReelDef = {
     segments: SEG5,
     elements: [
       { kind: "eneuro", at: 0, dur: 7.5, y: 0.5, mode: "open", lines: ["Correre allena anche"], box: "il tuo cervello", cut: "ytcn31/cut/N5_rete.mov", cutFrom: 0, cx: 0.5, cyP: 0.3, hardIn: true, hardOut: true, onAt: [7.1] },
-      { kind: "eneuro", at: 7.5, dur: 4.5, y: 0.5, mode: "acro", letters: "BDNF", words: ["Brain", "Derived", "Neurotrophic", "Factor"], cut: "ytcn31/cut/N5_rete.mov", cutFrom: 0, cx: 0.5, cyP: 0.3, hardIn: true, hardOut: true, hideCaps: true, onAt: [0.15, 1.82, 2.26, 2.94, 3.74] },
+      { kind: "eneuro", at: 7.5, dur: 4.47, y: 0.5, mode: "acro", letters: "BDNF", words: ["Brain", "Derived", "Neurotrophic", "Factor"], cut: "ytcn31/cut/N5_rete.mov", cutFrom: 0, cx: 0.5, cyP: 0.3, hardIn: true, hardOut: true, hideCaps: true, onAt: [0.1, 1.77, 2.2, 2.87, 3.67] },
       // 12,0-18,3 s: mento basso; la formula sta più giù e sostituisce i sottotitoli
-      { kind: "eneuro", at: 12.0, dur: 5.25, y: 0.585, mode: "list", big: "BDNF", head: "= proteina fondamentale per", rows: ["Crescita", "Riparazione", "Sopravvivenza"], foot: "dei neuroni", hardIn: true, hideCaps: true, onAt: [1.75, 2.42, 3.36, 4.5] },
-      { kind: "eneuro", at: 20.4, dur: 7.3, y: 0.53, mode: "brain", labels: ["Nuovi neuroni", "Ippocampo", "Memoria", "Apprendimento"], onAt: [0.7, 2.86, 0.6, 2.86, 5.38, 6.44] },
-      { kind: "eneuro", at: 29.2, dur: 3.8, y: 0.5, mode: "link", small: "connessioni sinaptiche", big: "Più forti", onAt: [0.2, 1.5] },
-      { kind: "eneuro", at: 42.4, dur: 2.33, y: 0.5, mode: "duo", a: "Memoria", b: "Concentrazione", hardOut: true, onAt: [0.2, 1.1] },
-      { kind: "eneuro", at: 44.9, dur: 3.3, y: 0.5, mode: "mem", big: "Memoria", small: "a breve e a lungo termine", hardOut: true, hideCaps: true, onAt: [0.3, 1.1] },
-      { kind: "eneuro", at: 55.5, dur: 3.0, y: 0.52, mode: "focus", big: "Concentrazione", small: "e controllo dell'attenzione", cx: 0.5, cyP: 0.3, r: 330, hardOut: true, hideCaps: true, onAt: [0.1, 0.2, 1.45] },
-      { kind: "eneuro", at: 58.5, dur: 2.7, y: 0.52, mode: "focus", cx: 0.5, cyP: 0.3, r: 330, hardIn: true },
+      { kind: "eneuro", at: 11.97, dur: 5.3, y: 0.585, mode: "list", big: "BDNF", head: "= proteina fondamentale per", rows: ["Crescita", "Riparazione", "Sopravvivenza"], foot: "dei neuroni", hardIn: true, hideCaps: true, onAt: [1.73, 2.4, 3.33, 4.6] },
+      { kind: "eneuro", at: 20.4, dur: 7.3, y: 0.53, mode: "brain", labels: ["Nuovi neuroni", "Ippocampo", "Memoria", "Apprendimento"], onAt: [0.6, 2.8, 0.6, 2.8, 5.3, 6.37] },
+      { kind: "eneuro", at: 29.2, dur: 3.8, y: 0.5, mode: "link", small: "connessioni sinaptiche", big: "Più forti", onAt: [0.1, 1.6] },
+      { kind: "eneuro", at: 42.4, dur: 2.3, y: 0.5, mode: "duo", a: "Memoria", b: "Concentrazione", hardOut: true, onAt: [0.4, 1.25] },
+      { kind: "eneuro", at: 44.9, dur: 3.33, y: 0.5, mode: "mem", big: "Memoria", small: "a breve e a lungo termine", hardOut: true, hideCaps: true, onAt: [0.3, 1.1] },
+      { kind: "eneuro", at: 55.5, dur: 2.97, y: 0.52, mode: "focus", big: "Concentrazione", small: "e controllo dell'attenzione", cx: 0.5, cyP: 0.3, r: 330, hardOut: true, hideCaps: true, onAt: [0.1, 0.2, 1.5] },
+      { kind: "eneuro", at: 58.47, dur: 2.7, y: 0.52, mode: "focus", cx: 0.5, cyP: 0.27, r: 490, hardIn: true },   // primo piano: il mirino più largo, attorno a tutta la testa
     ],
     zooms: [],
     sfx: [

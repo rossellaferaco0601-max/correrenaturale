@@ -202,6 +202,7 @@ export const ENeuro: React.FC<P<"eneuro">> = ({ el, start }) => {
             {el.box ? <div style={{ backgroundColor: KIT.mint, color: KIT.ink, padding: "0 24px 8px 24px", borderRadius: 14, fontFamily: SAIRA, fontWeight: 900, fontSize: fit(el.box, CW - 170, 128), lineHeight: 1.1, textTransform: "uppercase", whiteSpace: "nowrap" }}>{el.box}</div> : null}
           </div>
         ) : null}
+        {mode === "acro" ? <div style={{ position: "absolute", left: 0, top: T - 150, width: W, height: H - T + 150, background: "linear-gradient(180deg, rgba(12,30,10,0) 0%, rgba(12,30,10,0.74) 26%, rgba(10,20,12,0.84) 100%)" }} /> : null}
         {mode === "acro" ? (
           <div style={{ position: "absolute", left: 0, top: T, width: W, opacity: 1 - outK }}>
             <div style={{ display: "flex", justifyContent: "center", gap: 10 }}>
@@ -210,10 +211,10 @@ export const ENeuro: React.FC<P<"eneuro">> = ({ el, start }) => {
                 return <div key={i} style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: LS, lineHeight: 0.92, width: LS * 0.56, textAlign: "center", color: on ? KIT.mint : "#fff", textShadow: on ? "0 0 34px rgba(212,255,186,0.55), 0 8px 30px rgba(0,0,0,0.6)" : SOFT, opacity: a > 0 ? 1 : 0, transform: `scale(${(a * b).toFixed(3)})` }}>{ch}</div>;
               })}
             </div>
-            <div style={{ display: "flex", justifyContent: "center", gap: 18, marginTop: 14, flexWrap: "wrap", padding: "0 60px" }}>
+            <div style={{ display: "flex", justifyContent: "center", gap: 15, marginTop: 18 }}>
               {words.map((wd, i) => {
                 const a = interpolate(lit(i), [0, 9], [0, 1], { ...CL, easing: EX });
-                return <div key={i} style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 78, lineHeight: 1.08, color: "#fff", textShadow: SOFT, opacity: a, transform: `translateY(${((1 - a) * 26).toFixed(1)}px)`, whiteSpace: "nowrap" }}><span style={{ color: KIT.mint }}>{wd.slice(0, 1)}</span>{wd.slice(1)}</div>;
+                return <div key={i} style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: Math.max(64, Math.min(78, Math.floor(950 / (words.join(" ").length * 0.4)))), lineHeight: 1.08, color: "#fff", textShadow: SOFT, opacity: a, transform: `translateY(${((1 - a) * 26).toFixed(1)}px)`, whiteSpace: "nowrap" }}><span style={{ color: KIT.mint }}>{wd.slice(0, 1)}</span>{wd.slice(1)}</div>;
               })}
             </div>
           </div>
