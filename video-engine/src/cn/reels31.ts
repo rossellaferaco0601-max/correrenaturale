@@ -378,9 +378,11 @@ const N8: ReelDef = {
     master: master("N8-senzamale"),
     segments: SEG8,
     elements: [
-      // v3 (15/12, corredo elegante di Elements56): titolo a lettere · interruttore medicina/veleno · i tre consigli con il NUMERO GIGANTE
+      // corpo della v3 (15/12, corredo elegante di Elements56): interruttore medicina/veleno · i tre consigli con il NUMERO GIGANTE
       // dietro Daniele (scontorno) · linea del tempo corsa/camminata · paura e vergogna cancellate · il giro di 360° che si disegna dietro di lui
-      { kind: "eline", at: 0, dur: 3.4, y: 0.45, max: 100, lines: ["Vuoi correre", "senza farti male?", "Non commettere", "questi errori."], lime: [1], onAt: [0.1, 0.4, 1.3, 1.6] },
+      // v4 (16/12) · apertura «scheda del tutorial» (`eindex`): il video vero in una cornice di carta, il titolo intero dal fotogramma 0 per 7 s,
+      // l'indice 01 · 02 · 03 che si accende; poi la cornice si allarga fino a coincidere con il video
+      { kind: "eindex", at: 0, dur: 7.5, y: 0.62, clip: "ytcn31/cut/N8_apertura.mp4", open: 7.0, a: "Vuoi correre", box: "senza farti male?", sub: "Non commettere questi errori", slots: ["01", "02", "03"], onAt: [1.3, 1.75, 2.2] },
       // 3,5-14,1 s: primo piano stretto (mento basso): una riga sola, in basso
       { kind: "etoggle", at: s8(543.4), dur: 3.9, y: 0.615, a: "Medicina", b: "Veleno", cues: ["medicina", "veleno"] },
       // i tre punti numerati del brief: ogni grafica esce prima dello stacco e la successiva entra dopo
@@ -397,7 +399,7 @@ const N8: ReelDef = {
     // stacco ravvicinato netto sull'inquadratura di «né paura né vergogna» (da stacco a stacco del video di partenza)
     zooms: [{ at: 37.27, dur: 6.2, scale: 1.1, hard: true }],
     sfx: [
-      { at: 0.1, file: "whoosh", vol: 0.07 },
+      { at: 7.0, file: "whoosh", vol: 0.06 }, // la cornice si allarga
       { at: s8(543.4), word: "veleno", file: "scatto", vol: 0.08 },
       { at: 15.6, word: "impara", file: "tick", vol: 0.09 },
       { at: 18.43, word: "aumenta", file: "click", vol: 0.1 },
@@ -432,32 +434,32 @@ const N9: ReelDef = {
     master: master("N9-lenta"),
     segments: SEG9,
     elements: [
-      // aggancio: le due righe cadono sulla base (ripete il parlato: sottotitoli spenti)
-      { kind: "slab", at: 0, dur: 1.95, y: 0.5, hideCaps: true, small: "sfrutta", big: "La corsa", big2: "lenta", cues: ["sfrutta", "corsa"] },
-      { kind: "calmline", at: s9(608.85), dur: 3.3, y: 0.5, small: "corri", a: "Mai in affanno", b: "Respira con il naso", cues: ["mai", "respira"] },
-      { kind: "xlist", at: s9(612.3), dur: 3.3, y: 0.5, mode: "check", size: 94, title: "Se devi, fallo", items: ["Rallenta", "Cammina"], cues: ["rallentare", "camminare"] },
-      // «lentamente» arriva in ritardo, con la scia
-      { kind: "lagword", at: s9(615.8), dur: 4.4, y: 0.5, a: "Corri", b: "Lentamente", small: "", onAt: [0.1, 3.1, 9] },
-      { kind: "power", at: s9(620.35), dur: 2.9, y: 0.5, a: "Solo così", mid: "sfrutti", b: "La potenza", cues: ["solo", "potenza"] },
-      { kind: "trend", at: s9(623.5), dur: 3.5, y: 0.5, small: "mano a mano", big: "Più velocità", cues: ["mano", "velocità"] },
-      { kind: "soft2", at: s9(627.2), dur: 3.0, y: 0.5, lines: ["sostenibile", "e sano"], lime: "sano", cues: ["modo", "sostenibile"] },
+      // v2 del secondo giro · «il tachimetro che si calma»: la domanda resta in testa al cartoncino (dal fotogramma 0 a 8,8 s),
+      // sotto la lancetta parte in fondo scala e trema, poi scende piano a ogni risposta di Daniele
+      { kind: "egauge", at: 0, dur: 8.85, y: 0.5, title: "Stai correndo troppo veloce?", v0: 0.97, ends: ["piano", "forte"],
+        rows: [{ t: "Mai in affanno", v: 0.72 }, { t: "Respiro comodo", v: 0.52 }, { t: "Rallenta", v: 0.32 }, { t: "Cammina", v: 0.12, add: true }],
+        onAt: [2.8, 4.12, 5.76, 7.46] },
+      // «lentamente» si scrive piano, una lettera alla volta, con uno stacco appena più vicino
+      { kind: "ewords", at: 9.14, dur: 6.4, y: 0.5, a: "Impara a correre", b: "lentamente", slow: 2, onAt: [0.1, 3.36] },
+      // chiusura: lo stesso tachimetro, la lancetta risale piano e si ferma nel verde chiaro
+      { kind: "egauge", at: 17.6, dur: 5.3, y: 0.5, title: "Mano a mano", v0: 0.12, enter: true,
+        rows: [{ t: "Più velocità", v: 0.46, slow: 70 }, { t: "Sostenibile", v: 0.5, slow: 30 }, { t: "e sano", v: 0.5, add: true }],
+        onAt: [1.22, 3.68, 3.8] },
     ],
-    zooms: [],
+    zooms: [{ at: 8.97, dur: 4.46, scale: 1.045, hard: true }],
     sfx: [
-      { at: 0.05, word: "corsa", file: "impatto", vol: 0.07 },
-      { at: s9(608.85), word: "mai", file: "swish", vol: 0.08 },
-      { at: s9(612.3), word: "rallentare", file: "tick", vol: 0.09 },
-      { at: s9(618.85), file: "whoosh", vol: 0.07 },
-      { at: s9(620.35), word: "potenza", file: "pop", vol: 0.09 },
-      { at: s9(623.5), word: "velocità", file: "zip", vol: 0.07 },
+      { at: 0.05, file: "battito", vol: 0.07 }, // la lancetta in fondo scala
+      { at: 5.76, file: "tick", vol: 0.07 },
+      { at: 12.5, file: "swish", vol: 0.06 },
+      { at: 21.28, file: "ding", vol: 0.06 },
     ],
-    cta: CTA_COACH("Vuoi imparare a correre lentamente, e bene?"),
+    cta: { word: "TAGGA", title: "Sei uno che corre sempre troppo forte?", ask: { invite: "Tagga il compagno che\u00a0parte\u00a0a\u00a0tutta", action: "tag", typed: "@iltuocompagno" } },
   },
-  didascalia: CAP(`Sfrutta la corsa lenta.
+  didascalia: CAP(`Stai correndo troppo veloce? Sfrutta la corsa lenta.
 
 Corri senza andare mai in affanno. Respira con il naso e, se devi rallentare, fallo. Se devi camminare, fallo. Impara a correre, e impara a correre lentamente.
 
-Solo così potrai sfruttare la potenza della corsa. Poi, mano a mano, anche la tua velocità aumenterà, ma in modo sostenibile e sano.`, COACH("Vuoi imparare a correre lentamente, e bene?")),
+Solo così potrai sfruttare la potenza della corsa. Poi, mano a mano, anche la tua velocità aumenterà, ma in modo sostenibile e sano.`, "Sei uno che corre sempre troppo forte? Tagga il compagno che parte a tutta."),
 };
 
 // N10 · l'apertura del video (0:00-0:31) + il metodo Correre Naturale (10:34-10:57)

@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
 import { W, H } from "./types";
-import { cueF } from "./Elements11";
+import { cueF, GRADE } from "./Elements11";
 import type { P } from "./Elements11";
 import { KIT } from "./Elements57";
 
@@ -147,7 +147,7 @@ export const EBehind: React.FC<P<"ebehind">> = ({ el, start }) => {
         <div style={{ position: "absolute", left: 0, top: fs * 1.08, height: 5, width: `${(interpolate(lW - n * 1.6, [0, 26], [0, 100], { ...CL, easing: EX })).toFixed(1)}%`, background: KIT.paper, opacity: 0.85 }} />
       </div>
       <Sequence from={Math.round(el.cutFrom * fps)} layout="none">
-        <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H }} />
+        <OffthreadVideo transparent muted src={staticFile(el.cut)} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, filter: GRADE }} />
       </Sequence>
       {el.small ? (
         <div style={{ position: "absolute", left: 0, width: W, top: H * el.y, textAlign: "center", opacity: k }}>
@@ -169,7 +169,7 @@ export const EWords: React.FC<P<"ewords">> = ({ el, start }) => {
   if (local < 0 || local >= durF) return null;
   const T = H * el.y, aF = cueF(el, 0, fps, 0.2), bF = cueF(el, 1, fps, 1.4), out = interpolate(local, [durF - 6, durF], [0, 1], CL);
   const fsA = Math.max(64, Math.min(el.max ?? 112, Math.floor(900 / (el.a.length * 0.47)))), fsB = Math.max(96, Math.min(el.maxB ?? 190, Math.floor(940 / (el.b.length * 0.4))));
-  const rk = interpolate(local - bF - 4, [0, 14], [0, 1], { ...CL, easing: EX }), sk = interpolate(local - aF, [0, 12], [0, 1], CL);
+  const rk = interpolate(local - bF - 4 - (el.slow ?? 0) * el.b.length * 0.6, [0, el.slow ? 30 : 14], [0, 1], { ...CL, easing: EX }), sk = interpolate(local - aF, [0, 12], [0, 1], CL);
   return (
     <AbsoluteFill style={{ opacity: 1 - out, filter: out > 0 ? `blur(${(out * 8).toFixed(1)}px)` : undefined }}>
       <div style={{ position: "absolute", left: 0, top: T - 90, width: W, height: fsA * 1.1 + fsB * 1.1 + 200, background: "radial-gradient(ellipse at 50% 50%, rgba(8,12,8,0.62) 0%, rgba(8,12,8,0.36) 45%, rgba(8,12,8,0) 72%)", opacity: sk }} />
@@ -177,7 +177,7 @@ export const EWords: React.FC<P<"ewords">> = ({ el, start }) => {
         <Rise l={local - aF}><div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fsA, lineHeight: 1.08, color: "#fff", textShadow: SOFT, textTransform: "uppercase", whiteSpace: "nowrap", letterSpacing: 1 }}>{el.a}</div></Rise>
         <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: fsB, lineHeight: 1.02, color: KIT.mint, textShadow: SOFT, whiteSpace: "nowrap", marginTop: -6 }}>
           {el.b.split("").map((ch, i) => {
-            const a = interpolate(local - bF - i * 0.8, [0, 8], [0, 1], { ...CL, easing: EX });
+            const a = interpolate(local - bF - i * (el.slow ?? 0.8), [0, el.slow ? 14 : 8], [0, 1], { ...CL, easing: EX });
             return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: a, transform: `translateY(${((1 - a) * 30).toFixed(1)}px)`, filter: a < 0.98 ? `blur(${((1 - a) * 8).toFixed(1)}px)` : undefined }}>{ch}</span>;
           })}
         </div>
