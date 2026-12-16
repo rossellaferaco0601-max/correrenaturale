@@ -72,6 +72,7 @@ npx tsx scripts/cn_layers.ts G3-mani && bash out/ytcn26/livelli/G3-mani/lista.sh
 work/venv_img/bin/python scripts/ai/image.py "frost on a green glove, no text" out/i.png 512 512   # immagini generate QUI gratis (SD-Turbo, ~1-2 min): materiali e atmosfere, non persone
 python3 scripts/b3d/globo_fetch.py && for P in B P0 P1; do blender -b -P scripts/b3d/globo.py -- work/globo/p1080/$P --pass $P --w 1080 --samples 160; done   # PALLA DI NEVE (16/12): lastre della scena, una volta sola; fotogramma di prova: blender -b -P scripts/b3d/globo.py -- out/globo/prova.png
 blender -b -P scripts/b3d/globo.py -- out/globo/fiocchi --pass fiocchi --w 1080 --dur 12 && python3 scripts/globo_comp.py work/globo/p1080 out/globo/fiocchi out/globo/palla.mp4 --daniele daniele.mov --zoom 1,1.06   # neve animata + video di Daniele scontornato dietro il vetro (curva di resa: blender -b -P scripts/b3d/globo_lut.py)
+python3 scripts/globo_omino_prep.py && blender -b -P scripts/b3d/globo_omino.py -- out/globo/omino_ciclo && python3 scripts/globo_omino_frames.py out/globo/omino_ciclo out/globo/omino_frames --n 300   # omino del logo in rilievo con il cappellino di Natale che rimbalza (solo in verticale: il logo non si deforma); lastre con --dw 0.050 --dh 0.070 --dz 0.0547 --mound 0.001, poi globo_comp.py --daniele out/globo/omino_frames
 ```
 
 ## Clienti
