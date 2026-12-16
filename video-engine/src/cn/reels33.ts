@@ -131,32 +131,29 @@ Vuoi imparare una nuova lingua o risolvere un problema complesso? Prova a fare u
 // P3 · 15 minuti al giorno contro ansia e depressione (2:29-2:43)
 const SEG3 = cut([149.47, 163.26]);
 const s3 = (src: number) => fromSrc(src, SEG3);
+// v2 (16/12, secondo giro) «il quarto d'ora»: brevissimo, un solo dato. Titolo dal fotogramma 0 (nessuna introduzione), poi sullo stacco
+// una sola pagina numerica: 15 minuti → −26%. Nessuna citazione in grafica (lo studio lo dice Daniele).
 const P3: ReelDef = {
   id: "P3-umore",
-  title: "15 minuti di corsa per il tuo umore",
+  title: "15 minuti di corsa possono aiutare il tuo umore",
   cover: { kicker: KICKER, lines: ["15 minuti di corsa", "per il tuo umore"], accent: "15 minuti", frame: 394 },
-  props: { ...base, master: master("P3-umore"), segments: SEG3, 
+  props: { ...base, master: master("P3-umore"), segments: SEG3, tailSeconds: 1.1,
     elements: [
-      // aggancio (ripete il parlato: sottotitoli spenti)
-      { kind: "power", at: 0, dur: 1.9, y: 0.5, hideCaps: true, a: "La corsa", mid: "è uno", b: "Strumento potente", cues: ["corsa", "strumento"] },
-      { kind: "xlist", at: s3(151.5), dur: 2.9, y: 0.5, mode: "strike", size: 94, title: "Contrasta", items: ["Ansia", "Depressione"], cues: ["ansia", "depressione"] },
-      { kind: "paperscan", at: s3(154.52), dur: 3.3, y: 0.5, a: "Studio del 2020", b: "Harvard", cues: ["2020", "harvard"] },
-      { kind: "circled", at: s3(157.95), dur: 2.3, y: 0.5, small: "correre solo", big: "15 minuti al giorno", ring: "15 minuti", cues: ["15"] },
-      { kind: "burst", at: s3(160.35), dur: 3.2, y: 0.5, small: "rischio di depressione", big: "−26%", cues: ["rischio", "del"] },
+      { kind: "equarter", at: 0, dur: 7.52, y: 0.5, mode: "title", lines: ["15 minuti di corsa", "possono aiutare"], box: "il tuo umore", hardIn: true, hardOut: true },
+      { kind: "equarter", at: 7.52, dur: 7.4, y: 0.6, mode: "page", clip: master("P3-umore"), fx: 0.5, fy: 0.33, scale: 1, big: "15", unit: "minuti", small: "al giorno", label: "rischio di depressione", num: "−26%", gone: 26, hardIn: true, hardOut: true, onAt: [1.8, 3.4, 5.4] },
     ],
     zooms: [],
     sfx: [
-      { at: 0.05, file: "swish", vol: 0.09 },
-      { at: s3(151.5), word: "ansia", file: "pop", vol: 0.09 },
-      { at: s3(154.52), word: "2020", file: "tick", vol: 0.09 },
-      { at: s3(157.95), word: "15", file: "scatto", vol: 0.08 },
-      { at: s3(160.35), word: "26%", file: "impatto", vol: 0.07 },
+      { at: 0.05, file: "tick", vol: 0.09 },
+      { at: 7.55, file: "scatto", vol: 0.08 },
+      { at: 9.3, file: "click", vol: 0.1 },
+      { at: 12.9, file: "impatto", vol: 0.1 },
     ],
-    cta: CTA_COACH("Vuoi iniziare a correre per stare meglio?"),
+    cta: { word: "NEI COMMENTI", title: "Hai notato un miglioramento dell'umore dopo una corsa?", ask: { invite: "Raccontacelo nei commenti", action: "comment", typed: "Sì, ogni volta" } },
   },
-  didascalia: CAP(`La corsa è uno strumento potente per contrastare ansia e depressione.
+  didascalia: CAP(`15 minuti di corsa possono aiutare il tuo umore.
 
-Uno studio del 2020 dell'Università di Harvard ha dimostrato che correre solo 15 minuti al giorno può ridurre il rischio di depressione del 26%.`, COACH("Vuoi iniziare a correre nel modo giusto?")),
+La corsa è uno strumento potente per contrastare ansia e depressione. Uno studio dell'Università di Harvard ha dimostrato che correre solo 15 minuti al giorno può ridurre il rischio di depressione del 26%.`, "Hai notato un miglioramento dell'umore dopo una corsa? Raccontacelo nei commenti."),
 };
 
 // P4 · il cervello produce nuove cellule anche in età avanzata: flusso sanguigno, VEGF, ippocampo (2:48-3:22)
