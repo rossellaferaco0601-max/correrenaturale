@@ -49,7 +49,8 @@ const CTA_COACH = (title: string) => ({ word: PAROLA, title });
 const ASK = (title: string, invite: string, typed: string, options?: string[]) => ({ word: "NEI COMMENTI", title, ask: { ...(options ? { options } : {}), invite, action: "comment" as const, typed } });
 
 // Q1 · «la strada con le luci»: tolto «predisporre il corpo ad accogliere meglio le calorie» e la coda sull'ora sulle gambe
-const SEG1 = cut([40.8, 54.27], [61.48, 62.94], [71.65, 80.96]);
+// via anche «per resettare il corpo e prepararlo agli stravizi delle feste» (brief: «se possibile, eliminarlo dal montaggio»): lo stacco che c'era già a 54,27 è anticipato a 48,99, dopo «unica»
+const SEG1 = cut([40.8, 48.99], [61.48, 62.94], [71.65, 80.96]);
 const s1 = (src: number) => fromSrc(src, SEG1);
 const Q1: ReelDef = {
   id: "Q1-prima",
@@ -58,7 +59,7 @@ const Q1: ReelDef = {
   props: { ...base, master: master("Q1-prima"), segments: SEG1,
     elements: [
       { kind: "efesta", mode: "title", motif: "luci", tone: "paper", at: 0, dur: 6.6, y: 0.46, hardIn: true, lines: ["Prima del pranzo", "di Natale, ritagliati"], box: "un momento per te" },
-      { kind: "efesta", mode: "word", at: 6.9, dur: 1.9, y: 0.48, small: "la corsa", big: "un'opportunità unica", onAt: [0.05, 0.3] },
+      { kind: "efesta", mode: "word", at: 6.72, dur: 1.44, y: 0.48, small: "la corsa", big: "un'opportunità unica", onAt: [0.03, 0.2] },
       { kind: "efesta", mode: "caps", at: s1(61.48), dur: 1.46, y: 0.47, hideCaps: true, hardIn: true, hardOut: true, lines: ["Correre"], box: "prima del pasto", onAt: [0.03, 0.25] },
       { kind: "efesta", mode: "word", at: s1(71.72), dur: 2.2, y: 0.47, small: "non serve", big: "una corsa intensa", onAt: [0.05, 0.6] },
       { kind: "efesta", mode: "road", at: s1(73.95), dur: 3.84, y: 0.6, hideCaps: true, hardIn: true, hardOut: true, big: "30–40", unit: "minuti", note: "a ritmo rigenerante", onAt: [0.1, 0.85, 1.5] },
@@ -212,7 +213,7 @@ Usa la corsa e la camminata come strumenti strategici, pianifica e organizza i m
 
 // Q6 · «il regalo»: reel emozionale, pochi testi; le atmosfere (percorsi, lucine, compagnia) stanno DIETRO Daniele
 // si chiude su «ritrovare il piacere di muovere il corpo» (il brief: «conservare la conclusione sul piacere di muovere il corpo»); resta fuori «Sfruttalo come tale e non come momento di frustrazione o obbligo»
-const SEG6 = cut([262.94, 292.04]);
+const SEG6 = cut([262.94, 291.9]);
 const s6 = (src: number) => fromSrc(src, SEG6);
 const Q6: ReelDef = {
   id: "Q6-festa",
