@@ -42,23 +42,24 @@ export const EMood: React.FC<P<"emood">> = ({ el, start }) => {
   // loose: appeso a una puntina, oscilla senza fermarsi (due onde sovrapposte: mai uguale)
   const tl = Math.max(0, (local - tF) / fps), drop = interpolate(local - tF, [0, 12], [0, 1], { ...CL, easing: Easing.out(Easing.quad) });
   const sw = rigid ? 0 : drop * (4 + 2.5 * Math.sin(tl * 2.2) + 1.0 * Math.sin(tl * 3.5 + 1)), sw2 = rigid ? 0 : 2.5 + 3 * Math.sin(tl * 2.7 + 0.8);
-  const tw = el.title.length * 0.47 * fs + 56;
   return (
     <AbsoluteFill style={{ opacity: 1 - out, transform: `translateY(${(out * 30).toFixed(1)}px)` }}>
       {el.tab && local >= tabF ? <div style={{ position: "absolute", left: L, top: T }}><Tab t={el.tab} k={interpolate(local - tabF, [0, 9], [0, 1], { ...CL, easing: EX })} /></div> : null}
       {local >= tF ? (
         <div style={{ position: "absolute", left: L + (rigid ? 22 : 0), top: T + top0, transformOrigin: rigid ? "50% 50%" : "30px 16px", transform: rigid ? `translateX(${tremX.toFixed(2)}px) rotate(${tremR.toFixed(3)}deg)` : `rotate(${sw.toFixed(2)}deg)`, opacity: Math.min(1, tk * 3) }}>
-          <div style={{ position: "relative", display: "inline-block", transform: `scale(${((rigid ? 1.16 - 0.16 * tk : 1) * sx).toFixed(4)}, ${(rigid ? 1.16 - 0.16 * tk : 1).toFixed(4)})`, transformOrigin: "50% 50%" }}>
-            <div style={tag(fs)}>{el.title}</div>
+          <div style={{ position: "relative", display: "inline-block" }}>
+            <div style={{ transform: `scale(${((rigid ? 1.16 - 0.16 * tk : 1) * sx).toFixed(4)}, ${(rigid ? 1.16 - 0.16 * tk : 1).toFixed(4)})`, transformOrigin: "50% 50%" }}>
+              <div style={tag(fs)}>{el.title}</div>
+            </div>
+            {rigid ? (
+              <>
+                <div style={{ position: "absolute", left: `calc(${(sq * 2.5).toFixed(2)}% - ${(20 + (1 - jaw) * 46).toFixed(1)}px)`, top: -10, width: 18, bottom: -10, backgroundColor: KIT.green, borderRadius: 4, boxShadow: "0 8px 18px rgba(0,0,0,0.4)", opacity: Math.min(1, jaw * 4) }} />
+                <div style={{ position: "absolute", right: `calc(${(sq * 2.5).toFixed(2)}% - ${(20 + (1 - jaw) * 46).toFixed(1)}px)`, top: -10, width: 18, bottom: -10, backgroundColor: KIT.green, borderRadius: 4, boxShadow: "0 8px 18px rgba(0,0,0,0.4)", opacity: Math.min(1, jaw * 4) }} />
+              </>
+            ) : (
+              <div style={{ position: "absolute", left: 18, top: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: KIT.mint, border: `4px solid ${KIT.ink}`, boxShadow: "0 3px 6px rgba(0,0,0,0.4)" }} />
+            )}
           </div>
-          {rigid ? (
-            <>
-              <div style={{ position: "absolute", left: -22 - (1 - jaw) * 46 + sq * tw * 0.025, top: -10, width: 18, height: rowH + 20, backgroundColor: KIT.green, borderRadius: 4, boxShadow: "0 8px 18px rgba(0,0,0,0.4)", opacity: Math.min(1, jaw * 4) }} />
-              <div style={{ position: "absolute", left: tw + 4 + (1 - jaw) * 46 - sq * tw * 0.025, top: -10, width: 18, height: rowH + 20, backgroundColor: KIT.green, borderRadius: 4, boxShadow: "0 8px 18px rgba(0,0,0,0.4)", opacity: Math.min(1, jaw * 4) }} />
-            </>
-          ) : (
-            <div style={{ position: "absolute", left: 18, top: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: KIT.mint, border: `4px solid ${KIT.ink}`, boxShadow: "0 3px 6px rgba(0,0,0,0.4)" }} />
-          )}
           {el.eq && local >= eF ? (
             <div style={{ position: "absolute", left: rigid ? 0 : 6, top: rowH + 14, transformOrigin: "30px 0px", transform: rigid ? `scale(${(1.12 - 0.12 * ek).toFixed(4)})` : `rotate(${(sw2 * ek).toFixed(2)}deg)`, opacity: Math.min(1, ek * 3) }}>
               <div style={tag(fs, true)}>{el.eq}</div>

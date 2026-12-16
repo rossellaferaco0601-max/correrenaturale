@@ -240,6 +240,12 @@ export type Element = ElementBase &
         `esolve` = la soluzione: Daniele adesivo su carta verde (scontorni `cuts`, uno per inquadratura), cartellino che si mette in bolla + livella; `onAt`: titolo, a, b */
     | { kind: "emood"; y: number; mood: "rigid" | "loose"; tab?: string; title: string; eq?: string; hand?: string; max?: number }
     | { kind: "esolve"; y: number; cuts: { src: string; from: number; dur: number }[]; wall: string[]; small?: string; title: string; a?: string; b?: string; max?: number }
+    /** M5 v2 «la pagina» (Elements61): `epage` = apertura a pagina di rivista, il video VERO in una finestra (bordo basso a `y`), sotto il titolo;
+        a `open` la finestra si allarga fino a tutto schermo. `espread` = due etichette contrapposte ai lati di un filetto (`onAt`: a, b).
+        `eharmony` = parola + aste che entrano in sincronia (`onAt`: aste, parola, le due esterne accese + `small2`) */
+    | { kind: "epage"; y: number; open: number; kicker?: string; title: string; box: string; sub?: string; max?: number }
+    | { kind: "espread"; y: number; a: [string, string]; b: [string, string]; as?: string; bs?: string; max?: number }
+    | { kind: "eharmony"; y: number; small: string; small2?: string; word: string; n?: number; max?: number }
     | { kind: "etrio"; y: number; items: { icon: "egg" | "butterfly" | "leaf"; name: string }[]; hand?: string }
     | { kind: "eback"; cut: string; cutFrom: number; cy: number; lines: string[]; lime?: number[]; max?: number; w?: number; gap?: number; wgap?: number; net?: { cx: number; cy: number; n?: number; seed?: number; reach?: number; grow?: number; at?: number }; scroll?: boolean; size?: number; speed?: number; dim?: number; soft?: number; ring?: { cx: number; cy: number; r: number; to?: number; draw?: number }; y: number; small?: string; sub?: string[]; subLime?: number[]; subCur?: boolean; subMax?: number; hardIn?: boolean; hardOut?: boolean }
     | { kind: "elist"; y: number; items: string[]; small?: string; num?: boolean; grow?: boolean; strike?: boolean; then?: string; thenMax?: number; max?: number; x?: number; w?: number }

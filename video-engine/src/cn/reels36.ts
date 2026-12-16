@@ -198,7 +198,7 @@ const M4: ReelDef = {
       { kind: "emood", at: 28.2, dur: 5.25, y: 0.48, mood: "loose", title: "Troppo molli", eq: "= meno controllo", max: 104, onAt: [0, 0.1, 1.73] },
       { kind: "etags", at: 34.9, dur: 2.2, y: 0.5, max: 92, rows: [{ a: "Né rigide", b: "Né molli" }], onAt: [0.19, 1.15] },
       // LA SOLUZIONE: Daniele adesivo su carta verde per le due inquadrature di «il giusto equilibrio… rilassate ma attive»
-      { kind: "esolve", at: 38.27, dur: 5.25, y: 0.49, cuts: [{ src: "ytcn36/cut/M4_sol1.mov", from: 38.27, dur: 2.83 }, { src: "ytcn36/cut/M4_sol2.mov", from: 41.1, dur: 2.42 }], wall: ["Equilibrio"], small: "la soluzione", title: "Il giusto equilibrio", a: "Rilassate", b: "ma attive", onAt: [1.3, 3.98, 4.1] },
+      { kind: "esolve", at: 38.2667, dur: 5.2333, y: 0.49, cuts: [{ src: "ytcn36/cut/M4_sol1.mov", from: 38.2667, dur: 2.8333 }, { src: "ytcn36/cut/M4_sol2.mov", from: 41.1, dur: 2.4 }], wall: ["Equilibrio"], small: "la soluzione", title: "Il giusto equilibrio", a: "Rilassate", b: "ma attive", onAt: [1.3, 3.98, 4.1] },
       { kind: "etags", at: 43.65, dur: 6.55, y: 0.5, max: 92, rows: [{ a: "Rilassate", b: "ma attive" }], hand: "come qualcosa di delicato", onAt: [0.05, 0.15, 1.2] },
     ],
     zooms: [{ at: 6.7, dur: 7.72, scale: 1.12, hard: true }],
@@ -221,43 +221,41 @@ Il secondo: mani troppo rilassate, che oscillano senza controllo. Rompono l'equi
 La soluzione sta nel giusto equilibrio: mani rilassate ma attive, come se sostenessero qualcosa di delicato, senza stringere troppo e senza lasciarlo cadere.`, "Quale errore riconosci più spesso in te: mani troppo rigide o troppo molli? Scrivi 1 o 2 nei commenti."),
 };
 
-// M5 · il dettaglio che non hai mai considerato (0:17-0:47, da «parliamo di un dettaglio») + la corsa come un'orchestra (4:44-4:55)
-const SEG5 = cut([17.69, 47.1], [284.87, 295.25]);
-const s5 = (src: number) => fromSrc(src, SEG5);
+// M5 · il dettaglio · v2 del secondo giro (taglio aggressivo): si parte da «le mani» (0:30), via la lunga introduzione e «Ti sembra strano?»;
+// restano «il modo in cui tieni le mani può influenzare tutto il tuo corpo», «ogni movimento… è connesso», rigide/rilassate e l'orchestra (4:45-4:55)
+const SEG5 = cut([29.86, 37.12], [38.0, 47.1], [284.87, 295.25]);
 const M5: ReelDef = {
   id: "M5-dettaglio",
   title: "Il dettaglio che non hai mai considerato",
-  cover: { frame: 834, kicker: KICKER, lines: ["Il dettaglio che", "non consideri"], accent: "dettaglio" },
+  cover: { frame: 442, kicker: KICKER, lines: ["Il dettaglio che", "non consideri"], accent: "dettaglio" },
   props: {
     ...base,
     master: master("M5-dettaglio"),
     segments: SEG5,
     elements: [
-      // aggancio: la nota del telefono si scrive da sola
-      { kind: "notecard", at: 0.05, dur: 5.0, y: 0.5, a: "Nella tua corsa c'è", b: "un dettaglio mai considerato", hi: "mai considerato", cues: ["parliamo", "dettaglio", "considerato"] },
-      { kind: "kin3", at: s5(23.9), dur: 5.9, y: 0.5, small: "una differenza enorme", items: ["Tecnica", "Efficienza", "Piacere"], cues: ["tecnica", "efficienza", "piacere"] },
-      { kind: "sparkle", at: s5(29.9), dur: 2.7, y: 0.5, small: "il dettaglio?", big: "Le mani", cues: ["le", "mani"] },
-      { kind: "regrid", at: s5(38.15), dur: 3.1, y: 0.5, big: "Tutto è connesso", cues: ["ogni", "corri"] },
-      { kind: "rewrite", at: s5(41.4), dur: 5.6, y: 0.5, small: "le mani", a: ["Mani rigide", "Corpo rigido"], b: ["Mani molli", "Meno efficienza"], cues: ["mani", "resto", "sono", "rilassate"] },
-      { kind: "beatline", at: s5(284.92), dur: 3.5, y: 0.5, small: "la corsa è", big: "Un'orchestra", tail: "In movimento", cues: ["un'orchestra", "movimento"] },
-      { kind: "sustain", at: s5(288.57), dur: 6.5, y: 0.5, a: "Tutto in armonia", b: "Le mani: essenziali", cues: ["corpo", "mani"] },
+      // «la pagina»: apertura a pagina di rivista, il video vero in una finestra e sotto il titolo; a 6,3 s la finestra si allarga a tutto schermo
+      { kind: "epage", at: 0, dur: 6.85, y: 0.468, open: 6.3, kicker: "Il dettaglio", title: "che potresti stare", box: "trascurando", sub: "quando corri" },
+      { kind: "eline", at: 7.4, dur: 3.05, y: 0.5, small: "mentre corri", lines: ["Ogni movimento", "è connesso"], lime: [1], max: 120, onAt: [0.4, 1.9] },
+      // due etichette contrapposte ai lati di un filetto
+      { kind: "espread", at: 10.65, dur: 5.6, y: 0.5, a: ["Troppa", "tensione"], as: "mani rigide", b: ["Poco", "controllo"], bs: "troppo rilassate", onAt: [0.55, 3.9] },
+      // l'orchestra: la parola scorre DIETRO Daniele (scontorno dell'inquadratura 16,36-19,40)
+      { kind: "eback", at: 16.46, dur: 2.84, cut: "ytcn36/cut/M5_orchestra.mov", cutFrom: 16.46, cy: 0.2, scroll: true, size: 250, lines: ["Orchestra", "Orchestra"], lime: [0], y: 0.5, sub: ["in movimento"], subMax: 100, onAt: [0.1, 1.9] },
+      { kind: "eharmony", at: 19.55, dur: 7.0, y: 0.485, small: "ogni parte del corpo", small2: "le mani: un ruolo essenziale", word: "Armonia", onAt: [0.1, 2.15, 3.14] },
     ],
-    zooms: [{ at: s5(32.7), dur: 4.4, scale: 1.08 }],
     sfx: [
-      { at: 0.1, file: "tastiera", vol: 0.07 },
-      { at: s5(23.9), word: "tecnica", file: "pop", vol: 0.09 },
-      { at: s5(29.9), word: "mani", file: "brillantini", vol: 0.07 },
-      { at: s5(38.15), word: "connesso", file: "tick", vol: 0.09 },
-      { at: s5(41.4), word: "sono", file: "swish", vol: 0.08 },
-      { at: s5(284.92), word: "un'orchestra", file: "ding", vol: 0.07 },
+      { at: 6.3, file: "swish", vol: 0.06 }, // la pagina si apre
+      { at: 9.3, file: "tick", vol: 0.07 },
+      { at: 11.2, file: "click", vol: 0.08 },
+      { at: 16.56, file: "whoosh", vol: 0.06 },
+      { at: 21.7, file: "brillantini", vol: 0.06 }, // le aste entrano in sincronia
     ],
-    cta: CTA_COACH("Vuoi curare ogni dettaglio della tua corsa?"),
+    cta: { word: "CONDIVIDI", title: "Avevi mai pensato che le mani potessero influenzare il modo in cui corri?", ask: { invite: "Condividilo con un runner che cura ogni dettaglio della tecnica", action: "share" } },
   },
-  didascalia: CAP(`C'è un dettaglio che probabilmente non hai mai considerato nella tua corsa, ma che può fare una differenza enorme nella tua tecnica, nella tua efficienza e persino nel piacere che provi mentre corri: le mani.
+  didascalia: CAP(`C'è un dettaglio che potresti stare trascurando quando corri: le mani.
 
 Sì, hai capito bene: il modo in cui tieni le mani può influenzare tutto il tuo corpo. Ogni movimento che fai mentre corri è connesso. Se le mani sono rigide, il resto del corpo si irrigidisce. Se sono troppo rilassate, perdi efficienza.
 
-Pensa alla corsa come a un'orchestra in movimento: ogni parte del corpo deve essere in armonia, e le mani giocano un ruolo essenziale per mantenere questa sinfonia.`, COACH("Vuoi curare ogni dettaglio della tua tecnica di corsa?")),
+Pensa alla corsa come a un'orchestra in movimento: ogni parte del corpo deve essere in armonia, e le mani giocano un ruolo essenziale per mantenere questa sinfonia.`, "Avevi mai pensato che le mani potessero influenzare il modo in cui corri? Condividilo con un runner che cura ogni dettaglio della tecnica."),
 };
 
 // M6 · tre esercizi: l'uovo, le farfalle, la foglia, fino a «scrivimi nei commenti quale ti ha aiutato di più» (4:55-6:20).
@@ -314,6 +312,6 @@ const M6: ReelDef = {
 
 3. La foglia. Immagina di tenere una foglia secca in ogni mano: stringila troppo e si romperà, lasciala troppo libera e volerà via. Per un feedback immediato raccogli una foglia vera durante la prossima corsa e prova a tenerla in mano.`, "Quale proverai alla prossima corsa: uovo, farfalla o foglia? Scrivilo nei commenti."),
 };
-void [s1, s2, s5, s6, CAP, COACH];
+void [s1, s2, s6, CAP, COACH];
 
 export const REELS36: ReelDef[] = [M1, M2, M3, M4, M5, M6];
