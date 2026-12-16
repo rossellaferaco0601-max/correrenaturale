@@ -300,8 +300,8 @@ Una routine di corsa aiuta anche a regolare i ritmi circadiani, l'orologio biolo
 Ricorda: dormire meglio significa anche sentirsi più energici e produttivi durante il giorno.`, "Tu dormi meglio quando corri con regolarità? Raccontaci cosa hai notato."),
 };
 
-// N7 · difese immunitarie, gambe, addominali e schiena: l'allenamento naturale e completo (7:38-8:29)
-const SEG7 = cut([472.85, 508.94]);
+// N7 · gambe, addominali e schiena: l'allenamento naturale e completo (7:56-8:29; secondo giro: via l'apertura sulle malattie, si parte da «Correre allena i muscoli più grandi del corpo»)
+const SEG7 = cut([476.61, 508.94]);
 const s7 = (src: number) => fromSrc(src, SEG7);
 // v2 (16/12, secondo giro) «lo scanner»: via l'apertura su malattie e cancro; la sagoma è il corridore 3D con le zone che si accendono una alla volta
 const N7: ReelDef = {
@@ -313,27 +313,28 @@ const N7: ReelDef = {
     master: master("N7-completo"),
     segments: SEG7,
     elements: [
-      { kind: "escan", at: 0, dur: 3.75, y: 0.5, mode: "title", lines: ["La corsa non allena"], box: "solo le gambe", hardIn: true, hardOut: true },
-      { kind: "escan", at: 3.75, dur: 6.25, y: 0.5, mode: "page", lines: ["La corsa non allena"], box: "solo le gambe", small: "i muscoli più grandi del corpo", zones: ["fianchi", "polpacci", "glutei", "gambe"], labels: ["Fianchi", "Polpacci", "Glutei", "Gambe"], turn: [35, 35, 150, 205, 300], hardIn: true, hideCaps: true, onAt: [2.65, 3.18, 4.18, 5.38] },
-      { kind: "escan", at: 12.5, dur: 4.51, y: 0.51, mode: "window", zones: ["addominali", "schiena"], labels: ["Addominali", "Schiena"], big: "Stabilità", turn: [20, 20, 200], hardOut: true, hideCaps: true, onAt: [0.37, 1.23, 2.63] },
-      { kind: "escan", at: 17.81, dur: 2.33, y: 0.5, mode: "full", lines: ["Un allenamento"], box: "completo", zones: ["gambe", "glutei", "fianchi", "addominali", "schiena", "alto"], turn: [20], hardIn: true, hardOut: true, hideCaps: true, onAt: [0.42] },
-      { kind: "escan", at: 21.0, dur: 3.6, y: 0.5, mode: "mini", crop: "alto", zones: ["alto"], big: "+ Snack motori", small: "per la parte alta del corpo", turn: [25], onAt: [0.13, 1.63] },
-      { kind: "escan", at: 25.5, dur: 3.28, y: 0.52, mode: "mini", crop: "tutto", zones: ["gambe", "glutei", "fianchi", "addominali", "schiena", "alto"], big: "Naturale e completo", small: "a tua disposizione", turn: [30], hardOut: true, onAt: [0.5, 1.93] },
+      // (16/12) si parte da «Correre allena i muscoli più grandi del corpo», l'inizio che il brief preferisce: stacco pulito, sul cambio d'inquadratura
+      { kind: "escan", at: 0, dur: 2.54, y: 0.5, mode: "title", lines: ["La corsa non allena"], box: "solo le gambe", hardIn: true, hardOut: true },
+      { kind: "escan", at: 2.54, dur: 3.71, y: 0.5, mode: "page", lines: ["La corsa non allena"], box: "solo le gambe", small: "i muscoli più grandi del corpo", zones: ["fianchi", "polpacci", "glutei", "gambe"], labels: ["Fianchi", "Polpacci", "Glutei", "Gambe"], turn: [35, 35, 150, 205, 300], hardIn: true, hideCaps: true, onAt: [0.1, 0.63, 1.63, 2.83] },
+      { kind: "escan", at: 8.74, dur: 4.51, y: 0.51, mode: "window", zones: ["addominali", "schiena"], labels: ["Addominali", "Schiena"], big: "Stabilità", turn: [20, 20, 200], hardOut: true, hideCaps: true, onAt: [0.37, 1.23, 2.63] },
+      { kind: "escan", at: 14.05, dur: 2.33, y: 0.5, mode: "full", lines: ["Un allenamento"], box: "completo", zones: ["gambe", "glutei", "fianchi", "addominali", "schiena", "alto"], turn: [20], hardIn: true, hardOut: true, hideCaps: true, onAt: [0.42] },
+      { kind: "escan", at: 17.24, dur: 3.6, y: 0.5, mode: "mini", crop: "alto", zones: ["alto"], big: "+ Snack motori", small: "per la parte alta del corpo", turn: [25], onAt: [0.13, 1.63] },
+      { kind: "escan", at: 21.74, dur: 3.28, y: 0.52, mode: "mini", crop: "tutto", zones: ["gambe", "glutei", "fianchi", "addominali", "schiena", "alto"], big: "Naturale e completo", small: "a tua disposizione", turn: [30], hardOut: true, onAt: [0.5, 1.93] },
     ],
-    zooms: [{ at: 30.69, dur: 5.4, scale: 1.06 }],
+    zooms: [{ at: 26.93, dur: 5.4, scale: 1.06 }],
     sfx: [
       { at: 0.05, file: "bip-start", vol: 0.06 },
-      { at: 6.47, file: "tick", vol: 0.09 },
-      { at: 12.93, file: "blip", vol: 0.08 },
-      { at: 18.3, file: "impatto", vol: 0.1 },
-      { at: 21.15, file: "pop", vol: 0.09 },
-      { at: 26.0, file: "ding", vol: 0.07 },
+      { at: 2.71, file: "tick", vol: 0.09 },
+      { at: 9.17, file: "blip", vol: 0.08 },
+      { at: 14.54, file: "impatto", vol: 0.1 },
+      { at: 17.39, file: "pop", vol: 0.09 },
+      { at: 22.24, file: "ding", vol: 0.07 },
     ],
     cta: { word: "NEI COMMENTI", title: "Secondo te la\u00a0corsa allena solo le\u00a0gambe?", ask: { invite: "Scrivi cosa pensavi prima di\u00a0vedere questo\u00a0Reel", action: "comment", typed: "Pensavo che…" } },
   },
   didascalia: CAP(`La corsa non allena solo le gambe.
 
-Avrai gambe bellissime e migliorerai la tua forma fisica. Correre allena i muscoli più grandi del corpo: fianchi, polpacci, glutei, gambe. Ma non solo: coinvolge anche i muscoli addominali e della schiena, che ti aiutano a stabilizzare il corpo.
+Correre allena i muscoli più grandi del corpo: fianchi, polpacci, glutei, gambe. Ma non solo: coinvolge anche i muscoli addominali e della schiena, che ti aiutano a stabilizzare il corpo.
 
 Il risultato? Un allenamento completo. Aggiungici qualche snack motorio dedicato alla parte alta del corpo e avrai un allenamento naturale e completo a tua disposizione, ogni volta che lo desideri.
 
@@ -450,11 +451,11 @@ const N10: ReelDef = {
     master: master("N10-inizia"),
     segments: SEG10,
     elements: [
-      { kind: "einst", at: 0, dur: 7.3, y: 0.5, mode: "poster", clip: "ytcn31/cut/N10_apertura.mp4", open: 6.7, scale: 0.8, fx: 0.5, fy: 0.38, small: "E se iniziare a correre", lines: ["cambiasse il tuo", "modo di vivere?"], hardIn: true },
+      { kind: "einst", at: 0, dur: 7.3, y: 0.5, mode: "poster", clip: "ytcn31/cut/N10_apertura.mp4", open: 6.7, scale: 0.64, fx: 0.5, fy: 0.3, small: "E se iniziare a correre", lines: ["cambiasse il tuo", "modo di vivere?"], hardIn: true },
       { kind: "einst", at: 15.89, dur: 3.13, y: 0.5, mode: "screen", small: "Un piccolo passo,", lines: ["una grande", "differenza"], hardIn: true, hardOut: true, onAt: [0.25, 1.1] },
       { kind: "einst", at: 19.4, dur: 2.41, y: 0.545, mode: "plate", small: "potrebbero addirittura", big: "Cambiarti la vita", hardOut: true, onAt: [0.45, 1.45] },
       // i tre tempi dell'autorevolezza, sull'inquadratura ravvicinata: dieci anni · il nome · migliaia di persone (solo quello che dice Daniele)
-      { kind: "einst", at: 22.25, dur: 1.4, y: 0.5, mode: "plate", small: "da più di", big: "Dieci anni", onAt: [0.2, 0.65] },
+      { kind: "einst", at: 22.25, dur: 1.4, y: 0.5, mode: "plate", small: "da più di", big: "Dieci anni", onAt: [0.1, 0.25] },
       { kind: "einst", at: 23.75, dur: 1.75, y: 0.5, mode: "name", small: "il metodo", big: "Correre Naturale®", onAt: [0.3] },
       { kind: "einst", at: 25.9, dur: 3.46, y: 0.5, mode: "plate", small: "miglioriamo la vita di", big: "Migliaia di persone", hardOut: true, onAt: [0.1, 0.95] },
       { kind: "einst", at: 31.2, dur: 3.9, y: 0.56, mode: "word", items: ["Salute", "Benessere", "Performance"], onAt: [0.13, 1.03, 2.2] },

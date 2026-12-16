@@ -61,7 +61,7 @@ export const EInst: React.FC<P<"einst">> = ({ el, start }) => {
 
   if (mode === "screen") {
     const c0 = local - cueF(el, 0, fps, 0.25), c1 = local - cueF(el, 1, fps, 1.2);
-    const ring = interpolate(c1, [0, 34], [0, 1], { ...CL, easing: EX }), big = Math.min(...lines.map((l) => fit(l, 940, 230, 0.4, 110)));
+    const ring = interpolate(c1, [0, 34], [0, 1], { ...CL, easing: EX }), big = Math.min(...lines.map((l) => fit(l, 864, 230, 0.43, 110)));   // scritte entro 972 px a destra (zona sicura)
     return (
       <AbsoluteFill style={{ background: GREEN }}>
         <Paper />
@@ -85,7 +85,7 @@ export const EInst: React.FC<P<"einst">> = ({ el, start }) => {
   if (mode === "name") {
     // tendina verticale: si apre dal centro e si richiude
     const op = interpolate(local, [0, 9], [0, 1], { ...CL, easing: EX }), cl = interpolate(local, [durF - 8, durF], [0, 1], { ...CL, easing: Easing.in(Easing.cubic) }), hh = (op * (1 - cl)) * 50;
-    const c0 = local - cueF(el, 0, fps, 0.2), big = el.big ?? "", fs = fit(big, 950, 150, 0.455);
+    const c0 = local - cueF(el, 0, fps, 0.2), big = el.big ?? "", fs = fit(big, 864, 150, 0.49);
     const rule = interpolate(c0, [0, 16], [0, 1], { ...CL, easing: EX });
     return (
       <AbsoluteFill style={{ clipPath: `inset(${(50 - hh).toFixed(2)}% 0 ${(50 - hh).toFixed(2)}% 0)` }}>
@@ -105,7 +105,8 @@ export const EInst: React.FC<P<"einst">> = ({ el, start }) => {
     const rule = interpolate(local, [0, 14], [0, 1], { ...CL, easing: EX }), fsB = fit(big, CW - NW - 30, 124);
     return (
       <AbsoluteFill style={{ opacity: 1 - outK }}>
-        <div style={{ position: "absolute", left: 0, top: T - 120, width: W, height: 560, background: "linear-gradient(180deg, rgba(15,38,6,0) 0%, rgba(15,38,6,0.74) 30%, rgba(10,22,8,0.8) 100%)", opacity: inK }} />
+        {/* ombra morbida dietro la targa: sfuma sopra E sotto (mai una fascia piena con il bordo netto: regola del 10/11) */}
+        <div style={{ position: "absolute", left: 0, top: T - 130, width: W, height: 620, background: "linear-gradient(180deg, rgba(12,28,8,0) 0%, rgba(12,28,8,0.72) 26%, rgba(10,22,8,0.76) 58%, rgba(10,22,8,0) 100%)", opacity: inK }} />
         <div style={{ position: "absolute", left: CX, top: T, width: CW * rule, height: 5, backgroundColor: KIT.mint, borderRadius: 3 }} />
         <div style={{ position: "absolute", left: CX, top: T + 22, width: CW, display: "flex", alignItems: "center", gap: 26 }}>
           {el.num ? <div style={{ width: NW - 26, textAlign: "center", fontFamily: SAIRA, fontWeight: 900, fontSize: 236, lineHeight: 0.9, color: KIT.mint, textShadow: SOFT, transform: `scale(${interpolate(c0, [0, 5, 11], [0.6, 1.1, 1], CL).toFixed(3)})`, opacity: c0 >= 0 ? 1 : 0 }}>{el.num}</div> : null}
@@ -123,10 +124,10 @@ export const EInst: React.FC<P<"einst">> = ({ el, start }) => {
   // word: una parola grande alla volta
   const items = el.items ?? [], cues = items.map((_, i) => local - cueF(el, i, fps, 0.2 + i * 1.2)), cur = cues.reduce((acc, v, i) => (v >= 0 ? i : acc), -1);
   if (cur < 0) return null;
-  const l = cues[cur], a = interpolate(l, [0, 11], [0, 1], { ...CL, easing: EX }), s = items[cur], fs = fit(s, 940, 190), rule = interpolate(l, [0, 14], [0, 1], { ...CL, easing: EX });
+  const l = cues[cur], a = interpolate(l, [0, 11], [0, 1], { ...CL, easing: EX }), s = items[cur], fs = fit(s, 864, 190, 0.5), rule = interpolate(l, [0, 14], [0, 1], { ...CL, easing: EX });
   return (
     <AbsoluteFill style={{ opacity: 1 - outK }}>
-      <div style={{ position: "absolute", left: 0, top: T - 120, width: W, height: 520, background: "linear-gradient(180deg, rgba(15,38,6,0) 0%, rgba(15,38,6,0.7) 32%, rgba(10,22,8,0.78) 100%)" }} />
+      <div style={{ position: "absolute", left: 0, top: T - 130, width: W, height: 560, background: "linear-gradient(180deg, rgba(12,28,8,0) 0%, rgba(12,28,8,0.7) 28%, rgba(10,22,8,0.74) 55%, rgba(10,22,8,0) 100%)" }} />
       <div style={{ position: "absolute", left: 0, top: T, width: W, display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={{ width: 300 * rule, height: 5, backgroundColor: KIT.mint, borderRadius: 3, marginBottom: 10 }} />
         <div style={{ clipPath: a < 1 ? "inset(-10px -60px -8px -60px)" : undefined }}>

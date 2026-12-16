@@ -23,7 +23,7 @@ const GLASS: React.CSSProperties = { background: "linear-gradient(160deg, rgba(3
 const PAGE = "radial-gradient(ellipse at 50% 46%, #1F3A1A 0%, #142512 48%, #0C140E 100%)";
 const fit = (t: string, w: number, max: number, em = 0.48) => Math.max(64, Math.min(max, Math.floor(w / (Math.max(1, t.length) * em))));
 const pad3 = (n: number) => String(n).padStart(3, "0");
-const src = (name: string, a: number) => staticFile(`cn/props/corpo/${name}_${pad3(((Math.round(a / STEP) * STEP) % 360 + 360) % 360)}.png`);
+const src = (name: string, a: number) => staticFile(`cn/props/corpo/${name}_${pad3(((Math.round(a / STEP) * STEP) % 360 + 360) % 360)}.webp`);
 
 // la figura: fotogramma dell'angolo più vicino; le zone sopra, con l'alone
 const Body: React.FC<{ angle: number; zones: Record<string, number>; h: number; t: number; style?: React.CSSProperties }> = ({ angle, zones, h, t, style }) => {
@@ -32,7 +32,7 @@ const Body: React.FC<{ angle: number; zones: Record<string, number>; h: number; 
     <div style={{ position: "absolute", width: w, height: h, ...style }}>
       <Img src={src("corpo", angle)} style={{ position: "absolute", left: 0, top: 0, width: w, height: h }} />
       {Object.entries(zones).map(([n, o]) => o > 0.01 ? (
-        <Img key={n} src={src(n, angle)} style={{ position: "absolute", left: 0, top: 0, width: w, height: h, opacity: Math.min(1, o) * pulse, filter: `drop-shadow(0 0 ${Math.round(h / 70)}px rgba(149,255,0,0.85)) drop-shadow(0 0 ${Math.round(h / 28)}px rgba(149,255,0,0.45))` }} />
+        <Img key={n} src={src(n, angle)} style={{ position: "absolute", left: 0, top: 0, width: w, height: h, opacity: Math.min(1, o) * pulse }} />
       ) : null)}
     </div>
   );
