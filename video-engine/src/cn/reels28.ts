@@ -190,8 +190,8 @@ const Q5: ReelDef = {
   cover: { kicker: KICKER, lines: ["Non hai tempo?", "Metti la sveglia presto"], accent: "sveglia presto", frame: 542 },
   props: { ...base, master: master("Q5-sveglia"), segments: SEG5,
     elements: [
-      { kind: "efesta", mode: "title", motif: "sveglia", tone: "paper", at: 0, dur: 7.4, y: 0.46, hardIn: true, lines: ["Non riesci", "a trovare il tempo"], box: "per correre?", onAt: [4.15] },
-      { kind: "efesta", mode: "dawn", at: s5(224.47), dur: 3.1, y: 0.6, hardIn: true, lines: ["Prime ore"], box: "del giorno", onAt: [0.2, 0.6] },
+      { kind: "efesta", mode: "title", motif: "sveglia", tone: "paper", at: 0, dur: 6.15, y: 0.46, hardIn: true, lines: ["Non riesci", "a trovare il tempo"], box: "per correre?", onAt: [4.15] },
+      { kind: "efesta", mode: "dawn", at: 6.17, dur: 3.3, y: 0.6, lines: ["Prime ore"], box: "del giorno", onAt: [0.12, 0.74] },
       { kind: "efesta", mode: "tags", at: s5(232.15), dur: 1.9, y: 0.5, items: ["Costanza", "Disciplina"], onAt: [0.05, 0.8] },
       { kind: "efesta", mode: "word", at: s5(242.2), dur: 3.1, y: 0.49, small: "corsa e camminata", big: "strumenti strategici", onAt: [0.05, 1.6] },
       { kind: "efesta", mode: "caps", at: s5(245.4), dur: 2.3, y: 0.5, lines: ["Pianifica"], box: "e organizza", onAt: [0.05, 0.8] },
@@ -199,7 +199,7 @@ const Q5: ReelDef = {
     ],
     sfx: [
       { at: 4.15, file: "notifica", vol: 0.08 },
-      { at: s5(224.5), file: "brillantini", vol: 0.06 },
+      { at: 6.25, file: "brillantini", vol: 0.06 },
       { at: s5(245.45), file: "click", vol: 0.09 },
     ],
     cta: ASK("Tu sei team corsa all'alba o team corsa quando capita?", "Scrivilo nei commenti", "All'alba", ["All'alba", "Quando capita"]),
@@ -252,7 +252,7 @@ const Q7: ReelDef = {
   props: { ...base, master: master("Q7-cibo"), segments: SEG7,
     elements: [
       { kind: "efesta", mode: "title", motif: "piatto", tone: "paper", at: 0, dur: 7.0, y: 0.455, hardIn: true, lines: ["Come goderti i pasti", "delle feste senza perdere"], box: "l'equilibrio" },
-      { kind: "efesta", mode: "word", at: s7(334.6), dur: 1.8, y: 0.47, small: "trovare", big: "un equilibrio", onAt: [0.45, 0.8] },
+      { kind: "efesta", mode: "word", at: s7(334.6), dur: 1.83, y: 0.47, small: "trovare", big: "un equilibrio", onAt: [0.45, 0.6] },
       { kind: "efesta", mode: "caps", at: s7(356.0), dur: 1.99, y: 0.46, hideCaps: true, hardIn: true, small: "mangia con", lines: ["Consapevolezza"], onAt: [0.6] },
       { kind: "efesta", mode: "caps", at: s7(358.05), dur: 2.55, y: 0.48, hideCaps: true, lines: ["Gusta"], box: "senza fretta", onAt: [0.05, 1.6] },
       { kind: "efesta", mode: "word", at: s7(362.6), dur: 2.85, y: 0.5, small: "un rapporto", big: "più consapevole", onAt: [0.05, 0.9] },
