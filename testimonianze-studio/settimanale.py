@@ -133,20 +133,16 @@ def scrivi_uscita(radice, formato, numero, u, riga, allegati, esempio=None):
         f.unlink()
     firme = [dict(id=t.id, firma=t.firma) for t in voci]
     a = u.get("audio")
-    audio = dict(id=a.id, firma=a.firma, rif=f"Monta qui l'audio originale · {rif_riga(a, riga)}") if a else None
-    if formato == "voci":
-        titolo, sotto = "Cosa ci scrivono *i nostri allievi*", "Messaggi veri, così come ci sono arrivati."
-    else:
-        titolo, sotto = tema["titolo"], f"{len(voci)} allievi ci raccontano com'è andata."
-    tele = [st.copertina(formato, parola, numero, titolo, sotto, firme, audio=audio)]
+    audio = dict(id=a.id, firma=a.firma, rif=f"Audio da montare: {rif_riga(a, riga)}") if a else None
+    tele = [st.copertina_voci(numero, firme, audio=audio) if formato == "voci" else st.copertina_tema(numero, tema, len(voci))]
     note = [_nota_copertina(a, riga, allegati)]
     for i, t in enumerate(voci, 2):
         im = immagini(allegati, t)
-        rif = ["INSERISCI LO SCREEN", rif_riga(t, riga), f"file: {im[0]['Nome file']}" if im else "", f"→ riferimenti.md · slide {i}"]
+        rif = ["INSERISCI LO SCREEN", rif_riga(t, riga), f"file: {im[0]['Nome file']}" if im else "", f"vedi riferimenti.md · slide {i}"]
         voce = dict(id=t.id, firma=t.firma or FIRMA_VUOTA, contesto=st.contesto(t), frase=frase(t), rif=[r for r in rif if r])
-        tele.append(st.slide_testimonianza(formato, parola, i, n, voce, anteprima_screen=esempio))
+        tele.append(st.slide_testimonianza(formato, parola, numero, i, n, voce, anteprima_screen=esempio))
         note.append(_nota_slide(i, t, riga, allegati, voce))
-    tele.append(st.chiusura(formato, parola, n, PAROLA_CTA))
+    tele.append(st.chiusura_voci(numero, n, PAROLA_CTA) if formato == "voci" else st.chiusura_tema(numero, tema, n, PAROLA_CTA))
     note.append(f"Slide {n} · chiusura: niente da inserire.")
     file = grafica.salva(tele, cartella, "slide", pptx="carosello.pptx")
     _note_pptx(cartella / "carosello.pptx", note)

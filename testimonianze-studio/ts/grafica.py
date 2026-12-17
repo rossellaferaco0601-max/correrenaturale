@@ -19,10 +19,20 @@ NERO = "#000000"
 BIANCO = "#FFFFFF"
 
 PESI = {"Regular": "Blinker-Regular.ttf", "SemiBold": "Blinker-SemiBold.ttf", "Bold": "Blinker-Bold.ttf",
-        "Black": "Blinker-Black.ttf"}
+        "Black": "Blinker-Black.ttf",
+        # nuova identità (restyling novembre 2026): Saira Condensed per i titoli, Rubik per i testi, scritta a mano
+        "S-Regular": "SairaCondensed-Regular.ttf", "S-SemiBold": "SairaCondensed-SemiBold.ttf", "S-Bold": "SairaCondensed-Bold.ttf",
+        "S-ExtraBold": "SairaCondensed-ExtraBold.ttf", "S-Black": "SairaCondensed-Black.ttf",
+        "R-Regular": "Rubik-Regular.ttf", "R-Medium": "Rubik-Medium.ttf", "R-Bold": "Rubik-Bold.ttf",
+        "Mano": "ReenieBeanie-Regular.ttf"}
 # nome del font dentro il PPTX: (famiglia, grassetto)
 PESI_PPTX = {"Regular": ("Blinker", False), "SemiBold": ("Blinker SemiBold", False), "Bold": ("Blinker", True),
-             "Black": ("Blinker Black", False)}
+             "Black": ("Blinker Black", False),
+             "S-Regular": ("Saira Condensed", False), "S-SemiBold": ("Saira Condensed SemiBold", False), "S-Bold": ("Saira Condensed", True),
+             "S-ExtraBold": ("Saira Condensed ExtraBold", False), "S-Black": ("Saira Condensed Black", False),
+             "R-Regular": ("Rubik", False), "R-Medium": ("Rubik Medium", False), "R-Bold": ("Rubik", True),
+             # nel PNG la scritta a mano è Reenie Beanie (libera); in Canva il brand usa Biro Script Plus
+             "Mano": ("Biro Script Plus", False)}
 SCALA = 2  # il PNG si disegna al doppio e si riduce: bordi puliti
 _font_cache: dict = {}
 
@@ -81,6 +91,18 @@ class Tela:
     def foto_sfondo(self, immagine: Image.Image):
         """Immagine già preparata (vedi bicromia) che riempie tutta la slide."""
         self.el.append(dict(t="pil", x=0, y=0, w=self.w, h=self.h, im=immagine))
+
+    def ruota(self, da: int, gradi: float, cx: float, cy: float):
+        """Ruota in blocco (senso orario) tutti gli elementi aggiunti dall'indice `da` attorno al punto (cx, cy)."""
+        import math
+        a = math.radians(gradi)
+        for e in self.el[da:]:
+            if e["t"] == "pil":
+                continue
+            ex, ey = e["x"] + e["w"] / 2 - cx, e["y"] + e["h"] / 2 - cy
+            e["x"] = cx + ex * math.cos(a) - ey * math.sin(a) - e["w"] / 2
+            e["y"] = cy + ex * math.sin(a) + ey * math.cos(a) - e["h"] / 2
+            e["rot"] = e.get("rot", 0) + gradi
 
     def rett(self, x, y, w, h, colore, raggio=0, bordo=None, spessore=0, ombra=0.0):
         """ombra: 0 = nessuna; .1–.4 = intensità dell'ombra morbida sotto la forma."""
@@ -279,6 +301,19 @@ def a_png(tela: Tela) -> Image.Image:
         x, y, w, h = (round(e[c] * k) for c in "xywh")
         if e["t"] == "pil":
             im.paste(e["im"].resize((tela.w * k, tela.h * k)) if e["im"].size != im.size else e["im"], (0, 0))
+        elif e["t"] == "rett" and e.get("rot"):
+            strato = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(strato).rounded_rectangle((0, 0, w - 1, h - 1), round(min(e["raggio"], e["w"] / 2, e["h"] / 2) * k),
+                                                     fill=e["colore"], outline=e["bordo"], width=round(e["spessore"] * k))
+            strato = strato.rotate(-e["rot"], resample=Image.BICUBIC, expand=True)
+            px, py = round(x + w / 2 - strato.width / 2), round(y + h / 2 - strato.height / 2)
+            if e.get("ombra"):
+                m = round(26 * k * 2.5)
+                om = Image.new("L", (strato.width + 2 * m, strato.height + 2 * m), 0)
+                om.paste(strato.getchannel("A").point(lambda v: int(v * e["ombra"])), (m, m))
+                om = om.filter(ImageFilter.GaussianBlur(13 * k))
+                im.paste(Image.new("RGB", om.size, "#000000"), (px - m, py - m + 14 * k), om)
+            im.paste(strato, (px, py), strato)
         elif e["t"] == "rett":
             if e.get("ombra"):
                 _ombra(im, e, k)
@@ -295,7 +330,11 @@ def a_png(tela: Tela) -> Image.Image:
             d.polygon([(x, y), (x, y + h), (x + w, y + h / 2)], fill=e["colore"])
         elif e["t"] == "img":
             pic = _prepara_img(e, k)
-            im.paste(pic, (x, y), pic)
+            if e.get("rot"):
+                pic = pic.rotate(-e["rot"], resample=Image.BICUBIC, expand=True)
+                im.paste(pic, (round(x + w / 2 - pic.width / 2), round(y + h / 2 - pic.height / 2)), pic)
+            else:
+                im.paste(pic, (x, y), pic)
         elif e["t"] == "testo":
             if e.get("rot"):   # testo ruotato (gradi in senso orario) attorno al centro del suo riquadro
                 pad = round(e["dim"] * .4)
@@ -365,7 +404,9 @@ def a_pptx(tele: list[Tela], percorso: Path) -> None:
                     sh = forma(sl, MSO_SHAPE.ROUNDED_RECTANGLE, e)
                     sh.adjustments[0] = min(.5, e["raggio"] / max(1, min(e["w"], e["h"])))
                 else:
-                    forma(sl, MSO_SHAPE.RECTANGLE, e)
+                    sh = forma(sl, MSO_SHAPE.RECTANGLE, e)
+                if e.get("rot"):
+                    sh.rotation = e["rot"]
             elif e["t"] == "cerchio":
                 forma(sl, MSO_SHAPE.OVAL, e)
             elif e["t"] == "freccia":
@@ -379,7 +420,9 @@ def a_pptx(tele: list[Tela], percorso: Path) -> None:
                 buf = io.BytesIO()
                 _prepara_img(e, 2).save(buf, "PNG")
                 buf.seek(0)
-                sl.shapes.add_picture(buf, Emu(round(e["x"] * E)), Emu(round(e["y"] * E)), Emu(round(e["w"] * E)), Emu(round(e["h"] * E)))
+                pic = sl.shapes.add_picture(buf, Emu(round(e["x"] * E)), Emu(round(e["y"] * E)), Emu(round(e["w"] * E)), Emu(round(e["h"] * E)))
+                if e.get("rot"):
+                    pic.rotation = e["rot"]
             elif e["t"] == "testo":
                 if e["marca"]:
                     for mx, my, mw, mh in _marche(e, 1):

@@ -53,6 +53,9 @@ blender -b -P scripts/blender_render.py -- "TITOLO" out/title.png
 python3 scripts/gemini.py models|testo|analizza|immagine|video   # Gemini (chiave: secret di rete dell'ambiente)
 ```
 
+## Nuova identità (restyling novembre 2026)
+Dal 17/12/2026 i contenuti nuovi seguono la nuova identità: Saira Condensed per i titoli, Rubik per i testi, scritte a mano, carta, schizzi, sfondi verdi sfumati, palette `#49762E #181F22 #1B3C09 #D4FFBA #EBF8FE`. Riassunto in `video-editing/brand/NUOVA-IDENTITA-2026-11.md`; risorse in `testimonianze-studio/assets/brand2/`.
+
 ## Clienti
 Contesto e regole di montaggio stanno in `video-editing/`. Per Correre Naturale usa la skill `cliente-correre-naturale` prima di qualsiasi montaggio. Ogni nuova regola di montaggio va in `video-editing/REGOLE-MONTAGGIO.md`.
 
