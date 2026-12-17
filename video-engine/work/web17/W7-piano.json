@@ -1,0 +1,41 @@
+{
+ "id": "W7-piano",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W7-piano.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 1902.02,
+   "to": 1904.5533
+  },
+  {
+   "from": 1905.62,
+   "to": 1908.8867
+  },
+  {
+   "from": 1915.5,
+   "to": 1917.5667
+  },
+  {
+   "from": 1926.48,
+   "to": 1941.58
+  },
+  {
+   "from": 1945.22,
+   "to": 1946.4867
+  },
+  {
+   "from": 1947.7,
+   "to": 1959.6333
+  }
+ ],
+ "crops": {}
+}

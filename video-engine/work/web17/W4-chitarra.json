@@ -1,0 +1,49 @@
+{
+ "id": "W4-chitarra",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W4-chitarra.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 1699.93,
+   "to": 1705.8633
+  },
+  {
+   "from": 1710.77,
+   "to": 1716.6367
+  },
+  {
+   "from": 1721.1,
+   "to": 1735.1667
+  },
+  {
+   "from": 1737.25,
+   "to": 1744.45
+  },
+  {
+   "from": 1747.05,
+   "to": 1748.0833
+  },
+  {
+   "from": 1749.61,
+   "to": 1752.01
+  },
+  {
+   "from": 1787.07,
+   "to": 1788.37
+  },
+  {
+   "from": 1789.19,
+   "to": 1796.6233
+  }
+ ],
+ "crops": {}
+}

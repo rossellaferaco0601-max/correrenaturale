@@ -1,0 +1,49 @@
+{
+ "id": "W5-impatto",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W5-impatto.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 1828.42,
+   "to": 1832.3533
+  },
+  {
+   "from": 1840.19,
+   "to": 1844.8567
+  },
+  {
+   "from": 1845.62,
+   "to": 1848.9867
+  },
+  {
+   "from": 1850.96,
+   "to": 1856.6267
+  },
+  {
+   "from": 1860.38,
+   "to": 1870.8133
+  },
+  {
+   "from": 1874.92,
+   "to": 1876.8867
+  },
+  {
+   "from": 1877.32,
+   "to": 1879.12
+  },
+  {
+   "from": 1880.9,
+   "to": 1897.5333
+  }
+ ],
+ "crops": {}
+}
