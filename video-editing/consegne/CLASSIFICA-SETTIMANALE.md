@@ -7,6 +7,157 @@ Schema di Ross (9/11): **Lunedì Scientifico** (cosa dice la ricerca, autorevole
 Regola: a ogni consegna di nuovi reel, aggiornare questa tabella (giorno, descrizione del tema, CTA finale) e riportarla in chat.
 Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching personalizzato, tranne WORKSHOP (date del prossimo workshop dal vivo) e, dal 21/11, STRATI e CIRCUITO (guide da scaricare della serie G).
 
+## Webinar del 17 novembre 2026 · «Il nuovo coaching di Correre Naturale» (serie W, 49 reel, dal 17/12)
+
+Video mandato da Ross il 17/12 dal Drive (2 ore e 2 minuti, orizzontale: le slide del brand con Daniele in un riquadro piccolo). Reel **«a pannello»**: in alto il pannello (titolo su cartoncino, un pezzo di slide ingrandito oppure una scheda con le righe che entrano quando Daniele le dice), sotto Daniele in una finestra, sotto ancora i sottotitoli; pochi suoni bassi e tutti diversi, **niente musica**. Ogni reel dura al massimo 60 secondi, CTA compresa. Le CTA sono **domande a cui rispondere nei commenti** (tre sono «Condividi»): nessuna parola da commentare e nessuna promessa di guide o risposte automatiche. Non sono stati usati: il filmato iniziale e le testimonianze video (persone terze), il prezzo, la scadenza e il QR dell'offerta (scaduta), le analisi di Enzo e Francesco e la storia di Annina (allievi con nome e problemi fisici: serve il loro consenso), le slide con foto di corridori. In questo video non c'è un Lunedì Scientifico (non si citano studi). I reel vengono consegnati uno alla volta in chat.
+
+**W1 il test dei tre movimenti · Giovedì Pratico · CTA NEI COMMENTI «Quale dei tre movimenti ti è riuscito?»**
+Il test: togliti scarpe e calzini e prova tre movimenti. Primo: spingi con le dita a terra e solleva solo gli alluci. Secondo, il più importante: alza le altre dita e spingi con l'alluce a terra. Terzo, il più difficile: il tripode, alluce e mignolo a terra e le altre dita sollevate. Perché conta: l'alluce è la struttura più importante per la locomozione umana; se non funziona non puoi stare in piedi, camminare e correre correttamente.
+
+**W2 un pesce si fa male nuotando? · Martedì Educativo · CTA NEI COMMENTI «Ti sei mai fatto male correndo?»**
+Il messaggio: un pesce non si fa male nuotando, un uccello volando, un canguro saltando; eppure più persone corrono e più centri di terapia nascono per rimettere a posto chi si fa male correndo. La corsa è lo sport con il più alto tasso di traumi, anche se correre sta all'uomo come volare sta all'uccello. Chiusura: ci stiamo facendo male con qualcosa che, in teoria, è naturale.
+
+**W3 prima ci si allena per correre · Martedì Educativo · CTA NEI COMMENTI «Tu da quale fase sei partito?»**
+Il messaggio: la maggior parte delle persone esce, corre e pensa che basti correre per migliorare. Le fasi sono due e hanno un ordine: prima ci si allena per correre, poi si corre per allenarsi. Finché non hai imparato l'abilità, preparato il corpo e capito come allenarti, gestire le intensità e ascoltarti, non puoi correre per allenarti.
+
+**W4 la chitarra e il nuoto · Martedì Educativo · CTA NEI COMMENTI «Tu hai mai imparato a correre?»**
+Il messaggio: nessuno suona la chitarra per migliorare senza averla imparata, nessuno migliora nuotando se non sa nuotare. Nel nuoto e nella chitarra lo vedi subito; con la corsa no, perché basta mettere un piede davanti all'altro e sembra di correre. Così si salta la prima fase. Chiusura: per questo ci si fa male, non si migliora, si fa continua fatica.
+
+**W5 correre male ha un prezzo · Mercoledì Problem/Solution · CTA NEI COMMENTI «Hai mai corso sopra a un dolore?»**
+Il problema: con la chitarra, male che va, strimpelli; con il nuoto e con l'inglese, male che va, non migliori. Con la corsa non solo non migliori: ti fai anche male, perché nella corsa c'è impatto. La risposta: quell'impatto va saputo gestire, altrimenti fa danni. Chiusura: prima o poi qualcosa si rompe, prima o poi lasci perdere, oppure ti ritrovi a correre grazie agli antidolorifici e alle sedute di terapia.
+
+**W6 la tabella non ti ha mai visto correre · Mercoledì Problem/Solution · CTA NEI COMMENTI «Qualcuno ti ha mai visto correre?»**
+Il problema: una tabella, un piano di allenamento, si occupa di te al 5%: non sa come corri, e a volte nemmeno i coach hanno mai visto correre chi seguono. La risposta: è come andare dal migliore al mondo e farsi dare una tabella per il nuoto; te la dà, entri in acqua e non sai nuotare. Chiusura: «E quindi?».
+
+**W7 hai già una tabella? non basta · Mercoledì Problem/Solution · CTA NEI COMMENTI «Tu da dove prendi il tuo piano?»**
+Il problema: oggi un piano lo trovi ovunque, tabelle da scaricare a centinaia, app, orologi che danno già i piani, l'intelligenza artificiale, i coach. La risposta: il piano da solo non basta. Chiusura: avere una tabella non ti serve a niente se prima non fai tutto quello che serve per poter correre per allenarti.
+
+**W8 ti sei mai visto correre? · Mercoledì Problem/Solution · CTA NEI COMMENTI «Ti sei mai visto correre in video?»**
+Il problema: quasi nessuno si è mai rivisto correre con un'analisi che dica se corre bene o male, quali problemi ed errori ha. La risposta: se non l'hai mai fatto e stai correndo, forse è proprio lì che stai facendo danni. Chiusura: delle migliaia di persone analizzate, più del 90% non corre bene; o meglio, corre male.
+
+**W9 siamo noi a non essere più naturali · Martedì Educativo · CTA NEI COMMENTI «Quante ore al giorno stai seduto?»**
+Il messaggio: correre è la nostra forma di locomozione naturale, ma siamo noi a non essere più naturali: seduti dieci ore al giorno, con scarpe che compromettono i piedi. Non siamo più abili non solo a correre, ma neanche a camminare, respirare e stare in piedi bene. Chiusura: abbiamo perso abilità naturali e i nostri corpi non sanno più organizzarsi per correre bene.
+
+**W10 il tuo corpo è pronto per correre? · Mercoledì Problem/Solution · CTA NEI COMMENTI «Chi ti allena ha mai guardato i tuoi piedi?»**
+Il problema: chi ti allena si è mai chiesto se il tuo corpo è pronto per correre? Se i piedi funzionano e sono elastici, se muscolatura e postura sono pronte, se le articolazioni sono abbastanza mobili, se i tendini sono elastici. La risposta: se nessuno se l'è mai chiesto è ovvio che rischi di farti male o di non migliorare, perché non basta saper correre. Chiusura: bisogna avere un corpo che possa permettersi di farlo, e poi allenarlo piano piano sulla base di quel corpo.
+
+**W11 il passo al chilometro · Giovedì Pratico · CTA NEI COMMENTI «Tu come regoli l'intensità?»**
+Il consiglio: gestire le intensità non vuol dire andare a un passo al chilometro, e anche la frequenza cardiaca non è un parametro così preciso da seguire. Bisogna imparare ad ascoltare le sensazioni, attraverso il respiro e lo sforzo percepito. Chiusura: se non sai fare quello è difficile allenarsi bene ed essere longevi nella corsa.
+
+**W12 la tabella sa come hai dormito? · Mercoledì Problem/Solution · CTA NEI COMMENTI «Ti alleni anche quando hai dormito male?»**
+Il problema: una tabella, un'app, un orologio e spesso anche un coach non ti chiedono come hai dormito, se sei stanco, se hai avuto stress; ti danno una tabella da seguire, spesso con un passo al chilometro, che non sa niente di te. La risposta: una tabella così non sa niente di te. Chiusura: e tu sei lì a cercare di seguirla anche quando il corpo non è pronto, hai dormito poco, lo stress è alto.
+
+**W13 saper correre bene non è scontato · Martedì Educativo · CTA NEI COMMENTI «Secondo te correre bene si impara?»**
+Il messaggio: correre è naturale, ma saper correre bene non è scontato, perché siamo noi a non essere più naturali. Lo stile di vita moderno ci ha compromesso in tre cose: nell'abilità motoria, nei corpi e nell'istinto di conoscere le intensità.
+
+**W14 la tecnica non si impara una volta sola · Martedì Educativo · CTA NEI COMMENTI «Hai mai lavorato sulla tua tecnica di corsa?»**
+Il messaggio: la tecnica va adattata al percorso e agli obiettivi: inizi per stare bene, poi viene voglia di una gara, poi di andare più veloce, poi più a lungo. Lo fanno anche i campioni olimpici, che lavorano ogni giorno sulla tecnica anche se sono i migliori. Chiusura: perché non dovremmo farlo noi?
+
+**W15 8 km orari non sono 12 · Martedì Educativo · CTA NEI COMMENTI «Quando perdi la tecnica?»**
+Il messaggio: imparare a correre non lo si fa una volta sola, è qualcosa che cresce con te e con i tuoi obiettivi. Un conto è correre bene a 8 km orari, un conto a 12; un conto è correre bene i primi 5 km, un conto continuare a correre bene per 30-40 km.
+
+**W16 software, hardware, training · Martedì Educativo · CTA NEI COMMENTI «Qual è il tuo punto debole?»**
+Il messaggio: tre parti, software (impariamo a correre), hardware (prepariamo un corpo da corsa), training (impariamo ad allenarci). Il software è come corri: lo schema motorio, l'appoggio del piede, la postura, la cadenza, la coordinazione, l'uso delle braccia. Chiusura: se non hai mai imparato a correre hai un problema, e ce l'avrai per sempre.
+
+**W17 un corpo da corsa · Martedì Educativo · CTA NEI COMMENTI «Su cosa lavori oltre a correre?»**
+Il messaggio: l'hardware è il corpo, e va costruito in base agli obiettivi; non lo si fa in una settimana o in venti giorni, né andando in palestra a fare pesi. Serve un corpo da corsa: forza funzionale alla corsa, elasticità tendinea, mobilità articolare, piede. Chiusura: il lavoro sul piede cambia già tutto.
+
+**W18 i piedi sono le ruote · Martedì Educativo · CTA NEI COMMENTI «Hai mai allenato i tuoi piedi?»**
+Il messaggio: i piedi sono le ruote della corsa; se prima non le gonfiamo e non le rendiamo circolari, invece che esagonali o triangolari, si fa fatica a correre bene e il ginocchio avrà sempre problemi. Chiusura: il lavoro sul piede risolve anche problematiche alle ginocchia, perché cambia la struttura d'appoggio.
+
+**W19 le scarpe sono fatte al contrario · Mercoledì Problem/Solution · CTA NEI COMMENTI «Le tue scarpe sono a punta o larghe davanti?»**
+Il problema: il piede ha il tallone dietro e si apre a ventaglio, un triangolo con la base in avanti; le scarpe che mettiamo fin da piccoli sono al contrario, a punta davanti e più larghe dietro. Non è un caso che i piedi collassano, l'alluce diventa valgo, il piede si stringe e non è più forte, elastico, mobile. La risposta: guardare prima al piede che alla scarpa. Chiusura: con un piede che non funziona puoi spendere anche 300 euro di scarpe, non ti serviranno a niente.
+
+**W20 conta il piede che ci metti dentro · Mercoledì Problem/Solution · CTA NEI COMMENTI «Quanto hai speso per le ultime scarpe?»**
+Il problema: pensiamo tutti alla scarpa e buttiamo via soldi dietro alle scarpe. La risposta: le scarpe servono, devono essere comode e da corsa, ma conta quello che ci metti dentro: se il piede non funziona, la scarpa non ti salva. Chiusura: non ti protegge da niente, anzi puoi solo farci danni.
+
+**W21 la corsa va preparata · Mercoledì Problem/Solution · CTA NEI COMMENTI «Ti sei mai preoccupato dei tuoi piedi?»**
+Il problema: pochi si sono mai preoccupati dei piedi; la maggior parte esce e corre, scarica tabelle, si fa seguire, pensando che la corsa sia solo correre. La risposta: la corsa va preparata, nella tecnica e nel corpo. Chiusura: i piedi sono le ruote, è come andare in bici e scordarsi di gonfiarle.
+
+**W22 imparare ad ascoltare il corpo · Giovedì Pratico · CTA NEI COMMENTI «Ascolti il tuo corpo o solo l'orologio?»**
+Il consiglio: l'allenamento non è solo una tabella, una frequenza cardiaca, un passo al chilometro: è imparare a respirare correttamente, a gestire l'intensità con il respiro, a capire quando bisogna recuperare. Deve far sviluppare l'ascolto del corpo. Chiusura: siamo diventati estranei ai nostri corpi, li trattiamo male, prendiamo antidolorifici, facciamo terapie per sistemare il sintomo, e nessuno sa più ascoltare il corpo.
+
+**W23 la corsa rigenerante · Giovedì Pratico · CTA NEI COMMENTI «Quanto spesso corri davvero piano?»**
+Il consiglio: se vuoi lavorare sulla forma fisica, più vai forte, peggio è. Bisogna imparare a gestire intensità aerobiche e a respirare bene: la zona 2, o corsa rigenerante, serve per rigenerarti, aumentare energia, fare una doccia interna al corpo, adattare le strutture in modo corretto. Chiusura: se non impari a farlo ti perdi uno degli strumenti più potenti della corsa.
+
+**W24 un'ora di fila senza far fatica · Giovedì Pratico · CTA NEI COMMENTI «Riesci a correre un'ora senza far fatica?»**
+Il consiglio: la prima cosa da imparare è correre senza far fatica, per un'ora di fila. Poi sceglierai tu se vuoi far fatica, perché hai voglia di farla. Chiusura: si può correre senza far fatica, non è utopia; lo hanno imparato migliaia di persone.
+
+**W25 allenarsi con le marce · Giovedì Pratico · CTA NEI COMMENTI «Tu come gestisci l'intensità?»**
+Il consiglio: in Correre Naturale si usa un sistema a marce: rigenerante, gear 1, gear 2, gear 3, gear 4. La frequenza cardiaca resta una bussola; le marce sono il tachimetro interno. Chiusura: quando impari a usarle ti cambia l'allenamento e ti cambia la vita, perché quelle marce te le porti anche in altre attività.
+
+**W26 andrebbe insegnato alle elementari · Mercoledì Problem/Solution · CTA NEI COMMENTI «A te qualcuno ha mai insegnato a correre?»**
+Il problema: ci si fa male, non si riesce a godere della corsa, e invece di migliorare la vita la corsa porta dolori, fastidi, frustrazione, blocchi. La risposta: succede perché si salta la fase più importante, imparare; finché si salta, un mondo di persone continuerà a sbattere la testa contro un muro. Chiusura: questo andrebbe insegnato alle elementari, e vale per tutto, non solo per la corsa.
+
+**W27 cosa manca al tuo allenamento · Giovedì Pratico · CTA NEI COMMENTI «Cosa manca al tuo allenamento?»**
+Il test in tre domande: ogni settimana lavori sulla tecnica per correre meglio? Nel tuo programma c'è il lavoro su piede, elasticità, forza funzionale, mobilità, preparazione del corpo? Stai imparando a respirare nella corsa, a gestire le intensità a sensazione, a usare marce diverse? Chiusura: se manca anche solo una di queste cose, è un problema.
+
+**W28 un metodo integrato · Venerdì Conversione · CTA NEI COMMENTI «Chi ti segue ti conosce a 360 gradi?»**
+Il messaggio: lavorare sulla tecnica a caso, da un programma letto da qualche parte o troppo in fretta, fa male. Non basta lavorare sulla tecnica: va fatto bene, dentro un metodo integrato. Altrimenti segui una tabella, qualcuno ti dice qualcosa sulla tecnica, in palestra qualcun altro ti allena sul corpo, e nessuno ti conosce a 360 gradi. Porta in modo naturale al coaching personalizzato.
+
+**W29 non è sfiga, è mancanza di metodo · Mercoledì Problem/Solution · CTA NEI COMMENTI «Sfiga o mancanza di metodo?»**
+Il problema: ci si aspetta la bacchetta magica, il trucchetto; quello non c'è. La risposta: capire come fare e poi farlo, partendo dalle basi; altrimenti si continua senza consapevolezza e non si capisce mai perché si sbaglia. Chiusura: si dà la colpa alla sfiga; invece no, non è sfiga, è mancanza di metodo.
+
+**W30 la corsa mi ha salvato la vita · Venerdì Conversione · CTA NEI COMMENTI «La corsa ti ha mai aiutato in un momento difficile?»**
+La storia di Daniele: la corsa lo ha aiutato nello studio, a uscire dalla depressione, a mantenere la forma fisica, a scaricare lo stress, a essere una persona migliore. Poi gli hanno detto che doveva smettere: dolori continui a piedi, tibie, ginocchia, anche, schiena. Non ci ha creduto, ha girato il mondo per capire come rimettersi a posto e ci è riuscito. Chiusura: da lì ha iniziato a capire come aiutare gli altri.
+
+**W31 il grande equivoco · Mercoledì Problem/Solution · CTA NEI COMMENTI «Quando non migliori, cosa fai?»**
+Il problema: quasi tutti pensano che per correre meglio si debba correre di più: più fatica, più esercizi, più chilometri, più uscite. La risposta: aumentando il carico aumentano i problemi e le difficoltà. Chiusura: se il corpo non è preparato e il gesto non è efficiente, aumentare il carico può amplificare i problemi.
+
+**W32 un ordine sbagliato · Mercoledì Problem/Solution · CTA NEI COMMENTI «Quale di questi segnali hai tu?»**
+Il problema: dolore al ginocchio, alla schiena, fastidi al piede, fiato corto, fatica eccessiva, poca costanza. La risposta: se non stai riuscendo a stare bene grazie alla corsa, non è la corsa: hai seguito un ordine sbagliato. Chiusura: stai facendo le cose in un ordine sbagliato.
+
+**W33 il circolo vizioso · Mercoledì Problem/Solution · CTA NEI COMMENTI «Ti riconosci in questa storia?»**
+Il problema: chi ha un obiettivo (una dieci chilometri, una ventuno, la prima maratona) di solito ha iniziato seguendo una tabella e aumentando i chilometri, e a un certo punto si è ritrovato con il solito fastidio. La risposta: riconoscere lo schema: la terapia, lo stop, la ripartenza. Chiusura: è così che si entra in questo circolo vizioso.
+
+**W34 performance sostenibili · Venerdì Conversione · CTA NEI COMMENTI «Cosa vuoi ottenere dalla corsa?»**
+Il posizionamento: Correre Naturale vuole portarti alle tue migliori performance in un modo diverso dal solito, sostenibile, senza che la performance metta a repentaglio salute e benessere, che ne sono la base. Chiusura: la corsa è uno strumento potente che ci ha dato madre natura, non è solo uno sport né un'attività per bruciare calorie.
+
+**W35 un milione di persone entro il 2036 · Venerdì Conversione · CTA CONDIVIDI «Chi vorresti portare a correre con te?»**
+La missione: migliorare la vita di un milione di persone entro il 2036. Ambiziosa, perché non basta più migliorarla a centinaia o a qualche migliaio di persone l'anno: Daniele vuole portare un cambiamento nella società. Chiusura: si è reso conto di avere il potere di ispirare le persone e ha deciso di portarlo a un altro livello. (La frase con l'età delle figlie è stata tolta.)
+
+**W36 quanto ti è già costato restare dove sei · Venerdì Conversione · CTA NEI COMMENTI «Quante di queste cose hai già pagato?»**
+La domanda: quanto ti è costata quella tabella gratis, quell'app da 9 euro al mese, quella palestra fatta a metà, quel personal trainer, le sedute di fisioterapia, le ecografie, i plantari, gli antinfiammatori nel cassetto, le scarpe che pensavi risolvessero tutto? Nessun prezzo dell'offerta nel reel.
+
+**W37 il costo che non arriva in fattura · Venerdì Conversione · CTA NEI COMMENTI «Qual è stato il tuo costo più alto?»**
+Il messaggio: i soldi in qualche modo si rifanno, la salute no. Il costo che non arriva in fattura: le settimane fermo, la gara a cui non sei arrivato, le uscite saltate, le energie che la corsa ti ha tolto invece di dartele, il tempo dal terapista, la frustrazione. Chiusura: fare le cose sbagliate costa molto, soprattutto nella corsa; quanto valgono la tua longevità e la tua qualità di vita?
+
+**W38 budget salute · Venerdì Conversione · CTA NEI COMMENTI «Quanto investi su te stesso?»**
+Il messaggio: spendiamo tanti soldi in tante cose e poi non li dedichiamo al nostro corpo e al nostro stile di vita. Non è budget sport: è budget salute, benessere, longevità, qualità di vita. «Non sono qui per esserti simpatico, sono qui per esserti utile.» Chiusura: inizia a pensare a quanto investi su te stesso, sulla macchina che ti porta avanti per la vita.
+
+**W39 la donna è un atleta diverso · Martedì Educativo · CTA NEI COMMENTI «Ti alleni allo stesso modo in ogni fase?»**
+Il messaggio (da una domanda del pubblico): a livello ormonale la donna è un atleta diverso rispetto all'uomo e bisogna tenerne conto, anche nelle diverse fasi della vita. L'approccio è basato sul benessere della persona. Chiusura: non vuol dire rinunciare alle performance, vuol dire raggiungerle stando bene.
+
+**W40 alluce valgo · Martedì Educativo · CTA NEI COMMENTI «Hai l'alluce valgo?»**
+Il messaggio (da una domanda del pubblico): l'alluce valgo si vede in tantissime persone e si affronta con lavori specifici sul piede. Molti riescono a rieducarlo, dipende da quanto è valgo; chi non ci riesce del tutto ha comunque un miglioramento, perché il piede è plastico e può essere riallenato. Chiusura: nessuna promessa che torni come prima, ma ci si può lavorare per migliorarlo e compensare bene.
+
+**W41 la corsa è un cavallo di Troia · Venerdì Conversione · CTA NEI COMMENTI «Cosa ti ha insegnato la corsa, oltre a correre?»**
+Il posizionamento: non impari solo a correre, ti riprendi possesso del tuo corpo. La corsa è un'esca, un cavallo di Troia per entrare nella vita delle persone: mentre impari a correre vieni rieducato da essere umano. Chiusura: abilità motoria, corpo, piede, struttura: un lavoro olistico, integrato.
+
+**W42 non sei da buttare via · Venerdì Conversione · CTA CONDIVIDI «Conosci qualcuno che pensa di essere da buttare via?»**
+Il messaggio: molte persone si limitano perché si sono lasciate andare e pensano che non sia più possibile riavere un corpo forte, sano, elastico. Non è vero: c'è chi ha iniziato pensando che i primi dieci chilometri fossero impossibili e oggi fa cento chilometri, cento miglia. Chiusura: «Non farti dire che ormai sei da buttare via. Non crederci.»
+
+**W43 non vendo personal best · Venerdì Conversione · CTA NEI COMMENTI «Cosa cerchi davvero dalla corsa?»**
+Il posizionamento: i personal best non sono quello che Daniele vende, sono una conseguenza. C'è chi in un anno ha tolto un'ora alla sua maratona e chi in tre mesi tre quarti d'ora. Chiusura: è la conseguenza di un lavoro fatto bene, di un'educazione al movimento che oggi manca e che nessuno ti ha dato fin dalle elementari.
+
+**W44 perché la corsa viene demonizzata · Mercoledì Problem/Solution · CTA NEI COMMENTI «Ti hanno mai detto che correre fa male?»**
+Il problema: oggi, per la maggior parte delle persone, la corsa toglie energia invece di darla; chi corre è gasato lì per lì, ma prima o poi si fa male, ed è per questo che la corsa viene demonizzata. La risposta: se corri per allenarti e non ti alleni per correre, correre fa male. Chiusura: è vero, se non impari a farlo e non costruisci il corpo per farlo, farà male.
+
+**W45 più energia, non meno · Venerdì Conversione · CTA NEI COMMENTI «Dopo una corsa ti senti carico o spossato?»**
+La promessa in tre punti: usare la corsa per avere più energia, non per sentirti spossato; stare meglio nel tuo corpo, senza alimentare gli acciacchi a ginocchia, schiena, piedi, tibie; allenarti senza compromettere la vita personale, familiare e lavorativa, con il piano costruito su di te e non viceversa. Chiusura: altrimenti non è sostenibile.
+
+**W46 una persona, non un numero · Venerdì Conversione · CTA NEI COMMENTI «Ti senti seguito come una persona o come un numero?»**
+L'offerta, con le parole di Daniele: non devi più mettere insieme tutto da solo, né fare da project manager tra l'allenatore di tecnica, il preparatore atletico e l'insegnante di mobilità. Nel coaching personalizzato sei seguito come una persona, non come un numero o una tabella. Nessun prezzo e nessuna scadenza nel reel.
+
+**W47 iniziare a correre veramente · Venerdì Conversione · CTA NEI COMMENTI «Da quanti anni corri?»**
+L'augurio e la prova: «da domani ti auguro di iniziare a correre», anche se corri già. In una consulenza di gruppo un signore (senza nome) ha detto di correre da dieci anni, con dieci maratone, senza aver mai corso bene, e che in tre settimane aveva fatto quello che non aveva fatto in vent'anni. Chiusura: anche se corri da tanto, ti auguro di iniziare a correre bene.
+
+**W48 serve pazienza · Martedì Educativo · CTA NEI COMMENTI «Da quanto tempo ti porti dietro un fastidio?»**
+Il messaggio (da una domanda del pubblico): con quello che hai combinato nella vita fino a oggi bisogna farci i conti, per questo il lavoro è mirato e personalizzato. Chiusura: servono pazienza e costanza, perché i danni fatti in anni non si risolvono in due settimane.
+
+**W49 l'augurio · Venerdì Conversione · CTA CONDIVIDI «A chi lo auguri?»**
+Il saluto finale del webinar: «Io ti auguro di scoprire la bellezza di cui il tuo corpo è capace». Chiusura: riprendere possesso del tuo corpo, riscoprire la bellezza di correre senza fastidi e senza dolori, e raggiungere i tuoi risultati.
+
 ## YTCN 33 · «Come la corsa cambia il tuo cervello» (serie P, 7 reel, 14/12)
 
 Terzo dei quattro video lunghi mandati da Ross il 14/12 dal Drive (5:50, Full HD, Daniele nel giardino con la maglia nera a maniche bianche), montato nello **stile «pro»** di Correre Naturale: grafiche animate agganciate alle parole, sottotitoli sempre presenti, pochi suoni bassi e tutti diversi (al massimo sette per reel), **niente musica** (la mette Ross su Edits). Parola da commentare della serie: **CERVELLO** (info sui percorsi di coaching personalizzato). Un reel per ogni effetto della corsa sul cervello, più i consigli pratici e la chiusura; non si usano la promessa iniziale del video, le frasi di passaggio, la promo della sfida e i saluti di YouTube. Nei primi piani stretti del sorgente niente grafiche (o una riga sola, in basso) e parlano i sottotitoli.
