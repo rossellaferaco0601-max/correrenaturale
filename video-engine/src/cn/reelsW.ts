@@ -87,7 +87,7 @@ const s2 = (src: number) => fromSrc(src, SEG2);
 const W2: ReelDef = {
   id: "W2-pesce",
   title: "Un pesce si fa male nuotando? La corsa è lo sport con più traumi",
-  cover: { kicker: KICKER, lines: ["Un pesce si fa male", "nuotando?"], accent: "nuotando?", master: COVER, frame: 86 },
+  cover: { kicker: KICKER, lines: ["Un pesce si fa male", "nuotando?"], accent: "nuotando?", master: COVER, frame: 594 },
   props: { ...base, master: master("W2-pesce"), segments: SEG2,
     web: { pip: PIP_DX, views: [] },
     elements: [
@@ -314,7 +314,7 @@ const s9 = (src: number) => fromSrc(src, SEG9);
 const W9: ReelDef = {
   id: "W9-moderni",
   title: "Correre è naturale. Siamo noi a non esserlo più",
-  cover: { kicker: KICKER, lines: ["Correre è naturale", "Noi non più"], accent: "Noi non più", master: COVER, frame: 82 },
+  cover: { kicker: KICKER, lines: ["Correre è naturale", "Noi non più"], accent: "Noi non più", master: COVER, frame: 570 },
   props: { ...base, master: master("W9-moderni"), segments: SEG9,
     web: { pip: PIP_SX_S, views: [] },
     elements: [
@@ -343,7 +343,7 @@ const s10 = (src: number) => fromSrc(src, SEG10);
 const W10: ReelDef = {
   id: "W10-pronto",
   title: "Il tuo corpo è pronto per correre? Chi ti allena se l'è mai chiesto?",
-  cover: { kicker: KICKER, lines: ["Il tuo corpo è pronto", "per correre?"], accent: "per correre?", master: COVER, frame: 88 },
+  cover: { kicker: KICKER, lines: ["Il tuo corpo è pronto", "per correre?"], accent: "per correre?", master: COVER, frame: 636 },
   props: { ...base, master: master("W10-pronto"), segments: SEG10,
     web: { pip: PIP_SX_S, views: [{ at: s10(2145.79), rect: DOM[1] }, { at: s10(2150.59) }] },
     elements: [
@@ -598,7 +598,7 @@ const s19 = (src: number) => fromSrc(src, SEG19);
 const W19: ReelDef = {
   id: "W19-contrario",
   title: "Le scarpe sono fatte al contrario del piede: ecco perché i piedi si rovinano",
-  cover: { kicker: KICKER, lines: ["Le tue scarpe", "sono al contrario"], accent: "sono al contrario", master: COVER, frame: 82 },
+  cover: { kicker: KICKER, lines: ["Le tue scarpe", "sono al contrario"], accent: "sono al contrario", master: COVER, frame: 570 },
   props: { ...base, master: master("W19-contrario"), segments: SEG19,
     web: { pip: PIP_SX, views: [{ at: s19(2663.63), rect: IT1[0] }, { at: s19(2667.71) }] },
     elements: [
@@ -630,7 +630,7 @@ const s20 = (src: number) => fromSrc(src, SEG20);
 const W20: ReelDef = {
   id: "W20-dentro",
   title: "La scarpa non ti salva: conta il piede che ci metti dentro",
-  cover: { kicker: KICKER, lines: ["La scarpa", "non ti salva"], accent: "non ti salva", master: COVER, frame: 88 },
+  cover: { kicker: KICKER, lines: ["La scarpa", "non ti salva"], accent: "non ti salva", master: COVER, frame: 636 },
   props: { ...base, master: master("W20-dentro"), segments: SEG20,
     web: { pip: PIP_SX, views: [] },
     elements: [
@@ -959,7 +959,7 @@ const EQ31: WebRect = [110, 416, 720, 486];
 const W31: ReelDef = {
   id: "W31-dipiu",
   title: "Per correre meglio devi correre di più? Il grande equivoco",
-  cover: { kicker: KICKER, lines: ["Per correre meglio", "devi correre di più?"], accent: "devi correre di più?", master: COVER, frame: 86 },
+  cover: { kicker: KICKER, lines: ["Per correre meglio", "devi correre di più?"], accent: "devi correre di più?", master: COVER, frame: 594 },
   props: { ...base, master: master("W31-dipiu"), segments: SEG31,
     web: { pip: PIP_DX, views: [{ at: s31(1468.59), rect: EQ31 }] },
     elements: [
@@ -1187,7 +1187,7 @@ const s39 = (src: number) => fromSrc(src, SEG39);
 const W39: ReelDef = {
   id: "W39-donna",
   title: "La donna è un atleta diverso: la priorità è raggiungere la performance stando bene",
-  cover: { kicker: KICKER, lines: ["La donna è", "un atleta diverso"], accent: "un atleta diverso", master: COVER, frame: 88 },
+  cover: { kicker: KICKER, lines: ["La donna è", "un atleta diverso"], accent: "un atleta diverso", master: COVER, frame: 636 },
   props: { ...base, master: master("W39-donna"), segments: SEG39,
     web: { pip: PIP_SX, views: [] },
     elements: [
@@ -1215,7 +1215,7 @@ const s40 = (src: number) => fromSrc(src, SEG40);
 const W40: ReelDef = {
   id: "W40-valgo",
   title: "Alluce valgo: si può rieducare? Il piede è plastico e può essere riallenato",
-  cover: { kicker: KICKER, lines: ["Alluce valgo", "si può rieducare?"], accent: "si può rieducare?", master: COVER, frame: 82 },
+  cover: { kicker: KICKER, lines: ["Alluce valgo", "si può rieducare?"], accent: "si può rieducare?", master: COVER, frame: 570 },
   props: { ...base, master: master("W40-valgo"), segments: SEG40,
     web: { pip: PIP_SX, views: [] },
     elements: [
@@ -1361,7 +1361,7 @@ const BX45: WebRect[] = [[672, 530, 388, 322], [1060, 530, 388, 322], [1452, 530
 const W45: ReelDef = {
   id: "W45-energia",
   title: "La corsa deve darti più energia, farti stare meglio e non compromettere la tua vita",
-  cover: { kicker: KICKER, lines: ["La corsa deve darti", "più energia"], accent: "più energia", master: COVER, frame: 88 },
+  cover: { kicker: KICKER, lines: ["La corsa deve darti", "più energia"], accent: "più energia", master: COVER, frame: 636 },
   props: { ...base, master: master("W45-energia"), segments: SEG45,
     web: { pip: PIP_DX, views: [{ at: s45(4737.5), rect: BX45[1] }, { at: s45(4750.6), rect: BX45[2] }] },
     elements: [
@@ -1414,7 +1414,7 @@ const s47 = (src: number) => fromSrc(src, SEG47);
 const W47: ReelDef = {
   id: "W47-veramente",
   title: "Dieci anni di corsa, dieci maratone: «non ho mai corso bene»",
-  cover: { kicker: KICKER, lines: ["Corri da anni?", "Inizia a correre bene"], accent: "Inizia a correre bene", master: COVER, frame: 82 },
+  cover: { kicker: KICKER, lines: ["Corri da anni?", "Inizia a correre bene"], accent: "Inizia a correre bene", master: COVER, frame: 570 },
   props: { ...base, master: master("W47-veramente"), segments: SEG47,
     web: { pip: PIP_DX, views: [] },
     elements: [
@@ -1443,7 +1443,7 @@ const s48 = (src: number) => fromSrc(src, SEG48);
 const W48: ReelDef = {
   id: "W48-pazienza",
   title: "I danni fatti in anni non si risolvono in due settimane: serve pazienza",
-  cover: { kicker: KICKER, lines: ["Danni fatti in anni", "non si risolvono in 2 settimane"], accent: "non si risolvono in 2 settimane", master: COVER, frame: 86 },
+  cover: { kicker: KICKER, lines: ["Danni fatti in anni", "non si risolvono in 2 settimane"], accent: "non si risolvono in 2 settimane", master: COVER, frame: 594 },
   props: { ...base, master: master("W48-pazienza"), segments: SEG48,
     web: { pip: PIP_SX, views: [] },
     elements: [
