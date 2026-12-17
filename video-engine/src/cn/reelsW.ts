@@ -14,7 +14,7 @@ const SRC = "web17/web17_src.mp4";
 const master = (id: string) => `web17/masters/${id}.mp4`;
 const cut = (...a: [number, number][]) => a.map(([f, t]) => ({ from: f, to: +(f + Math.round((t - f) * 30) / 30).toFixed(4) }));
 // reel che partono a frase iniziata: la prima parola prende la maiuscola
-const CAPS: Record<number, string> = { 2501640: " Toglietevi", 2571880: " La", 1553240: " Più", 1562080: " Ci", 1647910: " state", 1902040: " Oggi", 2124610: " Chi", 2186810: " Avete", 2227740: " C'è", 2305930: " Imparare", 2929890: " Software,", 2341350: " L'hardware,", 2728930: " Quanti", 2796950: " Andiamo", 2847190: " La", 2893810: " Noi", 3117540: " Manca", 3136050: " Se", 3224000: " Vi" };
+const CAPS: Record<number, string> = { 2501640: " Toglietevi", 2571880: " La", 1553240: " Più", 1562080: " Ci", 1647910: " state", 1902040: " Oggi", 2124610: " Chi", 2186810: " Avete", 2227740: " C'è", 2305930: " Imparare", 2929890: " Software,", 2341350: " L'hardware,", 2728930: " Quanti", 2796950: " Andiamo", 2847190: " La", 2893810: " Noi", 3117540: " Manca", 3136050: " Se", 3224000: " Vi", 1495330: " Se", 5347550: " I", 5644130: " Non", 7037650: " Non", 4691320: " Oggi", 6059700: " Serve", 7267160: " Io", 5291660: " Quanto", 5298760: " Quanto" };
 // tempi corretti a mano (inizio in ms → inizio vero): «Il» di «Il terzo esercizio» è quasi muto e l'allineamento lo anticipava sulla parola prima
 const TIME: Record<number, [number, number]> = { 2642350: [2643050, 2643450], 1577880: [1578620, 1578900], 1720230: [1721260, 1721420], 2159770: [2160440, 2160480], 2685550: [2687300, 2687400] };
 const WORDS = (wordsW as CNReelProps["words"]).map((w) => ({ ...w, ...(CAPS[w.startMs] ? { text: CAPS[w.startMs] } : {}), ...(TIME[w.startMs] ? { startMs: TIME[w.startMs][0], endMs: TIME[w.startMs][1] } : {}) }));
@@ -219,8 +219,9 @@ const W6: ReelDef = {
   title: "La tua tabella non ti ha mai visto correre",
   cover: { kicker: KICKER, lines: ["La tua tabella", "non ti ha mai visto correre"], accent: "non ti ha mai visto correre", master: COVER, frame: 640 },
   props: { ...base, master: master("W6-tabella"), segments: SEG6,
-    // a 14,87 s il riquadro passa da destra a sinistra (scripts/w_pip.py sul master)
-    web: { pip: PIP_DX_S, pips: [{ at: 432 / 30, box: PIP_DX }, { at: 446 / 30, box: PIP_SX_S }], views: [{ at: s6(2022.59), rect: TAB.domande }, { at: s6(2033.89) }] },
+    // il riquadro cambia tre volte (guardato fotogramma per fotogramma sul master): a 10,0 s si rimpicciolisce (176 px), a 14,4 s torna a 242 px,
+    // a 14,87 s passa da destra a sinistra
+    web: { pip: PIP_DX, pips: [{ at: 300 / 30, box: PIP_DX_S }, { at: 432 / 30, box: PIP_DX }, { at: 446 / 30, box: PIP_SX_S }], views: [{ at: s6(2022.59), rect: TAB.domande }, { at: s6(2033.89) }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s6(2022.59), kicker: "la tua tabella", lines: ["Non ti ha", "mai visto"], box: "correre" },
       { kind: "eweb", v: "lines", at: s6(2033.89), dur: s6(2049.9) - s6(2033.89), gap: 20, rows: [{ t: "Dal migliore al mondo", s: "serif" }, { t: "La tabella per il nuoto", s: "mid" }, { t: "Ma non so nuotare", s: "big" }, { t: "Il piano del miglior tennista", s: "mid" }, { t: "Ma non so giocare", s: "lime" }], max: 150, cues: ["migliore", "tabella", "non", "tennista", "non"] },
@@ -914,4 +915,576 @@ Quello che faccio è insegnare alle persone a capire come fare, e poi farglielo 
 Altrimenti si continua senza consapevolezza e non si capisce mai perché si sbaglia. Si dà la colpa alla sfiga. Invece no: non è sfiga, è mancanza di metodo.`, "Sfiga o mancanza di metodo? Scrivilo nei commenti."),
 };
 
-export const REELSW: ReelDef[] = [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29];
+// ───────── terzo gruppo (W30-W49): la storia di Daniele, le tre storie, la missione, il costo di restare fermi, domande e risposte finali.
+// Riquadro di Daniele: 242 px in basso a destra; 310 px in basso a destra sulle slide «Mission» e «Un unico programma»; in basso a sinistra
+// nelle domande e risposte (slide con il codice QR dell'offerta: non si mostra MAI, `views: []`).
+const PIP_DX_L: WebRect = [1607, 768, 300, 300];
+
+// W30 · la storia di Daniele (17:20-18:14): la corsa gli ha salvato la vita, poi gli hanno detto di smettere. Tolta la frase «Ho scoperto come
+// fare per poterla utilizzare…» per stare nel minuto. La slide ha foto di persone: non si mostra.
+const SEG30 = cut([1040.5, 1043.44], [1050.03, 1094.06]);
+const s30 = (src: number) => fromSrc(src, SEG30);
+const W30: ReelDef = {
+  id: "W30-salvato",
+  title: "La corsa mi ha salvato la vita. Poi mi hanno detto di smettere",
+  cover: { kicker: KICKER, lines: ["La corsa mi ha", "salvato la vita"], accent: "salvato la vita", master: COVER, frame: 584 },
+  props: { ...base, master: master("W30-salvato"), segments: SEG30,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s30(1053.4), kicker: "la mia storia", lines: ["La corsa", "ha salvato"], box: "la mia vita" },
+      { kind: "eweb", v: "lines", at: s30(1053.5), dur: s30(1058.6) - s30(1053.5), rows: [{ t: "La forma fisica", s: "mid" }, { t: "Scaricare lo stress", s: "mid" }, { t: "Una persona migliore", s: "lime" }], cues: ["forma", "scaricare", "persona"] },
+      { kind: "eweb", v: "lines", at: s30(1061.7), dur: s30(1072.2) - s30(1061.7), rows: [{ t: "A un certo punto", s: "serif" }, { t: "Non potevo più correre", s: "big" }, { t: "Mi avevano detto", s: "serif" }, { t: "Dovevo smettere", s: "lime" }], max: 150, cues: ["certo", "non", "Mi", "smettere,"] },
+      { kind: "eweb", v: "lines", at: s30(1072.4), dur: s30(1087.3) - s30(1072.4), rows: [{ t: "Non ci ho creduto", s: "big" }, { t: "Ho girato il mondo", s: "mid" }, { t: "per tornare a correre", s: "serif" }], cues: ["Non", "girato", "tornare"] },
+      { kind: "eweb", v: "lines", at: s30(1087.5), dur: s30(1094.0) - s30(1087.5), rows: [{ t: "Ci sono riuscito", s: "lime" }, { t: "e ho iniziato a trasmetterlo", s: "serif" }], cues: ["Ci", "trasmetterlo"] },
+    ],
+    sfx: [
+      { at: s30(1053.5), file: "swish", vol: 0.07 },
+      { at: s30(1065.64), word: "smettere,", file: "impatto", vol: 0.08 },
+      { at: s30(1072.4), file: "whoosh", vol: 0.07 },
+      { at: s30(1087.8), word: "riuscito,", file: "successo", vol: 0.06 },
+    ],
+    cta: ASK("La corsa ti ha mai aiutato in un momento difficile?", "Raccontalo nei commenti", "Sì, mi ha salvato…", ["Sì, tanto", "Un po'", "Non ancora"]),
+  },
+  didascalia: CAP(`La corsa ha salvato la mia vita. Mi ha aiutato nello studio, a uscire dalla depressione, a mantenere la forma fisica, a scaricare lo stress, a essere una persona migliore.
+
+E una volta che ne ho scoperto la potenza, a un certo punto non potevo più correre. Mi avevano detto che dovevo smettere: continui dolori ai piedi, alle tibie, alle ginocchia, alle anche, alla schiena.
+
+Non ci ho creduto. Ho girato il mondo per capire come rimettermi a posto e tornare a correre. Ci sono riuscito, e da lì ho iniziato a capire come trasmetterlo agli altri.`, "La corsa ti ha mai aiutato in un momento difficile? Raccontalo nei commenti."),
+};
+
+// W31 · il grande equivoco (24:04-24:38): «per correre meglio devo correre di più». Alla domanda «Il problema qual è?» entra il riquadro verde della slide.
+const SEG31 = cut([1444.47, 1478.55]);
+const s31 = (src: number) => fromSrc(src, SEG31);
+const EQ31: WebRect = [110, 416, 720, 486];
+const W31: ReelDef = {
+  id: "W31-dipiu",
+  title: "Per correre meglio devi correre di più? Il grande equivoco",
+  cover: { kicker: KICKER, lines: ["Per correre meglio", "devi correre di più?"], accent: "devi correre di più?", master: COVER, frame: 86 },
+  props: { ...base, master: master("W31-dipiu"), segments: SEG31,
+    web: { pip: PIP_DX, views: [{ at: s31(1468.59), rect: EQ31 }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s31(1454.29), kicker: "il grande equivoco", lines: ["Per correre meglio", "devo correre"], box: "di più?" },
+      { kind: "eweb", v: "lines", at: s31(1454.29), dur: s31(1468.4) - s31(1454.29), gap: 18, rows: [{ t: "Per correre meglio", s: "serif" }, { t: "Correre di più", s: "mid" }, { t: "Fare più fatica", s: "mid" }, { t: "Più esercizi", s: "mid" }, { t: "Più chilometri", s: "mid" }, { t: "Più uscite", s: "mid" }], max: 120, cues: ["pensa", "più,", "fatica,", "esercizi,", "chilometri,", "uscite."] },
+    ],
+    sfx: [
+      { at: s31(1454.29), file: "swish", vol: 0.07 },
+      { at: s31(1468.59), file: "whoosh", vol: 0.07 },
+      { at: s31(1475.85), word: "problemi,", file: "impatto", vol: 0.08 },
+    ],
+    cta: ASK("Quando non migliori, cosa fai?", "Scrivilo nei commenti", "Aggiungo chilometri…", ["Corro di più", "Mi fermo", "Cambio metodo"]),
+  },
+  didascalia: CAP(`Il grande equivoco: per correre meglio devo correre di più?
+
+La maggior parte delle persone che corrono pensa che per migliorare deve aumentare: più fatica, più esercizi, più chilometri, più uscite.
+
+Il problema qual è? Che aumentando il carico aumentano i problemi, aumentano le difficoltà. Se il corpo non è preparato e il gesto non è efficiente, aumentare il carico può amplificare i problemi.`, "Quando non migliori, cosa fai? Scrivilo nei commenti."),
+};
+
+// W32 · «un ordine sbagliato» (24:55-25:28). Tolto l'inciso confuso («…una volta corso di quando eravamo…»); il «Se» iniziale è attaccato
+// alla frase prima, si parte dal secondo «se non state riuscendo a stare bene grazie alla corsa».
+const SEG32 = cut([1495.3, 1498.93], [1511.73, 1514.55], [1517.11, 1528.6]);
+const s32 = (src: number) => fromSrc(src, SEG32);
+const W32: ReelDef = {
+  id: "W32-sbagliato",
+  title: "Dolori, fiato corto, poca costanza: stai facendo le cose in un ordine sbagliato",
+  cover: { kicker: KICKER, lines: ["Stai facendo le cose", "in un ordine sbagliato"], accent: "in un ordine sbagliato", master: COVER, frame: 640 },
+  props: { ...base, master: master("W32-sbagliato"), segments: SEG32,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s32(1517.11), kicker: "se correndo non stai bene", lines: ["Hai seguito", "un ordine"], box: "sbagliato" },
+      { kind: "eweb", v: "lines", at: s32(1517.19), dur: s32(1524.1) - s32(1517.19), gap: 18, rows: [{ t: "Se soffri di", s: "serif" }, { t: "Dolore al ginocchio", s: "mid" }, { t: "Dolore alla schiena", s: "mid" }, { t: "Fastidi al piede", s: "mid" }, { t: "Fiato corto", s: "mid" }, { t: "Fatica eccessiva", s: "mid" }], max: 120, cues: ["Se", "ginocchio,", "schiena,", "piede,", "fiato", "fatica"] },
+      { kind: "eweb", v: "lines", at: s32(1524.15), dur: s32(1528.5) - s32(1524.15), rows: [{ t: "Se non sei costante", s: "serif" }, { t: "Stai facendo le cose", s: "mid" }, { t: "In un ordine sbagliato", s: "lime" }], cues: ["costanti,", "facendo", "ordine"] },
+    ],
+    sfx: [
+      { at: s32(1517.19), file: "swish", vol: 0.07 },
+      { at: s32(1524.15), file: "whoosh", vol: 0.07 },
+      { at: s32(1527.45), word: "ordine", file: "errore", vol: 0.07 },
+    ],
+    cta: ASK("Quale di questi segnali hai tu?", "Scrivilo nei commenti", "Il fiato corto…", ["Dolori", "Fiato corto", "Poca costanza"]),
+  },
+  didascalia: CAP(`Se non stai riuscendo a stare bene grazie alla corsa, vuol dire che hai seguito un ordine sbagliato.
+
+Se soffri di dolore al ginocchio, dolore alla schiena, di fastidi al piede, di fiato corto, di fatica eccessiva, se non sei costante, stai facendo le cose in un ordine sbagliato.`, "Quale di questi segnali hai tu? Scrivilo nei commenti."),
+};
+
+// W33 · la prima delle «3 storie» (20:49-21:20): chi ha un obiettivo e finisce nel circolo vizioso. Riquadro «Storia 1» della slide.
+const SEG33 = cut([1249.64, 1280.55]);
+const s33 = (src: number) => fromSrc(src, SEG33);
+const ST33: WebRect = [780, 80, 990, 295];
+const W33: ReelDef = {
+  id: "W33-circolo",
+  title: "Tabella, chilometri, solito fastidio, terapia: il circolo vizioso di chi corre per un obiettivo",
+  cover: { kicker: KICKER, lines: ["Corri per un obiettivo?", "Occhio al circolo vizioso"], accent: "Occhio al circolo vizioso", master: COVER, frame: 586 },
+  props: { ...base, master: master("W33-circolo"), segments: SEG33,
+    web: { pip: PIP_DX, views: [{ at: s33(1258.39), rect: ST33 }, { at: s33(1274.85) }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s33(1258.39), kicker: "ti riconosci?", lines: ["Segui una tabella", "e poi arriva"], box: "il solito fastidio" },
+      { kind: "eweb", v: "step", at: s33(1258.39), dur: s33(1274.6) - s33(1258.39), n: 1, of: 3, label: "Chi ha un obiettivo", ...stepAt(ST33) },
+      { kind: "eweb", v: "lines", at: s33(1274.85), dur: s33(1280.45) - s33(1274.85), rows: [{ t: "Terapia", s: "mid" }, { t: "Stop", s: "mid" }, { t: "Ripartenza", s: "mid" }, { t: "Circolo vizioso", s: "lime" }], cues: ["terapia,", "fermato,", "ripartito,", "circolo"] },
+    ],
+    sfx: [
+      { at: s33(1258.39), file: "whoosh", vol: 0.07 },
+      { at: s33(1274.85), file: "swish", vol: 0.07 },
+      { at: s33(1279.19), word: "circolo", file: "impatto", vol: 0.08 },
+    ],
+    cta: ASK("Ti riconosci in questa storia?", "Scrivilo nei commenti", "Sono io, purtroppo…", ["Sì, sono io", "In parte", "No"]),
+  },
+  didascalia: CAP(`Qualcuno di voi ha un obiettivo che vuole raggiungere: una dieci chilometri, una ventuno, la sua prima maratona.
+
+E immagino che chi ha un obiettivo ha iniziato a correre seguendo una tabella, aumentando i chilometri, e a un certo punto si è ritrovato ad avere il solito fastidio.
+
+Magari ha dovuto fare terapia, si è fermato, è ripartito, ed è entrato in questo circolo vizioso.`, "Ti riconosci in questa storia? Scrivilo nei commenti."),
+};
+
+// W34 · performance sì, ma sostenibile (14:06-14:41), slide del sondaggio (non si mostra: le opzioni vanno nella CTA).
+const SEG34 = cut([846.28, 881.2]);
+const s34 = (src: number) => fromSrc(src, SEG34);
+const W34: ReelDef = {
+  id: "W34-sostenibile",
+  title: "Le tue migliori performance, senza mettere a repentaglio salute e benessere",
+  cover: { kicker: KICKER, lines: ["La performance", "senza rimetterci la salute"], accent: "senza rimetterci la salute", master: COVER, frame: 328 },
+  props: { ...base, master: master("W34-sostenibile"), segments: SEG34,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s34(854.14), kicker: "il nostro modo", lines: ["Le tue migliori", "performance"], box: "in modo diverso" },
+      { kind: "eweb", v: "lines", at: s34(854.14), dur: s34(866.6) - s34(854.14), gap: 20, rows: [{ t: "In modo sostenibile", s: "big" }, { t: "senza mettere a repentaglio", s: "serif" }, { t: "Salute e benessere", s: "mid" }, { t: "sono le basi", s: "serif" }, { t: "Della performance", s: "lime" }], max: 150, cues: ["sostenibile,", "senza", "salute", "basi", "performance."] },
+      { kind: "eweb", v: "lines", at: s34(866.88), dur: s34(875.6) - s34(866.88), rows: [{ t: "La corsa", s: "serif" }, { t: "Uno strumento potente", s: "big" }, { t: "che ci ha dato madre natura", s: "serif" }], cues: ["corsa:", "potenza", "madre"] },
+      { kind: "eweb", v: "lines", at: s34(875.72), dur: s34(881.1) - s34(875.72), rows: [{ t: "Non è solo uno sport", s: "mid" }, { t: "Non è solo bruciare calorie", s: "mid" }], cues: ["Non", "bruciare"] },
+    ],
+    sfx: [
+      { at: s34(854.14), file: "swish", vol: 0.07 },
+      { at: s34(869.04), word: "potenza", file: "brillantini", vol: 0.06 },
+      { at: s34(875.72), file: "whoosh", vol: 0.07 },
+    ],
+    cta: ASK("Cosa vuoi ottenere dalla corsa?", "Scrivilo nei commenti", "Correre senza dolori…", ["Correre senza dolore", "Energia e forma", "Tecnica e performance"]),
+  },
+  didascalia: CAP(`Correre Naturale vuole portarti alle tue migliori performance, però in un modo diverso da come si fa di solito: in modo sostenibile, senza che la performance metta a repentaglio salute e benessere.
+
+Salute e benessere sono le basi per raggiungere performance.
+
+E la corsa è uno strumento potente, che ci ha dato madre natura fin dalla notte dei tempi. Non è solo uno sport, non è solo un'attività per bruciare calorie.`, "Cosa vuoi ottenere dalla corsa? Scrivilo nei commenti."),
+};
+
+// W35 · la nuova missione (1:10:48-1:11:23): un milione di persone entro il 2036. Tolta la frase sulle figlie (età di due bambine) e le pause lunghe.
+const SEG35 = cut([4247.59, 4268.19], [4271.37, 4273.11], [4275.63, 4278.77], [4280.23, 4282.61]);
+const s35 = (src: number) => fromSrc(src, SEG35);
+const MIL35: WebRect = [370, 195, 1180, 420];
+const W35: ReelDef = {
+  id: "W35-milione",
+  title: "Migliorare la vita di un milione di persone entro il 2036: la mia nuova missione",
+  cover: { kicker: KICKER, lines: ["Un milione di persone", "entro il 2036"], accent: "entro il 2036", master: COVER, frame: 382 },
+  props: { ...base, master: master("W35-milione"), segments: SEG35,
+    web: { pip: PIP_DX_L, views: [{ at: s35(4271.4), rect: MIL35 }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s35(4255.27), kicker: "la mia nuova missione", lines: ["Migliorare la vita", "di un milione"], box: "di persone" },
+      { kind: "eweb", v: "lines", at: s35(4255.27), dur: s35(4268.1) - s35(4255.27), rows: [{ t: "Molto ambiziosa", s: "serif" }, { t: "Non mi basta più", s: "mid" }, { t: "qualche migliaio l'anno", s: "serif" }, { t: "Un cambiamento nella società", s: "lime" }], max: 150, cues: ["Molto", "basta", "migliaia", "cambiamento"] },
+    ],
+    sfx: [
+      { at: s35(4255.27), file: "swish", vol: 0.07 },
+      { at: s35(4267.23), word: "cambiamento", file: "brillantini", vol: 0.06 },
+      { at: s35(4271.4), file: "whoosh", vol: 0.07 },
+    ],
+    cta: { word: "CONDIVIDI", title: "Chi vorresti portare a correre con te?", ask: { invite: "Condividi il Reel con quella persona", action: "share" } },
+  },
+  didascalia: CAP(`La nuova mission che mi sono dato è quella di migliorare la vita di un milione di persone entro il 2036.
+
+Molto ambiziosa, perché non mi basta più riuscire a migliorarla a centinaia, a qualche migliaio di persone l'anno: voglio portare un cambiamento nella società.
+
+Mi sono reso conto di avere un potere, quello di riuscire a ispirare le persone, e ho deciso di portarla a un altro livello.`, "Chi vorresti portare a correre con te? Condividi il Reel con quella persona."),
+};
+
+// W36 · «quanto vi è già costato restare dove siete?» (1:28:11-1:28:36). Tolti «Voglio chiedervi però» e «scrivetemelo in chat».
+const SEG36 = cut([5291.65, 5293.72], [5298.74, 5316.46]);
+const s36 = (src: number) => fromSrc(src, SEG36);
+const W36: ReelDef = {
+  id: "W36-costato",
+  title: "Quanto ti è già costato restare dove sei?",
+  cover: { kicker: KICKER, lines: ["Quanto ti è già costato", "restare dove sei?"], accent: "restare dove sei?", master: COVER, frame: 584 },
+  props: { ...base, master: master("W36-costato"), segments: SEG36,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s36(5304.18), kicker: "fatti questa domanda", lines: ["Quanto ti è", "già costato"], box: "restare dove sei?" },
+      { kind: "eweb", v: "lines", at: s36(5304.18), dur: s36(5309.4) - s36(5304.18), rows: [{ t: "La palestra fatta a metà", s: "mid" }, { t: "Il personal trainer", s: "mid" }, { t: "La fisioterapia", s: "mid" }], cues: ["palestra", "personal", "fisioterapia,"] },
+      { kind: "eweb", v: "lines", at: s36(5309.5), dur: s36(5316.4) - s36(5309.5), rows: [{ t: "Le ecografie", s: "mid" }, { t: "I plantari", s: "mid" }, { t: "Gli antinfiammatori", s: "mid" }, { t: "Le scarpe nuove", s: "lime" }], cues: ["ecografie,", "plantari,", "antinfiammatori", "scarpe"] },
+    ],
+    sfx: [
+      { at: s36(5304.18), file: "swish", vol: 0.07 },
+      { at: s36(5309.5), file: "tick", vol: 0.09 },
+      { at: s36(5313.28), word: "scarpe", file: "pop", vol: 0.07 },
+    ],
+    cta: ASK("Quante di queste cose hai già pagato?", "Scrivi il numero nei commenti", "Almeno quattro…", ["Una o due", "Tre o quattro", "Quasi tutte"]),
+  },
+  didascalia: CAP(`Quanto ti è già costato restare dove sei?
+
+Quanto ti è costata quella tabella gratis, quell'app da 9 euro al mese, quella palestra fatta a metà, quel personal trainer, quelle sedute di fisioterapia, quelle ecografie, quei plantari, quegli antinfiammatori che tieni nel cassetto, quelle scarpe che pensavi risolvessero tutto?`, "Quante di queste cose hai già pagato? Scrivi il numero nei commenti."),
+};
+
+// W37 · il costo che non arriva in fattura (1:29:07-1:29:52). Parte da «I soldi…» (tolto «Perché poi», taglio stretto).
+const SEG37 = cut([5347.6, 5392.29]);
+const s37 = (src: number) => fromSrc(src, SEG37);
+const W37: ReelDef = {
+  id: "W37-fattura",
+  title: "I soldi si rifanno, la salute no: il costo che non arriva in fattura",
+  cover: { kicker: KICKER, lines: ["I soldi si rifanno", "la salute no"], accent: "la salute no", master: COVER, frame: 600 },
+  props: { ...base, master: master("W37-fattura"), segments: SEG37,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s37(5354.43), kicker: "pensaci", lines: ["I soldi", "si rifanno"], box: "la salute no" },
+      { kind: "eweb", v: "lines", at: s37(5354.43), dur: s37(5358.9) - s37(5354.43), rows: [{ t: "Il costo che non hai avuto", s: "serif" }, { t: "In fattura", s: "big" }], cues: ["costo", "fattura?"] },
+      { kind: "eweb", v: "lines", at: s37(5359.11), dur: s37(5377.6) - s37(5359.11), gap: 18, rows: [{ t: "Le settimane fermo", s: "mid" }, { t: "La gara mancata", s: "mid" }, { t: "Le uscite saltate", s: "mid" }, { t: "Le energie tolte", s: "mid" }, { t: "Il tempo dal terapista", s: "mid" }, { t: "La frustrazione", s: "lime" }], max: 120, cues: ["settimane", "gara", "uscite", "energie", "tempo", "frustrazione"] },
+      { kind: "eweb", v: "lines", at: s37(5378.31), dur: s37(5383.7) - s37(5378.31), rows: [{ t: "Il costo è molto alto", s: "big" }, { t: "soprattutto nella corsa", s: "serif" }], cues: ["costo", "soprattutto"] },
+      { kind: "eweb", v: "lines", at: s37(5384.39), dur: s37(5392.2) - s37(5384.39), gap: 20, rows: [{ t: "Quanto costa", s: "serif" }, { t: "La tua longevità", s: "mid" }, { t: "La tua qualità di vita", s: "mid" }, { t: "La tua forma fisica", s: "mid" }, { t: "Prenderti cura di te", s: "lime" }], max: 150, cues: ["Quanto", "longevità,", "qualità", "forma", "cura"] },
+    ],
+    sfx: [
+      { at: s37(5354.43), file: "swish", vol: 0.07 },
+      { at: s37(5359.11), file: "whoosh", vol: 0.07 },
+      { at: s37(5379.99), word: "alto.", file: "impatto", vol: 0.08 },
+      { at: s37(5384.39), file: "pop", vol: 0.07 },
+    ],
+    cta: ASK("Qual è stato il tuo costo più alto?", "Scrivilo nei commenti", "Tre mesi fermo…", ["Settimane fermo", "Una gara saltata", "La frustrazione"]),
+  },
+  didascalia: CAP(`I soldi, bene o male, in qualche modo si rifanno. La salute no.
+
+Quanto è stato il costo che non hai avuto in fattura? Le settimane fermo, la gara a cui non sei arrivato, le uscite saltate, le energie che la corsa invece di darti ti ha tolto, il tempo speso dentro l'ufficio di un terapista, la frustrazione.
+
+Fare le cose sbagliate costa molto, soprattutto nella corsa. Quanto costa la tua longevità, la tua qualità di vita, la tua forma fisica, il poterti prendere cura di te? Pensaci.`, "Qual è stato il tuo costo più alto? Scrivilo nei commenti."),
+};
+
+// W38 · «non è budget sport, è budget salute» (1:33:37-1:34:59), quattro pezzi; in mezzo si parla dell'offerta (prezzi): tolto. La slide ha il codice QR: mai mostrata.
+const SEG38 = cut([5616.89, 5629.89], [5644.03, 5651.91], [5657.19, 5662.95], [5684.6, 5699.17]);
+const s38 = (src: number) => fromSrc(src, SEG38);
+const W38: ReelDef = {
+  id: "W38-budget",
+  title: "Non è budget sport: è budget salute",
+  cover: { kicker: KICKER, lines: ["Non è budget sport", "è budget salute"], accent: "è budget salute", master: COVER, frame: 642 },
+  props: { ...base, master: master("W38-budget"), segments: SEG38,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s38(5623.2), kicker: "fai due conti", lines: ["Quanto vale", "la tua"], box: "salute?" },
+      { kind: "eweb", v: "lines", at: s38(5623.23), dur: s38(5629.8) - s38(5623.23), rows: [{ t: "Tanti soldi in tante cose", s: "serif" }, { t: "Non al nostro corpo", s: "big" }], cues: ["spendiamo", "non"] },
+      { kind: "eweb", v: "lines", at: s38(5644.1), dur: s38(5651.85) - s38(5644.1), gap: 20, rows: [{ t: "Budget sport", s: "mid", x: true }, { t: "Budget salute", s: "lime" }, { t: "Benessere", s: "mid" }, { t: "Longevità", s: "mid" }, { t: "Qualità di vita", s: "mid" }], max: 150, cues: ["budget", "salute,", "benessere,", "longevità,", "qualità"] },
+      { kind: "eweb", v: "lines", at: s38(5657.5), dur: s38(5686.2) - s38(5657.5), rows: [{ t: "Non sono qui per esserti", s: "serif" }, { t: "Simpatico", s: "mid", x: true }, { t: "Utile", s: "lime" }], cues: ["Non", "simpatico,", "utile."] },
+      { kind: "eweb", v: "lines", at: s38(5686.25), dur: s38(5699.1) - s38(5686.25), gap: 20, rows: [{ t: "Quanto investi", s: "serif" }, { t: "Su te stesso", s: "big" }, { t: "Sul tuo corpo", s: "mid" }, { t: "la macchina che ti porta", s: "serif" }, { t: "Per la vita", s: "lime" }], max: 150, cues: ["quanto", "stessi,", "corpo", "macchina", "vita,"] },
+    ],
+    sfx: [
+      { at: s38(5623.23), file: "swish", vol: 0.07 },
+      { at: s38(5646.11), word: "salute,", file: "pop", vol: 0.07 },
+      { at: s38(5657.5), file: "whoosh", vol: 0.07 },
+      { at: s38(5689.73), word: "stessi,", file: "impatto", vol: 0.08 },
+    ],
+    cta: ASK("Quanto investi su te stesso?", "Scrivilo nei commenti", "Meno che in scarpe…", ["Quasi niente", "Qualcosa", "È la mia priorità"]),
+  },
+  didascalia: CAP(`Valuta quanto vale la tua salute e quanto vale tutto il resto. Spendiamo tanti soldi in tante cose e poi non li dedichiamo al nostro corpo e al nostro stile di vita.
+
+Non è budget sport: è budget salute, benessere, longevità, qualità di vita.
+
+Il mio ruolo è quello di educare. Non sono qui per esserti simpatico, sono qui per esserti utile. Inizia a pensare a quanto investi su te stesso, sul tuo corpo, sulla macchina che ti porta da qui in avanti per la vita.`, "Quanto investi su te stesso? Scrivilo nei commenti."),
+};
+
+// W39 · la donna è un atleta diverso (1:52:13-1:52:52, domande e risposte). Tolte le esitazioni lunghe dell'inizio e la frase finale ripetuta.
+const SEG39 = cut([6733.18, 6734.24], [6738.2, 6739.02], [6740.02, 6743.87], [6744.91, 6751.01], [6751.79, 6771.59]);
+const s39 = (src: number) => fromSrc(src, SEG39);
+const W39: ReelDef = {
+  id: "W39-donna",
+  title: "La donna è un atleta diverso: la priorità è raggiungere la performance stando bene",
+  cover: { kicker: KICKER, lines: ["La donna è", "un atleta diverso"], accent: "un atleta diverso", master: COVER, frame: 88 },
+  props: { ...base, master: master("W39-donna"), segments: SEG39,
+    web: { pip: PIP_SX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s39(6746.97), kicker: "corsa al femminile", lines: ["La donna è", "un atleta"], box: "diverso" },
+      { kind: "eweb", v: "lines", at: s39(6751.91), dur: s39(6760.9) - s39(6751.91), rows: [{ t: "Seguiamo moltissime donne", s: "mid" }, { t: "in diverse fasi della vita", s: "serif" }, { t: "Ne teniamo conto", s: "lime" }], cues: ["seguiamo", "fasi", "teniamo"] },
+      { kind: "eweb", v: "lines", at: s39(6761.01), dur: s39(6771.5) - s39(6761.01), rows: [{ t: "Il nostro approccio", s: "serif" }, { t: "Il benessere della persona", s: "big" }, { t: "Performance sì", s: "mid" }, { t: "La priorità: stare bene", s: "lime" }], max: 150, cues: ["approccio", "benessere", "performance:", "priorità"] },
+    ],
+    sfx: [
+      { at: s39(6751.91), file: "swish", vol: 0.07 },
+      { at: s39(6761.01), file: "whoosh", vol: 0.07 },
+      { at: s39(6768.79), word: "priorità", file: "brillantini", vol: 0.06 },
+    ],
+    cta: ASK("Ti alleni allo stesso modo in ogni fase?", "Scrivilo nei commenti", "Sempre uguale…", ["Sì, sempre uguale", "Mi adatto", "Vorrei capire come"]),
+  },
+  didascalia: CAP(`La donna è un atleta diverso rispetto all'uomo a livello ormonale, quindi bisogna tenere in considerazione diverse cose.
+
+Seguiamo moltissime donne, anche in diverse fasi della vita, e teniamo in considerazione anche quello, perché è molto importante.
+
+Il nostro approccio è molto basato sul benessere della persona. Non vuol dire che non ti facciamo raggiungere performance: vuol dire che la nostra priorità è fartele raggiungere stando bene.`, "Ti alleni allo stesso modo in ogni fase? Scrivilo nei commenti."),
+};
+
+// W40 · alluce valgo (1:52:59-1:53:39, domande e risposte): si può rieducare? Accorciata la pausa dopo «è una…».
+const SEG40 = cut([6779.22, 6780.95], [6781.85, 6794.95], [6796.49, 6819.31]);
+const s40 = (src: number) => fromSrc(src, SEG40);
+const W40: ReelDef = {
+  id: "W40-valgo",
+  title: "Alluce valgo: si può rieducare? Il piede è plastico e può essere riallenato",
+  cover: { kicker: KICKER, lines: ["Alluce valgo", "si può rieducare?"], accent: "si può rieducare?", master: COVER, frame: 82 },
+  props: { ...base, master: master("W40-valgo"), segments: SEG40,
+    web: { pip: PIP_SX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s40(6789.79), kicker: "me lo chiedete spesso", lines: ["Alluce valgo", "si può"], box: "rieducare?" },
+      { kind: "eweb", v: "lines", at: s40(6789.79), dur: s40(6794.9) - s40(6789.79), rows: [{ t: "Molti riescono a rieducarlo", s: "mid" }, { t: "dipende da quanto è valgo", s: "serif" }], cues: ["riescono", "dipende"] },
+      { kind: "eweb", v: "lines", at: s40(6796.49), dur: s40(6802.6) - s40(6796.49), rows: [{ t: "C'è sempre", s: "serif" }, { t: "Un miglioramento", s: "big" }, { t: "Il piede è plastico", s: "lime" }], cues: ["sempre", "miglioramento,", "plastico"] },
+      { kind: "eweb", v: "lines", at: s40(6802.73), dur: s40(6819.2) - s40(6802.73), rows: [{ t: "Non vi promettiamo miracoli", s: "serif" }, { t: "Ma ci si può lavorare", s: "big" }, { t: "Per migliorarlo", s: "mid" }, { t: "E compensare bene", s: "mid" }], max: 150, cues: ["promettiamo,", "sicuramente", "migliorarlo", "compensare"] },
+    ],
+    sfx: [
+      { at: s40(6789.79), file: "swish", vol: 0.07 },
+      { at: s40(6800.77), word: "plastico", file: "brillantini", vol: 0.06 },
+      { at: s40(6802.73), file: "whoosh", vol: 0.07 },
+    ],
+    cta: ASK("Hai l'alluce valgo?", "Scrivilo nei commenti", "Sì, da anni…", ["Sì", "Un po'", "No"]),
+  },
+  didascalia: CAP(`L'alluce valgo è un problema che notiamo in tantissime persone, e per quello facciamo fare dei lavori specifici sul piede.
+
+Molte persone riescono a rieducare l'alluce: dipende da quanto valgo è. Chi non riesce proprio a rieducarlo ha sempre un miglioramento, perché il piede è plastico e può essere riallenato.
+
+Non promettiamo, a chi ha un alluce valgo completamente andato, che tornerà come prima. Ma sicuramente ci si può lavorare per migliorarlo e per compensare bene.`, "Hai l'alluce valgo? Scrivilo nei commenti."),
+};
+
+// W41 · «la corsa è un cavallo di Troia» (1:56:13-1:56:41, domande e risposte).
+const SEG41 = cut([6973.53, 7000.79]);
+const s41 = (src: number) => fromSrc(src, SEG41);
+const W41: ReelDef = {
+  id: "W41-troia",
+  title: "La corsa è un cavallo di Troia: mentre impari a correre, ti rieduchiamo da essere umano",
+  cover: { kicker: KICKER, lines: ["La corsa è", "un cavallo di Troia"], accent: "un cavallo di Troia", master: COVER, frame: 328 },
+  props: { ...base, master: master("W41-troia"), segments: SEG41,
+    web: { pip: PIP_SX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s41(6979.85), kicker: "con noi", lines: ["Non impari", "solo"], box: "a correre" },
+      { kind: "eweb", v: "lines", at: s41(6979.85), dur: s41(6991.1) - s41(6979.85), rows: [{ t: "La corsa è un'esca", s: "mid" }, { t: "Un cavallo di Troia", s: "big" }, { t: "per entrare nelle vostre vite", s: "serif" }, { t: "Vi rieduchiamo da esseri umani", s: "lime" }], max: 150, cues: ["un'esca,", "cavallo", "entrare", "rieduchiamo"] },
+      { kind: "eweb", v: "lines", at: s41(6991.45), dur: s41(7000.7) - s41(6991.45), gap: 20, rows: [{ t: "L'abilità motoria", s: "mid" }, { t: "Il corpo", s: "mid" }, { t: "Il piede", s: "mid" }, { t: "La struttura", s: "mid" }, { t: "Un lavoro olistico", s: "lime" }], max: 150, cues: ["sull'abilità", "corpo.", "piede,", "struttura,", "olistico,"] },
+    ],
+    sfx: [
+      { at: s41(6979.85), file: "swish", vol: 0.07 },
+      { at: s41(6983.57), word: "cavallo", file: "impatto", vol: 0.08 },
+      { at: s41(6991.45), file: "whoosh", vol: 0.07 },
+      { at: s41(6999.49), word: "olistico,", file: "pop", vol: 0.07 },
+    ],
+    cta: ASK("Cosa ti ha insegnato la corsa, oltre a correre?", "Scrivilo nei commenti", "La pazienza…", ["La costanza", "Ad ascoltare il corpo", "Fiducia in me"]),
+  },
+  didascalia: CAP(`Con noi non impari solo a correre: impari a riprenderti possesso del tuo corpo.
+
+La corsa è un'esca, è un vero e proprio cavallo di Troia che ci permette di entrare nelle vostre vite. E mentre vi insegniamo a correre, vi rieduchiamo da esseri umani.
+
+Il lavoro sull'abilità motoria, sul corpo, sul piede, sulla struttura: è un lavoro olistico, integrato.`, "Cosa ti ha insegnato la corsa, oltre a correre? Scrivilo nei commenti."),
+};
+
+// W42 · «non fatevi dire che siete da buttare via» (1:55:56-1:57:21, tre pezzi). Tolto «Quindi» (c'è la pausa) e la frase finale lasciata a metà.
+const SEG42 = cut([6956.17, 6973.59], [7025.19, 7034.39], [7037.51, 7041.47]);
+const s42 = (src: number) => fromSrc(src, SEG42);
+const W42: ReelDef = {
+  id: "W42-buttare",
+  title: "Non farti dire che ormai sei da buttare via: non crederci",
+  cover: { kicker: KICKER, lines: ["Non farti dire che", "sei da buttare via"], accent: "sei da buttare via", master: COVER, frame: 586 },
+  props: { ...base, master: master("W42-buttare"), segments: SEG42,
+    web: { pip: PIP_SX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s42(6963.75), kicker: "non crederci", lines: ["Non sei", "da buttare"], box: "via" },
+      { kind: "eweb", v: "lines", at: s42(6963.75), dur: s42(6973.5) - s42(6963.75), gap: 20, rows: [{ t: "Un corpo", s: "serif" }, { t: "Forte", s: "mid" }, { t: "Sano", s: "mid" }, { t: "Elastico", s: "mid" }, { t: "Abbiamo la conferma", s: "lime" }], max: 150, cues: ["corpo", "forte,", "sano,", "elastico,", "conferma"] },
+      { kind: "eweb", v: "lines", at: s42(7025.27), dur: s42(7034.3) - s42(7025.27), rows: [{ t: "Sembravano impossibili", s: "serif" }, { t: "10 chilometri", s: "mid" }, { t: "oggi ne fanno", s: "serif" }, { t: "100", s: "lime" }], max: 150, cues: ["pensando", "dieci", "oggi", "cento"] },
+      { kind: "eweb", v: "lines", at: s42(7037.65), dur: s42(7041.4) - s42(7037.65), rows: [{ t: "Non farti dire che sei", s: "serif" }, { t: "Da buttare via", s: "big", x: true }], cues: ["non", "buttare"] },
+    ],
+    sfx: [
+      { at: s42(6963.75), file: "swish", vol: 0.07 },
+      { at: s42(7025.27), file: "whoosh", vol: 0.07 },
+      { at: s42(7030.85), word: "cento", file: "impatto", vol: 0.08 },
+    ],
+    cta: { word: "CONDIVIDI", title: "Conosci qualcuno che pensa di essere da buttare via?", ask: { invite: "Mandagli questo Reel", action: "share" } },
+  },
+  didascalia: CAP(`Molte persone oggi si stanno limitando perché si sono lasciate andare, e pensano che non sia più possibile tornare ad avere un corpo forte, sano, elastico, che possa correre, che possa stare bene.
+
+Noi ad oggi abbiamo la conferma che questo non è vero. Abbiamo persone che hanno iniziato pensando che i primi dieci chilometri fossero impossibili: oggi stanno facendo cento chilometri, cento miglia.
+
+Non farti dire che ormai sei da buttare via. Non crederci.`, "Conosci qualcuno che pensa di essere da buttare via? Mandagli questo Reel."),
+};
+
+// W43 · «il personal best è una conseguenza» (1:57:31-1:58:00).
+const SEG43 = cut([7051.41, 7079.9]);
+const s43 = (src: number) => fromSrc(src, SEG43);
+const W43: ReelDef = {
+  id: "W43-conseguenza",
+  title: "Non vendo personal best: sono solo la conseguenza di un lavoro fatto bene",
+  cover: { kicker: KICKER, lines: ["Il personal best", "è una conseguenza"], accent: "è una conseguenza", master: COVER, frame: 640 },
+  props: { ...base, master: master("W43-conseguenza"), segments: SEG43,
+    web: { pip: PIP_SX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s43(7057.64), kicker: "te lo dico chiaro", lines: ["Non sono qui", "per farti fare"], box: "il personal best" },
+      { kind: "eweb", v: "lines", at: s43(7057.64), dur: s43(7067.5) - s43(7057.64), rows: [{ t: "In un anno", s: "serif" }, { t: "Un'ora in meno in maratona", s: "mid" }, { t: "In tre mesi", s: "serif" }, { t: "Tre quarti d'ora in meno", s: "mid" }], max: 150, cues: ["anno", "un'ora", "mesi", "quarti"] },
+      { kind: "eweb", v: "lines", at: s43(7067.64), dur: s43(7079.8) - s43(7067.64), rows: [{ t: "Non è quello che vendo", s: "mid" }, { t: "È solo una conseguenza", s: "lime" }, { t: "di un lavoro fatto bene", s: "serif" }, { t: "Un'educazione al movimento", s: "mid" }], max: 150, cues: ["vendo,", "conseguenza", "lavoro", "un'educazione"] },
+    ],
+    sfx: [
+      { at: s43(7057.64), file: "swish", vol: 0.07 },
+      { at: s43(7060.28), word: "un'ora", file: "pop", vol: 0.07 },
+      { at: s43(7067.64), file: "whoosh", vol: 0.07 },
+      { at: s43(7070.34), word: "conseguenza", file: "impatto", vol: 0.08 },
+    ],
+    cta: ASK("Cosa cerchi davvero dalla corsa?", "Scrivilo nei commenti", "Stare bene…", ["Il personal best", "Stare bene", "Tutti e due"]),
+  },
+  didascalia: CAP(`Noi non siamo qui per farti fare i personal best. Non vendo quello, non mi interessa: quella è una conseguenza.
+
+Abbiamo persone che a distanza di un anno hanno tolto un'ora nella loro maratona, a distanza di tre mesi tre quarti d'ora. Ma non è quello che vendo.
+
+È solo la conseguenza di un lavoro fatto bene, di un'educazione al movimento che oggi manca e che nessuno ti ha fatto fin da quando eri alle elementari.`, "Cosa cerchi davvero dalla corsa? Scrivilo nei commenti."),
+};
+
+// W44 · perché la corsa viene demonizzata (1:18:11-1:18:50). Parte da «Oggi la corsa…» (tolto «Perché», taglio stretto); tolto «iniziate dalla prima fase».
+const SEG44 = cut([4691.22, 4716.76], [4718.14, 4721.52], [4725.1, 4730.24]);
+const s44 = (src: number) => fromSrc(src, SEG44);
+const W44: ReelDef = {
+  id: "W44-demonizzata",
+  title: "Perché la corsa viene demonizzata: se non impari a farlo, correre fa male",
+  cover: { kicker: KICKER, lines: ["Perché la corsa", "viene demonizzata"], accent: "viene demonizzata", master: COVER, frame: 600 },
+  props: { ...base, master: master("W44-demonizzata"), segments: SEG44,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s44(4698.46), kicker: "guardati intorno", lines: ["Oggi la corsa", "toglie energia"], box: "non la dà" },
+      { kind: "eweb", v: "lines", at: s44(4703.46), dur: s44(4716.7) - s44(4703.46), rows: [{ t: "La maggior parte di chi corre", s: "serif" }, { t: "Prima o poi si fa male", s: "big" }, { t: "per questo la corsa", s: "serif" }, { t: "Viene demonizzata", s: "lime" }], max: 150, cues: ["maggior", "prima", "quello", "demonizzata."] },
+      { kind: "eweb", v: "lines", at: s44(4718.2), dur: s44(4730.15) - s44(4718.2), rows: [{ t: "Corri per allenarti", s: "mid" }, { t: "Non ti alleni per correre", s: "mid" }, { t: "Correre fa male", s: "big" }, { t: "se non impari a farlo", s: "serif" }], max: 150, cues: ["correte", "allenate", "fa", "imparate"] },
+    ],
+    sfx: [
+      { at: s44(4703.46), file: "swish", vol: 0.07 },
+      { at: s44(4713.96), word: "demonizzata.", file: "impatto", vol: 0.08 },
+      { at: s44(4718.2), file: "whoosh", vol: 0.07 },
+    ],
+    cta: ASK("Ti hanno mai detto che correre fa male?", "Scrivilo nei commenti", "Sempre, alle ginocchia…", ["Sì, spesso", "Qualche volta", "Mai"]),
+  },
+  didascalia: CAP(`Oggi la corsa, per la maggior parte delle persone, toglie energia, non la dà.
+
+Basta che ti guardi intorno: la maggior parte di chi corre magari è gasato lì per lì, ma prima o poi si farà male. Ed è per quello che la corsa viene demonizzata.
+
+Se corri per allenarti e non ti alleni per correre, correre fa male. È vero: se non impari a farlo, se non costruisci il corpo per farlo, farà male.`, "Ti hanno mai detto che correre fa male? Scrivilo nei commenti."),
+};
+
+// W45 · «la corsa deve darvi più energia» (1:18:50-1:19:25), slide «La corsa è lo strumento»: i riquadri «Stare meglio nel corpo» e «Allenarsi senza
+// compromettere la tua vita» entrano quando Daniele ne parla (il primo, «Più energia», è il titolo).
+const SEG45 = cut([4730.44, 4749.54], [4750.54, 4751.4], [4752.26, 4765.34]);
+const s45 = (src: number) => fromSrc(src, SEG45);
+const BX45: WebRect[] = [[672, 530, 388, 322], [1060, 530, 388, 322], [1452, 530, 410, 298]];
+const W45: ReelDef = {
+  id: "W45-energia",
+  title: "La corsa deve darti più energia, farti stare meglio e non compromettere la tua vita",
+  cover: { kicker: KICKER, lines: ["La corsa deve darti", "più energia"], accent: "più energia", master: COVER, frame: 88 },
+  props: { ...base, master: master("W45-energia"), segments: SEG45,
+    web: { pip: PIP_DX, views: [{ at: s45(4737.5), rect: BX45[1] }, { at: s45(4750.6), rect: BX45[2] }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s45(4737.5), kicker: "primo obiettivo", lines: ["Usare la corsa", "per avere"], box: "più energia" },
+      { kind: "eweb", v: "step", at: s45(4737.5), dur: s45(4749.5) - s45(4737.5), n: 2, of: 3, label: "Stare meglio nel corpo", ...stepAt(BX45[1]) },
+      { kind: "eweb", v: "step", at: s45(4750.6), dur: s45(4765.25) - s45(4750.6), n: 3, of: 3, label: "Senza compromettere la vita", ...stepAt(BX45[2]) },
+    ],
+    sfx: [
+      { at: s45(4737.5), file: "whoosh", vol: 0.07 },
+      { at: s45(4750.6), file: "tick", vol: 0.09 },
+    ],
+    cta: ASK("Dopo una corsa ti senti carico o spossato?", "Scrivilo nei commenti", "Dipende dai giorni…", ["Carico", "Spossato", "Dipende"]),
+  },
+  didascalia: CAP(`Vogliamo portarti a usare la corsa per avere più energia, non per averne meno, non per correre e poi sentirti spossato.
+
+Vogliamo portarti a stare meglio nel tuo corpo, non ad alimentare gli acciacchi: dolore alle ginocchia, alla schiena, ai piedi, alle tibie. La corsa deve farti stare meglio, non peggiorarti.
+
+E poi farti allenare senza compromettere la tua vita personale, familiare, lavorativa, integrando il piano su di te e non viceversa. Perché altrimenti non è sostenibile.`, "Dopo una corsa ti senti carico o spossato? Scrivilo nei commenti."),
+};
+
+// W46 · «seguiti come una persona, non come un numero» (1:14:23-1:14:56). Tolto «con il vostro preparatore dei piani, con…» (frase lasciata a metà).
+const SEG46 = cut([4463.13, 4477.53], [4483.33, 4496.61]);
+const s46 = (src: number) => fromSrc(src, SEG46);
+const W46: ReelDef = {
+  id: "W46-persona",
+  title: "Seguito come una persona, non come un numero: non devi più mettere insieme tutto da solo",
+  cover: { kicker: KICKER, lines: ["Una persona", "non un numero"], accent: "non un numero", master: COVER, frame: 642 },
+  props: { ...base, master: master("W46-persona"), segments: SEG46,
+    web: { pip: PIP_DX_L, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s46(4470.69), kicker: "coaching personalizzato", lines: ["Non devi più", "mettere insieme"], box: "tutto da solo" },
+      { kind: "eweb", v: "lines", at: s46(4470.69), dur: s46(4485.2) - s46(4470.69), rows: [{ t: "La tecnica", s: "mid" }, { t: "La preparazione atletica", s: "mid" }, { t: "La mobilità", s: "mid" }, { t: "Ci pensiamo noi", s: "lime" }], max: 150, cues: ["tecnica", "atletico,", "mobilità,", "pensiamo"] },
+      { kind: "eweb", v: "lines", at: s46(4485.25), dur: s46(4496.5) - s46(4485.25), gap: 20, rows: [{ t: "Seguito come", s: "serif" }, { t: "Una persona", s: "lime" }, { t: "Un numero", s: "mid", x: true }, { t: "Una tabella", s: "mid", x: true }, { t: "un progetto da seguire", s: "serif" }], max: 150, cues: ["seguiti", "persona,", "numero,", "tabella:", "progetto,"] },
+    ],
+    sfx: [
+      { at: s46(4470.69), file: "swish", vol: 0.07 },
+      { at: s46(4484.15), word: "pensiamo", file: "pop", vol: 0.07 },
+      { at: s46(4485.25), file: "whoosh", vol: 0.07 },
+    ],
+    cta: ASK("Ti senti seguito come una persona o come un numero?", "Scrivilo nei commenti", "Come una tabella…", ["Una persona", "Un numero", "Faccio da solo"]),
+  },
+  didascalia: CAP(`Non devi più mettere insieme tutto da solo. Non devi integrare diverse figure, non devi assumere un project manager che mette d'accordo il tuo allenatore di tecnica con il tuo preparatore atletico, con il tuo insegnante di mobilità. Ci pensiamo a tutto noi.
+
+Nel coaching personalizzato sei seguito come una persona, non come un numero, non come una tabella: come una persona che per noi diventa un progetto da seguire, da aiutare.`, "Ti senti seguito come una persona o come un numero? Scrivilo nei commenti."),
+};
+
+// W47 · «vi auguro di iniziare a correre veramente» (1:25:31-1:26:11). Tolte le frasi lasciate a metà e «la scorsa settimana, anzi». La slide ha un refuso: non si mostra.
+const SEG47 = cut([5131.64, 5137.5], [5140.9, 5146.34], [5149.98, 5171.16]);
+const s47 = (src: number) => fromSrc(src, SEG47);
+const W47: ReelDef = {
+  id: "W47-veramente",
+  title: "Dieci anni di corsa, dieci maratone: «non ho mai corso bene»",
+  cover: { kicker: KICKER, lines: ["Corri da anni?", "Inizia a correre bene"], accent: "Inizia a correre bene", master: COVER, frame: 82 },
+  props: { ...base, master: master("W47-veramente"), segments: SEG47,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s47(5143.06), kicker: "il mio augurio", lines: ["Da domani", "ti auguro di"], box: "iniziare a correre" },
+      { kind: "eweb", v: "lines", at: s47(5152.0), dur: s47(5157.74) - s47(5152.0), rows: [{ t: "Corro da dieci anni", s: "mid" }, { t: "Dieci maratone", s: "mid" }, { t: "Mai corso bene", s: "lime" }], cues: ["corro", "maratone", "mai"] },
+      { kind: "eweb", v: "lines", at: s47(5157.76), dur: s47(5166.9) - s47(5157.76), rows: [{ t: "In tre settimane", s: "serif" }, { t: "Più che in vent'anni", s: "big" }, { t: "Mi sta cambiando la vita", s: "lime" }], cues: ["tre", "vent'anni,", "cambiando"] },
+      { kind: "eweb", v: "lines", at: s47(5167.1), dur: s47(5171.1) - s47(5167.1), rows: [{ t: "anche se corri da tanto", s: "serif" }, { t: "Inizia a correre bene", s: "big" }], cues: ["anche", "iniziare"] },
+    ],
+    sfx: [
+      { at: s47(5152.0), file: "swish", vol: 0.07 },
+      { at: s47(5161.58), word: "vent'anni,", file: "brillantini", vol: 0.06 },
+      { at: s47(5167.1), file: "whoosh", vol: 0.07 },
+    ],
+    cta: ASK("Da quanti anni corri?", "Scrivilo nei commenti", "Da dieci anni…", ["Meno di 2", "Tra 2 e 10", "Più di 10"]),
+  },
+  didascalia: CAP(`Da domani ti auguro di iniziare a correre. Anche se corri già: iniziare a correre veramente.
+
+In una consulenza di gruppo, con il gruppo partito tre settimane fa, un signore mi dice: «Corro da dieci anni, ho fatto dieci maratone, ma non ho mai corso bene. In tre settimane penso di aver fatto quello che non ho fatto in vent'anni, e già mi sta cambiando la vita, non solo la corsa».
+
+Quindi, anche se corri da tanto, ti auguro di iniziare a correre bene.`, "Da quanti anni corri? Scrivilo nei commenti."),
+};
+
+// W48 · «danni fatti in anni non si risolvono in due settimane» (1:40:47-1:41:08, domande e risposte). Tolto «E» prima di «serve pazienza».
+const SEG48 = cut([6046.77, 6054.3], [6055.26, 6058.58], [6059.54, 6067.82]);
+const s48 = (src: number) => fromSrc(src, SEG48);
+const W48: ReelDef = {
+  id: "W48-pazienza",
+  title: "I danni fatti in anni non si risolvono in due settimane: serve pazienza",
+  cover: { kicker: KICKER, lines: ["Danni fatti in anni", "non si risolvono in 2 settimane"], accent: "non si risolvono in 2 settimane", master: COVER, frame: 86 },
+  props: { ...base, master: master("W48-pazienza"), segments: SEG48,
+    web: { pip: PIP_SX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s48(6055.38), kicker: "serve pazienza", lines: ["Con il tuo passato", "bisogna"], box: "farci i conti" },
+      { kind: "eweb", v: "lines", at: s48(6055.38), dur: s48(6059.6) - s48(6055.38), rows: [{ t: "Un lavoro mirato", s: "mid" }, { t: "Personalizzato", s: "lime" }], cues: ["mirato,", "personalizzato."] },
+      { kind: "eweb", v: "lines", at: s48(6059.7), dur: s48(6067.75) - s48(6059.7), rows: [{ t: "Serve pazienza", s: "mid" }, { t: "Serve costanza", s: "mid" }, { t: "danni fatti in anni", s: "serif" }, { t: "Non in due settimane", s: "lime" }], max: 150, cues: ["pazienza,", "costanza,", "danni", "risolvono"] },
+    ],
+    sfx: [
+      { at: s48(6055.38), file: "swish", vol: 0.07 },
+      { at: s48(6059.7), file: "whoosh", vol: 0.07 },
+      { at: s48(6066.18), word: "risolvono", file: "impatto", vol: 0.08 },
+    ],
+    cta: ASK("Da quanto tempo ti porti dietro un fastidio?", "Scrivilo nei commenti", "Da due anni…", ["Settimane", "Mesi", "Anni"]),
+  },
+  didascalia: CAP(`A seconda di quello che hai combinato nella tua vita fino ad oggi, bisogna farci i conti. Per quello noi lavoriamo in un modo mirato, personalizzato.
+
+Serve pazienza, serve costanza, perché i danni che hai fatto in anni non si risolvono in due settimane.`, "Da quanto tempo ti porti dietro un fastidio? Scrivilo nei commenti."),
+};
+
+// W49 · l'augurio finale (2:01:07-2:01:23): «io vi auguro di scoprire la bellezza di cui il vostro corpo è capace».
+const SEG49 = cut([7267.06, 7269.02], [7269.92, 7283.44]);
+const s49 = (src: number) => fromSrc(src, SEG49);
+const W49: ReelDef = {
+  id: "W49-augurio",
+  title: "Ti auguro di scoprire la bellezza di cui il tuo corpo è capace",
+  cover: { kicker: KICKER, lines: ["La bellezza di cui", "il tuo corpo è capace"], accent: "il tuo corpo è capace", master: COVER, frame: 382 },
+  props: { ...base, master: master("W49-augurio"), segments: SEG49,
+    web: { pip: PIP_SX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s49(7276.38), kicker: "il mio augurio", lines: ["Scopri la bellezza", "di cui il tuo corpo"], box: "è capace" },
+      { kind: "eweb", v: "lines", at: s49(7276.38), dur: s49(7283.38) - s49(7276.38), rows: [{ t: "Correre", s: "serif" }, { t: "Senza fastidi", s: "mid" }, { t: "Senza dolori", s: "mid" }, { t: "E raggiungere i tuoi risultati", s: "lime" }], max: 150, cues: ["correre", "fastidi,", "dolori,", "raggiungere"] },
+    ],
+    sfx: [
+      { at: s49(7276.38), file: "swish", vol: 0.07 },
+      { at: s49(7281.22), word: "raggiungere", file: "brillantini", vol: 0.06 },
+    ],
+    cta: { word: "CONDIVIDI", title: "A chi lo auguri?", ask: { invite: "Condividi il Reel con una persona a cui vuoi bene", action: "share" } },
+  },
+  didascalia: CAP(`Io ti auguro di scoprire la bellezza di cui il tuo corpo è capace.
+
+Di riprendere possesso del tuo corpo, di riscoprire la bellezza di poter correre senza fastidi, senza dolori, e raggiungere i tuoi risultati.`, "A chi lo auguri? Condividi il Reel con una persona a cui vuoi bene."),
+};
+
+export const REELSW: ReelDef[] = [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39, W40, W41, W42, W43, W44, W45, W46, W47, W48, W49];

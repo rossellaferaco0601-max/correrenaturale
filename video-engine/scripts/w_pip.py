@@ -11,7 +11,7 @@ model = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".c
 W, H = 960, 540
 det = cv2.FaceDetectorYN.create(model, "", (W, H), 0.5)
 # riquadri noti (px del sorgente 1920x1080): nome → [x, y, lato]
-KNOWN = {"basso-dx 242": [1670, 830, 242], "basso-sx 242": [9, 830, 242], "basso-sx 310": [9, 762, 310], "alto-dx 242": [1670, 8, 242], "alto-dx 310": [1601, 8, 310], "basso-dx 176": [1737, 897, 176], "TUTTO SCHERMO": [0, 0, 1920]}
+KNOWN = {"basso-dx 242": [1670, 830, 242], "basso-sx 242": [9, 830, 242], "basso-sx 310": [9, 762, 310], "alto-dx 242": [1670, 8, 242], "alto-dx 310": [1601, 8, 310], "basso-dx 176": [1737, 897, 176], "basso-dx 310": [1601, 762, 310], "TUTTO SCHERMO": [0, 0, 1920]}
 def layout(f):
     if f is None: return "nessun volto"
     x, y, w, h = [v * 2 for v in f[:4]]; cx, cy = x + w / 2, y + h / 2
