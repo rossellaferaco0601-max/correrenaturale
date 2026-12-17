@@ -1,0 +1,21 @@
+{
+  "_nota": "Temi del format «IL TEMA» (una uscita a settimana, un tema per uscita). «parola» è la scritta gigante di sfondo, «titolo» va in copertina (*parola* = evidenziata). Una testimonianza vale per il tema se il suo testo contiene una delle «parole_testo» OPPURE una colonna del foglio corrisponde («obiezioni», «profili», «angoli», «tipi»). Si possono aggiungere, togliere o riordinare: le uscite seguono quest'ordine.",
+  "temi": [
+    {"chiave": "ginocchia", "parola": "GINOCCHIA", "titolo": "Dolore alle *ginocchia* quando corri?",
+     "parole_testo": ["ginocch"]},
+    {"chiave": "prima-maratona", "parola": "MARATONA", "titolo": "La tua *prima maratona* ti fa paura?",
+     "parole_testo": ["prima maratona", "primo maratona", "mia prima 42"], "angoli": ["Prima maratona"]},
+    {"chiave": "eta", "parola": "ETÀ", "titolo": "Pensi di essere *troppo grande* per correre?",
+     "obiezioni": ["Sono troppo vecchio/a"], "profili": ["Over 50"]},
+    {"chiave": "tempi", "parola": "TEMPI", "titolo": "I tuoi *tempi* sono fermi da mesi?",
+     "obiezioni": ["Sono fermo/a sui tempi"]},
+    {"chiave": "infortuni", "parola": "INFORTUNI", "titolo": "Ogni volta che riparti, *ti fai male*?",
+     "obiezioni": ["Ho dolori / mi infortuno"], "profili": ["Ex infortunato"]},
+    {"chiave": "da-zero", "parola": "DA ZERO", "titolo": "Vorresti correre ma *parti da zero*?",
+     "obiezioni": ["Parto da zero"], "profili": ["Principiante"]},
+    {"chiave": "ultra", "parola": "ULTRA", "titolo": "Sogni una *ultra* ma non sai da dove iniziare?",
+     "profili": ["Ultra / trail"], "tipi": ["Gara - Ultra", "Gara - Trail"]},
+    {"chiave": "crampi", "parola": "CRAMPI", "titolo": "I *crampi* ti fermano sempre sul più bello?",
+     "parole_testo": ["crampi", "crampo"]}
+  ]
+}

@@ -147,7 +147,7 @@ class Tela:
         return f.getlength(s) + traccia * len(s)
 
     def testo(self, x, y, w, txt, dim, colore, peso="Regular", enfasi=None, allinea="sx", inter=1.16, traccia=0,
-              maiuscolo=False, peso_enfasi=None, marca=None) -> int:
+              maiuscolo=False, peso_enfasi=None, marca=None, rot=0) -> int:
         """Aggiunge un blocco di testo e restituisce la sua altezza.
         *parola* = in evidenza: colore `enfasi`, peso `peso_enfasi`, e con `marca` un evidenziatore di quel colore dietro."""
         txt = str(txt or "").strip()
@@ -156,7 +156,7 @@ class Tela:
         righe, h = self._righe(w, txt, dim, peso, colore, enfasi, inter, traccia, maiuscolo, peso_enfasi)
         self.el.append(dict(t="testo", x=x, y=y, w=w, h=h, txt=txt.upper() if maiuscolo else txt, righe=righe, dim=dim,
                             colore=colore, enfasi=enfasi, peso=peso, allinea=allinea, inter=inter, traccia=traccia,
-                            peso_enfasi=peso_enfasi or peso, marca=marca))
+                            peso_enfasi=peso_enfasi or peso, marca=marca, rot=rot))
         return h
 
     def pillola(self, x, y, txt, dim, sfondo, colore, peso="Bold", pad=(30, 14), traccia=2, maiuscolo=True, centro=False, ombra=0.0):
@@ -255,6 +255,22 @@ def _ombra(im: Image.Image, e, k):
     im.paste(Image.new("RGB", strato.size, "#000000"), (x - m, y - m + giu), strato)
 
 
+def _scrivi(d, e, k):
+    if e["marca"]:
+        for mx, my, mw, mh in _marche(e, k):
+            d.rounded_rectangle((mx, my, mx + mw, my + mh), radius=mh * .16, fill=e["marca"])
+    tr = e["traccia"] * k
+    for cx, top, lh, s, col, ev, f, lg in _corsa(e, k):
+        asc, desc = f.getmetrics()
+        cy = top + (lh - asc - desc) / 2
+        if tr:
+            for ch in s:
+                d.text((cx, cy), ch, font=f, fill=col)
+                cx += f.getlength(ch) + tr
+        else:
+            d.text((cx, cy), s, font=f, fill=col)
+
+
 def a_png(tela: Tela) -> Image.Image:
     k = SCALA
     im = Image.new("RGB", (tela.w * k, tela.h * k), tela.sfondo)
@@ -281,19 +297,16 @@ def a_png(tela: Tela) -> Image.Image:
             pic = _prepara_img(e, k)
             im.paste(pic, (x, y), pic)
         elif e["t"] == "testo":
-            if e["marca"]:
-                for mx, my, mw, mh in _marche(e, k):
-                    d.rounded_rectangle((mx, my, mx + mw, my + mh), radius=mh * .16, fill=e["marca"])
-            tr = e["traccia"] * k
-            for cx, top, lh, s, col, ev, f, lg in _corsa(e, k):
-                asc, desc = f.getmetrics()
-                cy = top + (lh - asc - desc) / 2
-                if tr:
-                    for ch in s:
-                        d.text((cx, cy), ch, font=f, fill=col)
-                        cx += f.getlength(ch) + tr
-                else:
-                    d.text((cx, cy), s, font=f, fill=col)
+            if e.get("rot"):   # testo ruotato (gradi in senso orario) attorno al centro del suo riquadro
+                pad = round(e["dim"] * .4)
+                loc = dict(e, x=pad, y=pad)          # disegnato su un foglio suo: niente si perde fuori dal bordo
+                strato = Image.new("RGBA", (round((e["w"] + 2 * pad) * k), round((e["h"] + 2 * pad) * k)), (0, 0, 0, 0))
+                _scrivi(ImageDraw.Draw(strato), loc, k)
+                strato = strato.rotate(-e["rot"], resample=Image.BICUBIC, expand=True)
+                cx, cy = (e["x"] + e["w"] / 2) * k, (e["y"] + e["h"] / 2) * k
+                im.paste(strato, (round(cx - strato.width / 2), round(cy - strato.height / 2)), strato)
+            else:
+                _scrivi(d, e, k)
     return im.resize((tela.w, tela.h), Image.LANCZOS)
 
 
@@ -376,6 +389,8 @@ def a_pptx(tele: list[Tela], percorso: Path) -> None:
                 agg = round(e["dim"] * .25)
                 dx = {"sx": 0, "centro": -agg / 2, "dx": -agg}[e["allinea"]]
                 tb = sl.shapes.add_textbox(Emu(round((e["x"] + dx) * E)), Emu(round(e["y"] * E)), Emu(round((e["w"] + agg) * E)), Emu(round(e["h"] * E)))
+                if e.get("rot"):
+                    tb.rotation = e["rot"]
                 tf = tb.text_frame
                 tf.word_wrap = True
                 tf.auto_size = MSO_AUTO_SIZE.NONE

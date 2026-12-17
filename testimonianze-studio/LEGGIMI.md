@@ -104,3 +104,15 @@ python serie.py ridisegna                                 rifà solo le grafiche
 - `ts/schermate.py`: ricerca e copertura di nomi, numeri, email e foto profilo sugli screenshot originali (Claude Code legge l'immagine, i rettangoli sono «bruciati» nei pixel). Non è collegato a nessun modello: servirà se un giorno si useranno gli screenshot veri.
 - `ts/vocale.py`: slide video (MP4) con l'audio originale, l'onda che avanza e le parole a tempo. Servono ffmpeg e `pip install -r requirements-audio.txt`. Le parole trascritte si correggono nel file `.parole.json` accanto al video.
 - Per entrare nel flusso servono: accesso alla cartella Drive degli allegati (service account come Visualizzatore, «Google Drive API» abilitata) e la decisione sul consenso per voce e schermate.
+
+## Format settimanali «VOCI» e «IL TEMA» (`settimanale.py`, 17/12)
+Su richiesta di Ross (reference Pinterest, board «testimonianze»): due format fissi, uno a settimana ciascuno, con gli SCREEN e gli AUDIO originali inseriti da lei.
+- **VOCI**: testimonianze generiche, 5 a uscita. Sfondo verde con «vo / ci» gigante color crema; copertina con lettore audio se c'è un audio utilizzabile.
+- **IL TEMA**: testimonianze raggruppate per tema (`temi.json`: ginocchia, prima maratona, età, tempi, infortuni, da zero, ultra, crampi), 4 a uscita. Sfondo crema con la parola del tema ripetuta.
+- Ogni slide ha il riquadro «INSERISCI LO SCREEN»; `riferimenti.md` e le note del PPTX dicono quale file prendere (scheda Allegati: nome file e link Drive), il link Slack, ID e riga del foglio e cosa oscurare.
+- Il testo scritto da noi è fisso; sotto lo screen va la «Citazione chiave» solo se è parola per parola nel messaggio. Sopra la scheda solo nome di battesimo e gara (mai note private della colonna «Evento / Contesto»).
+- Servono `dati/testimonianze.csv` e `dati/allegati.csv`. `--registra` scrive le testimonianze usate nel registro dei 90 giorni (da usare quando le uscite vengono pubblicate). `--esempio screen.png` mette uno screen di prova nei riquadri.
+```
+python settimanale.py --uscite 4            # 4 uscite per format
+python settimanale.py --uscite 2 --da 5     # uscite 5 e 6
+```
