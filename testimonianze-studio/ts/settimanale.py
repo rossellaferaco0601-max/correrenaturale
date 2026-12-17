@@ -340,7 +340,8 @@ def contesto(t) -> str:
     note private (salute, famiglia, lavoro) che non devono mai uscire: si usa solo se parla di una gara."""
     ev = re.sub(r"\s*\(.*?\)", "", t.evento or "").strip(" .,-")
     if (ev and len(ev) <= 34 and GARA.search(ev) and not RE_SALUTE.search(ev)
-            and not re.search(r"salute|malat|figli|lavor|lutto|ospedal|operaz|diagnos|intervent|terap|farmac", ev, re.I)):
+            and not re.search(r"salute|malat|figli|famiglia|lavor|lutto|ospedal|operaz|diagnos|intervent|terap|farmac|osteopat|fisio|"
+                              r"medic|controllo|\bRS\b|\bCTE\b|running school|autonomia", ev, re.I)):
         return ev
     tipo = t.tipo or ""
     return tipo.replace("Gara - ", "") if tipo.startswith("Gara - ") else ""

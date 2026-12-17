@@ -81,39 +81,81 @@ def nel_tema(t, tema) -> bool:
 
 
 # ── scelta delle uscite ──────────────────────────────────────────────────────
+def _persona(t) -> str:
+    return re.sub(r"\s+", " ", (t.allievo or t.id).strip().lower())
+
+
+def _distinti(lista, n):
+    """I primi n della lista, senza due messaggi della stessa persona nella stessa uscita."""
+    out, viste = [], set()
+    for t in lista:
+        if _persona(t) not in viste:
+            out.append(t)
+            viste.add(_persona(t))
+        if len(out) == n:
+            break
+    return out
+
+
 def scegli(tutte, allegati, registro, config, oggi, uscite: int, da: int):
+    """uscite = 0: TUTTE le uscite possibili. I temi girano a rotazione (ginocchia, maratona, età…, poi di nuovo
+    ginocchia N° 2…) finché un tema ha almeno 3 testimonianze libere; con quelle che restano si riempiono le VOCI VERE.
+    Ogni testimonianza entra in una sola uscita."""
     ok = lambda t: selezione.motivo_esclusione(t, oggi, registro, config) is None and t.forza >= 3 and immagini(allegati, t)
     valide = [t for t in tutte if ok(t)]
     usate: set[str] = set()
     temi = json.loads((QUI / "temi.json").read_text(encoding="utf-8"))["temi"]
     piano = {"tema": [], "voci": []}
-    # IL TEMA: i temi nell'ordine di temi.json, 4 testimonianze ciascuno (minimo 3)
-    for tema in temi:
-        if len(piano["tema"]) >= da - 1 + uscite:
+    limite = (da - 1 + uscite) if uscite else 10 ** 6
+    # IL TEMA: giri successivi su tutti i temi, 4 testimonianze per uscita (minimo 3)
+    while len(piano["tema"]) < limite:
+        aggiunte = 0
+        for tema in temi:
+            if len(piano["tema"]) >= limite:
+                break
+            membri = sorted([t for t in valide if t.id not in usate and nel_tema(t, tema)], key=lambda t: -punti(t, allegati))
+            scelte = _distinti(membri, PER_USCITA["tema"])
+            if len(scelte) < 3:
+                continue
+            usate |= {t.id for t in scelte}
+            giro = sum(1 for u in piano["tema"] if u["tema"]["chiave"] == tema["chiave"]) + 1
+            piano["tema"].append(dict(tema=tema, voci=scelte, audio=None, giro=giro))
+            aggiunte += 1
+        if not aggiunte:
             break
-        membri = sorted([t for t in valide if t.id not in usate and nel_tema(t, tema)], key=lambda t: -punti(t, allegati))
-        scelte = membri[:PER_USCITA["tema"]]
-        if len(scelte) < 3:
-            continue
-        usate |= {t.id for t in scelte}
-        piano["tema"].append(dict(tema=tema, voci=scelte, audio=None))
-    # VOCI: le migliori rimaste, al massimo 2 dello stesso tipo per uscita; la copertina audio se c'è un audio utilizzabile
+    # VOCI VERE: le migliori rimaste, al massimo 2 dello stesso tipo per uscita (poi senza limite, per non lasciarne fuori);
+    # la copertina audio finché ci sono audio utilizzabili
     con_audio = [t for t in tutte if t.audio and audio_video(allegati, t) and t.id not in usate
                  and (selezione.motivo_esclusione(t, oggi, registro, config) in (None, "testo troppo breve per citarlo"))]
-    for n in range(da - 1 + uscite):
+    while len(piano["voci"]) < limite:
         resto = sorted([t for t in valide if t.id not in usate], key=lambda t: -punti(t, allegati))
-        scelte, tipi = [], Counter()
+        if len(resto) < 3:
+            break
+        scelte, tipi, persone = [], Counter(), set()
         for t in resto:
             cat = t.tipo.split(" - ")[0]
-            if tipi[cat] < 2:
+            if tipi[cat] < 2 and _persona(t) not in persone:
                 scelte.append(t)
                 tipi[cat] += 1
+                persone.add(_persona(t))
             if len(scelte) == PER_USCITA["voci"]:
                 break
+        for t in resto:                       # se la varietà non basta a riempire l'uscita
+            if len(scelte) == PER_USCITA["voci"]:
+                break
+            if t not in scelte and _persona(t) not in persone:
+                scelte.append(t)
+                persone.add(_persona(t))
+        avanzi = [t for t in resto if t not in scelte]
+        if len(avanzi) in (1, 2) and not ({_persona(t) for t in avanzi} & persone):
+            scelte += avanzi                  # niente avanzi: le ultime 1-2 entrano qui (uscita da 6-7)
+        if not scelte:
+            break
         a = con_audio.pop(0) if con_audio else None
         usate |= {t.id for t in scelte} | ({a.id} if a else set())
         piano["voci"].append(dict(tema=None, voci=scelte, audio=a))
-    return {k: v[da - 1:da - 1 + uscite] for k, v in piano.items()}, len(valide)
+    fine = None if not uscite else da - 1 + uscite
+    return {k: v[da - 1:fine] for k, v in piano.items()}, len(valide)
 
 
 # ── consegna di un'uscita ────────────────────────────────────────────────────
@@ -222,6 +264,8 @@ def _riferimenti(formato, numero, tema, voci, a, riga, allegati, note) -> str:
               "- **Frase sotto lo screen:** nessuna (la «Citazione chiave» del foglio non è parola per parola nel messaggio)"]
         if t.da_oscurare:
             r.append(f"- **OSCURA prima di inserire:** {t.oscurare}")
+        if t.salute or re.search(r"malat|medicin|salute", f or "", re.I):
+            r.append("- **Tema salute:** è un racconto personale; rileggi lo screen e la frase perché non suonino come una promessa per chi legge.")
         r.append("")
     r += [f"## Slide {len(voci) + 2} · chiusura", "", "Niente da inserire.", ""]
     return "\n".join(r)
@@ -245,7 +289,7 @@ def main():
     ap = argparse.ArgumentParser(description="Format settimanali delle testimonianze")
     ap.add_argument("--radice")
     ap.add_argument("--data")
-    ap.add_argument("--uscite", type=int, default=4)
+    ap.add_argument("--uscite", type=int, default=4, help="0 = tutte le uscite possibili")
     ap.add_argument("--da", type=int, default=1, help="numero della prima uscita da creare")
     ap.add_argument("--esempio", help="screen di prova (immagine) da mettere nei riquadri: solo per vedere come verrà")
     ap.add_argument("--registra", action="store_true", help="scrive le testimonianze usate nel registro (90 giorni)")

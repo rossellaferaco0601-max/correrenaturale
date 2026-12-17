@@ -114,6 +114,9 @@ Due format fissi, uno a settimana ciascuno, con gli SCREEN e gli AUDIO originali
 - Servono `dati/testimonianze.csv` e `dati/allegati.csv`. `--registra` scrive le testimonianze usate nel registro dei 90 giorni (da usare quando le uscite vengono pubblicate). `--esempio screen.png` mette uno screen di prova nei riquadri.
 - Nel PPTX la scritta a mano è «Biro Script Plus» (il font del brand in Canva); nei PNG è Reenie Beanie.
 ```
+python settimanale.py --uscite 0            # TUTTE le uscite possibili (17/12: 12 VOCI VERE + 28 IL TEMA, 172 testimonianze)
 python settimanale.py --uscite 4            # 4 uscite per format
 python settimanale.py --uscite 2 --da 5     # uscite 5 e 6
 ```
+- Con `--uscite 0` i temi girano a rotazione finché un tema ha almeno 3 testimonianze libere; le restanti vanno nelle VOCI VERE. Ogni testimonianza entra in una sola uscita e nessuna uscita ha due messaggi della stessa persona.
+- Nei riferimenti le testimonianze di salute sono segnate «Tema salute» (racconto personale, da rileggere).
