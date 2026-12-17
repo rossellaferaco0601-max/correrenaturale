@@ -1,0 +1,37 @@
+{
+ "id": "W11-passo",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W11-passo.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 2186.73,
+   "to": 2189.2967
+  },
+  {
+   "from": 2189.83,
+   "to": 2190.8967
+  },
+  {
+   "from": 2191.55,
+   "to": 2200.4167
+  },
+  {
+   "from": 2202.03,
+   "to": 2206.6967
+  },
+  {
+   "from": 2207.21,
+   "to": 2224.8433
+  }
+ ],
+ "crops": {}
+}

@@ -1,0 +1,37 @@
+{
+ "id": "W12-dormito",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W12-dormito.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 2227.72,
+   "to": 2233.5867
+  },
+  {
+   "from": 2234.46,
+   "to": 2237.0933
+  },
+  {
+   "from": 2237.76,
+   "to": 2243.0933
+  },
+  {
+   "from": 2243.3,
+   "to": 2249
+  },
+  {
+   "from": 2249.38,
+   "to": 2261.58
+  }
+ ],
+ "crops": {}
+}

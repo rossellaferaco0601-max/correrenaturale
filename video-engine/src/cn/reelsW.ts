@@ -41,7 +41,7 @@ const COVER = "web17/masters/W-cover.mp4";
 const CAP = (testo: string, chiusa: string) => `${testo}\n\n${chiusa}\n\n#correrenaturale #corsa #running #corsanaturale #tecnicadicorsa`;
 const ASK = (title: string, invite: string, typed: string, options?: string[]) => ({ word: "NEI COMMENTI", title, ask: { ...(options ? { options } : {}), invite, action: "comment" as const, typed } });
 // riquadro di Daniele nel sorgente (senza il bordo): in basso a sinistra e in basso a destra
-const PIP_SX: WebRect = [14, 768, 300, 300], PIP_SX_S: WebRect = [13, 834, 234, 234], PIP_DX: WebRect = [1674, 834, 234, 234];
+const PIP_SX: WebRect = [14, 768, 300, 300], PIP_SX_S: WebRect = [13, 834, 234, 234], PIP_DX: WebRect = [1674, 834, 234, 234], PIP_DX_S: WebRect = [1740, 900, 169, 169];   // PIP_DX_S: in basso a destra ma più piccolo (176 px), es. 33:33-33:41
 /** numero e nome del passo sopra il pannello, avanzamento sotto: posizioni ricavate dalla vista */
 const stepAt = (r: WebRect) => { const b = webPanel(r); return { y: Math.round(b.y - 138), y2: Math.round(b.y + b.h + 44) }; };
 
@@ -185,7 +185,7 @@ const s5 = (src: number) => fromSrc(src, SEG5);
 const W5: ReelDef = {
   id: "W5-impatto",
   title: "Correre male ha un prezzo: nella corsa c'è impatto",
-  cover: { kicker: KICKER, lines: ["Correre male", "ha un prezzo"], accent: "ha un prezzo", master: COVER, frame: 296 },
+  cover: { kicker: KICKER, lines: ["Correre male", "ha un prezzo"], accent: "ha un prezzo", master: COVER, frame: 328 },
   props: { ...base, master: master("W5-impatto"), segments: SEG5,
     web: { pip: PIP_DX, views: [{ at: s5(1860.38), rect: FIN.corridori }, { at: s5(1863.98), rect: FIN.nuoto }, { at: s5(1877.32), rect: FIN.corridori }, { at: s5(1880.9) }] },
     elements: [
@@ -220,7 +220,7 @@ const W6: ReelDef = {
   cover: { kicker: KICKER, lines: ["La tua tabella", "non ti ha mai visto correre"], accent: "non ti ha mai visto correre", master: COVER, frame: 640 },
   props: { ...base, master: master("W6-tabella"), segments: SEG6,
     // a 14,87 s il riquadro passa da destra a sinistra (scripts/w_pip.py sul master)
-    web: { pip: PIP_DX, pips: [{ at: 446 / 30, box: PIP_SX_S }], views: [{ at: s6(2022.59), rect: TAB.domande }, { at: s6(2033.89) }] },
+    web: { pip: PIP_DX_S, pips: [{ at: 432 / 30, box: PIP_DX }, { at: 446 / 30, box: PIP_SX_S }], views: [{ at: s6(2022.59), rect: TAB.domande }, { at: s6(2033.89) }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s6(2022.59), kicker: "la tua tabella", lines: ["Non ti ha", "mai visto"], box: "correre" },
       { kind: "eweb", v: "lines", at: s6(2033.89), dur: s6(2049.9) - s6(2033.89), gap: 20, rows: [{ t: "Dal migliore al mondo", s: "serif" }, { t: "La tabella per il nuoto", s: "mid" }, { t: "Ma non so nuotare", s: "big" }, { t: "Il piano del miglior tennista", s: "mid" }, { t: "Ma non so giocare", s: "lime" }], max: 150, cues: ["migliore", "tabella", "non", "tennista", "non"] },
@@ -248,7 +248,7 @@ const PIANO: WebRect = [820, 206, 1060, 624];
 const W7: ReelDef = {
   id: "W7-piano",
   title: "Hai già una tabella di allenamento? Non basta",
-  cover: { kicker: KICKER, lines: ["Hai già una tabella?", "Non basta"], accent: "Non basta", master: COVER, frame: 216 },
+  cover: { kicker: KICKER, lines: ["Hai già una tabella?", "Non basta"], accent: "Non basta", master: COVER, frame: 586 },
   props: { ...base, master: master("W7-piano"), segments: SEG7,
     web: { pip: PIP_DX, views: [{ at: s7(1905.62), rect: PIANO }, { at: s7(1945.22) }] },
     elements: [
@@ -285,7 +285,7 @@ const s8 = (src: number) => fromSrc(src, SEG8);
 const W8: ReelDef = {
   id: "W8-visto",
   title: "Ti sei mai visto correre? Più del 90% corre male",
-  cover: { kicker: KICKER, lines: ["Ti sei mai visto", "correre?"], accent: "correre?", master: COVER, frame: 40 },
+  cover: { kicker: KICKER, lines: ["Ti sei mai visto", "correre?"], accent: "correre?", master: COVER, frame: 382 },
   props: { ...base, master: master("W8-visto"), segments: SEG8,
     web: { pip: PIP_SX_S, views: [{ at: s8(2065.61), rect: DOM[0] }, { at: s8(2075.43) }] },
     elements: [
@@ -319,7 +319,7 @@ const W9: ReelDef = {
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s9(2097.89), kicker: "esseri umani moderni", lines: ["Correre", "è naturale"], box: "Noi non più" },
       { kind: "eweb", v: "lines", at: s9(2097.89), dur: s9(2112.07) - s9(2097.89), gap: 20, rows: [{ t: "Non siamo più abili", s: "serif" }, { t: "A correre", s: "mid" }, { t: "A camminare", s: "mid" }, { t: "A respirare", s: "mid" }, { t: "A stare in piedi", s: "lime" }], max: 150, cues: ["Non", "correre:", "camminare", "respirare", "stare"] },
-      { kind: "eweb", v: "lines", at: s9(2112.11), dur: s9(2122.0) - s9(2112.11), rows: [{ t: "Abilità naturali", s: "big" }, { t: "l'aborigeno le mantiene", s: "serif" }, { t: "Noi le abbiamo perse", s: "lime" }], max: 150, cues: ["abilità", "l'aborigeno", "noi"] },
+      { kind: "eweb", v: "lines", at: s9(2112.11), dur: s9(2122.0) - s9(2112.11), rows: [{ t: "Abilità naturali", s: "big" }, { t: "in natura si mantengono", s: "serif" }, { t: "Noi le abbiamo perse", s: "lime" }], max: 150, cues: ["abilità", "natura", "noi"] },
     ],
     sfx: [
       { at: s9(2097.89), file: "swish", vol: 0.07 },
@@ -434,7 +434,7 @@ const W13: ReelDef = {
   title: "Correre è naturale, ma saper correre bene non è scontato",
   cover: { kicker: KICKER, lines: ["Correre è naturale", "Correre bene no"], accent: "Correre bene no", master: COVER, frame: 642 },
   props: { ...base, master: master("W13-scontato"), segments: SEG13,
-    web: { pip: PIP_DX, views: [] },
+    web: { pip: PIP_SX_S, pips: [{ at: 106 / 30, box: PIP_DX }], views: [] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s13(2277.1), kicker: "voglio farti capire", lines: ["Correre", "è naturale"], box: "Correre bene no" },
       { kind: "eweb", v: "lines", at: s13(2277.1), dur: s13(2290.0) - s13(2277.1), gap: 20, rows: [{ t: "Lo stile di vita moderno", s: "serif" }, { t: "Ci ha compromesso", s: "big" }, { t: "Nell'abilità motoria", s: "mid" }, { t: "Nei corpi", s: "mid" }, { t: "Nell'istinto", s: "lime" }], max: 170, cues: ["stile", "compromesso.", "nell'abilità", "corpi,", "nell'istinto"] },
@@ -457,7 +457,7 @@ const s14 = (src: number) => fromSrc(src, SEG14);
 const W14: ReelDef = {
   id: "W14-tecnica",
   title: "La tecnica non si impara una volta sola: lo fanno anche i campioni olimpici",
-  cover: { kicker: KICKER, lines: ["La tecnica non si impara", "una volta sola"], accent: "una volta sola", master: COVER, frame: 296 },
+  cover: { kicker: KICKER, lines: ["La tecnica non si impara", "una volta sola"], accent: "una volta sola", master: COVER, frame: 328 },
   props: { ...base, master: master("W14-tecnica"), segments: SEG14,
     web: { pip: PIP_DX, views: [] },
     elements: [
@@ -511,7 +511,7 @@ const s16 = (src: number) => fromSrc(src, SEG16);
 const W16: ReelDef = {
   id: "W16-software",
   title: "Software, hardware, training: hai mai imparato a correre?",
-  cover: { kicker: KICKER, lines: ["Hai mai imparato", "a correre?"], accent: "a correre?", master: COVER, frame: 216 },
+  cover: { kicker: KICKER, lines: ["Hai mai imparato", "a correre?"], accent: "a correre?", master: COVER, frame: 586 },
   props: { ...base, master: master("W16-software"), segments: SEG16,
     web: { pip: PIP_DX, views: [] },
     elements: [
@@ -569,7 +569,7 @@ const s18 = (src: number) => fromSrc(src, SEG18);
 const W18: ReelDef = {
   id: "W18-ruote",
   title: "I piedi sono le ruote della corsa: se sono sgonfie, il ginocchio paga",
-  cover: { kicker: KICKER, lines: ["I piedi sono", "le ruote della corsa"], accent: "le ruote della corsa", master: COVER, frame: 40 },
+  cover: { kicker: KICKER, lines: ["I piedi sono", "le ruote della corsa"], accent: "le ruote della corsa", master: COVER, frame: 382 },
   props: { ...base, master: master("W18-ruote"), segments: SEG18,
     web: { pip: PIP_SX, views: [] },
     elements: [
@@ -772,7 +772,7 @@ const GEARS: WebRect = [730, 232, 1130, 396];
 const W25: ReelDef = {
   id: "W25-marce",
   title: "Allenarsi con le marce: il tachimetro interno della corsa",
-  cover: { kicker: KICKER, lines: ["Corri con", "le marce"], accent: "le marce", master: COVER, frame: 296 },
+  cover: { kicker: KICKER, lines: ["Corri con", "le marce"], accent: "le marce", master: COVER, frame: 328 },
   props: { ...base, master: master("W25-marce"), segments: SEG25,
     web: { pip: PIP_SX, views: [{ at: s25(2900.75), rect: GEARS }, { at: s25(2910.73) }] },
     elements: [
@@ -800,7 +800,7 @@ const s26 = (src: number) => fromSrc(src, SEG26);
 const W26: ReelDef = {
   id: "W26-elementari",
   title: "Perché correndo ci si fa male: si salta la fase più importante",
-  cover: { kicker: KICKER, lines: ["Andrebbe insegnato", "alle elementari"], accent: "alle elementari", master: COVER, frame: 216 },
+  cover: { kicker: KICKER, lines: ["Andrebbe insegnato", "alle elementari"], accent: "alle elementari", master: COVER, frame: 586 },
   props: { ...base, master: master("W26-elementari"), segments: SEG26,
     web: { pip: PIP_DX, views: [] },
     elements: [
@@ -891,7 +891,7 @@ const s29 = (src: number) => fromSrc(src, SEG29);
 const W29: ReelDef = {
   id: "W29-sfiga",
   title: "Non è sfiga, è mancanza di metodo: la bacchetta magica non c'è",
-  cover: { kicker: KICKER, lines: ["Non è sfiga", "è mancanza di metodo"], accent: "è mancanza di metodo", master: COVER, frame: 40 },
+  cover: { kicker: KICKER, lines: ["Non è sfiga", "è mancanza di metodo"], accent: "è mancanza di metodo", master: COVER, frame: 382 },
   props: { ...base, master: master("W29-sfiga"), segments: SEG29,
     web: { pip: PIP_DX, views: [] },
     elements: [
