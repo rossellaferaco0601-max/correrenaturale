@@ -1,0 +1,45 @@
+{
+ "id": "W3-ordine",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W3-ordine.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 1607.42,
+   "to": 1611.3867
+  },
+  {
+   "from": 1613.28,
+   "to": 1615.28
+  },
+  {
+   "from": 1631.76,
+   "to": 1637.0933
+  },
+  {
+   "from": 1639.37,
+   "to": 1644.27
+  },
+  {
+   "from": 1646.03,
+   "to": 1647.0967
+  },
+  {
+   "from": 1647.95,
+   "to": 1653.6833
+  },
+  {
+   "from": 1657.11,
+   "to": 1683.1433
+  }
+ ],
+ "crops": {}
+}

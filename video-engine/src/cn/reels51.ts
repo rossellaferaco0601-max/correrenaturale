@@ -25,6 +25,7 @@ import { REELS36 } from "./reels36";
 import { REELS31 } from "./reels31";
 import { REELS33 } from "./reels33";
 import { REELS28 } from "./reels28";
+import { REELSW } from "./reelsW";
 import { layout } from "./timeline";
 
 const SRC = "ytcn51/ytcn51_src.mp4";
@@ -1505,3 +1506,4 @@ REELS.push(...REELS36);
 REELS.push(...REELS31);
 REELS.push(...REELS33);
 REELS.push(...REELS28);
+REELS.push(...REELSW);

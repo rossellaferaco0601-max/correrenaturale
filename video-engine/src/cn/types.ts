@@ -263,6 +263,7 @@ export type Element = ElementBase &
     | { kind: "eday"; y: number; mode: "title" | "slot" | "ask" | "week" | "close"; lines?: string[]; box?: string; phase?: number; big?: string; small?: string; note?: string; on?: number[]; maybe?: number[]; prev?: { on: number[]; maybe: number[]; big: string; small: string }; cut?: string; cutFrom?: number; hardIn?: boolean; hardOut?: boolean }
     | { kind: "emeter"; y: number; mode: "title" | "screen" | "time" | "zone" | "ease" | "end"; lines?: string[]; box?: string; bar?: boolean; tab?: number; names?: string[]; a?: string[]; b?: string[]; zone?: number; big?: string; small?: string; hardIn?: boolean; hardOut?: boolean }
     | { kind: "eface"; y: number; mode: "open" | "big" | "words" | "line"; lines?: string[]; box?: string; small?: string; big?: string; items?: string[]; max?: number; clip?: string; fx?: number; fy?: number; scale?: number; hardIn?: boolean; hardOut?: boolean }
+    | { kind: "eweb"; v: "title" | "step" | "key" | "lines"; rows?: { t: string; s?: "serif" | "mid" | "big" | "lime" | "pair"; x?: boolean }[]; gap?: number; kicker?: string; lines?: string[]; box?: string; max?: number; n?: number; of?: number; label?: string; y?: number; y2?: number; small?: string; small2?: string; big?: string; note?: string; items?: string[]; cross?: boolean }
     | { kind: "efesta"; y: number; mode: "title" | "caps" | "word" | "words" | "road" | "roadcard" | "glow" | "tag" | "timer" | "timer3" | "stops" | "week" | "tags" | "times" | "dawn" | "scene" | "plate" | "blocks" | "venn" | "year"; motif?: "luci" | "tag" | "passi" | "calendario" | "sveglia" | "regalo" | "piatto" | "righe" | "anno"; tone?: "paper" | "deep" | "ink"; lines?: string[]; box?: string; small?: string; big?: string; unit?: string; note?: string; hi?: string; items?: string[]; marks?: string[]; dirs?: ("up" | "down")[]; rows?: [string, string, string][]; on?: number[]; a?: string; b?: string; frac?: number; max?: number; variant?: "percorsi" | "luci" | "insieme"; cut?: string; cutFrom?: number; clip?: string; fx?: number; fy?: number; scale?: number; hardIn?: boolean; hardOut?: boolean }
     | { kind: "equarter"; y: number; mode: "title" | "page"; lines?: string[]; box?: string; big?: string; unit?: string; small?: string; num?: string; label?: string; gone?: number; clip?: string; fx?: number; fy?: number; scale?: number; hardIn?: boolean; hardOut?: boolean }
     | { kind: "espot"; y: number; mode: "title" | "line" | "word" | "equal" | "brain" | "swap"; lines?: string[]; box?: string; small?: string; big?: string; pre?: string; items?: string[]; max?: number; cx?: number; cyP?: number; r?: number; from?: number; hardIn?: boolean; hardOut?: boolean }
@@ -392,7 +393,14 @@ export type Fx = { fx: string; at: number; dur: number; word?: string; wide?: bo
 export type CTAAsk = { q?: string; options?: string[]; invite: string; action: "comment" | "save" | "share" | "tag"; typed?: string };
 export type CTA = { word: string; title: string; sub?: string; offer?: string[]; dm?: string; label?: string; typed?: string; save?: boolean; ask?: CTAAsk };
 
+/** reel «a pannello» (serie W, webinar orizzontale con slide e Daniele in un riquadro): vedi src/cn/Web.tsx.
+ *  `pip` = riquadro di Daniele nel sorgente (px su 1920x1080; `pips` se cambia posto: `at` in secondi del reel); `views` = che cosa mostra
+ *  il pannello da `at` in poi (riquadro del sorgente; senza `rect` il pannello sparisce: la zona è di una grafica `eweb`);
+ *  `move` = secondi del passaggio dalla vista precedente (default 0,7; 0 = stacco) */
+export type WebRect = [number, number, number, number];
+export type WebCfg = { pip: WebRect; pips?: { at: number; box: WebRect }[]; views: { at: number; rect?: WebRect; move?: number }[]; zone?: [number, number] };
 export type CNReelProps = {
+  web?: WebCfg;
   /** master 1080x1920 già montato (scripts/cn_master.py) */
   master: string;
   /** sorgente originale (per export/metadata) */

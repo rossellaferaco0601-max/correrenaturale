@@ -1,0 +1,53 @@
+{
+ "id": "W1-alluce",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W1-alluce.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 2501.56,
+   "to": 2504.4267
+  },
+  {
+   "from": 2505.13,
+   "to": 2509.4633
+  },
+  {
+   "from": 2538.17,
+   "to": 2543.27
+  },
+  {
+   "from": 2544.26,
+   "to": 2547.5267
+  },
+  {
+   "from": 2549.26,
+   "to": 2552.96
+  },
+  {
+   "from": 2554.08,
+   "to": 2563.3467
+  },
+  {
+   "from": 2571.72,
+   "to": 2584.2533
+  },
+  {
+   "from": 2642.92,
+   "to": 2646.8533
+  },
+  {
+   "from": 2649.94,
+   "to": 2654.1067
+  }
+ ],
+ "crops": {}
+}
