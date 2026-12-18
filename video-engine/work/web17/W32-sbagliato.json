@@ -1,0 +1,29 @@
+{
+ "id": "W32-sbagliato",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W32-sbagliato.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 1495.3,
+   "to": 1498.9667
+  },
+  {
+   "from": 1511.73,
+   "to": 1514.5633
+  },
+  {
+   "from": 1517.11,
+   "to": 1528.61
+  }
+ ],
+ "crops": {}
+}

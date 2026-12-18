@@ -922,7 +922,7 @@ const PIP_DX_L: WebRect = [1607, 768, 300, 300];
 
 // W30 · la storia di Daniele (17:20-18:14): la corsa gli ha salvato la vita, poi gli hanno detto di smettere. Tolta la frase «Ho scoperto come
 // fare per poterla utilizzare…» per stare nel minuto. La slide ha foto di persone: non si mostra.
-const SEG30 = cut([1040.5, 1043.44], [1050.03, 1094.06]);
+const SEG30 = cut([1041.84, 1043.44], [1050.03, 1093.5]);
 const s30 = (src: number) => fromSrc(src, SEG30);
 const W30: ReelDef = {
   id: "W30-salvato",
@@ -931,14 +931,14 @@ const W30: ReelDef = {
   props: { ...base, master: master("W30-salvato"), segments: SEG30,
     web: { pip: PIP_DX, views: [] },
     elements: [
-      { kind: "eweb", v: "title", at: 0, dur: s30(1053.4), kicker: "la mia storia", lines: ["La corsa", "ha salvato"], box: "la mia vita" },
-      { kind: "eweb", v: "lines", at: s30(1053.5), dur: s30(1058.6) - s30(1053.5), rows: [{ t: "La forma fisica", s: "mid" }, { t: "Scaricare lo stress", s: "mid" }, { t: "Una persona migliore", s: "lime" }], cues: ["forma", "scaricare", "persona"] },
+      { kind: "eweb", v: "title", at: 0, dur: s30(1054.4), kicker: "la mia storia", lines: ["La corsa", "ha salvato"], box: "la mia vita" },
+      { kind: "eweb", v: "lines", at: s30(1054.45), dur: s30(1058.6) - s30(1054.45), rows: [{ t: "La forma fisica", s: "mid" }, { t: "Scaricare lo stress", s: "mid" }, { t: "Una persona migliore", s: "lime" }], cues: ["forma", "scaricare", "persona"] },
       { kind: "eweb", v: "lines", at: s30(1061.7), dur: s30(1072.2) - s30(1061.7), rows: [{ t: "A un certo punto", s: "serif" }, { t: "Non potevo più correre", s: "big" }, { t: "Mi avevano detto", s: "serif" }, { t: "Dovevo smettere", s: "lime" }], max: 150, cues: ["certo", "non", "Mi", "smettere,"] },
       { kind: "eweb", v: "lines", at: s30(1072.4), dur: s30(1087.3) - s30(1072.4), rows: [{ t: "Non ci ho creduto", s: "big" }, { t: "Ho girato il mondo", s: "mid" }, { t: "per tornare a correre", s: "serif" }], cues: ["Non", "girato", "tornare"] },
-      { kind: "eweb", v: "lines", at: s30(1087.5), dur: s30(1094.0) - s30(1087.5), rows: [{ t: "Ci sono riuscito", s: "lime" }, { t: "e ho iniziato a trasmetterlo", s: "serif" }], cues: ["Ci", "trasmetterlo"] },
+      { kind: "eweb", v: "lines", at: s30(1087.5), dur: s30(1093.45) - s30(1087.5), rows: [{ t: "Ci sono riuscito", s: "lime" }, { t: "e ho iniziato a trasmetterlo", s: "serif" }], cues: ["Ci", "trasmetterlo"] },
     ],
     sfx: [
-      { at: s30(1053.5), file: "swish", vol: 0.07 },
+      { at: s30(1054.45), file: "swish", vol: 0.07 },
       { at: s30(1065.64), word: "smettere,", file: "impatto", vol: 0.08 },
       { at: s30(1072.4), file: "whoosh", vol: 0.07 },
       { at: s30(1087.8), word: "riuscito,", file: "successo", vol: 0.06 },
@@ -953,7 +953,7 @@ Non ci ho creduto. Ho girato il mondo per capire come rimettermi a posto e torna
 };
 
 // W31 · il grande equivoco (24:04-24:38): «per correre meglio devo correre di più». Alla domanda «Il problema qual è?» entra il riquadro verde della slide.
-const SEG31 = cut([1444.47, 1478.55]);
+const SEG31 = cut([1445.1, 1478.55]);
 const s31 = (src: number) => fromSrc(src, SEG31);
 const EQ31: WebRect = [110, 416, 720, 486];
 const W31: ReelDef = {
@@ -982,7 +982,7 @@ Il problema qual è? Che aumentando il carico aumentano i problemi, aumentano le
 
 // W32 · «un ordine sbagliato» (24:55-25:28). Tolto l'inciso confuso («…una volta corso di quando eravamo…»); il «Se» iniziale è attaccato
 // alla frase prima, si parte dal secondo «se non state riuscendo a stare bene grazie alla corsa».
-const SEG32 = cut([1495.3, 1498.93], [1511.73, 1514.55], [1517.11, 1528.6]);
+const SEG32 = cut([1495.3, 1498.97], [1511.73, 1514.55], [1517.11, 1528.6]);
 const s32 = (src: number) => fromSrc(src, SEG32);
 const W32: ReelDef = {
   id: "W32-sbagliato",

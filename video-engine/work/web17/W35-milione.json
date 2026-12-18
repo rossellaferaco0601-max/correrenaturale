@@ -1,0 +1,33 @@
+{
+ "id": "W35-milione",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W35-milione.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 4247.59,
+   "to": 4268.19
+  },
+  {
+   "from": 4271.37,
+   "to": 4273.1033
+  },
+  {
+   "from": 4275.63,
+   "to": 4278.7633
+  },
+  {
+   "from": 4280.23,
+   "to": 4282.5967
+  }
+ ],
+ "crops": {}
+}
