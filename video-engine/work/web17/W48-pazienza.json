@@ -1,0 +1,29 @@
+{
+ "id": "W48-pazienza",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W48-pazienza.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 6046.77,
+   "to": 6054.3033
+  },
+  {
+   "from": 6055.26,
+   "to": 6058.5933
+  },
+  {
+   "from": 6059.54,
+   "to": 6067.8067
+  }
+ ],
+ "crops": {}
+}

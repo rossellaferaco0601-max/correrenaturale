@@ -1383,7 +1383,7 @@ E poi farti allenare senza compromettere la tua vita personale, familiare, lavor
 };
 
 // W46 · «seguiti come una persona, non come un numero» (1:14:23-1:14:56). Tolto «con il vostro preparatore dei piani, con…» (frase lasciata a metà).
-const SEG46 = cut([4463.13, 4477.53], [4483.33, 4496.61]);
+const SEG46 = cut([4463.55, 4477.53], [4483.33, 4496.61]);
 const s46 = (src: number) => fromSrc(src, SEG46);
 const W46: ReelDef = {
   id: "W46-persona",

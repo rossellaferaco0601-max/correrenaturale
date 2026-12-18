@@ -1,0 +1,29 @@
+{
+ "id": "W47-veramente",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W47-veramente.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 5131.64,
+   "to": 5137.5067
+  },
+  {
+   "from": 5140.9,
+   "to": 5146.3333
+  },
+  {
+   "from": 5149.98,
+   "to": 5171.1467
+  }
+ ],
+ "crops": {}
+}
