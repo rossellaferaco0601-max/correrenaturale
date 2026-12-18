@@ -1,0 +1,29 @@
+{
+ "id": "W40-valgo",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W40-valgo.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 6779.81,
+   "to": 6780.9433
+  },
+  {
+   "from": 6781.85,
+   "to": 6794.95
+  },
+  {
+   "from": 6796.49,
+   "to": 6819.3233
+  }
+ ],
+ "crops": {}
+}

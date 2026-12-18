@@ -1210,7 +1210,7 @@ Il nostro approccio è molto basato sul benessere della persona. Non vuol dire c
 };
 
 // W40 · alluce valgo (1:52:59-1:53:39, domande e risposte): si può rieducare? Accorciata la pausa dopo «è una…».
-const SEG40 = cut([6779.22, 6780.95], [6781.85, 6794.95], [6796.49, 6819.31]);
+const SEG40 = cut([6779.81, 6780.95], [6781.85, 6794.95], [6796.49, 6819.31]);
 const s40 = (src: number) => fromSrc(src, SEG40);
 const W40: ReelDef = {
   id: "W40-valgo",
@@ -1268,7 +1268,7 @@ Il lavoro sull'abilità motoria, sul corpo, sul piede, sulla struttura: è un la
 };
 
 // W42 · «non fatevi dire che siete da buttare via» (1:55:56-1:57:21, tre pezzi). Tolto «Quindi» (c'è la pausa) e la frase finale lasciata a metà.
-const SEG42 = cut([6956.17, 6973.59], [7025.19, 7034.39], [7037.51, 7041.47]);
+const SEG42 = cut([6958.12, 6973.59], [7025.19, 7034.39], [7037.51, 7041.47]);
 const s42 = (src: number) => fromSrc(src, SEG42);
 const W42: ReelDef = {
   id: "W42-buttare",
@@ -1277,13 +1277,13 @@ const W42: ReelDef = {
   props: { ...base, master: master("W42-buttare"), segments: SEG42,
     web: { pip: PIP_SX, views: [] },
     elements: [
-      { kind: "eweb", v: "title", at: 0, dur: s42(6963.75), kicker: "non crederci", lines: ["Non sei", "da buttare"], box: "via" },
-      { kind: "eweb", v: "lines", at: s42(6963.75), dur: s42(6973.5) - s42(6963.75), gap: 20, rows: [{ t: "Un corpo", s: "serif" }, { t: "Forte", s: "mid" }, { t: "Sano", s: "mid" }, { t: "Elastico", s: "mid" }, { t: "Abbiamo la conferma", s: "lime" }], max: 150, cues: ["corpo", "forte,", "sano,", "elastico,", "conferma"] },
+      { kind: "eweb", v: "title", at: 0, dur: s42(6964.4), kicker: "non crederci", lines: ["Non sei", "da buttare"], box: "via" },
+      { kind: "eweb", v: "lines", at: s42(6964.45), dur: s42(6973.5) - s42(6964.45), gap: 20, rows: [{ t: "Un corpo", s: "serif" }, { t: "Forte", s: "mid" }, { t: "Sano", s: "mid" }, { t: "Elastico", s: "mid" }, { t: "Abbiamo la conferma", s: "lime" }], max: 150, cues: ["corpo", "forte,", "sano,", "elastico,", "conferma"] },
       { kind: "eweb", v: "lines", at: s42(7025.27), dur: s42(7034.3) - s42(7025.27), rows: [{ t: "Sembravano impossibili", s: "serif" }, { t: "10 chilometri", s: "mid" }, { t: "oggi ne fanno", s: "serif" }, { t: "100", s: "lime" }], max: 150, cues: ["pensando", "dieci", "oggi", "cento"] },
       { kind: "eweb", v: "lines", at: s42(7037.65), dur: s42(7041.4) - s42(7037.65), rows: [{ t: "Non farti dire che sei", s: "serif" }, { t: "Da buttare via", s: "big", x: true }], cues: ["non", "buttare"] },
     ],
     sfx: [
-      { at: s42(6963.75), file: "swish", vol: 0.07 },
+      { at: s42(6964.45), file: "swish", vol: 0.07 },
       { at: s42(7025.27), file: "whoosh", vol: 0.07 },
       { at: s42(7030.85), word: "cento", file: "impatto", vol: 0.08 },
     ],
