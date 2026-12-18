@@ -1,5 +1,5 @@
 import React from "react";
-import { OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
+import { Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
 import { loadFont as loadSaira } from "@remotion/google-fonts/SairaCondensed";
 import { loadFont as loadHand } from "@remotion/google-fonts/NothingYouCouldDo";
 import type { WebCfg, WebRect } from "./types";
@@ -43,6 +43,25 @@ const WBadge: React.FC<{ text: string; left: number; bottom: number; w: number }
   );
 };
 
+/** riquadro lime sulla parte nominata (W64-W65): scivola da una parte all'altra, il resto del pannello si scurisce */
+const WSpot: React.FC<{ spots: NonNullable<WebCfg["spots"]>; dr: WebRect; s2: number }> = ({ spots, dr, s2 }) => {
+  const frame = useCurrentFrame(), { fps } = useVideoConfig();
+  let ci = -1; spots.forEach((v, i) => { if (frame >= Math.round(v.at * fps)) ci = i; });
+  if (ci < 0) return null;
+  const cur = spots[ci], prev = ci > 0 ? spots[ci - 1] : null, a = Math.round(cur.at * fps);
+  let r: WebRect, op: number;
+  if (cur.rect && prev?.rect) { const k = interpolate(frame, [a, a + Math.round((cur.move ?? 0.4) * fps)], [0, 1], { ...CL, easing: IO }); r = prev.rect.map((p, j) => p + (cur.rect![j] - p) * k) as WebRect; op = 1; }
+  else if (cur.rect) { r = cur.rect; op = interpolate(frame, [a, a + 8], [0, 1], CL); }
+  else if (prev?.rect) { r = prev.rect; op = interpolate(frame, [a, a + 8], [1, 0], CL); }
+  else return null;
+  if (op <= 0) return null;
+  const pulse = 0.5 + 0.5 * Math.sin((frame - a) / 6);
+  return (
+    <div style={{ position: "absolute", left: (r[0] - dr[0]) * s2, top: (r[1] - dr[1]) * s2, width: r[2] * s2, height: r[3] * s2, borderRadius: 22, border: `6px solid ${BRAND.lime}`, opacity: op,
+      boxShadow: `0 0 0 3000px rgba(6,18,3,${(0.55 * op).toFixed(3)}), 0 0 ${(18 + 10 * pulse).toFixed(1)}px rgba(201,242,75,0.55), inset 0 0 18px rgba(201,242,75,0.35)` }} />
+  );
+};
+
 export const WebStage: React.FC<{ master: string; web: WebCfg; total: number; fade: number; cuts: number[]; grade?: string; video: boolean }> = ({ master, web, total, fade, cuts, grade, video }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig();
   const volume = interpolate(frame, [total - fade, total], [1, 0], CL);
@@ -62,7 +81,10 @@ export const WebStage: React.FC<{ master: string; web: WebCfg; total: number; fa
     const b = webPanel(rect, web.zone), z = 1 - 0.035 * drift, dr: WebRect = [rect[0] + (rect[2] * (1 - z)) / 2, rect[1] + (rect[3] * (1 - z)) / 2, rect[2] * z, rect[3] * z], s2 = b.w / dr[2];
     panel = (
       <div style={{ position: "absolute", left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: 34, overflow: "hidden", boxShadow: "0 0 0 4px rgba(244,241,229,0.92), 0 26px 60px rgba(0,0,0,0.5)", transform: `translateY(${((1 - inK) * 54).toFixed(1)}px) scale(${(0.96 + 0.04 * inK).toFixed(4)})` }}>
-        <OffthreadVideo muted src={staticFile(master)} style={{ position: "absolute", left: -dr[0] * s2, top: -dr[1] * s2, width: 1920 * s2, height: 1080 * s2, maxWidth: "none" }} />
+        {web.still
+          ? <Img src={staticFile(web.still.src)} style={{ position: "absolute", left: -dr[0] * s2, top: -dr[1] * s2, width: web.still.w * s2, height: web.still.h * s2, maxWidth: "none" }} />
+          : <OffthreadVideo muted src={staticFile(master)} style={{ position: "absolute", left: -dr[0] * s2, top: -dr[1] * s2, width: 1920 * s2, height: 1080 * s2, maxWidth: "none" }} />}
+        {web.spots ? <WSpot spots={web.spots} dr={dr} s2={s2} /> : null}
         {badge ? <WBadge text={badge} left={(CTRL[0] - dr[0]) * s2} bottom={(CTRL[1] - dr[1]) * s2} w={b.w} /> : null}
       </div>
     );
@@ -205,11 +227,11 @@ const WLines: React.FC<P<"eweb"> & { local: number; durF: number }> = ({ el, loc
 /** etichetta sopra il pannello (analisi di corsa, 18/12): il pannello col video sta più in basso (`web.zone`), nella fascia libera sopra
  *  (da `y`, alta `h`) c'è UNA parola alla volta, quella appena nominata (entra quando viene detta e resta fino alla successiva), con i
  *  pallini dell'elenco sotto. `items` = testi (un aggancio per testo); `last` = testo in lime (es. «DOPO»). */
-const WTags: React.FC<P<"eweb"> & { local: number; durF: number }> = ({ el, local, durF }) => {
+const WTags: React.FC<P<"eweb"> & { local: number; durF: number }> = ({ el, start, local, durF }) => {
   const { fps } = useVideoConfig(), items = el.items ?? [], out = interpolate(local, [durF - 6, durF], [1, 0], CL), y = el.y ?? WEB.zy, h = el.h ?? 157;
   const at = items.map((_, i) => Math.round((el.onAt?.[i] ?? i * 0.8) * fps)); let cur = -1; at.forEach((a, i) => { if (local >= a) cur = i; });
   if (cur < 0) return null;
-  const t = items[cur], l = local - at[cur], k = interpolate(l, [0, 10], [0, 1], { ...CL, easing: EX }), fs = sairaFit(t, 940, el.max ?? 104), lime = el.last !== undefined && t === el.last;
+  const t = items[cur], l = local - at[cur], k = start === 0 && cur === 0 ? 1 : interpolate(l, [0, 10], [0, 1], { ...CL, easing: EX }), fs = sairaFit(t, 940, el.max ?? 104), lime = el.last !== undefined && t === el.last;
   return (
     <div style={{ position: "absolute", left: 0, width: 1080, top: y, height: h, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, opacity: out }}>
       <div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fs, lineHeight: 1, color: lime ? BRAND.lime : CREAM, textTransform: "uppercase", whiteSpace: "nowrap", letterSpacing: 1, clipPath: `inset(-10% ${((1 - k) * 100).toFixed(1)}% -10% 0)`, transform: `translateX(${((1 - k) * -18).toFixed(1)}px)`, textShadow: "0 8px 24px rgba(0,0,0,0.4)" }}>{t}</div>

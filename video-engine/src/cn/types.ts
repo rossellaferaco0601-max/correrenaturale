@@ -398,7 +398,11 @@ export type CTA = { word: string; title: string; sub?: string; offer?: string[];
  *  il pannello da `at` in poi (riquadro del sorgente; senza `rect` il pannello sparisce: la zona è di una grafica `eweb`);
  *  `move` = secondi del passaggio dalla vista precedente (default 0,7; 0 = stacco) */
 export type WebRect = [number, number, number, number];
-export type WebCfg = { pip: WebRect; pips?: { at: number; box: WebRect }[]; views: { at: number; rect?: WebRect; move?: number; badge?: string; lin?: boolean }[]; zone?: [number, number]; badge?: string };
+export type WebCfg = { pip: WebRect; pips?: { at: number; box: WebRect }[]; views: { at: number; rect?: WebRect; move?: number; badge?: string; lin?: boolean }[]; zone?: [number, number]; badge?: string;
+  /** pannello da IMMAGINE ferma invece che dal master (slide «prima e dopo» ripulita con scripts/w_slide.py): `views` e `spots` in coordinate dell'immagine */
+  still?: { src: string; w: number; h: number };
+  /** riquadro lime che evidenzia una parte del pannello (il resto si scurisce) quando viene nominata; senza `rect` si spegne */
+  spots?: { at: number; rect?: WebRect; move?: number }[] };
 export type CNReelProps = {
   web?: WebCfg;
   /** master 1080x1920 già montato (scripts/cn_master.py) */

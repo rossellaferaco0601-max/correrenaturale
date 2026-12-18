@@ -1889,4 +1889,81 @@ Noi, quando riceviamo il video della tua corsa, lo analizziamo per capire che pe
 Perché quando corri bene è tutta un'altra storia: con un piede forte e un corpo pronto ti cambia la corsa, e ti cambia la vita.`, "Il tuo coach ti ha mai visto correre? Scrivilo nei commenti."),
 };
 
-export const REELSW: ReelDef[] = [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39, W40, W41, W42, W43, W44, W45, W46, W47, W48, W49, W50, W51, W52, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63];
+// ───────── SLIDE «RUNNING ANALYSIS · PRIMA | DOPO» (18/12, richiesta di Ross: «la parte in cui si vede la running analysis da sola»).
+// In W55 e W60 le due foto della slide passavano una alla volta: qui la slide intera (prima e dopo affiancati) resta sempre in vista,
+// ripulita dal puntatore (scripts/w_slide.py, immagine in public/web17/ra/), e un riquadro lime va sulla parte che Daniele nomina.
+const STILL_E = { src: "web17/ra/enzo.png", w: 1182, h: 708 }, STILL_F = { src: "web17/ra/francesco.png", w: 1316, h: 710 };
+const E_P: WebRect = [0, 0, 583, 708], E_D: WebRect = [599, 0, 583, 708];
+const F_P: WebRect = [0, 0, 650, 710], F_D: WebRect = [666, 0, 650, 710];
+
+// W64 · correre bene o correre male, la slide di Enzo (1:02:21-1:03:05).
+const SEG64 = cut([3741.66, 3745.1], [3749.45, 3785.35]);
+const s64 = (src: number) => fromSrc(src, SEG64);
+const W64: ReelDef = {
+  id: "W64-primadopo",
+  title: "Running analysis: correre bene o correre male, il prima e dopo",
+  cover: { kicker: KICKER, lines: ["Correre bene", "o correre male?"], accent: "o correre male?", master: COVER, frame: 978 },
+  props: { ...base, master: master("W64-primadopo"), segments: SEG64,
+    web: { pip: PIP_DX, zone: ZA, still: STILL_E, views: [{ at: 0, rect: [0, 0, 1182, 708] }],
+      spots: [
+        { at: s64(3752.0), rect: E_P }, { at: s64(3757.6), rect: E_D }, { at: s64(3758.95) },
+        { at: s64(3761.25), rect: E_P }, { at: s64(3765.35), rect: E_D },
+        { at: s64(3770.85), rect: [800, 520, 150, 170] }, { at: s64(3773.6), rect: [810, 410, 230, 150] },
+        { at: s64(3777.0), rect: [795, 595, 140, 95] }, { at: s64(3778.2), rect: [880, 330, 120, 120] }, { at: s64(3778.95), rect: [825, 260, 120, 120] },
+        { at: s64(3779.8), rect: [790, 50, 300, 640] }, { at: s64(3781.85), rect: [100, 420, 400, 280] }, { at: s64(3783.9), rect: [790, 420, 300, 270] },
+      ] },
+    elements: [
+      TAGS(s64, 3741.66, 3785.3, ["Correre bene o male?", "Ti massacri", "Ti rafforza", "Tendine d'Achille", "Ginocchia protette", "Piede, glutei, addominali", "La forbice", "Forbice chiusa"], [3741.66, 3761.25, 3767.3, 3770.85, 3773.6, 3777.0, 3781.85, 3783.9], "Forbice chiusa"),
+    ],
+    sfx: [
+      { at: s64(3752.0), file: "tick", vol: 0.08 },
+      { at: s64(3757.6), file: "swish", vol: 0.07 },
+      { at: s64(3761.25), file: "impatto", vol: 0.08 },
+      { at: s64(3770.85), file: "pop", vol: 0.07 },
+      { at: s64(3783.9), file: "ding", vol: 0.06 },
+    ],
+    cta: ASK("Ti alleni come il prima o come il dopo?", "Scrivilo nei commenti", "Più come il prima…", ["Come il prima", "Come il dopo", "Non lo so"]),
+  },
+  didascalia: CAPR(`Stesso runner, stesso istante: il primo contatto del piede con il terreno. A sinistra prima, a destra dopo qualche settimana di allenamento sulla tecnica.
+
+Se ti alleni correndo come a sinistra ti massacri e usi il corpo in modo improprio. Se corri come a destra ogni passo ti rafforza: diventi più elastico, il tendine d'Achille si carica invece di soffrire, e le ginocchia sono protette dal piede, dai glutei e dagli addominali.
+
+Guarda le gambe: la forbice è chiusa.`, "Ti alleni come il prima o come il dopo? Scrivilo nei commenti."),
+};
+
+// W65 · un modo o un altro, la slide di Francesco (1:08:05-1:08:33). Tolto «accumulare chilometri in un modo» (frase lasciata a metà).
+const SEG65 = cut([4086.4, 4090.07], [4091.7, 4107.45], [4108.5, 4113.62]);
+const s65 = (src: number) => fromSrc(src, SEG65);
+const W65: ReelDef = {
+  id: "W65-unmodo",
+  title: "Running analysis: lo stesso runner, due modi di correre",
+  cover: { kicker: KICKER, lines: ["Stesso runner", "due modi di correre"], accent: "due modi di correre", master: COVER, frame: 274 },
+  props: { ...base, master: master("W65-unmodo"), segments: SEG65,
+    web: { pip: PIP_FULL, pips: [{ at: 84 / 30, box: PIP_DX }, { at: 651 / 30, box: PIP_FULL }], zone: ZA, still: STILL_F, views: [{ at: 0, rect: [0, 0, 1316, 710] }],
+      spots: [
+        { at: s65(4087.75), rect: F_P }, { at: s65(4089.05), rect: F_D }, { at: s65(4091.7), rect: F_P },
+        { at: s65(4093.95), rect: [245, 75, 210, 340] }, { at: s65(4095.45), rect: [235, 150, 245, 210] },
+        { at: s65(4096.6), rect: [195, 380, 210, 310] }, { at: s65(4097.35), rect: [205, 595, 125, 95] },
+        { at: s65(4098.3), rect: [220, 440, 145, 195] }, { at: s65(4099.55), rect: [195, 420, 405, 275] },
+        { at: s65(4100.3), rect: F_P }, { at: s65(4102.95), rect: F_D }, { at: s65(4108.5) },
+      ] },
+    elements: [
+      TAGS(s65, 4086.4, 4113.6, ["Un modo o un altro?", "Busto in avanti", "Spalle rigide", "Overstride", "Piede a martello", "Ginocchio iperesteso", "Forbice", "Una camminata", "Dopo: perfetto", "7 fondamenta migliorate", "Non è magia", "Potete farlo anche voi"], [4086.4, 4094.3, 4095.4, 4096.45, 4097.4, 4098.4, 4099.5, 4100.9, 4103.3, 4105.4, 4109.0, 4112.1], "7 fondamenta migliorate"),
+    ],
+    sfx: [
+      { at: s65(4091.7), file: "whoosh", vol: 0.07 },
+      { at: s65(4097.35), file: "tick", vol: 0.08 },
+      { at: s65(4099.55), file: "impatto", vol: 0.08 },
+      { at: s65(4102.95), file: "swish", vol: 0.07 },
+      { at: s65(4105.4), file: "successo", vol: 0.06 },
+    ],
+    cta: ASK("Quale di questi errori fai anche tu?", "Scrivilo nei commenti", "Il piede a martello…", ["Busto in avanti", "Piede a martello", "La forbice"]),
+  },
+  didascalia: CAPR(`La stessa persona, lo stesso percorso, due modi di correre.
+
+Prima: busto sbilanciato in avanti, rigidità su spalle e braccia, overstride, piede a martello, ginocchio iperesteso, forbice. Uno stile di corsa che era una camminata con fase di volo.
+
+Dopo: tutte e sette le fondamenta migliorate. Non è magia: lo facciamo tutti i giorni, e puoi farlo anche tu.`, "Quale di questi errori fai anche tu? Scrivilo nei commenti."),
+};
+
+export const REELSW: ReelDef[] = [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39, W40, W41, W42, W43, W44, W45, W46, W47, W48, W49, W50, W51, W52, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63, W64, W65];

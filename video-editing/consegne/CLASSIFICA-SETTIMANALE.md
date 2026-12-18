@@ -7,7 +7,7 @@ Schema di Ross (9/11): **Lunedì Scientifico** (cosa dice la ricerca, autorevole
 Regola: a ogni consegna di nuovi reel, aggiornare questa tabella (giorno, descrizione del tema, CTA finale) e riportarla in chat.
 Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching personalizzato, tranne WORKSHOP (date del prossimo workshop dal vivo) e, dal 21/11, STRATI e CIRCUITO (guide da scaricare della serie G).
 
-## Webinar del 17 novembre 2026 · «Il nuovo coaching di Correre Naturale» (serie W, 63 reel, dal 17/12; W50-W63 analisi della corsa, 18/12)
+## Webinar del 17 novembre 2026 · «Il nuovo coaching di Correre Naturale» (serie W, 65 reel, dal 17/12; W50-W65 analisi della corsa, 18/12)
 
 Video mandato da Ross il 17/12 dal Drive (2 ore e 2 minuti, orizzontale: le slide del brand con Daniele in un riquadro piccolo). Reel **«a pannello»**: in alto il pannello (titolo su cartoncino, un pezzo di slide ingrandito oppure una scheda con le righe che entrano quando Daniele le dice), sotto Daniele in una finestra, sotto ancora i sottotitoli; pochi suoni bassi e tutti diversi, **niente musica**. Ogni reel dura al massimo 60 secondi, CTA compresa. Le CTA sono **domande a cui rispondere nei commenti** (tre sono «Condividi»): nessuna parola da commentare e nessuna promessa di guide o risposte automatiche. Non sono stati usati: il filmato iniziale e le testimonianze video (persone terze), il prezzo, la scadenza e il QR dell'offerta (scaduta), le analisi di Enzo e Francesco e la storia di Annina (allievi con nome e problemi fisici: serve il loro consenso), le slide con foto di corridori. In questo video non c'è un Lunedì Scientifico (non si citano studi). I reel vengono consegnati uno alla volta in chat.
 
@@ -158,7 +158,7 @@ Il messaggio (da una domanda del pubblico): con quello che hai combinato nella v
 **W49 l'augurio · Venerdì Conversione · CTA CONDIVIDI «A chi lo auguri?»**
 Il saluto finale del webinar: «Io ti auguro di scoprire la bellezza di cui il tuo corpo è capace». Chiusura: riprendere possesso del tuo corpo, riscoprire la bellezza di correre senza fastidi e senza dolori, e raggiungere i tuoi risultati.
 
-### Le analisi della corsa: prima e dopo (W50-W63, 18/12)
+### Le analisi della corsa: prima e dopo (W50-W65, 18/12)
 Richiesta di Ross del 18/12: le parti in cui Daniele commenta le running analysis di due allievi (Enzo e Francesco) con il prima e il dopo. Il video di corsa sta nel pannello, ritagliato senza la barra del lettore con il nome del file; in alto a destra l'etichetta **PRIMA** (rossa) o **DOPO** (verde); sopra il pannello una parola alla volta, quella che Daniele sta nominando. **Prima di pubblicare: consenso di Enzo e Francesco** (si vedono e si sentono i nomi); nelle didascalie i nomi non ci sono.
 
 **W50 frena · Mercoledì Problem/Solution · CTA NEI COMMENTI «Acceleri o freni a ogni passo?»**
@@ -202,6 +202,12 @@ Come si comincia con il coaching personalizzato: una settimana di onboarding con
 
 **W63 un'altra storia · Venerdì Conversione · CTA NEI COMMENTI «Il tuo coach ti ha mai visto correre?»**
 «Il tuo coach ti ha mai visto correre? Ti ha mai analizzato?» Come funziona: analisi del primo video, percorso su tecnica, corpo e allenamento, una seconda analisi dopo qualche settimana con le differenze, che gli allievi sentivano già. Chiusura: quando avete un piede forte, un corpo pronto e correte bene, vi cambia la corsa e vi cambia la vita.
+
+**W64 correre bene o male · Mercoledì Problem/Solution · CTA NEI COMMENTI «Ti alleni come il prima o come il dopo?»**
+La slide della running analysis di Enzo intera, prima e dopo affiancati, con il riquadro che va sulla parte nominata. Il problema: allenarsi correndo come nel prima vuol dire massacrarsi e usare il corpo in modo improprio. La risposta: correndo come nel dopo ogni passo rafforza, il tendine d'Achille si carica, le ginocchia sono protette da piede, glutei e addominali. Chiusura: la forbice è chiusa.
+
+**W65 un modo o un altro · Mercoledì Problem/Solution · CTA NEI COMMENTI «Quale di questi errori fai anche tu?»**
+La slide della running analysis di Francesco intera, prima e dopo affiancati. Il problema: busto sbilanciato in avanti, spalle rigide, overstride, piede a martello, ginocchio iperesteso, forbice, una corsa che era una camminata con fase di volo; il riquadro va su ogni errore mentre Daniele lo nomina. La risposta: dopo, tutte e sette le fondamenta migliorate. Chiusura: non è magia, lo facciamo tutti i giorni e potete farlo anche voi.
 
 ## YTCN 33 · «Come la corsa cambia il tuo cervello» (serie P, 7 reel, 14/12)
 
