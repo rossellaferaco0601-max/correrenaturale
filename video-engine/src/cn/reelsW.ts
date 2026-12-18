@@ -1896,8 +1896,8 @@ const STILL_E = { src: "web17/ra/enzo.png", w: 1182, h: 708 }, STILL_F = { src: 
 const E_P: WebRect = [0, 0, 583, 708], E_D: WebRect = [599, 0, 583, 708];
 const F_P: WebRect = [0, 0, 650, 710], F_D: WebRect = [666, 0, 650, 710];
 
-// W64 · correre bene o correre male, la slide di Enzo (1:02:21-1:03:05).
-const SEG64 = cut([3741.66, 3745.1], [3749.45, 3785.35]);
+// W64 · correre bene o correre male, la slide di Enzo (1:02:17-1:03:05): dall'inizio della frase «Vi faccio vedere una cosa» (Ross, 18/12: il discorso non va tagliato).
+const SEG64 = cut([3737.55, 3739.25], [3740.6, 3745.1], [3749.45, 3785.35]);
 const s64 = (src: number) => fromSrc(src, SEG64);
 const W64: ReelDef = {
   id: "W64-primadopo",
@@ -1913,7 +1913,7 @@ const W64: ReelDef = {
         { at: s64(3779.8), rect: [790, 50, 300, 640] }, { at: s64(3781.85), rect: [100, 420, 400, 280] }, { at: s64(3783.9), rect: [790, 420, 300, 270] },
       ] },
     elements: [
-      TAGS(s64, 3741.66, 3785.3, ["Correre bene o male?", "Ti massacri", "Ti rafforza", "Tendine d'Achille", "Ginocchia protette", "Piede, glutei, addominali", "La forbice", "Forbice chiusa"], [3741.66, 3761.25, 3767.3, 3770.85, 3773.6, 3777.0, 3781.85, 3783.9], "Forbice chiusa"),
+      TAGS(s64, 3737.55, 3785.3, ["Correre bene o male?", "Ti massacri", "Ti rafforza", "Tendine d'Achille", "Ginocchia protette", "Piede, glutei, addominali", "La forbice", "Forbice chiusa"], [3737.55, 3761.25, 3767.3, 3770.85, 3773.6, 3777.0, 3781.85, 3783.9], "Forbice chiusa"),
     ],
     sfx: [
       { at: s64(3752.0), file: "tick", vol: 0.08 },
@@ -1931,15 +1931,15 @@ Se ti alleni correndo come a sinistra ti massacri e usi il corpo in modo impropr
 Guarda le gambe: la forbice è chiusa.`, "Ti alleni come il prima o come il dopo? Scrivilo nei commenti."),
 };
 
-// W65 · un modo o un altro, la slide di Francesco (1:08:05-1:08:33). Tolto «accumulare chilometri in un modo» (frase lasciata a metà).
-const SEG65 = cut([4086.4, 4090.07], [4091.7, 4107.45], [4108.5, 4113.62]);
+// W65 · un modo o un altro, la slide di Francesco (1:08:00-1:08:36), da «Giusto per…» a «Anzi, dovete farlo» (frasi intere, Ross 18/12). Tolto «accumulare chilometri in un modo» (frase lasciata a metà).
+const SEG65 = cut([4080.1, 4090.07], [4091.7, 4107.45], [4108.5, 4116.57]);
 const s65 = (src: number) => fromSrc(src, SEG65);
 const W65: ReelDef = {
   id: "W65-unmodo",
   title: "Running analysis: lo stesso runner, due modi di correre",
   cover: { kicker: KICKER, lines: ["Stesso runner", "due modi di correre"], accent: "due modi di correre", master: COVER, frame: 274 },
   props: { ...base, master: master("W65-unmodo"), segments: SEG65,
-    web: { pip: PIP_FULL, pips: [{ at: 84 / 30, box: PIP_DX }, { at: 651 / 30, box: PIP_FULL }], zone: ZA, still: STILL_F, views: [{ at: 0, rect: [0, 0, 1316, 710] }],
+    web: { pip: PIP_DX, pips: [{ at: 175 / 30, box: PIP_FULL }, { at: 273 / 30, box: PIP_DX }, { at: 840 / 30, box: PIP_FULL }], zone: ZA, still: STILL_F, views: [{ at: 0, rect: [0, 0, 1316, 710] }],
       spots: [
         { at: s65(4087.75), rect: F_P }, { at: s65(4089.05), rect: F_D }, { at: s65(4091.7), rect: F_P },
         { at: s65(4093.95), rect: [245, 75, 210, 340] }, { at: s65(4095.45), rect: [235, 150, 245, 210] },
@@ -1948,7 +1948,7 @@ const W65: ReelDef = {
         { at: s65(4100.3), rect: F_P }, { at: s65(4102.95), rect: F_D }, { at: s65(4108.5) },
       ] },
     elements: [
-      TAGS(s65, 4086.4, 4113.6, ["Un modo o un altro?", "Busto in avanti", "Spalle rigide", "Overstride", "Piede a martello", "Ginocchio iperesteso", "Forbice", "Una camminata", "Dopo: perfetto", "7 fondamenta migliorate", "Non è magia", "Potete farlo anche voi"], [4086.4, 4094.3, 4095.4, 4096.45, 4097.4, 4098.4, 4099.5, 4100.9, 4103.3, 4105.4, 4109.0, 4112.1], "7 fondamenta migliorate"),
+      TAGS(s65, 4080.1, 4116.55, ["Un modo o un altro?", "Busto in avanti", "Spalle rigide", "Overstride", "Piede a martello", "Ginocchio iperesteso", "Forbice", "Una camminata", "Dopo: perfetto", "7 fondamenta migliorate", "Non è magia", "Potete farlo anche voi"], [4080.1, 4094.3, 4095.4, 4096.45, 4097.4, 4098.4, 4099.5, 4100.9, 4103.3, 4105.4, 4109.0, 4112.1], "7 fondamenta migliorate"),
     ],
     sfx: [
       { at: s65(4091.7), file: "whoosh", vol: 0.07 },

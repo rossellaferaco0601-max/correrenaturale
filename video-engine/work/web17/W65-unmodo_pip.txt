@@ -1,42 +1,47 @@
-[ WARN:0@0.014] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
-fotogramma     0  reel   0.000  TUTTO SCHERMO
-fotogramma    82  reel   2.733  nessun volto
-fotogramma    85  reel   2.833  basso-dx 242
-fotogramma   130  reel   4.333  ALTRO volto 1865,892 largo 56
-fotogramma   131  reel   4.367  basso-dx 242
-fotogramma   136  reel   4.533  ALTRO volto 1865,896 largo 54
-fotogramma   137  reel   4.567  ALTRO volto 1865,896 largo 55
-fotogramma   138  reel   4.600  ALTRO volto 1866,897 largo 54
-fotogramma   140  reel   4.667  basso-dx 242
-fotogramma   161  reel   5.367  ALTRO volto 1858,896 largo 55
-fotogramma   166  reel   5.533  basso-dx 242
-fotogramma   200  reel   6.667  ALTRO volto 1857,898 largo 55
-fotogramma   204  reel   6.800  basso-dx 242
-fotogramma   299  reel   9.967  ALTRO volto 1864,902 largo 54
-fotogramma   300  reel  10.000  basso-dx 242
-fotogramma   346  reel  11.533  ALTRO volto 1869,901 largo 55
-fotogramma   349  reel  11.633  ALTRO volto 1870,901 largo 54
-fotogramma   350  reel  11.667  ALTRO volto 1869,901 largo 54
-fotogramma   352  reel  11.733  ALTRO volto 1870,901 largo 54
-fotogramma   353  reel  11.767  ALTRO volto 1869,901 largo 54
-fotogramma   357  reel  11.900  ALTRO volto 1869,901 largo 55
-fotogramma   360  reel  12.000  basso-dx 242
-fotogramma   424  reel  14.133  ALTRO volto 1850,896 largo 54
-fotogramma   425  reel  14.167  ALTRO volto 1851,896 largo 54
-fotogramma   426  reel  14.200  ALTRO volto 1852,896 largo 54
-fotogramma   428  reel  14.267  basso-dx 242
-fotogramma   430  reel  14.333  ALTRO volto 1852,897 largo 54
-fotogramma   431  reel  14.367  ALTRO volto 1852,896 largo 54
-fotogramma   432  reel  14.400  ALTRO volto 1851,897 largo 54
-fotogramma   435  reel  14.500  ALTRO volto 1851,897 largo 55
-fotogramma   436  reel  14.533  basso-dx 242
-fotogramma   516  reel  17.200  ALTRO volto 1852,897 largo 54
-fotogramma   519  reel  17.300  basso-dx 242
-fotogramma   536  reel  17.867  ALTRO volto 1855,898 largo 55
-fotogramma   537  reel  17.900  basso-dx 242
-fotogramma   551  reel  18.367  ALTRO volto 1852,896 largo 54
-fotogramma   552  reel  18.400  ALTRO volto 1852,897 largo 54
-fotogramma   553  reel  18.433  ALTRO volto 1851,897 largo 54
-fotogramma   554  reel  18.467  basso-dx 242
-fotogramma   650  reel  21.667  nessun volto
-fotogramma   651  reel  21.700  TUTTO SCHERMO
+[ WARN:0@0.015] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+fotogramma     0  reel   0.000  basso-dx 242
+fotogramma   174  reel   5.800  nessun volto
+fotogramma   175  reel   5.833  TUTTO SCHERMO
+fotogramma   272  reel   9.067  nessun volto
+fotogramma   274  reel   9.133  basso-dx 242
+fotogramma   319  reel  10.633  ALTRO volto 1865,892 largo 56
+fotogramma   320  reel  10.667  basso-dx 242
+fotogramma   325  reel  10.833  ALTRO volto 1865,896 largo 54
+fotogramma   327  reel  10.900  ALTRO volto 1866,897 largo 54
+fotogramma   329  reel  10.967  basso-dx 242
+fotogramma   350  reel  11.667  ALTRO volto 1858,896 largo 55
+fotogramma   354  reel  11.800  ALTRO volto 1858,896 largo 54
+fotogramma   355  reel  11.833  basso-dx 242
+fotogramma   389  reel  12.967  ALTRO volto 1857,898 largo 55
+fotogramma   393  reel  13.100  basso-dx 242
+fotogramma   488  reel  16.267  ALTRO volto 1864,902 largo 54
+fotogramma   489  reel  16.300  basso-dx 242
+fotogramma   535  reel  17.833  ALTRO volto 1869,901 largo 55
+fotogramma   538  reel  17.933  ALTRO volto 1869,901 largo 54
+fotogramma   539  reel  17.967  ALTRO volto 1869,901 largo 55
+fotogramma   540  reel  18.000  ALTRO volto 1869,901 largo 54
+fotogramma   541  reel  18.033  ALTRO volto 1870,901 largo 54
+fotogramma   542  reel  18.067  ALTRO volto 1869,901 largo 55
+fotogramma   544  reel  18.133  ALTRO volto 1870,901 largo 54
+fotogramma   546  reel  18.200  ALTRO volto 1869,901 largo 55
+fotogramma   548  reel  18.267  ALTRO volto 1870,901 largo 55
+fotogramma   549  reel  18.300  basso-dx 242
+fotogramma   613  reel  20.433  ALTRO volto 1851,896 largo 54
+fotogramma   615  reel  20.500  ALTRO volto 1852,896 largo 54
+fotogramma   617  reel  20.567  basso-dx 242
+fotogramma   619  reel  20.633  ALTRO volto 1852,897 largo 54
+fotogramma   620  reel  20.667  ALTRO volto 1852,896 largo 54
+fotogramma   621  reel  20.700  ALTRO volto 1852,897 largo 54
+fotogramma   623  reel  20.767  ALTRO volto 1851,897 largo 54
+fotogramma   624  reel  20.800  ALTRO volto 1851,897 largo 55
+fotogramma   625  reel  20.833  basso-dx 242
+fotogramma   705  reel  23.500  ALTRO volto 1852,897 largo 54
+fotogramma   708  reel  23.600  basso-dx 242
+fotogramma   725  reel  24.167  ALTRO volto 1855,898 largo 55
+fotogramma   726  reel  24.200  basso-dx 242
+fotogramma   740  reel  24.667  ALTRO volto 1852,897 largo 54
+fotogramma   741  reel  24.700  ALTRO volto 1852,897 largo 55
+fotogramma   742  reel  24.733  ALTRO volto 1852,897 largo 54
+fotogramma   743  reel  24.767  basso-dx 242
+fotogramma   839  reel  27.967  nessun volto
+fotogramma   840  reel  28.000  TUTTO SCHERMO
