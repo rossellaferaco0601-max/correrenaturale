@@ -1,0 +1,29 @@
+{
+ "id": "W62-analisi",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W62-analisi.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 3305.4,
+   "to": 3316.8
+  },
+  {
+   "from": 3318,
+   "to": 3337.3
+  },
+  {
+   "from": 3338.25,
+   "to": 3342.75
+  }
+ ],
+ "crops": {}
+}

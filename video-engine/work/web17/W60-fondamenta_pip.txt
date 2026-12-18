@@ -1,0 +1,42 @@
+[ WARN:0@0.012] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+fotogramma     0  reel   0.000  basso-dx 242
+fotogramma   254  reel   8.467  basso-dx 310
+fotogramma   268  reel   8.933  basso-dx 242
+fotogramma   589  reel  19.633  basso-dx 310
+fotogramma   590  reel  19.667  basso-dx 242
+fotogramma   940  reel  31.333  ALTRO volto 1865,892 largo 56
+fotogramma   941  reel  31.367  basso-dx 242
+fotogramma   946  reel  31.533  ALTRO volto 1865,895 largo 54
+fotogramma   947  reel  31.567  ALTRO volto 1865,896 largo 55
+fotogramma   948  reel  31.600  ALTRO volto 1866,897 largo 54
+fotogramma   949  reel  31.633  ALTRO volto 1865,897 largo 54
+fotogramma   950  reel  31.667  basso-dx 242
+fotogramma   971  reel  32.367  ALTRO volto 1858,896 largo 55
+fotogramma   974  reel  32.467  ALTRO volto 1858,896 largo 54
+fotogramma   976  reel  32.533  basso-dx 242
+fotogramma  1010  reel  33.667  ALTRO volto 1857,898 largo 55
+fotogramma  1014  reel  33.800  basso-dx 242
+fotogramma  1109  reel  36.967  ALTRO volto 1864,902 largo 54
+fotogramma  1110  reel  37.000  basso-dx 242
+fotogramma  1156  reel  38.533  ALTRO volto 1869,901 largo 55
+fotogramma  1159  reel  38.633  ALTRO volto 1869,901 largo 54
+fotogramma  1160  reel  38.667  ALTRO volto 1869,901 largo 55
+fotogramma  1161  reel  38.700  ALTRO volto 1870,901 largo 55
+fotogramma  1162  reel  38.733  ALTRO volto 1870,901 largo 54
+fotogramma  1163  reel  38.767  ALTRO volto 1870,901 largo 55
+fotogramma  1170  reel  39.000  basso-dx 242
+fotogramma  1234  reel  41.133  ALTRO volto 1851,897 largo 55
+fotogramma  1235  reel  41.167  ALTRO volto 1852,896 largo 54
+fotogramma  1238  reel  41.267  basso-dx 242
+fotogramma  1240  reel  41.333  ALTRO volto 1852,897 largo 54
+fotogramma  1241  reel  41.367  ALTRO volto 1852,896 largo 54
+fotogramma  1242  reel  41.400  ALTRO volto 1852,897 largo 54
+fotogramma  1244  reel  41.467  ALTRO volto 1851,897 largo 54
+fotogramma  1245  reel  41.500  ALTRO volto 1851,897 largo 55
+fotogramma  1246  reel  41.533  basso-dx 242
+fotogramma  1326  reel  44.200  ALTRO volto 1852,897 largo 54
+fotogramma  1329  reel  44.300  basso-dx 242
+fotogramma  1346  reel  44.867  ALTRO volto 1855,898 largo 55
+fotogramma  1347  reel  44.900  basso-dx 242
+fotogramma  1361  reel  45.367  ALTRO volto 1852,897 largo 54
+fotogramma  1364  reel  45.467  basso-dx 242

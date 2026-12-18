@@ -1,0 +1,53 @@
+{
+ "id": "W59-magia",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W59-magia.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 3953.9,
+   "to": 3962.1667
+  },
+  {
+   "from": 3971.35,
+   "to": 3977.55
+  },
+  {
+   "from": 3985.15,
+   "to": 3987.85
+  },
+  {
+   "from": 3997.2,
+   "to": 3999.8
+  },
+  {
+   "from": 4004.9,
+   "to": 4006.7333
+  },
+  {
+   "from": 4008.1,
+   "to": 4013.2
+  },
+  {
+   "from": 4014,
+   "to": 4015.3
+  },
+  {
+   "from": 4022.55,
+   "to": 4027.05
+  },
+  {
+   "from": 4036.5,
+   "to": 4039.9
+  }
+ ],
+ "crops": {}
+}

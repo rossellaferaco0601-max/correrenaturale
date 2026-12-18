@@ -1,0 +1,33 @@
+{
+ "id": "W60-fondamenta",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W60-fondamenta.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 4045.5,
+   "to": 4054.4333
+  },
+  {
+   "from": 4056.2,
+   "to": 4061.6
+  },
+  {
+   "from": 4063.5,
+   "to": 4079.8333
+  },
+  {
+   "from": 4091.7,
+   "to": 4107.5
+  }
+ ],
+ "crops": {}
+}

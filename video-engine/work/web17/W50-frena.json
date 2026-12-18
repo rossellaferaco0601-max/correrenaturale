@@ -1,0 +1,37 @@
+{
+ "id": "W50-frena",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W50-frena.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 3373.62,
+   "to": 3383.2867
+  },
+  {
+   "from": 3401,
+   "to": 3408.5667
+  },
+  {
+   "from": 3409.95,
+   "to": 3415.5167
+  },
+  {
+   "from": 3426.5,
+   "to": 3437.1
+  },
+  {
+   "from": 3444.6,
+   "to": 3447.4
+  }
+ ],
+ "crops": {}
+}

@@ -1,0 +1,25 @@
+{
+ "id": "W63-storia",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W63-storia.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 4154.2,
+   "to": 4157.3
+  },
+  {
+   "from": 4161.4,
+   "to": 4194.6
+  }
+ ],
+ "crops": {}
+}

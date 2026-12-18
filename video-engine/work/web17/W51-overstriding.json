@@ -1,0 +1,37 @@
+{
+ "id": "W51-overstriding",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W51-overstriding.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 3450.75,
+   "to": 3456.9167
+  },
+  {
+   "from": 3459.95,
+   "to": 3461.85
+  },
+  {
+   "from": 3465.25,
+   "to": 3470.5833
+  },
+  {
+   "from": 3482.45,
+   "to": 3493.85
+  },
+  {
+   "from": 3497.4,
+   "to": 3519.3333
+  }
+ ],
+ "crops": {}
+}

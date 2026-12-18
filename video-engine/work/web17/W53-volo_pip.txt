@@ -1,0 +1,10 @@
+[ WARN:0@0.011] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+fotogramma     0  reel   0.000  basso-dx 242
+fotogramma  1248  reel  41.600  basso-dx 310
+fotogramma  1249  reel  41.633  basso-dx 242
+fotogramma  1253  reel  41.767  basso-dx 310
+fotogramma  1254  reel  41.800  basso-dx 242
+fotogramma  1265  reel  42.167  basso-dx 310
+fotogramma  1266  reel  42.200  basso-dx 242
+fotogramma  1274  reel  42.467  basso-dx 310
+fotogramma  1275  reel  42.500  basso-dx 242

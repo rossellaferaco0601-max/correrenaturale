@@ -1,0 +1,37 @@
+{
+ "id": "W54-dopo",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W54-dopo.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 3635.81,
+   "to": 3641.4433
+  },
+  {
+   "from": 3679.45,
+   "to": 3697.4167
+  },
+  {
+   "from": 3699.6,
+   "to": 3703.9
+  },
+  {
+   "from": 3706.5,
+   "to": 3719.9333
+  },
+  {
+   "from": 3733.95,
+   "to": 3736.35
+  }
+ ],
+ "crops": {}
+}

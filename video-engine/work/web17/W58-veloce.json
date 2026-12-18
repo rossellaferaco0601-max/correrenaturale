@@ -1,0 +1,25 @@
+{
+ "id": "W58-veloce",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W58-veloce.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 3909.5,
+   "to": 3911.8333
+  },
+  {
+   "from": 3914.25,
+   "to": 3953.2833
+  }
+ ],
+ "crops": {}
+}
