@@ -1,0 +1,41 @@
+{
+ "id": "W27-manca",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W27-manca.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 3069.54,
+   "to": 3071.6067
+  },
+  {
+   "from": 3081.02,
+   "to": 3085.4533
+  },
+  {
+   "from": 3086.86,
+   "to": 3098.76
+  },
+  {
+   "from": 3101.48,
+   "to": 3111.1467
+  },
+  {
+   "from": 3117.24,
+   "to": 3120.7733
+  },
+  {
+   "from": 3122.34,
+   "to": 3123.3067
+  }
+ ],
+ "crops": {}
+}

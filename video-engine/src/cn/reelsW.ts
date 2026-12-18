@@ -16,7 +16,7 @@ const cut = (...a: [number, number][]) => a.map(([f, t]) => ({ from: f, to: +(f 
 // reel che partono a frase iniziata: la prima parola prende la maiuscola
 const CAPS: Record<number, string> = { 2501640: " Toglietevi", 2571880: " La", 1553240: " Più", 1562080: " Ci", 1647910: " state", 1902040: " Oggi", 2124610: " Chi", 2186810: " Avete", 2227740: " C'è", 2305930: " Imparare", 2929890: " Software,", 2341350: " L'hardware,", 2728930: " Quanti", 2796950: " Andiamo", 2847190: " La", 2893810: " Noi", 3117540: " Manca", 3136050: " Se", 3224000: " Vi", 1495330: " Se", 5347550: " I", 5644130: " Non", 7037650: " Non", 4691320: " Oggi", 6059700: " Serve", 7267160: " Io", 5291660: " Quanto", 5298760: " Quanto" };
 // tempi corretti a mano (inizio in ms → inizio vero): «Il» di «Il terzo esercizio» è quasi muto e l'allineamento lo anticipava sulla parola prima
-const TIME: Record<number, [number, number]> = { 2642350: [2643050, 2643450], 1577880: [1578620, 1578900], 1720230: [1721260, 1721420], 2159770: [2160440, 2160480], 2685550: [2687300, 2687400] };
+const TIME: Record<number, [number, number]> = { 2642350: [2643050, 2643450], 1577880: [1578620, 1578900], 1720230: [1721260, 1721420], 2159770: [2160440, 2160480], 2685550: [2687300, 2687400], 2458660: [2459420, 2459580], 3135790: [3135700, 3135780], 3168670: [3168670, 3169100] };
 const WORDS = (wordsW as CNReelProps["words"]).map((w) => ({ ...w, ...(CAPS[w.startMs] ? { text: CAPS[w.startMs] } : {}), ...(TIME[w.startMs] ? { startMs: TIME[w.startMs][0], endMs: TIME[w.startMs][1] } : {}) }));
 
 const base = {
@@ -453,7 +453,7 @@ Siamo noi a non essere più naturali. Lo stile di vita moderno ci ha compromesso
 };
 
 // W14 · «la tecnica non si impara una volta sola» (40:58-41:29), un pezzo solo. Slide con una foto: non si mostra, solo scritte nostre.
-const SEG14 = cut([2458.34, 2489.3]);
+const SEG14 = cut([2459.4, 2489.3]);   // 18/12: via «E di nuovo come vi ho detto» (pausa vera a 2459,40)
 const s14 = (src: number) => fromSrc(src, SEG14);
 const W14: ReelDef = {
   id: "W14-tecnica",
@@ -751,7 +751,7 @@ const W24: ReelDef = {
   props: { ...base, master: master("W24-fatica"), segments: SEG24,
     web: { pip: PIP_SX, views: [] },
     elements: [
-      { kind: "eweb", v: "title", at: 0, dur: s24(2855.13), kicker: "la prima cosa che insegniamo", lines: ["Correre", "un'ora di fila"], box: "senza far fatica" },
+      { kind: "eweb", v: "title", at: 0, dur: s24(2855.13), kicker: "la prima lezione", lines: ["Correre", "un'ora di fila"], box: "senza far fatica" },
       { kind: "eweb", v: "lines", at: s24(2855.13), dur: s24(2865.9) - s24(2855.13), gap: 20, rows: [{ t: "La fatica la scegli tu", s: "serif" }, { t: "Se hai voglia di farla", s: "mid" }, { t: "Si può correre", s: "mid" }, { t: "Senza fatica", s: "big" }, { t: "Non è utopia", s: "lime" }], max: 150, cues: ["Poi", "voglia", "Ma", "senza", "utopia."] },
     ],
     sfx: [
@@ -775,7 +775,7 @@ const W25: ReelDef = {
   title: "Allenarsi con le marce: il tachimetro interno della corsa",
   cover: { kicker: KICKER, lines: ["Corri con", "le marce"], accent: "le marce", master: COVER, frame: 98 },
   props: { ...base, master: master("W25-marce"), segments: SEG25,
-    web: { pip: PIP_SX, views: [{ at: s25(2900.75), rect: GEARS }, { at: s25(2910.73) }] },
+    web: { pip: PIP_SX, pips: [{ at: 1.0, box: [1607, 768, 300, 300] }, { at: 92 / 30, box: PIP_DX }], views: [{ at: s25(2900.75), rect: GEARS }, { at: s25(2910.73) }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s25(2900.75), kicker: "il nostro sistema", lines: ["Allenarsi", "con le"], box: "marce" },
       { kind: "eweb", v: "lines", at: s25(2910.73), dur: s25(2926.7) - s25(2910.73), gap: 16, rows: [{ t: "La frequenza cardiaca", s: "serif" }, { t: "È una bussola", s: "mid" }, { t: "Il tachimetro interno", s: "mid" }, { t: "Impari a usare le marce", s: "serif" }, { t: "Ti cambia l'allenamento", s: "big" }, { t: "E la vita", s: "lime" }], max: 120, cues: ["frequenze", "bussola", "tachimetro", "Quando", "cambia", "vita,"] },
@@ -858,7 +858,7 @@ Se manca anche solo una di queste cose, è un problema.`, "Cosa manca al tuo all
 };
 
 // W28 · lavorare sulla tecnica non basta: serve un metodo integrato (52:16-52:50), un pezzo solo. Tolto «Perché» iniziale (taglio stretto).
-const SEG28 = cut([3135.92, 3170.25]);
+const SEG28 = cut([3135.95, 3169.2]);   // 18/12: via «Perché» e la frase spezzata finale «Questo è un percorso…»
 const s28 = (src: number) => fromSrc(src, SEG28);
 const W28: ReelDef = {
   id: "W28-integrato",
@@ -869,7 +869,7 @@ const W28: ReelDef = {
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s28(3142.95), kicker: "attenzione", lines: ["La tecnica", "fatta a caso"], box: "ti fa male" },
       { kind: "eweb", v: "lines", at: s28(3148.99), dur: s28(3155.1) - s28(3148.99), rows: [{ t: "Lavorare sulla tecnica", s: "serif" }, { t: "Non basta", s: "big" }, { t: "Bisogna farlo bene", s: "mid" }, { t: "Metodo integrato", s: "lime" }], max: 140, cues: ["Quindi", "basta,", "bene.", "integrato."] },
-      { kind: "eweb", v: "lines", at: s28(3155.19), dur: s28(3170.15) - s28(3155.19), gap: 16, rows: [{ t: "Altrimenti", s: "serif" }, { t: "Una tabella", s: "mid" }, { t: "Uno per la tecnica", s: "mid" }, { t: "Un altro in palestra", s: "mid" }, { t: "Senza integrarli", s: "big" }, { t: "Senza conoscerti a 360°", s: "lime" }], max: 120, cues: ["altrimenti", "tabella,", "tecnica,", "palestra,", "integrarli,", "conoscervi"] },
+      { kind: "eweb", v: "lines", at: s28(3155.19), dur: s28(3169.15) - s28(3155.19), gap: 16, rows: [{ t: "Altrimenti", s: "serif" }, { t: "Una tabella", s: "mid" }, { t: "Uno per la tecnica", s: "mid" }, { t: "Un altro in palestra", s: "mid" }, { t: "Senza integrarli", s: "big" }, { t: "Senza conoscerti a 360°", s: "lime" }], max: 120, cues: ["altrimenti", "tabella,", "tecnica,", "palestra,", "integrarli,", "conoscervi"] },
     ],
     sfx: [
       { at: s28(3148.39), word: "male.", file: "errore", vol: 0.06 },

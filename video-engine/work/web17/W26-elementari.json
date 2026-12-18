@@ -1,0 +1,25 @@
+{
+ "id": "W26-elementari",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W26-elementari.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 2960.81,
+   "to": 2982.21
+  },
+  {
+   "from": 2983.45,
+   "to": 2988.55
+  }
+ ],
+ "crops": {}
+}

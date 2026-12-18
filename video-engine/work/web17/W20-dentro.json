@@ -1,0 +1,25 @@
+{
+ "id": "W20-dentro",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W20-dentro.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 2695.43,
+   "to": 2712.4633
+  },
+  {
+   "from": 2713.51,
+   "to": 2727.6433
+  }
+ ],
+ "crops": {}
+}

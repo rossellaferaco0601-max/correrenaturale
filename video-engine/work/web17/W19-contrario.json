@@ -1,0 +1,25 @@
+{
+ "id": "W19-contrario",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W19-contrario.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 2655.71,
+   "to": 2673.2767
+  },
+  {
+   "from": 2674.12,
+   "to": 2695.0867
+  }
+ ],
+ "crops": {}
+}
