@@ -1487,4 +1487,405 @@ const W49: ReelDef = {
 Di riprendere possesso del tuo corpo, di riscoprire la bellezza di poter correre senza fastidi, senza dolori, e raggiungere i tuoi risultati.`, "A chi lo auguri? Condividi il Reel con una persona a cui vuoi bene."),
 };
 
-export const REELSW: ReelDef[] = [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39, W40, W41, W42, W43, W44, W45, W46, W47, W48, W49];
+// ───────── ANALISI DI CORSA (W50-W63, 18/12, richiesta di Ross: «Daniele ha commentato delle running analysis con il prima e dopo,
+// fammi dei reel con quelle parti»). 53:25-1:09:55 del webinar: Enzo (prima 56:00-60:40, dopo 1:01:08-1:04:40, slide prima/dopo
+// 1:02:30), Francesco (prima 1:05:00-1:06:40, dopo 1:06:46-1:08:05, slide 1:08:10). Il video condiviso è a tutto schermo con Daniele
+// in basso a destra; il pannello (più basso del solito: `zone` ZA) mostra il video ritagliato SENZA la barra in alto (lì c'è il nome
+// del file con il cognome dell'allievo) e senza il riquadro di Daniele; nella fascia sopra il pannello la parola appena nominata (`tags`).
+// CONSENSO: si vedono Enzo e Francesco (allievi) e Daniele li chiama per nome: prima di pubblicare Ross chiede il loro consenso.
+const ZA: [number, number] = [372, 945];
+const ENZO: WebRect = [0, 40, 1664, 940];              // video di Enzo (prima e dopo): quasi tutto il fotogramma, a sinistra del riquadro di Daniele
+const SL_ENZO_P: WebRect = [368, 196, 584, 754], SL_ENZO_D: WebRect = [970, 196, 584, 754];   // slide «prima e dopo» di Enzo: le due foto
+const SL_FR_P: WebRect = [60, 190, 880, 780], SL_FR_D: WebRect = [970, 190, 890, 640];        // slide di Francesco (la DOPO senza l'angolo del riquadro)
+const PIP_FULL: WebRect = [620, 0, 920, 920];          // Daniele a tutto schermo (tra un video e l'altro)
+/** Francesco corre lontano: il pannello lo segue (posizioni dal tracciamento del corridore, una ogni secondo; x0 tra 0 e 420 così il
+ *  riquadro di Daniele resta fuori) */
+const fol = (s: (t: number) => number, y: number, list: [number, number][]) => list.map(([t, x]) => ({ at: s(t), rect: [x, y, 1240, 700] as WebRect, move: 0.9 }));
+const TAGS = (s: (t: number) => number, at: number, end: number, items: string[], when: number[], last?: string) =>
+  ({ kind: "eweb" as const, v: "tags" as const, at: s(at), dur: s(end) - s(at), items, onAt: when.map((t) => Math.max(0, +(s(t) - s(at)).toFixed(3))), ...(last ? { last } : {}) });
+const CAPR = (testo: string, chiusa: string) => `${testo}\n\n${chiusa}\n\n#correrenaturale #corsa #running #tecnicadicorsa #runninganalysis`;
+
+// W50 · accelera o frena? (56:13-57:27). Tolti: «poi magari il movimento del corpo…», «ditemi se notate», «vediamo chi mi risponde. Esatto», «la vedete?».
+const SEG50 = cut([3373.62, 3383.3], [3401.0, 3408.55], [3409.95, 3415.5], [3426.5, 3437.1], [3444.6, 3447.4]);
+const s50 = (src: number) => fromSrc(src, SEG50);
+const W50: ReelDef = {
+  id: "W50-frena",
+  title: "Stai accelerando o stai frenando a ogni passo? L'analisi di corsa",
+  cover: { kicker: KICKER, lines: ["Acceleri", "o freni?"], accent: "o freni?", master: COVER, frame: 274 },
+  props: { ...base, master: master("W50-frena"), segments: SEG50,
+    web: { pip: PIP_DX, zone: ZA, views: [{ at: s50(3401.0), rect: ENZO }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s50(3401.0), kicker: "95 runner su 100", lines: ["Stai accelerando"], box: "o frenando?" },
+      TAGS(s50, 3401.0, 3447.3, ["Accelera?", "Frena?", "Frena a ogni passo"], [3404.9, 3406.6, 3427.0], "Frena a ogni passo"),
+    ],
+    sfx: [
+      { at: s50(3401.0), file: "whoosh", vol: 0.07 },
+      { at: s50(3404.9), file: "tick", vol: 0.08 },
+      { at: s50(3427.0), file: "impatto", vol: 0.08 },
+    ],
+    cta: ASK("Acceleri o freni a ogni passo?", "Scrivilo nei commenti", "Credo di frenare…", ["Accelero", "Freno", "Non lo so"]),
+  },
+  didascalia: CAPR(`Su 100 analisi di corsa, 95, forse 98, mostrano la stessa cosa.
+
+Guarda il nostro allievo al rallentatore: sta accelerando o sta frenando a ogni passo? È convinto di accelerare e invece ogni passo è una frenata.
+
+Riesci a vederla?`, "Tu acceleri o freni a ogni passo? Scrivilo nei commenti."),
+};
+
+// W51 · cos'è l'overstriding (57:30-58:39). Tolti «mi porto in diversi punti…», «se questo è il baricentro, questa dove è la linea del mio mouse».
+const SEG51 = cut([3450.75, 3456.9], [3459.95, 3461.85], [3465.25, 3470.6], [3482.45, 3493.85], [3497.4, 3519.35]);
+const s51 = (src: number) => fromSrc(src, SEG51);
+const W51: ReelDef = {
+  id: "W51-overstriding",
+  title: "Cos'è l'overstriding: l'errore che vediamo in quasi tutte le analisi di corsa",
+  cover: { kicker: KICKER, lines: ["Cos'è", "l'overstriding?"], accent: "l'overstriding?", master: COVER, frame: 340 },
+  props: { ...base, master: master("W51-overstriding"), segments: SEG51,
+    web: { pip: PIP_DX, zone: ZA, views: [{ at: s51(3459.95), rect: ENZO }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s51(3459.95), kicker: "analisi di corsa", lines: ["Cos'è"], box: "l'overstriding?" },
+      TAGS(s51, 3459.95, 3519.3, ["Ginocchio iperesteso", "Piede a martello", "Busto in avanti", "Spalle rigide", "Overstriding"], [3454.7, 3460.83, 3465.74, 3468.62, 3485.98], "Overstriding"),
+    ],
+    sfx: [
+      { at: s51(3459.95), file: "whoosh", vol: 0.07 },
+      { at: s51(3465.74), file: "tick", vol: 0.08 },
+      { at: s51(3485.98), file: "impatto", vol: 0.08 },
+    ],
+    cta: ASK("Ti sei mai visto correre al rallentatore?", "Scrivilo nei commenti", "Mai, ho paura di guardare…", ["Sì", "Mai", "Solo in foto"]),
+  },
+  didascalia: CAPR(`Ginocchio quasi in iperestensione, piede che entra a martello, busto sbilanciato in avanti, rigidità su spalle e braccia.
+
+In gergo si chiama overstriding: è quando appoggi il piede fuori dalla proiezione del tuo baricentro. Quella distanza, quando atterri, non dovrebbe esserci, o deve essere minima.`, "Ti sei mai visto correre al rallentatore? Scrivilo nei commenti."),
+};
+
+// W52 · la botta che non senti (58:40-1:00:36). Tolti «quindi» in apertura, «se invece non c'è il cuscino…» e da «Altra cosa» a «uno,».
+const SEG52 = cut([3520.65, 3545.75], [3547.5, 3554.75], [3617.45, 3624.05], [3625.55, 3635.75]);
+const s52 = (src: number) => fromSrc(src, SEG52);
+const W52: ReelDef = {
+  id: "W52-botta",
+  title: "La botta che non senti: diecimila volte in un'ora di corsa",
+  cover: { kicker: KICKER, lines: ["La botta", "che non senti"], accent: "che non senti", master: COVER, frame: 494 },
+  props: { ...base, master: master("W52-botta"), segments: SEG52,
+    web: { pip: PIP_DX, zone: ZA, views: [{ at: s52(3528.0), rect: ENZO }, { at: s52(3536.96) }, { at: s52(3547.5), rect: ENZO }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s52(3528.0), kicker: "10.000 volte in un'ora", lines: ["La botta"], box: "che non senti" },
+      TAGS(s52, 3528.0, 3536.96, ["Diecimila volte", "Un'ora di corsa", "Le scarpe ammortizzano"], [3528.2, 3530.5, 3532.7]),
+      { kind: "eweb", v: "lines", at: s52(3536.96), dur: s52(3545.75) - s52(3536.96), gap: 12, rows: [{ t: "Ma la botta c'è", s: "serif" }, { t: "Caviglie", s: "mid" }, { t: "Tibie", s: "mid" }, { t: "Ginocchia", s: "mid" }, { t: "Anche e schiena", s: "mid" }, { t: "Cervicale", s: "lime" }], max: 130, onAt: [0.6, 2.4, 3.5, 4.5, 5.5, 7.8].map((x) => +(s52(3536.96 + x) - s52(3536.96)).toFixed(3)) },
+      TAGS(s52, 3547.5, 3635.7, ["Testate contro il muro", "Infortuni", "Tallone, tibia, ginocchio", "Testa sul baricentro"], [3547.6, 3617.6, 3626.1, 3631.45]),
+    ],
+    sfx: [
+      { at: s52(3528.0), file: "whoosh", vol: 0.07 },
+      { at: s52(3536.96), file: "swish", vol: 0.07 },
+      { at: s52(3545.0), file: "impatto", vol: 0.08 },
+      { at: s52(3617.6), file: "tick", vol: 0.08 },
+    ],
+    cta: ASK("Dove senti la botta dopo una corsa?", "Scrivilo nei commenti", "Ginocchia, sempre…", ["Caviglie", "Ginocchia", "Schiena"]),
+  },
+  didascalia: CAPR(`Busto sbilanciato in avanti, overstriding, ginocchio iperesteso, piede a martello, frenata. Quella botta si ripete diecimila volte in un'ora di corsa.
+
+Le scarpe la ammortizzano, quindi non la senti. Ma la botta c'è: va nelle caviglie, nelle tibie, nelle ginocchia, nelle anche, nella schiena, nella cervicale.
+
+Il tuo corpo non è fatto per atterrare così: la testa deve stare sul baricentro, insieme al piede.`, "Dove senti la botta dopo una corsa? Scrivilo nei commenti."),
+};
+
+// W53 · questa non è corsa: la fase di volo (59:22-1:00:13). Tolto «più un momento in cui siete in aria» (ripetuto).
+const SEG53 = cut([3562.3, 3579.0], [3582.2, 3612.75]);
+const s53 = (src: number) => fromSrc(src, SEG53);
+const W53: ReelDef = {
+  id: "W53-volo",
+  title: "Questa non è corsa: senza fase di volo è una camminata",
+  cover: { kicker: KICKER, lines: ["Questa", "non è corsa"], accent: "non è corsa", master: COVER, frame: 670 },
+  props: { ...base, master: master("W53-volo"), segments: SEG53,
+    web: { pip: PIP_DX, zone: ZA, views: [{ at: s53(3569.2), rect: ENZO }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s53(3569.2), kicker: "la differenza", lines: ["Camminata"], box: "o corsa?" },
+      TAGS(s53, 3569.2, 3612.7, ["Fase di volo", "Camminare: un piede a terra", "Correre: in aria", "Volo quasi inesistente", "Un'altra biomeccanica"], [3569.3, 3571.8, 3575.9, 3597.5, 3610.7], "Volo quasi inesistente"),
+    ],
+    sfx: [
+      { at: s53(3569.2), file: "whoosh", vol: 0.07 },
+      { at: s53(3575.9), file: "swish", vol: 0.07 },
+      { at: s53(3597.5), file: "impatto", vol: 0.08 },
+    ],
+    cta: ASK("La tua corsa ha una fase di volo?", "Scrivilo nei commenti", "Non ci ho mai fatto caso…", ["Sì", "No", "Non lo so"]),
+  },
+  didascalia: CAPR(`Ciò che distingue la corsa dalla camminata è la fase di volo. Quando cammini un piede è sempre a terra; quando corri c'è un momento in cui nessuna delle due gambe tocca terra.
+
+Guarda: il piede dietro è ancora a terra, si è appena alzato, un minimo momento in aria ed è già a terra. Una fase di volo quasi inesistente: è una camminata con una leggera fase di volo. Un'altra biomeccanica.`, "La tua corsa ha una fase di volo? Scrivilo nei commenti."),
+};
+
+// W54 · Enzo qualche settimana dopo (1:00:36-1:02:16). Tolti l'attesa del video, «oh, boom», «ora qui vi faccio vedere il fermo immagine, ma», «guardate che bella la corsa…».
+const SEG54 = cut([3635.75, 3641.45], [3679.45, 3697.4], [3699.6, 3703.9], [3706.5, 3719.95], [3733.95, 3736.35]);
+const s54 = (src: number) => fromSrc(src, SEG54);
+const W54: ReelDef = {
+  id: "W54-dopo",
+  title: "Stessa persona, qualche settimana dopo: il prima e dopo di un'analisi di corsa",
+  cover: { kicker: KICKER, lines: ["Qualche settimana", "dopo"], accent: "dopo", master: COVER, frame: 780 },
+  props: { ...base, master: master("W54-dopo"), segments: SEG54,
+    web: { pip: PIP_DX, zone: ZA, views: [{ at: s54(3680.9), rect: ENZO }, { at: s54(3706.5) }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s54(3680.9), kicker: "stessa persona", lines: ["Qualche settimana"], box: "dopo" },
+      TAGS(s54, 3680.9, 3703.9, ["Stessa persona", "Fase di volo", "Testa, baricentro, piede", "Niente overstriding", "Braccia vicino al corpo", "Il piede non frena", "Forbice chiusa", "Postura perfetta"], [3681.0, 3682.96, 3686.2, 3691.46, 3692.26, 3695.86, 3700.36, 3702.52], "Postura perfetta"),
+      { kind: "eweb", v: "lines", at: s54(3706.5), dur: s54(3736.3) - s54(3706.5), gap: 10, rows: [{ t: "Passi al minuto", s: "serif" }, { t: "155", s: "big" }, { t: "pesante, anelastica", s: "serif" }, { t: "170", s: "big" }, { t: "elastica, efficiente", s: "serif" }, { t: "Non frena più: rimbalza", s: "lime" }], max: 200, onAt: [3707.2, 3708.34, 3711.5, 3715.3, 3716.6, 3734.0].map((t) => +(s54(t) - s54(3706.5)).toFixed(3)) },
+    ],
+    sfx: [
+      { at: s54(3680.9), file: "whoosh", vol: 0.07 },
+      { at: s54(3702.52), file: "ding", vol: 0.06 },
+      { at: s54(3706.5), file: "swish", vol: 0.07 },
+      { at: s54(3734.0), file: "brillantini", vol: 0.06 },
+    ],
+    cta: { word: "CONDIVIDI", title: "Chi deve vedere questo prima e dopo?", ask: { invite: "Condividi il Reel con chi corre con te", action: "share" } },
+  },
+  didascalia: CAPR(`Stessa persona, qualche settimana dopo aver iniziato ad allenarsi con noi.
+
+Fase di volo, atterraggio, testa, baricentro e piede sulla stessa linea. Niente più overstriding, braccia vicino al corpo, il piede che non frena più. Forbice chiusa, postura perfetta.
+
+E la cadenza: da 155 passi al minuto, pesante e anelastica, a circa 170, elastica ed efficiente. Non frena più: rimbalza.`, "Chi deve vedere questo prima e dopo? Condividi il Reel con chi corre con te."),
+};
+
+// W55 · correre così o così (1:02:21-1:03:05, sulla slide «prima e dopo»): il pannello passa dalla foto PRIMA alla DOPO quando lui dice «così».
+const SEG55 = cut([3741.6, 3744.75], [3749.45, 3780.55], [3781.8, 3784.65]);
+const s55 = (src: number) => fromSrc(src, SEG55);
+const W55: ReelDef = {
+  id: "W55-cosi",
+  title: "Allenarsi correndo così o così: il corpo lavora in modo diverso",
+  cover: { kicker: KICKER, lines: ["Correre così", "o così?"], accent: "o così?", master: COVER, frame: 802 },
+  props: { ...base, master: master("W55-cosi"), segments: SEG55,
+    web: { pip: PIP_DX, views: [{ at: s55(3751.4), rect: SL_ENZO_P }, { at: s55(3756.3), rect: SL_ENZO_D }, { at: s55(3760.9), rect: SL_ENZO_P }, { at: s55(3765.0), rect: SL_ENZO_D }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s55(3751.4), kicker: "prima e dopo", lines: ["Correre così"], box: "o così?" },
+    ],
+    sfx: [
+      { at: s55(3751.4), file: "whoosh", vol: 0.07 },
+      { at: s55(3756.3), file: "swish", vol: 0.07 },
+      { at: s55(3765.0), file: "ding", vol: 0.06 },
+    ],
+    cta: ASK("Ti alleni correndo così o così?", "Scrivilo nei commenti", "Più come il prima…", ["Come il prima", "Come il dopo", "Non lo so"]),
+  },
+  didascalia: CAPR(`La differenza tra correre bene e correre male.
+
+Pensa se ti alleni correndo così e continui ad accumulare chilometri così, o se ti alleni correndo così: il tuo corpo lavora in modo diverso.
+
+Da una parte ti massacri e usi il corpo in modo improprio. Dall'altra ogni passo ti rafforza, diventi più elastico, il tendine d'Achille si carica invece di soffrire, e le ginocchia sono protette dal piede, dai glutei e dagli addominali.`, "Ti alleni correndo così o così? Scrivilo nei commenti."),
+};
+
+// W56 · un fotogramma in più in volo (1:03:05-1:03:43). Tolte le pause mentre ricarica il video.
+const SEG56 = cut([3785.75, 3787.8], [3789.85, 3790.95], [3795.2, 3822.85]);
+const s56 = (src: number) => fromSrc(src, SEG56);
+const W56: ReelDef = {
+  id: "W56-fotogramma",
+  title: "La fase di volo, prima e dopo: un fotogramma in più",
+  cover: { kicker: KICKER, lines: ["Un fotogramma", "in più in volo"], accent: "in più in volo", master: COVER, frame: 978 },
+  props: { ...base, master: master("W56-fotogramma"), segments: SEG56,
+    web: { pip: PIP_FULL, zone: ZA, views: [{ at: s56(3799.4), rect: ENZO }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s56(3799.4), kicker: "guarda bene", lines: ["La fase di volo"], box: "prima e dopo" },
+      TAGS(s56, 3799.4, 3822.8, ["Prima: volo minimo", "In volo", "Un fotogramma in più", "Il gesto accelera"], [3799.5, 3804.13, 3808.13, 3818.31], "Un fotogramma in più"),
+    ],
+    sfx: [
+      { at: s56(3799.4), file: "whoosh", vol: 0.07 },
+      { at: s56(3808.13), file: "pop", vol: 0.07 },
+      { at: s56(3818.31), file: "swish", vol: 0.07 },
+    ],
+    cta: ASK("Quanto stai in volo quando corri?", "Scrivilo nei commenti", "Pochissimo, credo…", ["Tanto", "Poco", "Non lo so"]),
+  },
+  didascalia: CAPR(`Se prima la fase di volo era minima, guardalo ora: in volo, in volo, in volo. C'è già un fotogramma in più.
+
+Stacca il piede da terra, vola, e poi a terra. Qui sta andando pianissimo, quindi la fase di volo è corta, ma il gesto è come se dovesse accelerare: andando più veloce la fase di volo si allungherebbe.`, "Quanto stai in volo quando corri? Scrivilo nei commenti."),
+};
+
+// W57 · il motore cresce, serve una carrozzeria diversa (1:03:46-1:04:29). Tolto «a farvici lavorare in un modo molto semplice».
+const SEG57 = cut([3826.1, 3860.85], [3864.45, 3868.6]);
+const s57 = (src: number) => fromSrc(src, SEG57);
+const W57: ReelDef = {
+  id: "W57-motore",
+  title: "Hai imparato a correre bene: e se vai più veloce?",
+  cover: { kicker: KICKER, lines: ["E se vai", "più veloce?"], accent: "più veloce?", master: COVER, frame: 98 },
+  props: { ...base, master: master("W57-motore"), segments: SEG57,
+    web: { pip: PIP_DX, zone: ZA, views: [{ at: s57(3834.9), rect: ENZO }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s57(3834.9), kicker: "4 al km, 4:30, 5", lines: ["Corre ancora bene"], box: "più veloce?" },
+      TAGS(s57, 3834.9, 3868.55, ["Probabilmente no", "Tecnica, corpo, allenamenti", "Il motore aumenta", "Serve una carrozzeria diversa", "E un'abilità diversa", "La tecnica si allena sempre"], [3834.97, 3838.73, 3845.49, 3849.07, 3851.03, 3856.85]),
+    ],
+    sfx: [
+      { at: s57(3834.9), file: "whoosh", vol: 0.07 },
+      { at: s57(3845.49), file: "tick", vol: 0.08 },
+      { at: s57(3856.85), file: "ding", vol: 0.06 },
+    ],
+    cta: ASK("A che passo perdi la tecnica?", "Scrivilo nei commenti", "Sotto i 5 al km…", ["Sotto i 5", "Sotto i 6", "Sempre"]),
+  },
+  didascalia: CAPR(`A queste velocità ha imparato a correre bene. Ma se lo mettiamo a 4 al chilometro, a 4:30, a 5, continua a correre bene? Probabilmente no.
+
+Per questo bisogna continuare a lavorare sulla tecnica mentre si potenzia il corpo e mentre si continuano gli allenamenti. Il motore aumenta: serve una carrozzeria diversa, e un'abilità diversa per gestirli.
+
+La tecnica non si insegna una volta: si allena, integrata negli allenamenti.`, "A che passo perdi la tecnica? Scrivilo nei commenti."),
+};
+
+// W58 · più vai veloce, più ti fai male (1:05:09-1:05:53, il «prima» di Francesco). Tolto «l'atteggiamento è lo stesso» (rimanda a Enzo).
+const SEG58 = cut([3909.5, 3911.85], [3914.25, 3952.75]);
+const s58 = (src: number) => fromSrc(src, SEG58);
+const W58: ReelDef = {
+  id: "W58-veloce",
+  title: "Più vai veloce, più ti fai male: gli errori del 99% dei runner",
+  cover: { kicker: KICKER, lines: ["Più vai veloce", "più ti fai male"], accent: "più ti fai male", master: COVER, frame: 274 },
+  props: { ...base, master: master("W58-veloce"), segments: SEG58,
+    web: { pip: PIP_DX, zone: ZA, views: fol(s58, 300, [[3920.0, 420], [3934.6, 218], [3935.6, 18], [3946.05, 92]]) },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s58(3920.0), kicker: "il 99% dei runner", lines: ["Più vai veloce"], box: "più ti fai male" },
+      TAGS(s58, 3920.0, 3952.7, ["Piede a martello", "Ginocchio iperesteso", "Forbice", "Spalle rigide", "Busto in avanti", "Overstride", "Frenata"], [3916.37, 3918.57, 3919.95, 3920.73, 3922.63, 3923.87, 3947.27], "Frenata"),
+    ],
+    sfx: [
+      { at: s58(3920.0), file: "whoosh", vol: 0.07 },
+      { at: s58(3923.87), file: "tick", vol: 0.08 },
+      { at: s58(3947.27), file: "impatto", vol: 0.08 },
+    ],
+    cta: ASK("Quale di questi errori ti riconosci?", "Scrivilo nei commenti", "Piede a martello…", ["Piede a martello", "Overstride", "Busto avanti"]),
+  },
+  didascalia: CAPR(`Piede a martello, ginocchio iperesteso, forbice, rigidità su spalle e braccia, busto sbilanciato in avanti, overstride in pieno.
+
+È lo stile di corsa classico: filma le persone al parco o alla partenza di una gara e lo vedrai nel 99% dei runner, forse anche in te.
+
+E più la velocità è alta, più i chilometri sono tanti, più ti fai male.`, "Quale di questi errori ti riconosci? Scrivilo nei commenti."),
+};
+
+// W59 · la magia: stessa persona, stesso posto (1:05:54-1:06:40). Tolti «ovvio che si faceva male al ginocchio…» (salute di un allievo), «ve lo zoomo», le attese.
+const SEG59 = cut([3953.9, 3962.15], [3971.35, 3977.55], [3985.15, 3987.85], [3997.2, 3999.8], [4004.9, 4006.75], [4008.1, 4013.2], [4014.0, 4015.3], [4022.55, 4027.05], [4036.5, 4039.9]);
+const s59 = (src: number) => fromSrc(src, SEG59);
+const W59: ReelDef = {
+  id: "W59-magia",
+  title: "Stessa persona, stesso posto: prima e dopo aver allenato la tecnica",
+  cover: { kicker: KICKER, lines: ["Stessa persona", "stesso posto"], accent: "stesso posto", master: COVER, frame: 340 },
+  props: { ...base, master: master("W59-magia"), segments: SEG59,
+    web: { pip: PIP_DX, zone: ZA, views: [...fol(s59, 300, [[3960.0, 214], [3971.4, 420]]), { at: s59(3985.15) }, ...fol(s59, 250, [[4012.9, 420], [4014.05, 0], [4022.6, 420], [4038.55, 72]])] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s59(3960.0), kicker: "osservalo bene", lines: ["Prima"], box: "e dopo" },
+      TAGS(s59, 3960.0, 3985.15, ["Prima", "Busto in avanti", "Piede a martello"], [3960.0, 3972.27, 3973.53]),
+      { kind: "eweb", v: "lines", at: s59(3985.15), dur: s59(4012.9) - s59(3985.15), gap: 14, rows: [{ t: "Ti faccio vedere", s: "serif" }, { t: "Una magia", s: "big" }, { t: "Stessa persona", s: "mid" }, { t: "Stesso posto", s: "mid" }, { t: "Tecnica allenata", s: "lime" }], max: 190, onAt: [3985.2, 3987.0, 3997.3, 4005.0, 4010.9].map((t) => +(s59(t) - s59(3985.15)).toFixed(3)) },
+      TAGS(s59, 4012.9, 4039.85, ["Dopo", "Perfetto", "Questo è correre bene"], [4012.9, 4024.02, 4036.6], "Questo è correre bene"),
+    ],
+    sfx: [
+      { at: s59(3960.0), file: "whoosh", vol: 0.07 },
+      { at: s59(3987.0), file: "brillantini", vol: 0.06 },
+      { at: s59(4012.9), file: "swish", vol: 0.07 },
+      { at: s59(4036.6), file: "ding", vol: 0.06 },
+    ],
+    cta: ASK("Cosa ti colpisce di più del dopo?", "Scrivilo nei commenti", "La fase di volo…", ["La postura", "Il volo", "L'appoggio"]),
+  },
+  didascalia: CAPR(`Guarda la rigidità su spalle e braccia, il busto sbilanciato in avanti, il piede a martello. Osservalo bene.
+
+Poi la magia: stessa persona, stesso posto, ma uno stile di corsa diverso, dopo aver allenato la tecnica. E qui sta correndo anche abbastanza veloce.
+
+Questo è correre bene.`, "Cosa ti colpisce di più del dopo? Scrivilo nei commenti."),
+};
+
+// W60 · le sette fondamenta, prima e dopo (1:07:25-1:08:27). Tolti «lascia tenute dove devono essere» (incomprensibile) e «giusto per, di nuovo, darvi la visuale…».
+const SEG60 = cut([4045.5, 4054.45], [4056.2, 4061.6], [4063.5, 4079.85], [4091.7, 4106.65]);
+const s60 = (src: number) => fromSrc(src, SEG60);
+const W60: ReelDef = {
+  id: "W60-fondamenta",
+  title: "Prima e dopo: tutte e sette le fondamenta della corsa migliorate",
+  cover: { kicker: KICKER, lines: ["Prima e dopo", "7 fondamenta"], accent: "7 fondamenta", master: COVER, frame: 494 },
+  props: { ...base, master: master("W60-fondamenta"), segments: SEG60,
+    web: { pip: PIP_DX, zone: ZA, views: [...fol(s60, 250, [[4051.55, 420], [4072.55, 255], [4073.55, 126], [4074.55, 0]]), { at: s60(4091.7), rect: SL_FR_P }, { at: s60(4102.45), rect: SL_FR_D }] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s60(4051.55), kicker: "ti ricordi il prima?", lines: ["Guarda"], box: "la differenza" },
+      TAGS(s60, 4051.55, 4079.8, ["Testa, baricentro, piede", "Fase di volo", "Niente frenata", "Glutei e addominali", "Il ginocchio è al sicuro", "Rimbalza"], [4051.6, 4057.55, 4065.75, 4067.79, 4070.11, 4071.41], "Rimbalza"),
+      TAGS(s60, 4091.7, 4106.6, ["Prima", "Busto in avanti", "Spalle rigide", "Overstride", "Piede a martello", "Ginocchio iperesteso", "Forbice", "Dopo: 7 fondamenta migliorate"], [4091.75, 4092.97, 4095.01, 4096.41, 4097.21, 4097.91, 4098.93, 4102.49], "Dopo: 7 fondamenta migliorate"),
+    ],
+    sfx: [
+      { at: s60(4051.55), file: "whoosh", vol: 0.07 },
+      { at: s60(4071.41), file: "pop", vol: 0.07 },
+      { at: s60(4091.7), file: "swish", vol: 0.07 },
+      { at: s60(4102.49), file: "successo", vol: 0.06 },
+    ],
+    cta: ASK("Ti sei mai fatto un prima e dopo?", "Scrivilo nei commenti", "Mai, ma vorrei…", ["Sì", "Mai", "Vorrei farlo"]),
+  },
+  didascalia: CAPR(`Testa, baricentro e piede sulla stessa linea. Fase di volo. Niente più frenata: lavorano glutei e addominali, il piede fa il suo lavoro, il ginocchio non è più in pericolo. Rimbalza.
+
+Stessa persona, stesso posto: finalmente sa correre.
+
+Prima: busto sbilanciato in avanti, rigidità su spalle e braccia, overstride, piede a martello, ginocchio iperesteso, forbice. Dopo: tutte e sette le fondamenta migliorate.`, "Ti sei mai fatto un prima e dopo? Scrivilo nei commenti."),
+};
+
+// W61 · non è magia (1:08:28-1:09:00, Daniele a tutto schermo). Tolto «vi fa,» ripetuto.
+const SEG61 = cut([4108.5, 4119.97], [4120.92, 4140.55]);
+const s61 = (src: number) => fromSrc(src, SEG61);
+const W61: ReelDef = {
+  id: "W61-magia",
+  title: "Non è magia: trova chi ti insegna la tecnica",
+  cover: { kicker: KICKER, lines: ["Non è magia", "puoi farlo anche tu"], accent: "puoi farlo anche tu", master: COVER, frame: 670 },
+  props: { ...base, master: master("W61-magia"), segments: SEG61,
+    web: { pip: PIP_FULL, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s61(4116.1), kicker: "non è magia", lines: ["Lo facciamo ogni giorno"], box: "e puoi farlo anche tu" },
+      { kind: "eweb", v: "lines", at: s61(4116.1), dur: s61(4140.5) - s61(4116.1), gap: 16, rows: [{ t: "Trova chi", s: "serif" }, { t: "Ti insegna la tecnica", s: "mid" }, { t: "Lavora sul corpo", s: "mid" }, { t: "dai piedi alla testa", s: "serif" }, { t: "Allenamenti su misura", s: "mid" }, { t: "A 360 gradi", s: "lime" }], max: 150, onAt: [4118.9, 4121.0, 4124.0, 4124.95, 4127.1, 4135.5].map((t) => +(s61(t) - s61(4116.1)).toFixed(3)) },
+    ],
+    sfx: [
+      { at: s61(4116.1), file: "swish", vol: 0.07 },
+      { at: s61(4135.5), file: "brillantini", vol: 0.06 },
+    ],
+    cta: ASK("Chi ti ha insegnato a correre?", "Scrivilo nei commenti", "Nessuno, ho iniziato da solo…", ["Nessuno", "Un coach", "Da solo"]),
+  },
+  didascalia: CAPR(`Non è magia: è quello che facciamo tutti i giorni, e puoi farlo anche tu. Anzi, devi farlo.
+
+Che sia con noi o in un altro modo, trova chi ti insegna la tecnica e la sa insegnare correttamente, chi la integra con un percorso sul corpo, dai piedi alla testa, e con allenamenti misurati sul tuo stile di vita.
+
+È quello che facciamo noi, a 360 gradi, da tanti anni.`, "Chi ti ha insegnato a correre? Scrivilo nei commenti."),
+};
+
+// W62 · la prima cosa che facciamo è analizzarti (55:05-55:43). Tolti «ci servono» ripetuto e «noi da questa» (si riparte da «da questo video»).
+const SEG62 = cut([3305.4, 3316.8], [3318.0, 3337.3], [3338.25, 3342.75]);
+const s62 = (src: number) => fromSrc(src, SEG62);
+const W62: ReelDef = {
+  id: "W62-analisi",
+  title: "Non iniziamo a seguire nessuno se prima non lo vediamo correre",
+  cover: { kicker: KICKER, lines: ["Prima di tutto", "ti vediamo correre"], accent: "ti vediamo correre", master: COVER, frame: 780 },
+  props: { ...base, master: master("W62-analisi"), segments: SEG62,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s62(3312.0), kicker: "il primo passo", lines: ["Prima di tutto"], box: "ti analizziamo" },
+      { kind: "eweb", v: "lines", at: s62(3312.0), dur: s62(3327.4) - s62(3312.0), gap: 18, rows: [{ t: "Settimana di onboarding", s: "mid" }, { t: "Questionario da 5 minuti", s: "mid" }, { t: "Il tuo stile di vita", s: "serif" }, { t: "Running analysis", s: "lime" }], max: 150, onAt: [3313.1, 3315.5, 3319.8, 3326.4].map((t) => +(s62(t) - s62(3312.0)).toFixed(3)) },
+      { kind: "eweb", v: "lines", at: s62(3327.4), dur: s62(3342.7) - s62(3327.4), gap: 14, rows: [{ t: "Non iniziamo", s: "serif" }, { t: "se non ti vediamo correre", s: "big" }, { t: "Come corri", s: "mid" }, { t: "Il tuo stile", s: "mid" }, { t: "Gli errori", s: "mid" }, { t: "Come ti muovi", s: "mid" }], max: 120, onAt: [3327.5, 3329.4, 3332.0, 3333.2, 3334.0, 3336.1].map((t) => +(s62(t) - s62(3327.4)).toFixed(3)) },
+    ],
+    sfx: [
+      { at: s62(3312.0), file: "swish", vol: 0.07 },
+      { at: s62(3326.4), file: "ding", vol: 0.06 },
+      { at: s62(3327.4), file: "whoosh", vol: 0.07 },
+    ],
+    cta: ASK("Ti sei mai fatto analizzare la corsa?", "Scrivilo nei commenti", "Mai, sarebbe la prima volta…", ["Sì", "Mai", "Solo una volta"]),
+  },
+  didascalia: CAPR(`Quando iniziamo a seguire qualcuno, la prima cosa che facciamo è analizzarlo.
+
+C'è una settimana di onboarding con un questionario da 5 minuti, per capire la vita della persona e il suo stile di vita. E poi chiediamo una running analysis: non iniziamo a seguire nessuno se prima non lo vediamo correre.
+
+Da quel video capiamo come corre, il suo stile, gli errori che commette, come si muove.`, "Ti sei mai fatto analizzare la corsa? Scrivilo nei commenti."),
+};
+
+// W63 · il tuo coach ti ha mai visto correre? (1:09:14-1:09:55). Tolta «Adesso io qui (non) vi ho fatto vedere un'analisi…» (frase ambigua).
+const SEG63 = cut([4154.2, 4157.3], [4161.4, 4194.6]);
+const s63 = (src: number) => fromSrc(src, SEG63);
+const W63: ReelDef = {
+  id: "W63-storia",
+  title: "Il tuo coach ti ha mai visto correre? Come funziona un'analisi di corsa",
+  cover: { kicker: KICKER, lines: ["Il tuo coach ti ha", "mai visto correre?"], accent: "mai visto correre?", master: COVER, frame: 802 },
+  props: { ...base, master: master("W63-storia"), segments: SEG63,
+    web: { pip: PIP_DX, views: [] },
+    elements: [
+      { kind: "eweb", v: "title", at: 0, dur: s63(4165.0), kicker: "domanda sincera", lines: ["Il tuo coach", "ti ha mai visto"], box: "correre?" },
+      { kind: "eweb", v: "lines", at: s63(4165.0), dur: s63(4185.0) - s63(4165.0), gap: 16, rows: [{ t: "Il tuo video", s: "mid" }, { t: "Il percorso giusto", s: "mid" }, { t: "Tecnica, corpo, allenamento", s: "mid" }, { t: "Gli errori", s: "mid" }, { t: "dopo qualche settimana", s: "serif" }, { t: "Le differenze", s: "lime" }], max: 140, onAt: [4165.0, 4165.0, 4168.2, 4175.1, 4179.1, 4181.7].map((t) => +(s63(t) - s63(4165.0)).toFixed(3)) },
+      { kind: "eweb", v: "lines", at: s63(4185.0), dur: s63(4194.55) - s63(4185.0), gap: 14, rows: [{ t: "Quando corri bene", s: "serif" }, { t: "È un'altra storia", s: "big" }, { t: "Piede forte", s: "mid" }, { t: "Corpo pronto", s: "mid" }, { t: "Ti cambia la vita", s: "lime" }], max: 170, onAt: [4185.1, 4186.2, 4187.7, 4190.5, 4193.7].map((t) => +(s63(t) - s63(4185.0)).toFixed(3)) },
+    ],
+    sfx: [
+      { at: s63(4165.0), file: "swish", vol: 0.07 },
+      { at: s63(4181.7), file: "tick", vol: 0.08 },
+      { at: s63(4185.0), file: "whoosh", vol: 0.07 },
+      { at: s63(4193.7), file: "brillantini", vol: 0.06 },
+    ],
+    cta: ASK("Il tuo coach ti ha mai visto correre?", "Scrivilo nei commenti", "Mai, nemmeno una volta…", ["Sì", "Mai", "Non ho un coach"]),
+  },
+  didascalia: CAPR(`Il tuo coach ti ha mai visto correre? Ti ha mai analizzato?
+
+Noi, quando riceviamo il video della tua corsa, lo analizziamo per capire che percorso farti iniziare e come migliorare tecnica, corpo e allenamento. Ti mandiamo l'analisi con gli errori, e dopo qualche settimana la rifacciamo per vedere le differenze.
+
+Perché quando corri bene è tutta un'altra storia: con un piede forte e un corpo pronto ti cambia la corsa, e ti cambia la vita.`, "Il tuo coach ti ha mai visto correre? Scrivilo nei commenti."),
+};
+
+export const REELSW: ReelDef[] = [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12, W13, W14, W15, W16, W17, W18, W19, W20, W21, W22, W23, W24, W25, W26, W27, W28, W29, W30, W31, W32, W33, W34, W35, W36, W37, W38, W39, W40, W41, W42, W43, W44, W45, W46, W47, W48, W49, W50, W51, W52, W53, W54, W55, W56, W57, W58, W59, W60, W61, W62, W63];

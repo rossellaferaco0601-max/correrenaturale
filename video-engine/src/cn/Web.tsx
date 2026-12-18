@@ -188,12 +188,33 @@ const WLines: React.FC<P<"eweb"> & { local: number; durF: number }> = ({ el, loc
   );
 };
 
+/** etichetta sopra il pannello (analisi di corsa, 18/12): il pannello col video sta più in basso (`web.zone`), nella fascia libera sopra
+ *  (da `y`, alta `h`) c'è UNA parola alla volta, quella appena nominata (entra quando viene detta e resta fino alla successiva), con i
+ *  pallini dell'elenco sotto. `items` = testi (un aggancio per testo); `last` = testo in lime (es. «DOPO»). */
+const WTags: React.FC<P<"eweb"> & { local: number; durF: number }> = ({ el, local, durF }) => {
+  const { fps } = useVideoConfig(), items = el.items ?? [], out = interpolate(local, [durF - 6, durF], [1, 0], CL), y = el.y ?? WEB.zy, h = el.h ?? 157;
+  const at = items.map((_, i) => Math.round((el.onAt?.[i] ?? i * 0.8) * fps)); let cur = -1; at.forEach((a, i) => { if (local >= a) cur = i; });
+  if (cur < 0) return null;
+  const t = items[cur], l = local - at[cur], k = interpolate(l, [0, 10], [0, 1], { ...CL, easing: EX }), fs = sairaFit(t, 940, el.max ?? 104), lime = el.last !== undefined && t === el.last;
+  return (
+    <div style={{ position: "absolute", left: 0, width: 1080, top: y, height: h, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14, opacity: out }}>
+      <div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: fs, lineHeight: 1, color: lime ? BRAND.lime : CREAM, textTransform: "uppercase", whiteSpace: "nowrap", letterSpacing: 1, clipPath: `inset(-10% ${((1 - k) * 100).toFixed(1)}% -10% 0)`, transform: `translateX(${((1 - k) * -18).toFixed(1)}px)`, textShadow: "0 8px 24px rgba(0,0,0,0.4)" }}>{t}</div>
+      {items.length > 1 ? (
+        <div style={{ display: "flex", gap: 14 }}>
+          {items.map((_, i) => <div key={i} style={{ width: i === cur ? 46 : 16, height: 16, borderRadius: 8, backgroundColor: i <= cur ? (i === cur && lime ? BRAND.lime : CREAM) : "rgba(244,241,229,0.25)" }} />)}
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
 export const EWeb: React.FC<P<"eweb">> = ({ el, start }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig(), local = frame - start, durF = Math.round(el.dur * fps);
   if (local < 0 || local >= durF) return null;
   if (el.v === "title") return <WTitle el={el} start={start} local={local} durF={durF} />;
   if (el.v === "step") return <WStep el={el} start={start} local={local} durF={durF} />;
   if (el.v === "lines") return <WLines el={el} start={start} local={local} durF={durF} />;
+  if (el.v === "tags") return <WTags el={el} start={start} local={local} durF={durF} />;
   return <WKey el={el} start={start} local={local} durF={durF} />;
 };
 void INK;
