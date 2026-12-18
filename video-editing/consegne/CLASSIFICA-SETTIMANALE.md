@@ -7,7 +7,7 @@ Schema di Ross (9/11): **Lunedì Scientifico** (cosa dice la ricerca, autorevole
 Regola: a ogni consegna di nuovi reel, aggiornare questa tabella (giorno, descrizione del tema, CTA finale) e riportarla in chat.
 Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching personalizzato, tranne WORKSHOP (date del prossimo workshop dal vivo) e, dal 21/11, STRATI e CIRCUITO (guide da scaricare della serie G).
 
-## Webinar del 17 novembre 2026 · «Il nuovo coaching di Correre Naturale» (serie W, 49 reel, dal 17/12)
+## Webinar del 17 novembre 2026 · «Il nuovo coaching di Correre Naturale» (serie W, 63 reel, dal 17/12; W50-W63 analisi della corsa, 18/12)
 
 Video mandato da Ross il 17/12 dal Drive (2 ore e 2 minuti, orizzontale: le slide del brand con Daniele in un riquadro piccolo). Reel **«a pannello»**: in alto il pannello (titolo su cartoncino, un pezzo di slide ingrandito oppure una scheda con le righe che entrano quando Daniele le dice), sotto Daniele in una finestra, sotto ancora i sottotitoli; pochi suoni bassi e tutti diversi, **niente musica**. Ogni reel dura al massimo 60 secondi, CTA compresa. Le CTA sono **domande a cui rispondere nei commenti** (tre sono «Condividi»): nessuna parola da commentare e nessuna promessa di guide o risposte automatiche. Non sono stati usati: il filmato iniziale e le testimonianze video (persone terze), il prezzo, la scadenza e il QR dell'offerta (scaduta), le analisi di Enzo e Francesco e la storia di Annina (allievi con nome e problemi fisici: serve il loro consenso), le slide con foto di corridori. In questo video non c'è un Lunedì Scientifico (non si citano studi). I reel vengono consegnati uno alla volta in chat.
 
@@ -157,6 +157,51 @@ Il messaggio (da una domanda del pubblico): con quello che hai combinato nella v
 
 **W49 l'augurio · Venerdì Conversione · CTA CONDIVIDI «A chi lo auguri?»**
 Il saluto finale del webinar: «Io ti auguro di scoprire la bellezza di cui il tuo corpo è capace». Chiusura: riprendere possesso del tuo corpo, riscoprire la bellezza di correre senza fastidi e senza dolori, e raggiungere i tuoi risultati.
+
+### Le analisi della corsa: prima e dopo (W50-W63, 18/12)
+Richiesta di Ross del 18/12: le parti in cui Daniele commenta le running analysis di due allievi (Enzo e Francesco) con il prima e il dopo. Il video di corsa sta nel pannello, ritagliato senza la barra del lettore con il nome del file; in alto a destra l'etichetta **PRIMA** (rossa) o **DOPO** (verde); sopra il pannello una parola alla volta, quella che Daniele sta nominando. **Prima di pubblicare: consenso di Enzo e Francesco** (si vedono e si sentono i nomi); nelle didascalie i nomi non ci sono.
+
+**W50 frena · Mercoledì Problem/Solution · CTA NEI COMMENTI «Acceleri o freni a ogni passo?»**
+Il problema: 95, forse 98 analisi di corsa su 100 mostrano la stessa cosa, chi corre è convinto di accelerare e invece frena a ogni passo. La risposta: al rallentatore si vede la frenata, passo dopo passo. Chiusura: «Riuscite a vedere la frenata?»
+
+**W51 overstriding · Martedì Educativo · CTA NEI COMMENTI «Ti sei mai visto correre al rallentatore?»**
+Oltre alla frenata: ginocchio quasi in iperestensione, piede a martello, busto sbilanciato in avanti, rigidità su spalle e braccia. Che cos'è l'overstriding: appoggiare il piede fuori dalla proiezione del baricentro; quella distanza non ci dovrebbe essere, o deve essere minima.
+
+**W52 la botta · Mercoledì Problem/Solution · CTA NEI COMMENTI «Dove senti la botta dopo una corsa?»**
+Il problema: la botta dell'appoggio si ripete diecimila volte in un'ora di corsa; le scarpe la ammortizzano ma non la cancellano, e va in caviglie, tibie, ginocchia, anche, schiena, cervicale, «come dare le testate contro il muro con un cuscino». La risposta: il corpo non è fatto per atterrare così, la testa deve stare sul baricentro insieme al piede. Chiusura: il problema sono gli infortuni.
+
+**W53 la fase di volo · Martedì Educativo · CTA NEI COMMENTI «La tua corsa ha una fase di volo?»**
+Che cosa distingue la corsa dalla camminata: la fase di volo, il momento in cui nessuno dei due piedi tocca terra. Al rallentatore la fase di volo quasi non c'è: è una camminata con una leggera fase di volo, un'altra biomeccanica.
+
+**W54 qualche settimana dopo · Venerdì Conversione · CTA CONDIVIDI «Chi deve vedere questo prima e dopo?»**
+Lo stesso allievo dopo qualche settimana di allenamento insieme: fase di volo, testa, baricentro e piede sulla stessa linea, niente overstriding, braccia vicino al corpo, il piede che non frena, forbice chiusa, postura perfetta. La cadenza passa da 155 passi al minuto, pesante e anelastica, a circa 170, elastica ed efficiente: «non frena più, rimbalza».
+
+**W55 così o così · Mercoledì Problem/Solution · CTA NEI COMMENTI «Ti alleni correndo così o così?»**
+Il problema: accumulare chilometri correndo male significa massacrarsi e usare il corpo in modo improprio. La risposta: le foto prima e dopo una accanto all'altra; correndo bene ogni passo rafforza, il tendine d'Achille si carica invece di soffrire, le ginocchia sono protette da piede, glutei e addominali. Chiusura: la forbice adesso è chiusa.
+
+**W56 un fotogramma in più · Martedì Educativo · CTA NEI COMMENTI «Quanto stai in volo quando corri?»**
+«Una cosa rivoluzionaria»: la fase di volo nel dopo. Prima era minima, ora c'è già un fotogramma in più; anche andando piano il gesto è quello giusto, e se accelerasse la fase di volo si allungherebbe.
+
+**W57 motore e carrozzeria · Martedì Educativo · CTA NEI COMMENTI «A che passo perdi la tecnica?»**
+Ha imparato a correre bene a queste velocità: ma a 4, 4:30, 5 al chilometro? Probabilmente no. Per questo la tecnica si continua a lavorare mentre si potenzia il corpo: a un motore più grande serve una carrozzeria diversa e un'abilità diversa per gestirlo. La tecnica non si insegna una volta, si integra negli allenamenti.
+
+**W58 più veloce, più male · Mercoledì Problem/Solution · CTA NEI COMMENTI «Quale di questi errori ti riconosci?»**
+Il problema: un secondo allievo che corre più veloce, con tutti gli errori insieme (piede a martello, ginocchio iperesteso, forbice, spalle rigide, busto in avanti, overstride in pieno), lo stile che si vede nel 99% delle persone al parco o in gara. La risposta: andando più veloce ci si fa ancora più male. Chiusura: più alta la velocità e più chilometri macinate, più vi fate male.
+
+**W59 la magia · Venerdì Conversione · CTA NEI COMMENTI «Cosa ti colpisce di più del dopo?»**
+Prima: rigidità su spalle e braccia, busto sbilanciato in avanti, piede a martello. Poi «una magia»: stessa persona, stesso posto, stile di corsa diverso dopo aver allenato la tecnica, «perfetto», e correndo anche abbastanza veloce. «Questo corre bene, ragazzi.»
+
+**W60 le sette fondamenta · Venerdì Conversione · CTA NEI COMMENTI «Ti sei mai fatto un prima e dopo?»**
+Il dopo commentato passo per passo: testa, baricentro e piede sulla stessa linea, la fase di volo, niente frenata, glutei e addominali che lavorano, il ginocchio non più in pericolo, «rimbalza». Poi le due foto: prima busto in avanti, spalle rigide, overstride, piede a martello, ginocchio iperesteso, forbice; dopo, tutte e sette le fondamenta migliorate.
+
+**W61 non è magia · Venerdì Conversione · CTA NEI COMMENTI «Chi ti ha insegnato a correre?»**
+«Non è magia: lo facciamo tutti i giorni e potete farlo anche voi.» Con noi o in un altro modo, bisogna trovare chi insegna la tecnica correttamente, la integra con un percorso sul corpo dai piedi alla testa e dà allenamenti misurati sul proprio stile di vita. È il lavoro a 360 gradi che il coaching fa da tanti anni.
+
+**W62 prima ti vediamo correre · Giovedì Pratico · CTA NEI COMMENTI «Ti sei mai fatto analizzare la corsa?»**
+Come si comincia con il coaching personalizzato: una settimana di onboarding con un questionario da cinque minuti sullo stile di vita, poi la running analysis. «Non iniziamo a seguire nessuno se prima non lo vediamo correre»: dal video si capiscono stile, errori e come la persona si muove.
+
+**W63 un'altra storia · Venerdì Conversione · CTA NEI COMMENTI «Il tuo coach ti ha mai visto correre?»**
+«Il tuo coach ti ha mai visto correre? Ti ha mai analizzato?» Come funziona: analisi del primo video, percorso su tecnica, corpo e allenamento, una seconda analisi dopo qualche settimana con le differenze, che gli allievi sentivano già. Chiusura: quando avete un piede forte, un corpo pronto e correte bene, vi cambia la corsa e vi cambia la vita.
 
 ## YTCN 33 · «Come la corsa cambia il tuo cervello» (serie P, 7 reel, 14/12)
 
@@ -595,6 +640,6 @@ Il problema: la tecnica di corsa spiegata alla testa, con troppe regole da ricor
 
 Versioni «percorso» (alternative alle precedenti, non si sommano nel conteggio): stessi sette reel senza la parte sul manuale, chiusi dal pannello «Commenta PERCORSO»; senza il manuale C3 e C7 diventano educativi (martedì); tagli rifatti e durata ridotta il 12/11 (da 0:35 a 1:02 più la CTA). Schede complete in `consegne/ccb/SCHEDE.md`.
 
-## Conteggio (129 contenuti)
-Scientifico 10 · Educativo 37 · Problem/Solution 26 · Pratico 26 · Conversione 30 (i due reel F11 e F12 di YTCN 22, due vlog dell'evento, Daniela, Massimiliano, Laura, Taddeo, Mattia e Giancarlo in reel e versione lunga, la sei ore di Franco, il bilancio di Davide, il primo trail di Giulia e la prima ultramaratona di Luca in reel e versione lunga: nomi di fantasia). Dentro il conteggio ci sono anche i sette reel «CCB new angle» (selfie spontanei, senza grafiche): C1 e C2 educativi, C4 problem/solution, C5 e C6 pratici, C3 e C7 conversione sul manuale; le 17 stories sono a parte, in `consegne/ccb/SCHEDE.md`.
+## Conteggio (192 contenuti)
+Scientifico 10 · Educativo 54 · Problem/Solution 45 · Pratico 34 · Conversione 49 (con i 63 reel del webinar, serie W: Educativo 17, Problem/Solution 19, Pratico 8, Conversione 19; i due reel F11 e F12 di YTCN 22, due vlog dell'evento, Daniela, Massimiliano, Laura, Taddeo, Mattia e Giancarlo in reel e versione lunga, la sei ore di Franco, il bilancio di Davide, il primo trail di Giulia e la prima ultramaratona di Luca in reel e versione lunga: nomi di fantasia). Dentro il conteggio ci sono anche i sette reel «CCB new angle» (selfie spontanei, senza grafiche): C1 e C2 educativi, C4 problem/solution, C5 e C6 pratici, C3 e C7 conversione sul manuale; le 17 stories sono a parte, in `consegne/ccb/SCHEDE.md`.
 Venerdì nelle serie YTCN: F11 «basta infortuni» e F12 «il metodo in tre passi» (YTCN 22) portano all'offerta con le parole di Daniele; manca ancora un reel YTCN con una testimonianza reale dentro. In YTCN 22 non c'è un Lunedì Scientifico (nel video non si citano studi).

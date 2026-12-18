@@ -1497,7 +1497,8 @@ const ZA: [number, number] = [372, 945];
 const ENZO: WebRect = [0, 40, 1664, 940];              // video di Enzo (prima e dopo): quasi tutto il fotogramma, a sinistra del riquadro di Daniele
 const SL_ENZO_P: WebRect = [368, 196, 584, 754], SL_ENZO_D: WebRect = [970, 196, 584, 754];   // slide «prima e dopo» di Enzo: le due foto
 const SL_FR_P: WebRect = [60, 190, 880, 780], SL_FR_D: WebRect = [970, 190, 890, 640];        // slide di Francesco (la DOPO senza l'angolo del riquadro)
-const PIP_FULL: WebRect = [620, 0, 920, 920];          // Daniele a tutto schermo (tra un video e l'altro)
+const PIP_FULL: WebRect = [620, 0, 920, 920];
+const PIP_ADX_S: WebRect = [1674, 12, 234, 234];   // in alto a destra, 242 px          // Daniele a tutto schermo (tra un video e l'altro)
 /** Francesco corre lontano: il pannello lo segue (posizioni dal tracciamento del corridore, una ogni secondo; x0 tra 0 e 420 così il
  *  riquadro di Daniele resta fuori) */
 const fol = (s: (t: number) => number, y: number, list: [number, number][]) => list.map(([t, x]) => ({ at: s(t), rect: [x, y, 1240, 700] as WebRect, move: 0.9 }));
@@ -1513,7 +1514,7 @@ const W50: ReelDef = {
   title: "Stai accelerando o stai frenando a ogni passo? L'analisi di corsa",
   cover: { kicker: KICKER, lines: ["Acceleri", "o freni?"], accent: "o freni?", master: COVER, frame: 274 },
   props: { ...base, master: master("W50-frena"), segments: SEG50,
-    web: { pip: PIP_DX, zone: ZA, views: [{ at: s50(3401.0), rect: ENZO }] },
+    web: { pip: PIP_DX, zone: ZA, badge: "Prima", views: [{ at: s50(3401.0), rect: ENZO }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s50(3401.0), kicker: "95 runner su 100", lines: ["Stai accelerando"], box: "o frenando?" },
       TAGS(s50, 3401.0, 3447.3, ["Accelera?", "Frena?", "Frena a ogni passo"], [3404.9, 3406.6, 3427.0], "Frena a ogni passo"),
@@ -1540,7 +1541,7 @@ const W51: ReelDef = {
   title: "Cos'è l'overstriding: l'errore che vediamo in quasi tutte le analisi di corsa",
   cover: { kicker: KICKER, lines: ["Cos'è", "l'overstriding?"], accent: "l'overstriding?", master: COVER, frame: 340 },
   props: { ...base, master: master("W51-overstriding"), segments: SEG51,
-    web: { pip: PIP_DX, zone: ZA, views: [{ at: s51(3459.95), rect: ENZO }] },
+    web: { pip: PIP_DX, zone: ZA, badge: "Prima", views: [{ at: s51(3459.95), rect: ENZO }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s51(3459.95), kicker: "analisi di corsa", lines: ["Cos'è"], box: "l'overstriding?" },
       TAGS(s51, 3459.95, 3519.3, ["Ginocchio iperesteso", "Piede a martello", "Busto in avanti", "Spalle rigide", "Overstriding"], [3454.7, 3460.83, 3465.74, 3468.62, 3485.98], "Overstriding"),
@@ -1558,18 +1559,18 @@ In gergo si chiama overstriding: è quando appoggi il piede fuori dalla proiezio
 };
 
 // W52 · la botta che non senti (58:40-1:00:36). Tolti «quindi» in apertura, «se invece non c'è il cuscino…» e da «Altra cosa» a «uno,».
-const SEG52 = cut([3520.65, 3545.75], [3547.5, 3554.75], [3617.45, 3624.05], [3625.55, 3635.75]);
+const SEG52 = cut([3520.98, 3545.75], [3547.5, 3554.75], [3617.45, 3624.05], [3625.55, 3635.75]);
 const s52 = (src: number) => fromSrc(src, SEG52);
 const W52: ReelDef = {
   id: "W52-botta",
   title: "La botta che non senti: diecimila volte in un'ora di corsa",
   cover: { kicker: KICKER, lines: ["La botta", "che non senti"], accent: "che non senti", master: COVER, frame: 494 },
   props: { ...base, master: master("W52-botta"), segments: SEG52,
-    web: { pip: PIP_DX, zone: ZA, views: [{ at: s52(3528.0), rect: ENZO }, { at: s52(3536.96) }, { at: s52(3547.5), rect: ENZO }] },
+    web: { pip: PIP_DX, zone: ZA, badge: "Prima", views: [{ at: s52(3528.0), rect: ENZO }, { at: s52(3536.96) }, { at: s52(3547.5), rect: ENZO }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s52(3528.0), kicker: "10.000 volte in un'ora", lines: ["La botta"], box: "che non senti" },
       TAGS(s52, 3528.0, 3536.96, ["Diecimila volte", "Un'ora di corsa", "Le scarpe ammortizzano"], [3528.2, 3530.5, 3532.7]),
-      { kind: "eweb", v: "lines", at: s52(3536.96), dur: s52(3545.75) - s52(3536.96), gap: 12, rows: [{ t: "Ma la botta c'è", s: "serif" }, { t: "Caviglie", s: "mid" }, { t: "Tibie", s: "mid" }, { t: "Ginocchia", s: "mid" }, { t: "Anche e schiena", s: "mid" }, { t: "Cervicale", s: "lime" }], max: 130, onAt: [0.6, 2.4, 3.5, 4.5, 5.5, 7.8].map((x) => +(s52(3536.96 + x) - s52(3536.96)).toFixed(3)) },
+      { kind: "eweb", v: "lines", at: s52(3536.96), dur: s52(3545.7) - s52(3536.96), gap: 12, rows: [{ t: "Ma la botta c'è", s: "serif" }, { t: "Caviglie", s: "mid" }, { t: "Tibie", s: "mid" }, { t: "Ginocchia", s: "mid" }, { t: "Anche e schiena", s: "mid" }, { t: "Cervicale", s: "lime" }], max: 130, onAt: [0.6, 2.4, 3.5, 4.5, 5.5, 7.8].map((x) => +(s52(3536.96 + x) - s52(3536.96)).toFixed(3)) },
       TAGS(s52, 3547.5, 3635.7, ["Testate contro il muro", "Infortuni", "Tallone, tibia, ginocchio", "Testa sul baricentro"], [3547.6, 3617.6, 3626.1, 3631.45]),
     ],
     sfx: [
@@ -1595,7 +1596,7 @@ const W53: ReelDef = {
   title: "Questa non è corsa: senza fase di volo è una camminata",
   cover: { kicker: KICKER, lines: ["Questa", "non è corsa"], accent: "non è corsa", master: COVER, frame: 670 },
   props: { ...base, master: master("W53-volo"), segments: SEG53,
-    web: { pip: PIP_DX, zone: ZA, views: [{ at: s53(3569.2), rect: ENZO }] },
+    web: { pip: PIP_DX, zone: ZA, badge: "Prima", views: [{ at: s53(3569.2), rect: ENZO }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s53(3569.2), kicker: "la differenza", lines: ["Camminata"], box: "o corsa?" },
       TAGS(s53, 3569.2, 3612.7, ["Fase di volo", "Camminare: un piede a terra", "Correre: in aria", "Volo quasi inesistente", "Un'altra biomeccanica"], [3569.3, 3571.8, 3575.9, 3597.5, 3610.7], "Volo quasi inesistente"),
@@ -1613,14 +1614,14 @@ Guarda: il piede dietro è ancora a terra, si è appena alzato, un minimo moment
 };
 
 // W54 · Enzo qualche settimana dopo (1:00:36-1:02:16). Tolti l'attesa del video, «oh, boom», «ora qui vi faccio vedere il fermo immagine, ma», «guardate che bella la corsa…».
-const SEG54 = cut([3635.75, 3641.45], [3679.45, 3697.4], [3699.6, 3703.9], [3706.5, 3719.95], [3733.95, 3736.35]);
+const SEG54 = cut([3635.81, 3641.45], [3679.45, 3697.4], [3699.6, 3703.9], [3706.5, 3719.95], [3733.95, 3736.35]);
 const s54 = (src: number) => fromSrc(src, SEG54);
 const W54: ReelDef = {
   id: "W54-dopo",
   title: "Stessa persona, qualche settimana dopo: il prima e dopo di un'analisi di corsa",
   cover: { kicker: KICKER, lines: ["Qualche settimana", "dopo"], accent: "dopo", master: COVER, frame: 780 },
   props: { ...base, master: master("W54-dopo"), segments: SEG54,
-    web: { pip: PIP_DX, zone: ZA, views: [{ at: s54(3680.9), rect: ENZO }, { at: s54(3706.5) }] },
+    web: { pip: PIP_DX, zone: ZA, badge: "Dopo", views: [{ at: s54(3680.9), rect: ENZO }, { at: s54(3706.5) }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s54(3680.9), kicker: "stessa persona", lines: ["Qualche settimana"], box: "dopo" },
       TAGS(s54, 3680.9, 3703.9, ["Stessa persona", "Fase di volo", "Testa, baricentro, piede", "Niente overstriding", "Braccia vicino al corpo", "Il piede non frena", "Forbice chiusa", "Postura perfetta"], [3681.0, 3682.96, 3686.2, 3691.46, 3692.26, 3695.86, 3700.36, 3702.52], "Postura perfetta"),
@@ -1642,7 +1643,7 @@ E la cadenza: da 155 passi al minuto, pesante e anelastica, a circa 170, elastic
 };
 
 // W55 · correre così o così (1:02:21-1:03:05, sulla slide «prima e dopo»): il pannello passa dalla foto PRIMA alla DOPO quando lui dice «così».
-const SEG55 = cut([3741.6, 3744.75], [3749.45, 3780.55], [3781.8, 3784.65]);
+const SEG55 = cut([3741.6, 3744.75], [3749.45, 3780.55], [3781.8, 3785.25]);
 const s55 = (src: number) => fromSrc(src, SEG55);
 const W55: ReelDef = {
   id: "W55-cosi",
@@ -1668,14 +1669,14 @@ Da una parte ti massacri e usi il corpo in modo improprio. Dall'altra ogni passo
 };
 
 // W56 · un fotogramma in più in volo (1:03:05-1:03:43). Tolte le pause mentre ricarica il video.
-const SEG56 = cut([3785.75, 3787.8], [3789.85, 3790.95], [3795.2, 3822.85]);
+const SEG56 = cut([3785.75, 3788.98], [3789.46, 3790.95], [3795.2, 3823.75]);
 const s56 = (src: number) => fromSrc(src, SEG56);
 const W56: ReelDef = {
   id: "W56-fotogramma",
   title: "La fase di volo, prima e dopo: un fotogramma in più",
   cover: { kicker: KICKER, lines: ["Un fotogramma", "in più in volo"], accent: "in più in volo", master: COVER, frame: 978 },
   props: { ...base, master: master("W56-fotogramma"), segments: SEG56,
-    web: { pip: PIP_FULL, zone: ZA, views: [{ at: s56(3799.4), rect: ENZO }] },
+    web: { pip: PIP_DX, pips: [{ at: 88 / 30, box: PIP_FULL }, { at: s56(3795.2), box: PIP_DX }], zone: ZA, badge: "Dopo", views: [{ at: s56(3799.4), rect: ENZO }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s56(3799.4), kicker: "guarda bene", lines: ["La fase di volo"], box: "prima e dopo" },
       TAGS(s56, 3799.4, 3822.8, ["Prima: volo minimo", "In volo", "Un fotogramma in più", "Il gesto accelera"], [3799.5, 3804.13, 3808.13, 3818.31], "Un fotogramma in più"),
@@ -1700,7 +1701,7 @@ const W57: ReelDef = {
   title: "Hai imparato a correre bene: e se vai più veloce?",
   cover: { kicker: KICKER, lines: ["E se vai", "più veloce?"], accent: "più veloce?", master: COVER, frame: 98 },
   props: { ...base, master: master("W57-motore"), segments: SEG57,
-    web: { pip: PIP_DX, zone: ZA, views: [{ at: s57(3834.9), rect: ENZO }] },
+    web: { pip: PIP_DX, zone: ZA, badge: "Dopo", views: [{ at: s57(3834.9), rect: ENZO }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s57(3834.9), kicker: "4 al km, 4:30, 5", lines: ["Corre ancora bene"], box: "più veloce?" },
       TAGS(s57, 3834.9, 3868.55, ["Probabilmente no", "Tecnica, corpo, allenamenti", "Il motore aumenta", "Serve una carrozzeria diversa", "E un'abilità diversa", "La tecnica si allena sempre"], [3834.97, 3838.73, 3845.49, 3849.07, 3851.03, 3856.85]),
@@ -1720,14 +1721,14 @@ La tecnica non si insegna una volta: si allena, integrata negli allenamenti.`, "
 };
 
 // W58 · più vai veloce, più ti fai male (1:05:09-1:05:53, il «prima» di Francesco). Tolto «l'atteggiamento è lo stesso» (rimanda a Enzo).
-const SEG58 = cut([3909.5, 3911.85], [3914.25, 3952.75]);
+const SEG58 = cut([3909.5, 3911.85], [3914.25, 3953.28]);
 const s58 = (src: number) => fromSrc(src, SEG58);
 const W58: ReelDef = {
   id: "W58-veloce",
   title: "Più vai veloce, più ti fai male: gli errori del 99% dei runner",
   cover: { kicker: KICKER, lines: ["Più vai veloce", "più ti fai male"], accent: "più ti fai male", master: COVER, frame: 274 },
   props: { ...base, master: master("W58-veloce"), segments: SEG58,
-    web: { pip: PIP_DX, zone: ZA, views: fol(s58, 300, [[3920.0, 420], [3934.6, 218], [3935.6, 18], [3946.05, 92]]) },
+    web: { pip: PIP_DX, zone: ZA, badge: "Prima", views: [{ at: s58(3920.0), rect: [680, 470, 900, 516] as WebRect }, { at: s58(3928.2), rect: [770, 470, 900, 516] as WebRect, move: 1.0, lin: true }, { at: s58(3932.8), rect: [722, 470, 900, 516] as WebRect, move: 0.6, lin: true }, { at: s58(3933.4), rect: [638, 470, 900, 516] as WebRect, move: 0.4, lin: true }, { at: s58(3933.8), rect: [474, 470, 900, 516] as WebRect, move: 0.6, lin: true }, { at: s58(3934.4), rect: [366, 470, 900, 516] as WebRect, move: 0.4, lin: true }, { at: s58(3934.8), rect: [236, 470, 900, 516] as WebRect, move: 0.6, lin: true }, { at: s58(3935.4), rect: [190, 470, 900, 516] as WebRect, move: 0.4, lin: true }, { at: s58(3943.0), rect: [228, 470, 900, 516] as WebRect, move: 1.2, lin: true }, { at: s58(3945.4), rect: [270, 470, 900, 516] as WebRect, move: 1.2, lin: true }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s58(3920.0), kicker: "il 99% dei runner", lines: ["Più vai veloce"], box: "più ti fai male" },
       TAGS(s58, 3920.0, 3952.7, ["Piede a martello", "Ginocchio iperesteso", "Forbice", "Spalle rigide", "Busto in avanti", "Overstride", "Frenata"], [3916.37, 3918.57, 3919.95, 3920.73, 3922.63, 3923.87, 3947.27], "Frenata"),
@@ -1754,15 +1755,15 @@ const W59: ReelDef = {
   title: "Stessa persona, stesso posto: prima e dopo aver allenato la tecnica",
   cover: { kicker: KICKER, lines: ["Stessa persona", "stesso posto"], accent: "stesso posto", master: COVER, frame: 340 },
   props: { ...base, master: master("W59-magia"), segments: SEG59,
-    web: { pip: PIP_DX, zone: ZA, views: [...fol(s59, 300, [[3960.0, 214], [3971.4, 420]]), { at: s59(3985.15) }, ...fol(s59, 250, [[4012.9, 420], [4014.05, 0], [4022.6, 420], [4038.55, 72]])] },
+    web: { pip: PIP_DX, zone: ZA, badge: "Prima", views: [{ at: s59(3971.35), rect: [770, 470, 900, 516] as WebRect }, { at: s59(3971.8), rect: [724, 470, 900, 516] as WebRect, move: 1.0, lin: true }, { at: s59(3972.8), rect: [684, 470, 900, 516] as WebRect, move: 0.6, lin: true }, { at: s59(3973.4), rect: [646, 470, 900, 516] as WebRect, move: 0.4, lin: true }, { at: s59(3985.15) }, { at: s59(4012.9), rect: [0, 370, 900, 516] as WebRect, badge: "Dopo" }, { at: s59(4014.0), rect: [670, 370, 900, 516] as WebRect, move: 0, badge: "Dopo" }, { at: s59(4014.05), rect: [770, 370, 900, 516] as WebRect, move: 1.2, lin: true, badge: "Dopo" }, { at: s59(4022.55), rect: [770, 370, 900, 516] as WebRect, move: 0, badge: "Dopo" }, { at: s59(4036.5), rect: [770, 370, 900, 516] as WebRect, move: 0, badge: "Dopo" }, { at: s59(4037.0), rect: [560, 370, 900, 516] as WebRect, move: 0.6, lin: true, badge: "Dopo" }, { at: s59(4037.6), rect: [300, 370, 900, 516] as WebRect, move: 0.6, lin: true, badge: "Dopo" }, { at: s59(4038.2), rect: [190, 370, 900, 516] as WebRect, move: 0.5, lin: true, badge: "Dopo" }] },
     elements: [
-      { kind: "eweb", v: "title", at: 0, dur: s59(3960.0), kicker: "osservalo bene", lines: ["Prima"], box: "e dopo" },
-      TAGS(s59, 3960.0, 3985.15, ["Prima", "Busto in avanti", "Piede a martello"], [3960.0, 3972.27, 3973.53]),
+      { kind: "eweb", v: "title", at: 0, dur: s59(3971.35), kicker: "osservalo bene", lines: ["Prima"], box: "e dopo" },
+      TAGS(s59, 3971.35, 3985.15, ["Prima", "Busto in avanti", "Piede a martello"], [3971.4, 3972.27, 3973.53]),
       { kind: "eweb", v: "lines", at: s59(3985.15), dur: s59(4012.9) - s59(3985.15), gap: 14, rows: [{ t: "Ti faccio vedere", s: "serif" }, { t: "Una magia", s: "big" }, { t: "Stessa persona", s: "mid" }, { t: "Stesso posto", s: "mid" }, { t: "Tecnica allenata", s: "lime" }], max: 190, onAt: [3985.2, 3987.0, 3997.3, 4005.0, 4010.9].map((t) => +(s59(t) - s59(3985.15)).toFixed(3)) },
       TAGS(s59, 4012.9, 4039.85, ["Dopo", "Perfetto", "Questo è correre bene"], [4012.9, 4024.02, 4036.6], "Questo è correre bene"),
     ],
     sfx: [
-      { at: s59(3960.0), file: "whoosh", vol: 0.07 },
+      { at: s59(3971.35), file: "whoosh", vol: 0.07 },
       { at: s59(3987.0), file: "brillantini", vol: 0.06 },
       { at: s59(4012.9), file: "swish", vol: 0.07 },
       { at: s59(4036.6), file: "ding", vol: 0.06 },
@@ -1777,18 +1778,18 @@ Questo è correre bene.`, "Cosa ti colpisce di più del dopo? Scrivilo nei comme
 };
 
 // W60 · le sette fondamenta, prima e dopo (1:07:25-1:08:27). Tolti «lascia tenute dove devono essere» (incomprensibile) e «giusto per, di nuovo, darvi la visuale…».
-const SEG60 = cut([4045.5, 4054.45], [4056.2, 4061.6], [4063.5, 4079.85], [4091.7, 4106.65]);
+const SEG60 = cut([4045.5, 4054.45], [4056.2, 4061.6], [4063.5, 4079.85], [4091.7, 4107.5]);
 const s60 = (src: number) => fromSrc(src, SEG60);
 const W60: ReelDef = {
   id: "W60-fondamenta",
   title: "Prima e dopo: tutte e sette le fondamenta della corsa migliorate",
   cover: { kicker: KICKER, lines: ["Prima e dopo", "7 fondamenta"], accent: "7 fondamenta", master: COVER, frame: 494 },
   props: { ...base, master: master("W60-fondamenta"), segments: SEG60,
-    web: { pip: PIP_DX, zone: ZA, views: [...fol(s60, 250, [[4051.55, 420], [4072.55, 255], [4073.55, 126], [4074.55, 0]]), { at: s60(4091.7), rect: SL_FR_P }, { at: s60(4102.45), rect: SL_FR_D }] },
+    web: { pip: PIP_DX, zone: ZA, badge: "Dopo", views: [{ at: s60(4051.55), rect: [270, 370, 900, 516] as WebRect }, { at: s60(4051.95), rect: [770, 370, 900, 516] as WebRect, move: 0 }, { at: s60(4056.2), rect: [770, 370, 900, 516] as WebRect, move: 0 }, { at: s60(4057.0), rect: [670, 370, 900, 516] as WebRect, move: 2.0, lin: true }, { at: s60(4063.5), rect: [650, 370, 900, 516] as WebRect, move: 0 }, { at: s60(4070.0), rect: [430, 370, 900, 516] as WebRect, move: 1.5, lin: true }, { at: s60(4071.5), rect: [230, 370, 900, 516] as WebRect, move: 1.5, lin: true }, { at: s60(4073.0), rect: [0, 370, 900, 516] as WebRect, move: 1.2, lin: true }, { at: s60(4091.7), rect: SL_FR_P, badge: "" }, { at: s60(4102.45), rect: SL_FR_D, badge: "" }] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s60(4051.55), kicker: "ti ricordi il prima?", lines: ["Guarda"], box: "la differenza" },
       TAGS(s60, 4051.55, 4079.8, ["Testa, baricentro, piede", "Fase di volo", "Niente frenata", "Glutei e addominali", "Il ginocchio è al sicuro", "Rimbalza"], [4051.6, 4057.55, 4065.75, 4067.79, 4070.11, 4071.41], "Rimbalza"),
-      TAGS(s60, 4091.7, 4106.6, ["Prima", "Busto in avanti", "Spalle rigide", "Overstride", "Piede a martello", "Ginocchio iperesteso", "Forbice", "Dopo: 7 fondamenta migliorate"], [4091.75, 4092.97, 4095.01, 4096.41, 4097.21, 4097.91, 4098.93, 4102.49], "Dopo: 7 fondamenta migliorate"),
+      TAGS(s60, 4091.7, 4107.4, ["Prima", "Busto in avanti", "Spalle rigide", "Overstride", "Piede a martello", "Ginocchio iperesteso", "Forbice", "Dopo: 7 fondamenta migliorate"], [4091.75, 4092.97, 4095.01, 4096.41, 4097.21, 4097.91, 4098.93, 4102.49], "Dopo: 7 fondamenta migliorate"),
     ],
     sfx: [
       { at: s60(4051.55), file: "whoosh", vol: 0.07 },
@@ -1806,20 +1807,20 @@ Prima: busto sbilanciato in avanti, rigidità su spalle e braccia, overstride, p
 };
 
 // W61 · non è magia (1:08:28-1:09:00, Daniele a tutto schermo). Tolto «vi fa,» ripetuto.
-const SEG61 = cut([4108.5, 4119.97], [4120.92, 4140.55]);
+const SEG61 = cut([4108.5, 4119.97], [4120.92, 4140.33]);
 const s61 = (src: number) => fromSrc(src, SEG61);
 const W61: ReelDef = {
   id: "W61-magia",
   title: "Non è magia: trova chi ti insegna la tecnica",
   cover: { kicker: KICKER, lines: ["Non è magia", "puoi farlo anche tu"], accent: "puoi farlo anche tu", master: COVER, frame: 670 },
   props: { ...base, master: master("W61-magia"), segments: SEG61,
-    web: { pip: PIP_FULL, views: [] },
+    web: { pip: PIP_DX, pips: [{ at: 67 / 30, box: PIP_FULL }], views: [] },
     elements: [
-      { kind: "eweb", v: "title", at: 0, dur: s61(4116.1), kicker: "non è magia", lines: ["Lo facciamo ogni giorno"], box: "e puoi farlo anche tu" },
-      { kind: "eweb", v: "lines", at: s61(4116.1), dur: s61(4140.5) - s61(4116.1), gap: 16, rows: [{ t: "Trova chi", s: "serif" }, { t: "Ti insegna la tecnica", s: "mid" }, { t: "Lavora sul corpo", s: "mid" }, { t: "dai piedi alla testa", s: "serif" }, { t: "Allenamenti su misura", s: "mid" }, { t: "A 360 gradi", s: "lime" }], max: 150, onAt: [4118.9, 4121.0, 4124.0, 4124.95, 4127.1, 4135.5].map((t) => +(s61(t) - s61(4116.1)).toFixed(3)) },
+      { kind: "eweb", v: "title", at: 0, dur: s61(4118.85), kicker: "non è magia", lines: ["Lo facciamo ogni giorno"], box: "e puoi farlo anche tu" },
+      { kind: "eweb", v: "lines", at: s61(4118.85), dur: s61(4140.25) - s61(4118.85), gap: 16, rows: [{ t: "Trova chi", s: "serif" }, { t: "Ti insegna la tecnica", s: "mid" }, { t: "Lavora sul corpo", s: "mid" }, { t: "dai piedi alla testa", s: "serif" }, { t: "Allenamenti su misura", s: "mid" }, { t: "A 360 gradi", s: "lime" }], max: 150, onAt: [4118.9, 4121.0, 4124.0, 4124.95, 4127.1, 4135.5].map((t) => +(s61(t) - s61(4116.1)).toFixed(3)) },
     ],
     sfx: [
-      { at: s61(4116.1), file: "swish", vol: 0.07 },
+      { at: s61(4118.85), file: "swish", vol: 0.07 },
       { at: s61(4135.5), file: "brillantini", vol: 0.06 },
     ],
     cta: ASK("Chi ti ha insegnato a correre?", "Scrivilo nei commenti", "Nessuno, ho iniziato da solo…", ["Nessuno", "Un coach", "Da solo"]),
@@ -1839,7 +1840,7 @@ const W62: ReelDef = {
   title: "Non iniziamo a seguire nessuno se prima non lo vediamo correre",
   cover: { kicker: KICKER, lines: ["Prima di tutto", "ti vediamo correre"], accent: "ti vediamo correre", master: COVER, frame: 780 },
   props: { ...base, master: master("W62-analisi"), segments: SEG62,
-    web: { pip: PIP_DX, views: [] },
+    web: { pip: PIP_DX, pips: [{ at: 352 / 30, box: PIP_ADX_S }, { at: 832 / 30, box: PIP_ADX }], views: [] },
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s62(3312.0), kicker: "il primo passo", lines: ["Prima di tutto"], box: "ti analizziamo" },
       { kind: "eweb", v: "lines", at: s62(3312.0), dur: s62(3327.4) - s62(3312.0), gap: 18, rows: [{ t: "Settimana di onboarding", s: "mid" }, { t: "Questionario da 5 minuti", s: "mid" }, { t: "Il tuo stile di vita", s: "serif" }, { t: "Running analysis", s: "lime" }], max: 150, onAt: [3313.1, 3315.5, 3319.8, 3326.4].map((t) => +(s62(t) - s62(3312.0)).toFixed(3)) },

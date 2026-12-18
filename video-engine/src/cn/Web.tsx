@@ -31,6 +31,18 @@ export const webPanel = (r: WebRect, zone?: [number, number]) => {
   return { x: 540 - w / 2, y: zy + (zh - h) / 2, w, h, s };
 };
 
+/* comandi del lettore video che nel sorgente compaiono in alto a destra (analisi della corsa): da x 1260 fino a y 215 */
+const CTRL = [1260, 215];
+/** etichetta PRIMA/DOPO nell'angolo in alto a destra del pannello: copre i comandi del lettore quando il ritaglio li include */
+const WBadge: React.FC<{ text: string; left: number; bottom: number; w: number }> = ({ text, left, bottom, w }) => {
+  const x = Math.min(Math.max(left, 0), w - 236), h = Math.max(bottom, 88), dopo = /dopo/i.test(text);
+  return (
+    <div style={{ position: "absolute", left: x - 2, top: -2, width: w - x + 4, height: h + 2, borderBottomLeftRadius: 30, background: dopo ? "#3E7A22" : "#A63F26", boxShadow: "0 0 0 4px rgba(244,241,229,0.92)", display: "flex", alignItems: "center", justifyContent: "center", paddingTop: 4 }}>
+      <span style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 60, letterSpacing: 3, color: dopo ? "#C9F24B" : "#F4F1E5", textTransform: "uppercase", lineHeight: 1 }}>{text}</span>
+    </div>
+  );
+};
+
 export const WebStage: React.FC<{ master: string; web: WebCfg; total: number; fade: number; cuts: number[]; grade?: string; video: boolean }> = ({ master, web, total, fade, cuts, grade, video }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig();
   const volume = interpolate(frame, [total - fade, total], [1, 0], CL);
@@ -38,18 +50,20 @@ export const WebStage: React.FC<{ master: string; web: WebCfg; total: number; fa
   let rect: WebRect | null = null, inK = 1, drift = 0;
   if (ci >= 0 && vs[ci].rect) {
     const cur = vs[ci], a = Math.round(cur.at * fps), prev = ci > 0 && vs[ci - 1].rect ? vs[ci - 1] : null, end = ci < vs.length - 1 ? Math.round(vs[ci + 1].at * fps) : total;
-    if (prev) { const mv = Math.round((cur.move ?? 0.7) * fps), k = mv > 0 ? interpolate(frame, [a, a + mv], [0, 1], { ...CL, easing: IO }) : 1; rect = prev.rect!.map((p, j) => p + (cur.rect![j] - p) * k) as WebRect; }
+    if (prev) { const mv = Math.round((cur.move ?? 0.7) * fps), k = mv > 0 ? interpolate(frame, [a, a + mv], [0, 1], cur.lin ? CL : { ...CL, easing: IO }) : 1; rect = prev.rect!.map((p, j) => p + (cur.rect![j] - p) * k) as WebRect; }
     else { rect = cur.rect!; inK = interpolate(frame, [a, a + 14], [0, 1], { ...CL, easing: EX }); }
     drift = interpolate(frame, [a, end], [0, 1], CL);
   }
   const pip = (web.pips ?? []).reduce((b, x) => (frame >= Math.round(x.at * fps) ? x.box : b), web.pip);
   const punch = (cuts.filter((c) => frame >= c).length - 1) % 2 ? 1.1 : 1, ws = WEB.win / pip[2];
   let panel: React.ReactNode = null;
+  const badge = ci >= 0 && vs[ci].rect ? (vs[ci].badge ?? web.badge) : undefined;
   if (rect && video) {
     const b = webPanel(rect, web.zone), z = 1 - 0.035 * drift, dr: WebRect = [rect[0] + (rect[2] * (1 - z)) / 2, rect[1] + (rect[3] * (1 - z)) / 2, rect[2] * z, rect[3] * z], s2 = b.w / dr[2];
     panel = (
       <div style={{ position: "absolute", left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: 34, overflow: "hidden", boxShadow: "0 0 0 4px rgba(244,241,229,0.92), 0 26px 60px rgba(0,0,0,0.5)", transform: `translateY(${((1 - inK) * 54).toFixed(1)}px) scale(${(0.96 + 0.04 * inK).toFixed(4)})` }}>
         <OffthreadVideo muted src={staticFile(master)} style={{ position: "absolute", left: -dr[0] * s2, top: -dr[1] * s2, width: 1920 * s2, height: 1080 * s2, maxWidth: "none" }} />
+        {badge ? <WBadge text={badge} left={(CTRL[0] - dr[0]) * s2} bottom={(CTRL[1] - dr[1]) * s2} w={b.w} /> : null}
       </div>
     );
   }
