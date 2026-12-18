@@ -1066,7 +1066,7 @@ E la corsa è uno strumento potente, che ci ha dato madre natura fin dalla notte
 };
 
 // W35 · la nuova missione (1:10:48-1:11:23): un milione di persone entro il 2036. Tolta la frase sulle figlie (età di due bambine) e le pause lunghe.
-const SEG35 = cut([4247.59, 4268.19], [4271.37, 4273.11], [4275.63, 4278.77], [4280.23, 4282.61]);
+const SEG35 = cut([4247.59, 4268.19], [4271.37, 4273.11], [4275.63, 4278.77], [4280.23, 4282.05]);
 const s35 = (src: number) => fromSrc(src, SEG35);
 const MIL35: WebRect = [370, 195, 1180, 420];
 const W35: ReelDef = {
@@ -1120,7 +1120,7 @@ Quanto ti è costata quella tabella gratis, quell'app da 9 euro al mese, quella 
 };
 
 // W37 · il costo che non arriva in fattura (1:29:07-1:29:52). Parte da «I soldi…» (tolto «Perché poi», taglio stretto).
-const SEG37 = cut([5347.6, 5392.29]);
+const SEG37 = cut([5347.5, 5392.29]);
 const s37 = (src: number) => fromSrc(src, SEG37);
 const W37: ReelDef = {
   id: "W37-fattura",
@@ -1182,7 +1182,7 @@ Il mio ruolo è quello di educare. Non sono qui per esserti simpatico, sono qui 
 };
 
 // W39 · la donna è un atleta diverso (1:52:13-1:52:52, domande e risposte). Tolte le esitazioni lunghe dell'inizio e la frase finale ripetuta.
-const SEG39 = cut([6733.18, 6734.24], [6738.2, 6739.02], [6740.02, 6743.87], [6744.91, 6751.01], [6751.79, 6771.59]);
+const SEG39 = cut([6734.44, 6735.36], [6738.2, 6739.02], [6740.02, 6743.87], [6744.91, 6751.01], [6751.79, 6771.59]);
 const s39 = (src: number) => fromSrc(src, SEG39);
 const W39: ReelDef = {
   id: "W39-donna",

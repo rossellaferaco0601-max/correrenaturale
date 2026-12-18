@@ -1,0 +1,37 @@
+{
+ "id": "W39-donna",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W39-donna.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 6734.44,
+   "to": 6735.3733
+  },
+  {
+   "from": 6738.2,
+   "to": 6739.0333
+  },
+  {
+   "from": 6740.02,
+   "to": 6743.8533
+  },
+  {
+   "from": 6744.91,
+   "to": 6751.01
+  },
+  {
+   "from": 6751.79,
+   "to": 6771.59
+  }
+ ],
+ "crops": {}
+}

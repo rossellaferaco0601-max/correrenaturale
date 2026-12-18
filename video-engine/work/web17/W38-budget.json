@@ -1,0 +1,33 @@
+{
+ "id": "W38-budget",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W38-budget.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 5616.89,
+   "to": 5629.89
+  },
+  {
+   "from": 5644.03,
+   "to": 5651.8967
+  },
+  {
+   "from": 5657.19,
+   "to": 5662.9567
+  },
+  {
+   "from": 5684.6,
+   "to": 5699.1667
+  }
+ ],
+ "crops": {}
+}
