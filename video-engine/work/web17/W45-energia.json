@@ -1,0 +1,29 @@
+{
+ "id": "W45-energia",
+ "src": "public/web17/web17_src.mp4",
+ "out": "public/web17/masters/W45-energia.mp4",
+ "shots": "work/web17_shots.json",
+ "srcSize": [
+  1920,
+  1080
+ ],
+ "blendFrames": 0,
+ "tail": 0.7,
+ "tailLive": 0.2333333333333333,
+ "tailSlow": 3,
+ "segments": [
+  {
+   "from": 4730.44,
+   "to": 4749.54
+  },
+  {
+   "from": 4750.54,
+   "to": 4751.4067
+  },
+  {
+   "from": 4752.26,
+   "to": 4765.3267
+  }
+ ],
+ "crops": {}
+}

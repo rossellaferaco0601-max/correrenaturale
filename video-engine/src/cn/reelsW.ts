@@ -1239,7 +1239,7 @@ Non promettiamo, a chi ha un alluce valgo completamente andato, che tornerà com
 };
 
 // W41 · «la corsa è un cavallo di Troia» (1:56:13-1:56:41, domande e risposte).
-const SEG41 = cut([6973.53, 7000.79]);
+const SEG41 = cut([6973.53, 7000.6]);
 const s41 = (src: number) => fromSrc(src, SEG41);
 const W41: ReelDef = {
   id: "W41-troia",
@@ -1250,7 +1250,7 @@ const W41: ReelDef = {
     elements: [
       { kind: "eweb", v: "title", at: 0, dur: s41(6979.85), kicker: "con noi", lines: ["Non impari", "solo"], box: "a correre" },
       { kind: "eweb", v: "lines", at: s41(6979.85), dur: s41(6991.1) - s41(6979.85), rows: [{ t: "La corsa è un'esca", s: "mid" }, { t: "Un cavallo di Troia", s: "big" }, { t: "per entrare nelle vostre vite", s: "serif" }, { t: "Vi rieduchiamo da esseri umani", s: "lime" }], max: 150, cues: ["un'esca,", "cavallo", "entrare", "rieduchiamo"] },
-      { kind: "eweb", v: "lines", at: s41(6991.45), dur: s41(7000.7) - s41(6991.45), gap: 20, rows: [{ t: "L'abilità motoria", s: "mid" }, { t: "Il corpo", s: "mid" }, { t: "Il piede", s: "mid" }, { t: "La struttura", s: "mid" }, { t: "Un lavoro olistico", s: "lime" }], max: 150, cues: ["sull'abilità", "corpo.", "piede,", "struttura,", "olistico,"] },
+      { kind: "eweb", v: "lines", at: s41(6991.45), dur: s41(7000.55) - s41(6991.45), gap: 20, rows: [{ t: "L'abilità motoria", s: "mid" }, { t: "Il corpo", s: "mid" }, { t: "Il piede", s: "mid" }, { t: "La struttura", s: "mid" }, { t: "Un lavoro olistico", s: "lime" }], max: 150, cues: ["sull'abilità", "corpo.", "piede,", "struttura,", "olistico,"] },
     ],
     sfx: [
       { at: s41(6979.85), file: "swish", vol: 0.07 },
