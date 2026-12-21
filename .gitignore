@@ -56,3 +56,6 @@ video-engine/public/quaderno/bg/
 video-engine/public/web17/
 video-engine/work/web17/tl/
 video-engine/work/web17/*.png
+# serie LC «Leggi la caption» (21/12): sorgenti dal Drive e ritagli (si rifanno con scripts/cap_bg.py), reference di terzi
+video-engine/public/caption/
+video-engine/work/ref2112/
