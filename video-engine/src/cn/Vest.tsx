@@ -11,6 +11,7 @@ import { KIT } from "./Elements57";
    · sotto c'è il video che ha mandato Ross, solo i pezzi senza scritte e in cui Daniele non parla (scripts/g14_bg.sh), a tutto schermo;
    · i capi sono FOTO di capi veri ritagliate come adesivi (Ross, a lavoro iniziato: «metti dei capi veri, non queste illustrazioni
      brutte»): niente disegni; foto generate qui gratis, senza marchi e senza persone (scripts/g14_capi.py);
+   · i capi non si sovrappongono mai tra loro (Ross, a reel visto: «vorrei che gli indumenti non fossero sovrapposti»);
    · quattro righe che entrano una dopo l'altra sotto il titolo, sopra un velo scuro che scende insieme alle righe: Daniele corre
      sempre nella fascia libera tra l'ultima riga e il banner, mai sotto una scritta;
    · niente parlato: niente sottotitoli, niente pannello CTA e niente musica. La CTA è il banner della guida, come in G13;
@@ -23,10 +24,10 @@ const SAIRA = "'Saira Condensed', sans-serif";
 const SERIF = "'Instrument Serif', serif";
 const STICK = "drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 12px 14px rgba(0,0,0,0.45))";
 const SHADOW = "0 3px 0 rgba(24,31,34,0.55), 0 6px 22px rgba(0,0,0,0.6)";
-export const VEST_FPS = 24, VEST_FRAMES = 302;
-const ROW_TOP = 452, ROW_H = 146, BAN_TOP = 1466, BAN_H = 174;
+export const VEST_FPS = 24, VEST_FRAMES = 351;
+const ROW_TOP = 446, ROW_H = 156, BAN_TOP = 1466, BAN_H = 174;
 
-export type VestRow = { at: number; img: string | string[]; name: string; note: string; rot: number; w?: number };
+export type VestRow = { at: number; img: string | string[]; name: string; note: string; rot: number; grow?: number };
 export type VestProps = { title: string; box: string; rows: VestRow[]; word: string; guide: string; bg: string; cover: string; still?: boolean };
 
 export const Vest: React.FC<VestProps> = ({ title, box, rows, word, guide, bg, cover, still }) => {
@@ -36,7 +37,7 @@ export const Vest: React.FC<VestProps> = ({ title, box, rows, word, guide, bg, c
   const sp = (d: number, cfg = { damping: 13, stiffness: 150, mass: 0.7 }) => spring({ frame: frame - d, fps, config: cfg });
   // velo scuro dietro le scritte: arriva fin sotto l'ultima riga entrata (all'inizio copre solo il titolo)
   const veil = rows.reduce((y, r, i) => y + (ROW_TOP + (i + 1) * ROW_H + 24 - y) * Math.min(1, sp(r.at - 3, { damping: 200, stiffness: 120, mass: 1 })), 452);
-  const ban = sp(4);
+  const ban = sp(30);   // il banner entra dopo un secondo: all'inizio Daniele è vicino e i piedi sono lì
   const END = VEST_FRAMES - 3 * fps;   // negli ultimi tre secondi la parola da commentare pulsa
   const pulse = frame > END ? 1 + 0.06 * Math.max(0, Math.sin(((frame - END) / fps) * Math.PI * 1.5)) : 1;
   return (
@@ -55,15 +56,16 @@ export const Vest: React.FC<VestProps> = ({ title, box, rows, word, guide, bg, c
         if (frame < r.at) return null;
         const imgs = Array.isArray(r.img) ? r.img : [r.img];
         const y = ROW_TOP + i * ROW_H;
-        const big = (0.55 + 0.45 * k) * (1 + 0.75 * (1 - set));
+        const big = (0.55 + 0.45 * k) * (1 + (r.grow ?? 0.75) * (1 - set));
         return (
           <div key={i} style={{ position: "absolute", left: 0, top: y, width: 1080, height: ROW_H, zIndex: 10 - i }}>
-            <div style={{ position: "absolute", left: 40, top: (ROW_H - 184) / 2, width: 210, height: 184, display: "flex", alignItems: "center", justifyContent: "center", opacity: Math.min(1, k * 3), transform: `translate(${(1 - set) * 26}px, ${(1 - set) * 22}px) scale(${big}) rotate(${r.rot * set + (1 - k) * 10}deg)`, transformOrigin: "0% 0%" }}>
+            {/* i capi NON si sovrappongono (Ross 21/12): ognuno sta dentro la sua riga, e nella riga con due capi stanno affiancati */}
+            <div style={{ position: "absolute", left: 36, top: 0, width: 236, height: ROW_H, display: "flex", alignItems: "center", justifyContent: "center", gap: 16, opacity: Math.min(1, k * 3), transform: `translate(${(1 - set) * 26}px, ${(1 - set) * 22}px) scale(${big}) rotate(${(1 - k) * 10}deg)`, transformOrigin: "0% 0%" }}>
               {imgs.map((s, j) => (
-                <Img key={j} src={staticFile(s)} style={{ height: imgs.length > 1 ? 114 : 180, width: "auto", objectFit: "contain", filter: STICK, marginLeft: j ? -40 : 0, marginTop: imgs.length > 1 ? (j ? 50 : -44) : 0, transform: imgs.length > 1 ? `rotate(${j ? 7 : -8}deg)` : undefined }} />
+                <Img key={j} src={staticFile(s)} style={{ height: imgs.length > 1 ? 98 : 132, width: "auto", objectFit: "contain", filter: STICK, transform: `rotate(${(imgs.length > 1 ? (j ? 3 : -3) : r.rot) * set}deg)` }} />
               ))}
             </div>
-            <div style={{ position: "absolute", left: 272, top: 4, opacity: Math.min(1, t * 1.6), transform: `translateX(${(1 - t) * 46}px)` }}>
+            <div style={{ position: "absolute", left: 290, top: 9, opacity: Math.min(1, t * 1.6), transform: `translateX(${(1 - t) * 46}px)` }}>
               <div style={{ fontFamily: SAIRA, fontWeight: 900, fontSize: 74, lineHeight: 1, color: BRAND.white, textTransform: "uppercase", textShadow: SHADOW, whiteSpace: "nowrap" }}>
                 <span style={{ color: BRAND.lime, marginRight: 18 }}>{i + 1}</span>{r.name}
               </div>

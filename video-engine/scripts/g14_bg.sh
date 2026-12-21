@@ -3,13 +3,13 @@
 # 24 fotogrammi al secondo) si tengono SOLO i pezzi senza scritte e in cui Daniele non parla: la corsa di spalle dopo il parlato, i due
 # campi larghi d'apertura e i due campi larghi finali. Muto, velocità vera (la composizione è a 24 fps, un fotogramma del sorgente per
 # fotogramma). Ogni pezzo è spostato in verticale di qualche decina di pixel perché Daniele stia sempre nella fascia libera tra le
-# righe dei capi (fino a ~1030 px) e il banner (da 1475 px); il bordo scoperto si riempie con lo stesso fotogramma a specchio
+# righe dei capi (fino a ~1070 px) e il banner (da 1475 px); il bordo scoperto si riempie con lo stesso fotogramma a specchio
 # (cielo o erba uniformi: non si nota, e in alto sta dietro al velo scuro delle scritte).
 # Uso (da video-engine): scripts/g14_bg.sh
 set -e; cd "$(dirname "$0")/.."
 SRC=public/ytcn26/freddo_src.mp4; OUT=public/ytcn26/vest; mkdir -p "$OUT"
 # pezzo: fotogramma d'inizio, fotogramma di fine (escluso), spostamento in giù in pixel (negativo = in su)
-PEZZI=("492 588 40" "0 56 60" "56 101 -20" "613 649 200" "649 719 -25")
+PEZZI=("468 612 50" "0 56 100" "56 101 -20" "613 649 240" "649 720 -25")
 F=""; L=""; i=0
 for p in "${PEZZI[@]}"; do
   set -- $p
