@@ -3,7 +3,7 @@ import { FORMATS } from "./lib/formats";
 import { CNReel, reelDuration } from "./cn/CNReel";
 import { REELS } from "./cn/reels51";
 import { CNCover } from "./cn/CNCover";
-import { Cap } from "./cn/Cap";
+import { Cap, CapCover } from "./cn/Cap";
 import { CAP_REELS } from "./cn/reelsCap";
 import { Quad4, QUAD_FRAMES } from "./cn/Quad4";
 import { Vest, VEST_FPS, VEST_FRAMES } from "./cn/Vest";
@@ -61,7 +61,7 @@ export const RemotionRoot: React.FC = () => (
     {/* serie LC · «Leggi la caption» (21/12): video muto di 7 s + titolo; il contenuto è nella didascalia (src/cn/reelsCap.ts) */}
     {CAP_REELS.flatMap((r) => [
       <Composition key={r.id} id={r.id} component={Cap} width={1080} height={1920} fps={r.fps} durationInFrames={r.frames} defaultProps={r.props} />,
-      <Composition key={`${r.id}-copertina`} id={`${r.id}-copertina`} component={CNCover} width={1080} height={1920} fps={r.fps} durationInFrames={1} defaultProps={{ master: r.props.bg, ...r.cover }} />,
+      <Composition key={`${r.id}-copertina`} id={`${r.id}-copertina`} component={CapCover} width={1080} height={1920} fps={r.fps} durationInFrames={1} defaultProps={{ master: r.props.bg, ...r.cover }} />,
     ])}
     <Composition id="G13-quattro-copertina" component={CNCover} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ master: "ytcn26/masters/G4-casa.mp4", frame: 868, kicker: "Correre al freddo", lines: ["4 esercizi per", "scaldarti in casa"], accent: "scaldarti in casa" }} />
     {LONGS.map((r) => (

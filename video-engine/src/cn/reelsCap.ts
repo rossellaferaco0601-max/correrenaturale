@@ -8,7 +8,7 @@ const CTA = "Commenta PERCORSO e ti mando tutte le info sui percorsi di coaching
 
 export type CapReel = {
   id: string; fps: number; frames: number; props: CapProps;
-  cover: { frame: number; kicker: string; lines: string[]; accent: string; shiftY?: number };
+  cover: { frame: number; kicker: string; lines: string[]; shiftY?: number };   // lines: riga bianca + riga nel riquadro
   tipo: string; giorno: string; fonte: string; cta: string; tema: string; didascalia: string;
 };
 
@@ -17,10 +17,10 @@ const bg = (n: number) => `caption/bg/LC${n}.mp4`;
 export const CAP_REELS: CapReel[] = [
   {
     id: "LC1-lento", fps: 30, frames: 210, tipo: "Guida passo passo", giorno: "Gio Pratico", fonte: "YTCN 38", cta: "PERCORSO",
-    props: { bg: bg(1), lines: ["Corri sempre"], box: "troppo forte?", sub: "Il test per capirlo, senza orologio", pos: "alto", tagY: 612 },
-    cover: { shiftY: -0.22, frame: 20, kicker: "Guida passo passo", lines: ["Corri sempre", "troppo forte?"], accent: "troppo forte?" },
+    props: { bg: bg(1), lines: ["Corri troppo forte?"], box: "Come te ne accorgi", sub: "Un test semplice, senza orologio", pos: "alto", tagY: "sotto" },
+    cover: { shiftY: -0.22, frame: 20, kicker: "Guida passo passo", lines: ["Corri troppo forte?", "Scoprilo così"] },
     tema: "Come capire, solo con il naso e le sensazioni, se si sta correndo all'intensità giusta: bocca chiusa, il segnale di quando si esagera, lo sforzo tra 3 e 4 su 10 e la sensazione di poter correre «praticamente all'infinito».",
-    didascalia: `Corri sempre troppo forte? Te lo dice il naso, non l'orologio.
+    didascalia: `Corri troppo forte? Ecco come te ne accorgi: un test semplice, senza orologio.
 
 Per correre meglio, più a lungo e più forte, devi prima imparare a correre più lentamente. Non un lento qualsiasi: una bassa intensità attiva, consapevole e di qualità. La maggior parte delle persone invece corre sempre troppo forte, anche quando dovrebbe rigenerarsi.
 
@@ -39,10 +39,10 @@ Salva il reel e provalo alla prossima uscita. Vuoi un percorso costruito su di t
   },
   {
     id: "LC2-cervello", fps: 30, frames: 210, tipo: "Lista pratica", giorno: "Lun Scientifico", fonte: "YTCN 33", cta: "PERCORSO",
-    props: { bg: bg(2), lines: ["Cosa succede", "al tuo cervello"], box: "quando corri", sub: "Sei effetti, da subito e negli anni", pos: "alto", top: 226 },
-    cover: { shiftY: -0.22, frame: 200, kicker: "Lista pratica", lines: ["Il tuo cervello", "quando corri"], accent: "quando corri" },
+    props: { bg: bg(2), lines: ["Cosa succede", "al tuo cervello"], box: "quando corri", sub: "6 effetti, nel breve|e nel lungo periodo", pos: "alto", top: 226 },
+    cover: { shiftY: -0.22, frame: 200, kicker: "Lista pratica", lines: ["Il cervello", "quando corri"] },
     tema: "Sei effetti della corsa sul cervello, da quelli che si sentono subito a quelli che arrivano negli anni: benessere dopo la corsa, BDNF, lucidità, la corsa prima del lavoro, umore, nuove cellule anche in età avanzata.",
-    didascalia: `Cosa succede al tuo cervello quando corri? Sei effetti, da quelli che senti subito a quelli che arrivano negli anni.
+    didascalia: `Cosa succede al tuo cervello quando corri? 6 effetti, nel breve e nel lungo periodo.
 
 1. Il benessere dopo la corsa. Quella sensazione di euforia, di relax e di benessere è il risultato di un potente meccanismo naturale del tuo corpo.
 2. Il «fertilizzante» del cervello. La corsa stimola la produzione di BDNF, un fattore che favorisce la crescita di nuovi neuroni nell'ippocampo, la zona che regola memoria e apprendimento.
@@ -59,14 +59,14 @@ Salva il reel per quando ti manca la voglia di uscire. ${CTA}
   },
   {
     id: "LC3-orario", fps: 30, frames: 210, tipo: "Mito da sfatare", giorno: "Mar Educativo", fonte: "YTCN 30", cta: "PERCORSO",
-    props: { bg: bg(3), lines: ["Mattina o sera?"], box: "Conta un'altra cosa", sub: "Il mito dell'orario perfetto", pos: "alto" },
-    cover: { shiftY: -0.22, frame: 100, kicker: "Mito da sfatare", lines: ["L'orario perfetto", "per correre"], accent: "per correre" },
+    props: { bg: bg(3), lines: ["Mattina o sera?"], box: "Non esiste l'ora perfetta", sub: "Come scegliere il momento|più adatto a te", pos: "alto" },
+    cover: { shiftY: -0.22, frame: 100, kicker: "Mito da sfatare", lines: ["Mattina o sera?", "L'ora perfetta non esiste"] },
     tema: "Il mito dell'orario perfetto: il momento migliore per correre è quello in cui si può correre. Contano la costanza, un orario proprio, la libertà di cambiarlo e l'ascolto del corpo.",
-    didascalia: `Mattina o sera: qual è l'orario perfetto per correre? Non esiste.
+    didascalia: `Mattina o sera? Non esiste l'ora perfetta per correre. Ecco come scegliere il momento più adatto a te.
 
 Il momento migliore per correre è quello in cui puoi correre. Non c'è una regola universale, perché ciò che conta davvero è far conciliare la corsa con la tua vita personale e professionale.
 
-Quello che conta, punto per punto:
+Come sceglierlo, punto per punto:
 
 1. La costanza. La chiave per migliorare come runner non è l'orario in cui corri, ma la costanza con cui lo fai.
 2. Un orario tuo. Se ne hai la possibilità, scegline uno e cerca di rispettarlo: allenarsi sempre alla stessa ora può sincronizzare l'orologio biologico.
@@ -81,10 +81,10 @@ E tu quando corri? Scrivilo nei commenti. ${CTA}
   },
   {
     id: "LC4-feste", fps: 30, frames: 210, tipo: "Check-list", giorno: "Gio Pratico", fonte: "YTCN 28", cta: "PERCORSO",
-    props: { bg: bg(4), lines: ["Feste in arrivo:"], box: "non perdere il ritmo", sub: "La check-list per continuare a muoverti", pos: "alto", tagY: 1532 },
-    cover: { shiftY: -0.22, frame: 30, kicker: "Check-list", lines: ["Feste: non perdere", "il ritmo"], accent: "il ritmo" },
+    props: { bg: bg(4), lines: ["Feste in arrivo?"], box: "Mantieni il tuo ritmo", sub: "Una check-list per restare attivo|anche a Natale", pos: "alto", tagY: 1532 },
+    cover: { shiftY: -0.22, frame: 30, kicker: "Check-list", lines: ["Feste in arrivo?", "Mantieni il ritmo"] },
     tema: "La check-list per continuare a muoversi durante le feste: un minimo di 2-3 uscite, allenamenti spezzati, la sveglia presto, la corsa come momento di festa.",
-    didascalia: `Feste in arrivo: come non perdere il ritmo.
+    didascalia: `Feste in arrivo? Mantieni il tuo ritmo: una check-list per restare attivo anche a Natale.
 
 Tra pranzi, viaggi e parenti la routine salta. Ma anche se non riesci a mantenere il tuo programma abituale, non devi far saltare tutto. La check-list:
 
@@ -102,10 +102,10 @@ Salva il reel e tienilo a portata di mano per le prossime settimane. ${CTA}
   },
   {
     id: "LC5-mani", fps: 30, frames: 210, tipo: "Errori da evitare", giorno: "Mer Problem/Solution", fonte: "YTCN 36", cta: "PERCORSO",
-    props: { bg: bg(5), lines: ["2 errori con le mani"], box: "che ti rubano energia", sub: "E come tenerle mentre corri", pos: "alto" },
-    cover: { frame: 100, kicker: "Errori da evitare", lines: ["2 errori", "con le mani"], accent: "con le mani" },
+    props: { bg: bg(5), lines: ["2 errori con le mani"], box: "che ti fanno correre contratto", sub: "Come tenerle rilassate|mentre corri", pos: "alto" },
+    cover: { frame: 100, kicker: "Errori da evitare", lines: ["2 errori", "con le mani"] },
     tema: "Il problema: mani troppo rigide (tensione, spalle alte, energia sprecata) o troppo molli (busto destabilizzato). La risposta: mani rilassate ma attive, come se sostenessero qualcosa di delicato. Chiusura: osservarsi alla prossima uscita.",
-    didascalia: `Due errori con le mani che ti rubano energia mentre corri.
+    didascalia: `2 errori con le mani che ti fanno correre contratto, o scomposto. E come tenerle rilassate mentre corri.
 
 1. Mani troppo rigide. Una mano rigida crea tensione in tutto il corpo: spalle alte, braccia bloccate ed energia sprecata. Molti runner pensano che per correre forte si debba essere più contratti e potenti. In realtà più ti contrai, più consumi energia inutilmente.
 
@@ -121,10 +121,10 @@ Salva il reel e riguardalo prima di uscire. ${CTA}
   },
   {
     id: "LC6-trenta", fps: 30, frames: 201, tipo: "Lista pratica", giorno: "Lun Scientifico", fonte: "YTCN 31", cta: "PERCORSO",
-    props: { bg: bg(6), lines: ["30 minuti di corsa", "al giorno:"], box: "cosa cambia", sub: "Sette benefici per il tuo corpo", pos: "basso" },
-    cover: { frame: 60, kicker: "Lista pratica", lines: ["30 minuti di corsa", "al giorno"], accent: "al giorno" },
+    props: { bg: bg(6), lines: ["30 minuti di corsa", "al giorno"], box: "Cosa cambia davvero?", sub: "7 effetti sul corpo da conoscere", pos: "basso" },
+    cover: { frame: 60, kicker: "Lista pratica", lines: ["30 minuti di corsa", "Cosa cambia?"] },
     tema: "Sette cose che cambiano correndo con regolarità: umore, calorie, ginocchia, cuore, cervello, sonno, forma fisica. Con la condizione che mette Daniele: allenarsi nel modo corretto.",
-    didascalia: `30 minuti di corsa al giorno: cosa cambia nel tuo corpo.
+    didascalia: `30 minuti di corsa al giorno: cosa cambia davvero? 7 effetti sul corpo da conoscere.
 
 1. L'umore. Sarai più felice. E non serve correre veloce: anche chi corre a una velocità simile a una camminata può percepire un gran miglioramento.
 2. Le calorie. A parità di tempo la corsa è l'attività che ne fa bruciare di più, seconda solo allo sci di fondo.
@@ -142,12 +142,14 @@ Salva il reel per i giorni in cui cerchi una scusa. Vuoi iniziare nel modo giust
   },
   {
     id: "LC7-fiatone", fps: 30, frames: 229, tipo: "Errori da evitare", giorno: "Mer Problem/Solution", fonte: "YTCN 51", cta: "PERCORSO",
-    props: { bg: bg(7), lines: ["Fiatone dopo", "pochi minuti?"], box: "2 errori da evitare", sub: "Non è il tuo corpo che non è adatto", pos: "basso" },
-    cover: { frame: 130, kicker: "Errori da evitare", lines: ["Fiatone dopo", "pochi minuti?"], accent: "pochi minuti?" },
+    props: { bg: bg(7), lines: ["Hai il fiatone", "dopo pochi minuti?"], box: "Evita questi 2 errori", sub: "Due errori comuni da riconoscere|prima di mollare", pos: "basso" },
+    cover: { frame: 130, kicker: "Errori da evitare", lines: ["Fiatone dopo", "pochi minuti?"] },
     tema: "Il problema: il fiatone dopo pochi minuti, che spesso è il segno di una corsa fuori controllo. La risposta: non partire troppo veloce e imparare a correre più piano, a bocca chiusa. Chiusura: «Non serve spingere di più, serve respirare meglio».",
-    didascalia: `Fiatone dopo pochi minuti? Non è il tuo corpo che non è adatto: è solo che nessuno ti ha mai insegnato a respirare nel modo giusto.
+    didascalia: `Hai il fiatone dopo pochi minuti? Prima di mollare, evita questi 2 errori.
 
-Il fiatone non è solo un segno che non sei ben allenato. Molto spesso è un segno che stai correndo fuori controllo. I due errori da evitare:
+Non è il tuo corpo che non è adatto: è solo che nessuno ti ha mai insegnato a respirare nel modo giusto.
+
+Il fiatone non è solo un segno che non sei ben allenato. Molto spesso è un segno che stai correndo fuori controllo. I due errori comuni da riconoscere:
 
 1. Partire troppo veloce. Il respiro si scompone, il cervello va in allarme e ti ferma. È come voler far girare un motore in quinta appena lo accendi: non regge. Ti serve imparare a usare le marce giuste.
 
@@ -163,12 +165,12 @@ Salva il reel e provaci alla prossima corsa. ${CTA}
   },
   {
     id: "LC8-normale", fps: 30, frames: 169, tipo: "Mito da sfatare", giorno: "Mar Educativo", fonte: "YTCN 22", cta: "PERCORSO",
-    props: { bg: bg(8), lines: ["«Chi corre prima", "o poi si fa male»"], box: "Falso", sub: "Perché non è normale, e cosa cambia", pos: "basso" },
-    cover: { frame: 40, kicker: "Mito da sfatare", lines: ["«Chi corre", "si fa male»"], accent: "si fa male»" },
-    tema: "Il mito «chi corre prima o poi si fa male»: accettarlo abbassa gli standard, l'esempio del ciclista che cade a ogni uscita, la corsa che deve migliorare la vita, la prevenzione come investimento.",
-    didascalia: `«Chi corre prima o poi si fa male.» Falso.
+    props: { bg: bg(8), lines: ["Chi corre si fa male?"], box: "Non è inevitabile", sub: "Gli infortuni non sono|una tappa obbligata", pos: "basso" },
+    cover: { frame: 40, kicker: "Mito da sfatare", lines: ["Chi corre", "si fa male?"] },
+    tema: "Farsi male correndo non è inevitabile: accettare il «prima o poi succede» abbassa gli standard, l'esempio del ciclista che cade a ogni uscita, la corsa che deve migliorare la vita, la prevenzione come investimento.",
+    didascalia: `Chi corre si fa male? Non è inevitabile: gli infortuni non sono una tappa obbligata.
 
-«Fa parte del gioco», «gli infortuni sono inevitabili»: lo senti dire ovunque. Ma non è normale farsi male, e non dovrebbe essere accettabile per nessuno. Ecco perché:
+«Chi corre prima o poi si fa male», «fa parte del gioco»: lo senti dire ovunque. Ma non è normale farsi male, e non dovrebbe essere accettabile per nessuno. Ecco perché:
 
 1. Accettare fastidi, dolori e infortuni come inevitabili abbassa gli standard: smetti di cercare soluzioni preventive.
 2. Se un ciclista cadesse a ogni uscita non diremmo che è normale: diremmo che c'è qualcosa di sbagliato nel modo in cui va in bicicletta. Per la corsa vale lo stesso.
@@ -183,10 +185,10 @@ Mandalo a chi ti dice che «tanto prima o poi succede». ${CTA}
   },
   {
     id: "LC9-veloce", fps: 25, frames: 175, tipo: "Lista pratica", giorno: "Mar Educativo", fonte: "YTCN 32", cta: "PERCORSO",
-    props: { bg: bg(9), lines: ["Vuoi correre", "più veloce?"], box: "Lavora su 3 cose", sub: "Senza allenamenti massacranti", pos: "alto" },
-    cover: { frame: 100, kicker: "Lista pratica", lines: ["3 cose per correre", "più veloce"], accent: "più veloce" },
+    props: { bg: bg(9), lines: ["Vuoi correre", "più veloce?"], box: "Lavora su 3 aspetti", sub: "Senza trasformare ogni uscita|in una gara", pos: "alto", top: 226, bgY: 70 },
+    cover: { frame: 100, kicker: "Lista pratica", lines: ["3 leve per", "correre più veloce"] },
     tema: "I tre pilastri della velocità secondo il metodo: la tecnica («software»), il corpo («hardware») e il sistema energetico. Niente allenamenti distruttivi: pazienza e metodo.",
-    didascalia: `Vuoi correre più veloce? Lavora su tre cose, senza allenamenti massacranti.
+    didascalia: `Vuoi correre più veloce? Lavora su 3 aspetti, senza trasformare ogni uscita in una gara.
 
 Non serve spingere al massimo né fare ripetute o allenamenti distruttivi. E non esiste un allenamento magico che ti renda veloce da un giorno all'altro. La velocità si costruisce su tre pilastri:
 
@@ -204,10 +206,10 @@ Salva il reel. Vuoi lavorarci con un percorso su misura? ${CTA}
   },
   {
     id: "LC10-domande", fps: 25, frames: 175, tipo: "Domande e risposte", giorno: "Mar Educativo", fonte: "YTCN 33", cta: "PERCORSO",
-    props: { bg: bg(10), lines: ["Quando, quanto", "e come correre"], box: "per stare bene?", sub: "Quattro domande, quattro risposte", pos: "basso" },
-    cover: { frame: 60, kicker: "Domande e risposte", lines: ["Quando, quanto", "e come correre"], accent: "e come correre" },
+    props: { bg: bg(10), lines: ["Quando, quanto", "e come correre"], box: "per stare bene?", sub: "4 domande, 4 risposte pratiche", pos: "basso" },
+    cover: { frame: 60, kicker: "Domande e risposte", lines: ["Quando, quanto", "e come correre"] },
     tema: "Le quattro risposte di Daniele a chi corre per stare bene: quando (il momento che funziona per te), quante volte (2-3, poi 4-5 senza stress), per quanto (da 10 minuti, meglio 30), a che intensità (bassa, respirando con il naso).",
-    didascalia: `Quando, quanto e come correre per stare bene? Quattro domande, quattro risposte.
+    didascalia: `Quando, quanto e come correre per stare bene? 4 domande, 4 risposte pratiche.
 
 Quando? Non c'è un momento giusto per tutti: l'importante è trovare quello che funziona meglio per te e renderlo parte della tua routine.
 
@@ -223,10 +225,10 @@ Hai un'altra domanda? Scrivila nei commenti. ${CTA}
   },
   {
     id: "LC11-prezzi", fps: 25, frames: 175, tipo: "Lista pratica", giorno: "Mer Problem/Solution", fonte: "YTCN 22", cta: "PERCORSO",
-    props: { bg: bg(11), lines: ["Un infortunio", "non ti costa solo"], box: "giorni di stop", sub: "I cinque prezzi che non vedi", pos: "alto", top: 226, tagX: 600 },
-    cover: { frame: 60, kicker: "Lista pratica", lines: ["I 5 prezzi", "di un infortunio"], accent: "di un infortunio" },
-    tema: "Il problema: un infortunio costa molto più dei giorni di stop (vita quotidiana, testa, forma, progressi, ricadute). La risposta: la prevenzione come investimento. Chiusura: vale anche per i fastidi che ci si porta dietro.",
-    didascalia: `Un infortunio non ti costa solo qualche giorno di stop. I cinque prezzi che non vedi:
+    props: { bg: bg(11), lines: ["Un infortunio", "non costa solo tempo"], box: "5 costi nascosti", sub: "Le conseguenze che spesso|non consideri", pos: "alto", top: 226, tagX: 600, bgY: 50 },
+    cover: { frame: 60, kicker: "Lista pratica", lines: ["5 costi nascosti", "di un infortunio"] },
+    tema: "Il problema: un infortunio non costa solo tempo, ha cinque costi nascosti (vita quotidiana, testa, forma, progressi, ricadute). La risposta: la prevenzione come investimento. Chiusura: vale anche per i fastidi che ci si porta dietro.",
+    didascalia: `Un infortunio non costa solo tempo. I 5 costi nascosti, cioè le conseguenze che spesso non consideri:
 
 1. La vita di tutti i giorni. Può rendere difficili azioni come salire le scale, guidare o anche solo portare a spasso il cane.
 2. La testa. Non poter correre per settimane o mesi porta frustrazione, senso di colpa e perdita di motivazione.
@@ -244,10 +246,10 @@ Salva il reel. Vuoi smettere di rincorrere gli infortuni? ${CTA}
   },
   {
     id: "LC12-regola", fps: 25, frames: 175, tipo: "Consigli strategici", giorno: "Gio Pratico", fonte: "YTCN 32", cta: "PERCORSO",
-    props: { bg: bg(12), lines: ["La regola", "del 70-80 %"], box: "per correre più forte", sub: "Perché devi andare piano più spesso", pos: "alto", top: 226 },
-    cover: { shiftY: -0.1, frame: 60, kicker: "Consigli strategici", lines: ["La regola", "del 70-80 %"], accent: "del 70-80 %" },
+    props: { bg: bg(12), lines: ["La regola del 70–80%"], box: "per correre più forte", sub: "Perché la corsa facile conta|più di quanto pensi", pos: "alto" },
+    cover: { shiftY: -0.1, frame: 60, kicker: "Consigli strategici", lines: ["La regola", "del 70–80%"] },
     tema: "Perché per andare più veloce bisogna passare la maggior parte del tempo a correre piano: le tre marce aerobiche, i tre perché, e come applicare la regola del 70-80 %.",
-    didascalia: `La regola del 70-80 %: per correre più forte devi correre piano più spesso.
+    didascalia: `La regola del 70–80% per correre più forte: perché la corsa facile conta più di quanto pensi.
 
 La base per sostenere la velocità è un motore aerobico potente. E il motore aerobico si costruisce con le marce basse: la corsa rigenerante, la corsa aerobica in zona 2 e la corsa aerobica intensiva.
 
@@ -257,7 +259,7 @@ Perché funziona:
 3. Riduce il rischio di infortuni, grazie a un carico di allenamento graduale.
 
 Come applicarla:
-- Dedica almeno il 70-80 % del tuo allenamento alle marce aerobiche.
+- Dedica almeno il 70–80% del tuo allenamento alle marce aerobiche.
 - Aumenta progressivamente il volume delle tue uscite, ascoltando il tuo corpo.
 - Le sessioni più intense vengono dopo, e solo se il tuo corpo è pronto a sostenerle.
 
@@ -267,18 +269,19 @@ Salva il reel e controlla la tua settimana: quanto del tuo allenamento è davver
   },
   {
     id: "LC13-cadenza", fps: 25, frames: 180, tipo: "Guida passo passo", giorno: "Gio Pratico", fonte: "YTCN 32", cta: "PERCORSO",
-    props: { bg: bg(13), lines: ["Quanti passi fai", "in un minuto?"], box: "Allena la cadenza", sub: "La guida con il metronomo", pos: "alto" },
-    cover: { frame: 90, kicker: "Guida passo passo", lines: ["Allena", "la cadenza"], accent: "la cadenza" },
-    tema: "Come allenare la cadenza con un'app metronomo: 170-180 bpm, da uno a tre minuti per sessione, ascolto del ritmo e leggerezza del passo; il metronomo è uno strumento educativo, non va tenuto sempre acceso.",
-    didascalia: `Quanti passi fai in un minuto? Si chiama cadenza, e si allena con un metronomo.
+    props: { bg: bg(13), lines: ["Quanti passi fai", "in un minuto?"], box: "Scopri la tua cadenza", sub: "Come misurarla e allenarla|con il metronomo", pos: "alto" },
+    cover: { frame: 90, kicker: "Guida passo passo", lines: ["Misura", "la tua cadenza"] },
+    tema: "Come misurare la cadenza (i passi in un minuto) e allenarla con un'app metronomo: 170-180 bpm, da uno a tre minuti per sessione, ascolto del ritmo e leggerezza del passo; il metronomo è uno strumento educativo, non va tenuto sempre acceso.",
+    didascalia: `Quanti passi fai in un minuto? Scopri la tua cadenza: come misurarla e allenarla con il metronomo.
 
 La velocità dipende da due fattori: la lunghezza del passo e la cadenza, cioè il numero di passi al minuto. Ecco come lavorarci, passo passo:
 
-1. Scarica un'app metronomo sul telefono.
-2. Imposta un ritmo tra 170 e 180 bpm.
-3. Usalo per brevi intervalli durante l'allenamento: uno, massimo tre minuti per sessione.
-4. Concentrati sull'ascolto del ritmo e sulla leggerezza del passo.
-5. Poi spegnilo. Non devi correre sempre con il metronomo acceso: è uno strumento educativo, serve ad allenare la tua percezione del ritmo.
+1. Misurala: conta i passi che fai in un minuto di corsa. Quel numero è la tua cadenza.
+2. Scarica un'app metronomo sul telefono.
+3. Imposta un ritmo tra 170 e 180 bpm.
+4. Usalo per brevi intervalli durante l'allenamento: uno, massimo tre minuti per sessione.
+5. Concentrati sull'ascolto del ritmo e sulla leggerezza del passo.
+6. Poi spegnilo. Non devi correre sempre con il metronomo acceso: è uno strumento educativo, serve ad allenare la tua percezione del ritmo.
 
 L'obiettivo è trovare un equilibrio che ti permetta di migliorare senza stressare inutilmente il corpo.
 
@@ -288,10 +291,10 @@ Salva il reel e provalo alla prossima uscita. ${CTA}
   },
   {
     id: "LC14-ginocchia", fps: 25, frames: 150, tipo: "Miti da sfatare", giorno: "Lun Scientifico", fonte: "YTCN 31", cta: "PERCORSO",
-    props: { bg: bg(14), lines: ["«Correre rovina", "le ginocchia»"], box: "e altri 4 miti", sub: "Le idee sbagliate, una per una", pos: "basso" },
-    cover: { frame: 60, kicker: "Miti da sfatare", lines: ["«Correre rovina", "le ginocchia»"], accent: "le ginocchia»" },
+    props: { bg: bg(14), lines: ["Correre rovina", "le ginocchia?"], box: "e altri 4 miti", sub: "Cinque convinzioni sulla corsa|da rivedere", pos: "basso" },
+    cover: { frame: 60, kicker: "Miti da sfatare", lines: ["Correre rovina", "le ginocchia?"] },
     tema: "Cinque idee sbagliate sulla corsa ribaltate da Daniele: le ginocchia, l'impatto, l'andare forte, la corsa come semplice sport, il «basta uscire a correre».",
-    didascalia: `«Correre rovina le ginocchia» e altre quattro idee da rivedere.
+    didascalia: `Correre rovina le ginocchia? E altri 4 miti: cinque convinzioni sulla corsa da rivedere.
 
 1. «Correre rovina le ginocchia.» Gli studi dicono il contrario: i runner, soprattutto se corrono bene, soffrono meno di dolori al ginocchio rispetto a chi non corre.
 2. «L'impatto fa male.» È proprio nell'impatto con il terreno che il corpo avvia il processo di ricostruzione di massa ossea. A una condizione: quell'impatto bisogna saperlo sfruttare a proprio vantaggio, non subirlo.
@@ -307,12 +310,10 @@ Mandalo a chi te lo ripete da anni. ${CTA}
   },
   {
     id: "LC15-eta", fps: 25, frames: 190, tipo: "Miti da sfatare", giorno: "Lun Scientifico", fonte: "Longevità", cta: "PERCORSO",
-    props: { bg: bg(15), lines: ["Non smetti di correre", "perché invecchi."], box: "Invecchi perché smetti", sub: "Cinque idee da cambiare su corsa ed età", pos: "basso" },
-    cover: { frame: 60, kicker: "Miti da sfatare", lines: ["Invecchi perché", "smetti di correre"], accent: "smetti di correre" },
-    tema: "Cinque idee da cambiare su corsa ed età: la corsa non è uno strumento per bruciare calorie, invecchiare non è solo il tempo che passa, non basta uscire a correre, rallentare è intelligenza, non servono maratone.",
-    didascalia: `Non si smette di correre perché si invecchia. Si invecchia perché si smette di correre.
-
-Cinque idee da cambiare su corsa ed età:
+    props: { bg: bg(15), lines: ["Invecchiare significa", "smettere di correre?"], box: "5 miti da sfatare", sub: "Cosa cambia davvero nella corsa|con l'età", pos: "basso" },
+    cover: { frame: 60, kicker: "Miti da sfatare", lines: ["Corsa ed età", "5 miti da sfatare"] },
+    tema: "Cinque miti da sfatare su corsa ed età: la corsa non è uno strumento per bruciare calorie, invecchiare non è solo il tempo che passa, non basta uscire a correre, rallentare è intelligenza, non servono maratone.",
+    didascalia: `Invecchiare significa smettere di correre? No. 5 miti da sfatare, per capire cosa cambia davvero nella corsa con l'età:
 
 1. «La corsa serve a bruciare calorie.» Smetti di pensarla come uno strumento per bruciare calorie, o per fare il tempo sulla mezza maratona.
 2. «Invecchiare è il tempo che passa.» Non è il tempo che passa: sono le centrali energetiche del corpo, i mitocondri, che smettono di fare il loro lavoro come dovrebbero.
@@ -326,10 +327,10 @@ Salva il reel e mandalo a chi pensa di essere «troppo vecchio per iniziare». $
   },
   {
     id: "LC16-muro", fps: 30, frames: 159, tipo: "Guida passo passo", giorno: "Gio Pratico", fonte: "CCB", cta: "PERCORSO",
-    props: { bg: bg(16), lines: ["Il test del muro"], box: "bastano 20 secondi", sub: "Per sentire com'è la tua postura", pos: "basso" },
-    cover: { frame: 60, kicker: "Guida passo passo", lines: ["Il test", "del muro"], accent: "del muro" },
+    props: { bg: bg(16), lines: ["Il test del muro"], box: "in 20 secondi", sub: "Un modo semplice per osservare|la tua postura", pos: "basso" },
+    cover: { frame: 60, kicker: "Guida passo passo", lines: ["Il test", "del muro"] },
     tema: "Il test del muro in quattro passi (talloni al battiscopa, nuca al muro, un passo avanti, corsa sul posto per 20 secondi) per sentire quanto il corpo si è allontanato dalla postura naturale.",
-    didascalia: `Fai questo test contro un muro: bastano 20 secondi.
+    didascalia: `Il test del muro in 20 secondi: un modo semplice per osservare la tua postura.
 
 Otto ore seduto alla scrivania, il telefono in mano con la testa piegata in avanti, scarpe che costringono i piedi: mano a mano i muscoli si indeboliscono, le articolazioni si irrigidiscono e i tendini perdono elasticità. E il corpo si abitua a una postura che non è la sua.
 
@@ -350,10 +351,10 @@ Provalo e scrivi nei commenti com'è andata. ${CTA}
   },
   {
     id: "LC17-riscaldamento", fps: 30, frames: 210, tipo: "Guida passo passo", giorno: "Gio Pratico", fonte: "YTCN 26", cta: "FREDDO (guida «Come scaldarsi quando fa freddo»)",
-    props: { bg: bg(17), lines: ["Fuori fa freddo?"], box: "Scaldati in casa", sub: "5 minuti, 4 esercizi, prima di uscire", pos: "alto" },
-    cover: { frame: 100, kicker: "Correre al freddo", lines: ["Scaldati in casa", "in 5 minuti"], accent: "in 5 minuti" },
+    props: { bg: bg(17), lines: ["Fuori fa freddo?"], box: "Preparati in casa", sub: "4 esercizi in 5 minuti,|prima di uscire", pos: "alto" },
+    cover: { frame: 100, kicker: "Correre al freddo", lines: ["Scaldati in casa", "in 5 minuti"] },
     tema: "Il riscaldamento di cinque minuti da fare in casa prima di uscire al freddo: mountain climber, ponte per i glutei, affondi, jumping jack, poi i primi minuti fuori a intensità molto bassa.",
-    didascalia: `Fuori fa freddo? Scaldati in casa: bastano 5 minuti, prima di uscire.
+    didascalia: `Fuori fa freddo? Preparati in casa: 4 esercizi in 5 minuti, prima di uscire.
 
 Fallo già vestito, in casa o in un'area riparata. Il circuito:
 
@@ -372,10 +373,10 @@ Salva il reel per la prossima uscita al freddo. Vuoi la guida completa? Commenta
   },
   {
     id: "LC18-domani", fps: 30, frames: 210, tipo: "Guida passo passo", giorno: "Gio Pratico", fonte: "Longevità", cta: "PERCORSO",
-    props: { bg: bg(18), lines: ["3 cose da fare", "da domani"], box: "anche se non corri", sub: "Per accendere il motore aerobico", pos: "alto", tagY: 1532 },
-    cover: { shiftY: -0.2, frame: 30, kicker: "Guida passo passo", lines: ["3 cose da fare", "da domani"], accent: "da domani" },
+    props: { bg: bg(18), lines: ["3 cose da fare da domani"], box: "anche se non corri", sub: "Per iniziare a migliorare il fiato,|un passo alla volta", pos: "alto", tagY: 1532 },
+    cover: { shiftY: -0.2, frame: 30, kicker: "Guida passo passo", lines: ["3 cose da fare", "anche se non corri"] },
     tema: "Tre azioni semplici per cominciare, anche senza correre: dieci minuti di camminata respirando dal naso, qualche minuto di corsa facile, lo squat completo per 30 secondi.",
-    didascalia: `Tre cose da fare da domani, anche se oggi non corri.
+    didascalia: `3 cose da fare da domani, anche se non corri. Per iniziare a migliorare il fiato, un passo alla volta.
 
 1. Cammina almeno 10 minuti respirando solo dal naso. Dopo pranzo è uno dei momenti migliori. Sembra poco, ma è un segnale potentissimo: stai accendendo il motore aerobico.
 
@@ -391,10 +392,10 @@ Salva il reel e comincia domani. ${CTA}
   },
   {
     id: "LC19-inizio", fps: 30, frames: 210, tipo: "Guida passo passo", giorno: "Mar Educativo", fonte: "YTCN 31", cta: "PERCORSO",
-    props: { bg: bg(19), lines: ["Vuoi iniziare", "a correre?"], box: "Parti da qui", sub: "Sette passi per non farti male", pos: "alto", tagY: 1532 },
-    cover: { shiftY: -0.22, frame: 60, kicker: "Guida passo passo", lines: ["Vuoi iniziare", "a correre?"], accent: "a correre?" },
+    props: { bg: bg(19), lines: ["Vuoi iniziare a correre?"], box: "Parti da questi 7 passi", sub: "Le basi per cominciare|con gradualità", pos: "alto", tagY: 1532 },
+    cover: { shiftY: -0.22, frame: 60, kicker: "Guida passo passo", lines: ["Vuoi iniziare", "a correre?"] },
     tema: "I sette passi di Daniele per chi parte da zero: imparare a correre, carico graduale, corsa e camminata alternate, nessuna vergogna ad andare piano, cura del corpo partendo dai piedi, mai in affanno, farsi seguire.",
-    didascalia: `Vuoi iniziare a correre? Parti da qui: sette passi per non farti male.
+    didascalia: `Vuoi iniziare a correre? Parti da questi 7 passi: le basi per cominciare con gradualità.
 
 1. Per prima cosa, impara a correre.
 2. Aumenta il carico gradualmente: non strafare all'inizio. Datti tempo, sii paziente.
@@ -412,12 +413,12 @@ Salva il reel e mandalo a chi vuole cominciare. ${CTA}
   },
   {
     id: "LC20-sveglio", fps: 30, frames: 210, tipo: "Check-list", giorno: "Gio Pratico", fonte: "YTCN 30", cta: "PERCORSO",
-    props: { bg: bg(20), lines: ["Corri appena", "sveglio?"], box: "5 attenzioni", sub: "La check-list del mattino presto", pos: "alto" },
-    cover: { shiftY: -0.22, frame: 20, kicker: "Check-list", lines: ["Corri appena", "sveglio?"], accent: "sveglio?" },
-    tema: "Le cinque attenzioni per chi corre al mattino presto: riscaldamento più lungo, intensità adattata, niente sedute intense appena svegli, idratazione e pasto dopo, sonno.",
-    didascalia: `Corri appena sveglio? La check-list del mattino presto.
+    props: { bg: bg(20), lines: ["Corri appena", "sveglio?"], box: "5 cose da sapere", sub: "La check-list prima della corsa|del mattino", pos: "alto" },
+    cover: { shiftY: -0.22, frame: 20, kicker: "Check-list", lines: ["Corri appena", "sveglio?"] },
+    tema: "Le cinque cose da sapere per chi corre al mattino presto: riscaldamento più lungo, intensità adattata, niente sedute intense appena svegli, idratazione e pasto dopo, sonno.",
+    didascalia: `Corri appena sveglio? 5 cose da sapere: la check-list prima della corsa del mattino.
 
-Appena svegli il corpo è meno predisposto alle attività ad alta intensità. Cinque attenzioni:
+Appena svegli il corpo è meno predisposto alle attività ad alta intensità. Quindi:
 
 - Riscaldamento più lungo rispetto al resto della giornata.
 - Intensità adattata, per un'esperienza più piacevole e meno stressante per il corpo.
