@@ -4,6 +4,7 @@ import { CNReel, reelDuration } from "./cn/CNReel";
 import { REELS } from "./cn/reels51";
 import { CNCover } from "./cn/CNCover";
 import { Quad4, QUAD_FRAMES } from "./cn/Quad4";
+import { Vest, VEST_FPS, VEST_FRAMES } from "./cn/Vest";
 import { CNLong, longDuration } from "./cn/CNLong";
 import { LONGS } from "./cn/long";
 import { RSReel, rsDuration } from "./rs/RSReel";
@@ -45,6 +46,16 @@ export const RemotionRoot: React.FC = () => (
     ))}
     {/* G13 · reel veloce a schermo diviso in quattro (i quattro esercizi del circuito, muti) con banner della guida */}
     <Composition id="G13-quattro" component={Quad4} durationInFrames={QUAD_FRAMES} {...reel} defaultProps={{ kicker: "Prima di correre al freddo", title: ["4 esercizi", "per scaldarti in casa"], guide: ["e scarica la guida gratuita"], word: "CIRCUITO" }} />
+    {/* G14 · reel-infografica «Correre al freddo: come vestirsi» (21/12): video di Daniele sotto, capi veri come adesivi, banner della guida */}
+    {[false, true].map((still) => (
+      <Composition key={`g14${still}`} id={still ? "G14-vestirsi-fermo" : "G14-vestirsi"} component={Vest} width={1080} height={1920} fps={VEST_FPS} durationInFrames={still ? 1 : VEST_FRAMES} defaultProps={{ still, bg: "ytcn26/vest/bg.mp4", cover: "ytcn26/vest/guida.jpg", title: "Correre al freddo", box: "Come vestirsi", word: "FREDDO", guide: "e scarica la guida completa", rows: [
+        { at: 17, img: "ytcn26/vest/base.png", name: "Base termica", note: "traspirante, tecnica da corsa", rot: -5 },
+        { at: 55, img: "ytcn26/vest/gilet.png", name: "Strato leggero", note: "isolante, tipo gilet antivento", rot: 4 },
+        { at: 98, img: "ytcn26/vest/giacca.png", name: "Strato esterno", note: "antivento e idrorepellente", rot: -4 },
+        { at: 140, img: ["ytcn26/vest/guanti.png", "ytcn26/vest/cappello.png"], name: "Mani e testa", note: "guanti, fascia o cappello", rot: 3 },
+      ] }} />
+    ))}
+    <Composition id="G14-vestirsi-copertina" component={CNCover} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ master: "ytcn26/vest/bg.mp4", frame: 36, shiftY: -0.2, kicker: "Correre al freddo", lines: ["Come vestirsi", "a strati"], accent: "a strati" }} />
     <Composition id="G13-quattro-copertina" component={CNCover} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ master: "ytcn26/masters/G4-casa.mp4", frame: 868, kicker: "Correre al freddo", lines: ["4 esercizi per", "scaldarti in casa"], accent: "scaldarti in casa" }} />
     {LONGS.map((r) => (
       <Composition key={r.id} id={r.id} component={CNLong} durationInFrames={longDuration(r.props)} width={1920} height={1080} fps={30} defaultProps={r.props} />
