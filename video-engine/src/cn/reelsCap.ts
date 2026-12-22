@@ -432,4 +432,77 @@ Salva il reel per la prossima sveglia presto. ${CTA}
 
 #correrenaturale #corsa #running #correrealmattino #allenamento`,
   },
+  // --- 22/12: tre titoli nuovi dati da Ross (numerazione sua: LC43-LC45); didascalie sempre e solo con parole di Daniele ---
+  {
+    id: "LC43-stretching", fps: 30, frames: 210, tipo: "Domande e risposte", giorno: "Mar Educativo", fonte: "YTCN 26 e YTCN 30", cta: "PERCORSO",
+    props: { bg: bg(43), lines: ["Devi fare stretching"], box: "prima di correre?", sub: "Statico o dinamico: cosa cambia", pos: "alto", tagY: 1532 },
+    cover: { shiftY: -0.2, frame: 60, kicker: "Domande e risposte", lines: ["Devi fare stretching", "prima di correre?"] },
+    tema: "Che cosa fare prima e che cosa dopo la corsa: prima un riscaldamento di movimento (cinque minuti di esercizi mirati, più lungo al mattino e al freddo), dopo il defaticamento e lo stretching, con lo squat naturale per 3-4 minuti. Daniele non usa le parole «statico» e «dinamico».",
+    didascalia: `Devi fare stretching prima di correre? Statico o dinamico: ecco cosa cambia tra il prima e il dopo.
+
+Prima di correre il corpo ha bisogno di una preparazione mirata, e non solo di qualche saltello prima di partire: serve a evitare infortuni e a garantire una corsa fluida e piacevole. Il defaticamento e lo stretching, invece, vengono dopo la corsa.
+
+Prima di correre: movimento.
+- Bastano 5 minuti di movimenti ed esercizi mirati per riscaldare il corpo dall'interno, aumentare la circolazione e prepararlo al meglio.
+- Un circuito di esempio: mountain climber, ponte per i glutei, affondi, jumping jack.
+- Lo scopo non è affaticarsi, è solo scaldarsi.
+- Al mattino presto fai un riscaldamento più lungo: dopo il riposo notturno muscoli, tendini e articolazioni possono essere più rigidi.
+- Poi parti sempre a un'intensità bassa e costante.
+
+Dopo la corsa: defaticamento e stretching.
+- Concentrati su esercizi semplici ma potenti. Il movimento post corsa più potente per l'essere umano è lo squat naturale: bastano 3-4 minuti.
+- Quando fa molto freddo, fallo in un ambiente chiuso o quantomeno riparato.
+- Questo piccolo rituale migliora il recupero e aiuta a prevenire quei fastidiosi indolenzimenti che affliggono molti corridori.
+
+Salva il reel e provalo alla prossima uscita. ${CTA}
+
+#correrenaturale #corsa #running #stretching #riscaldamento`,
+  },
+  {
+    id: "LC44-dolori", fps: 25, frames: 175, tipo: "Mito da sfatare", giorno: "Mar Educativo", fonte: "YTCN 22, YTCN 32, YTCN 38 e YTCN 51", cta: "PERCORSO",
+    props: { bg: bg(44), lines: ["Se non hai dolori"], box: "non ti sei allenato?", sub: "Perché la fatica|non misura i progressi", pos: "alto" },
+    cover: { shiftY: -0.1, frame: 60, kicker: "Mito da sfatare", lines: ["Se non hai dolori", "non ti sei allenato?"] },
+    tema: "L'idea che senza dolori e fatica non ci si sia allenati: una mentalità che abbassa gli standard. Non serve spingere al massimo, correre sempre troppo forte accumula solo stress, senza recupero la fatica rallenta i progressi; conta la costanza.",
+    didascalia: `Se non hai dolori non ti sei allenato? No. La fatica non misura i progressi.
+
+Viviamo in una società che ha normalizzato il dolore e l'infortunio, quasi come a dire che se non hai fastidi, dolori o infortuni stai sbagliando qualcosa. Ecco perché questa idea non funziona:
+
+1. Accettare fastidi e dolori come inevitabili abbassa gli standard: smetti di cercare soluzioni preventive.
+2. Per migliorare non serve spingere al massimo né fare allenamenti distruttivi.
+3. La maggior parte delle persone corre sempre troppo forte, anche quando dovrebbe rigenerarsi. E così il corpo non migliora, anzi accumula solo stress.
+4. Se non recuperi, la fatica si accumula e rallenti i progressi.
+5. Il corpo si allena per gradi, non per forza di volontà.
+
+Che cosa conta davvero, allora? La costanza. Non importa cosa fai oggi o domani: conta cosa fai ogni settimana, ogni mese e ogni anno.
+
+La corsa dovrebbe migliorare la tua vita, non danneggiarla.
+
+Mandalo a chi misura l'allenamento da quanto è distrutto dopo. ${CTA}
+
+#correrenaturale #corsa #running #allenamento #recupero`,
+  },
+  {
+    id: "LC45-alimentazione", fps: 30, frames: 180, tipo: "Domande e risposte", giorno: "Mar Educativo", fonte: "YTCN 38, YTCN 30 e YTCN 28", cta: "PERCORSO",
+    props: { bg: bg(45), lines: ["Devi mangiare"], box: "prima di ogni corsa?", sub: "Dipende da durata,|intensità e obiettivo", pos: "alto", tagY: "sotto" },
+    cover: { shiftY: -0.22, frame: 20, kicker: "Domande e risposte", lines: ["Devi mangiare", "prima di ogni corsa?"] },
+    tema: "Non c'è una regola uguale per tutti: dipende da come il corpo usa il carburante. Grassi a bassa intensità e carboidrati quando l'intensità sale, il digiuno al mattino per chi non è abituato, la corsa prima di un pasto importante, la flessibilità metabolica. Daniele non dice mai «devi» o «non devi» mangiare prima.",
+    didascalia: `Devi mangiare prima di ogni corsa? Dipende da durata, intensità e obiettivo.
+
+Non c'è una regola uguale per tutti. Quello che aiuta è capire come il corpo usa il carburante.
+
+L'intensità. Nella camminata e nella corsa lenta il corpo dovrebbe usare soprattutto i grassi, la nostra fonte di energia più abbondante e stabile. Mano a mano che l'intensità si alza passa sempre di più ai carboidrati, che danno energia più rapidamente ma sono limitati.
+
+La durata. Un corpo che ha imparato a usare bene i grassi può correre a lungo senza esaurire le scorte energetiche, con meno rischio di crolli improvvisi e di crisi di fame.
+
+L'obiettivo. Se cerchi intensità elevate, attenzione al digiuno: al mattino presto i livelli di glicogeno sono ridotti e, se non sei abituato a correre a digiuno, puoi avere una sensazione di affaticamento precoce o performance inferiori. Se invece vuoi usare la corsa prima di un pasto importante, non serve una corsa intensa: 30-40 minuti a ritmo rigenerante sono sufficienti.
+
+In ogni caso:
+- Cura l'alimentazione: se non dai al corpo il carburante giusto, non può funzionare bene.
+- Idratati adeguatamente e pianifica un pasto equilibrato dopo l'allenamento.
+- Dedica la maggior parte del tempo alla bassa intensità. Non vuol dire rinunciare ai carboidrati: vuol dire migliorare la flessibilità metabolica, cioè la capacità di cambiare marcia tra grassi e zuccheri senza crisi energetiche.
+
+Salva il reel. Vuoi capire cosa funziona per te? ${CTA}
+
+#correrenaturale #corsa #running #alimentazione #energia`,
+  },
 ];

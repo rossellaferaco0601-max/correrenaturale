@@ -18,7 +18,7 @@ const ff = (...a: string[]) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", 
 (async () => {
   if (mode === "schede") {   // schede per la dashboard, nel formato fisso (riga in grassetto + un paragrafo)
     const righe = CAP_REELS.map((r) => `**${r.id.replace("-", " ")} · ${r.giorno} · CTA ${r.cta}**\n${r.tipo} (da ${r.fonte}). Titolo a schermo: «${[...r.props.lines, r.props.box].join(" ")}». ${r.tema}\n`);
-    writeFileSync("../video-editing/consegne/caption/SCHEDE.md", `## Reel «Leggi la caption» (serie LC, ${CAP_REELS.length} reel, 21/12)\n\n${righe.join("\n")}`);
+    writeFileSync("../video-editing/consegne/caption/SCHEDE.md", `## Reel «Leggi la caption» (serie LC, ${CAP_REELS.length} reel, dal 21/12; LC43-LC45 il 22/12)\n\n${righe.join("\n")}`);
     console.log("schede scritte:", CAP_REELS.length); process.exit(0);
   }
   const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public"), symlinkPublicDir: true } as any);

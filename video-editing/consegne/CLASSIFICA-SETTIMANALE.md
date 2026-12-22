@@ -7,9 +7,7 @@ Schema di Ross (9/11): **Lunedì Scientifico** (cosa dice la ricerca, autorevole
 Regola: a ogni consegna di nuovi reel, aggiornare questa tabella (giorno, descrizione del tema, CTA finale) e riportarla in chat.
 Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching personalizzato, tranne WORKSHOP (date del prossimo workshop dal vivo) e, dal 21/11, STRATI e CIRCUITO (guide da scaricare della serie G).
 
-## Reel «Leggi la caption» (serie LC, 20 reel, 21/12)
-
-Formato chiesto da Ross il 21/12 con una reference: video muto di circa 7 secondi di Daniele che gira in ciclo, titolo-gancio a schermo, e tutto il contenuto nella didascalia (lista pratica, errori da evitare, consigli strategici, guida passo passo, check-list, domande e risposte, miti da sfatare). I contenuti vengono solo dai video di Daniele già trascritti. Niente parlato, niente sottotitoli, niente musica, nessun pannello CTA: l'invito è nella didascalia. Parola unica: **PERCORSO** (LC17 usa **FREDDO** con la guida «Come scaldarsi quando fa freddo»). Versione v2 (21/12 sera): titoli e copertine con le correzioni di Ross e grafica del brand kit di novembre. File in `video-engine/out/caption/consegna/` (`LCn-nome_v2.mp4`), copertine e didascalie in `consegne/caption/`.
+## Reel «Leggi la caption» (serie LC, 23 reel, dal 21/12; LC43-LC45 il 22/12)
 
 **LC1 lento · Gio Pratico · CTA PERCORSO**
 Guida passo passo (da YTCN 38). Titolo a schermo: «Corri troppo forte? Come te ne accorgi». Come capire, solo con il naso e le sensazioni, se si sta correndo all'intensità giusta: bocca chiusa, il segnale di quando si esagera, lo sforzo tra 3 e 4 su 10 e la sensazione di poter correre «praticamente all'infinito».
@@ -70,6 +68,15 @@ Guida passo passo (da YTCN 31). Titolo a schermo: «Vuoi iniziare a correre? Par
 
 **LC20 sveglio · Gio Pratico · CTA PERCORSO**
 Check-list (da YTCN 30). Titolo a schermo: «Corri appena sveglio? 5 cose da sapere». Le cinque cose da sapere per chi corre al mattino presto: riscaldamento più lungo, intensità adattata, niente sedute intense appena svegli, idratazione e pasto dopo, sonno.
+
+**LC43 stretching · Mar Educativo · CTA PERCORSO**
+Domande e risposte (da YTCN 26 e YTCN 30). Titolo a schermo: «Devi fare stretching prima di correre?». Che cosa fare prima e che cosa dopo la corsa: prima un riscaldamento di movimento (cinque minuti di esercizi mirati, più lungo al mattino e al freddo), dopo il defaticamento e lo stretching, con lo squat naturale per 3-4 minuti. Daniele non usa le parole «statico» e «dinamico».
+
+**LC44 dolori · Mar Educativo · CTA PERCORSO**
+Mito da sfatare (da YTCN 22, YTCN 32, YTCN 38 e YTCN 51). Titolo a schermo: «Se non hai dolori non ti sei allenato?». L'idea che senza dolori e fatica non ci si sia allenati: una mentalità che abbassa gli standard. Non serve spingere al massimo, correre sempre troppo forte accumula solo stress, senza recupero la fatica rallenta i progressi; conta la costanza.
+
+**LC45 alimentazione · Mar Educativo · CTA PERCORSO**
+Domande e risposte (da YTCN 38, YTCN 30 e YTCN 28). Titolo a schermo: «Devi mangiare prima di ogni corsa?». Non c'è una regola uguale per tutti: dipende da come il corpo usa il carburante. Grassi a bassa intensità e carboidrati quando l'intensità sale, il digiuno al mattino per chi non è abituato, la corsa prima di un pasto importante, la flessibilità metabolica. Daniele non dice mai «devi» o «non devi» mangiare prima.
 
 ## Webinar del 17 novembre 2026 · «Il nuovo coaching di Correre Naturale» (serie W, 65 reel, dal 17/12; W50-W65 analisi della corsa, 18/12)
 
