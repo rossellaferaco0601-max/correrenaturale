@@ -18,7 +18,7 @@ const ff = (...a: string[]) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", 
 (async () => {
   if (mode === "schede") {   // schede per la dashboard, nel formato fisso (riga in grassetto + un paragrafo)
     const righe = CAP_REELS.map((r) => `**${r.id.replace("-", " ")} · ${r.giorno} · CTA ${r.cta}**\n${r.tipo} (da ${r.fonte}). Titolo a schermo: «${[...r.props.lines, r.props.box].join(" ")}». ${r.tema}\n`);
-    writeFileSync("../video-editing/consegne/caption/SCHEDE.md", `## Reel «Leggi la caption» (serie LC, ${CAP_REELS.length} reel, dal 21/12; LC43-LC45 il 22/12)\n\n${righe.join("\n")}`);
+    writeFileSync("../video-editing/consegne/caption/SCHEDE.md", `## Reel «Leggi la caption» (serie LC, ${CAP_REELS.length} reel, dal 21/12; LC21-LC45 «i dubbi dei runner» il 22/12)\n\n${righe.join("\n")}`);
     console.log("schede scritte:", CAP_REELS.length); process.exit(0);
   }
   const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public"), symlinkPublicDir: true } as any);
@@ -47,8 +47,9 @@ const ff = (...a: string[]) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", 
       ff("-i", raw, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", fin);
       rmSync(raw);
       await still(`${r.id}-copertina`, 0, `${OUT}/${r.id}_copertina.jpg`, 1);
-      writeFileSync(`${OUT}/${r.id}_didascalia.txt`, r.didascalia + "\n");
-      copyFileSync(`${OUT}/${r.id}_copertina.jpg`, `${DOC}/${r.id}_copertina.jpg`); copyFileSync(`${OUT}/${r.id}_didascalia.txt`, `${DOC}/${r.id}_didascalia.txt`);
+      copyFileSync(`${OUT}/${r.id}_copertina.jpg`, `${DOC}/${r.id}_copertina.jpg`);
+      // didascalia vuota = nei video Daniele non risponde al titolo: non si scrive nessun file (si chiede una fonte a Ross)
+      if (r.didascalia) { writeFileSync(`${OUT}/${r.id}_didascalia.txt`, r.didascalia + "\n"); copyFileSync(`${OUT}/${r.id}_didascalia.txt`, `${DOC}/${r.id}_didascalia.txt`); }
       console.log("pronto", fin, r.didascalia.length, "caratteri di didascalia");
     }
   } else console.log("uso: cap_out.ts fogli [ID …] | consegna v1 [ID …]");

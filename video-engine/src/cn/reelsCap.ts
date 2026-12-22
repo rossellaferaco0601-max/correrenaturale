@@ -432,6 +432,446 @@ Salva il reel per la prossima sveglia presto. ${CTA}
 
 #correrenaturale #corsa #running #correrealmattino #allenamento`,
   },
+  // --- 22/12: seconda serie, «i dubbi dei runner» (LC21-LC42, titoli dati da Ross). Didascalie sempre e solo con parole di Daniele:
+  //     dove nei video non c'è la risposta al titolo (LC27, LC37, LC38, LC39) la didascalia resta vuota e si chiede a Ross una fonte. ---
+  {
+    id: "LC21-allenato", fps: 30, frames: 210, tipo: "Dubbi di chi inizia", giorno: "Mar Educativo", fonte: "Longevità, YTCN 31 e YTCN 51", cta: "PERCORSO",
+    props: { bg: bg(21), lines: ["Devi essere già allenato"], box: "per iniziare a correre?", sub: "Da dove partire|se sei completamente sedentario", pos: "alto", tagY: "sotto" },
+    cover: { shiftY: -0.25, frame: 150, kicker: "Dubbi di chi inizia", lines: ["Devi essere già allenato", "per iniziare a correre?"] },
+    tema: "Si parte da dove si è: prima la camminata (10 minuti respirando dal naso), poi qualche minuto di corsa facile alternata alla camminata, carico graduale, cura del corpo a partire dai piedi. Con l'avvertenza di Daniele: non basta uscire a correre, prima ci si allena per correre.",
+    didascalia: `Devi essere già allenato per iniziare a correre? No: si parte da dove sei adesso, anche se oggi sei completamente fermo.
+
+Anche se oggi non ti sembra così, anche tu sei nato per correre. Solo che non basta uscire a correre: prima bisogna allenarsi per correre, poi si corre per allenarsi. Ecco da dove partire.
+
+1. Cammina. Esci e cammina almeno 10 minuti respirando solo dal naso. Sembra poco, ma è un segnale potentissimo: stai accendendo il motore aerobico.
+2. Se già cammini, inserisci qualche minuto di corsa facile. Facile vuol dire che respirare dal naso basta. Se il naso non basta, torni a camminare. Senza fretta e senza ascoltare l'ego.
+3. All'inizio alterna qualche minuto di corsa a qualche minuto di camminata, in base al tuo livello di partenza.
+4. Aumenta il carico gradualmente, non strafare all'inizio. Datti tempo e sii paziente.
+5. Prenditi cura del tuo corpo a 360 gradi: parti dalla salute dei piedi e recupera forza, elasticità e mobilità.
+
+Non avere né paura né vergogna nell'andare piano e nel migliorare al tuo ritmo. Il corpo si allena per gradi, non per forza di volontà.
+
+Salva il reel per la tua prima uscita. ${CTA}
+
+#correrenaturale #corsa #running #iniziareacorrere #camminata`,
+  },
+  {
+    id: "LC22-primavolta", fps: 30, frames: 210, tipo: "Dubbi di chi inizia", giorno: "Gio Pratico", fonte: "YTCN 51, Longevità, YTCN 31 e YTCN 38", cta: "PERCORSO",
+    props: { bg: bg(22), lines: ["Quanto devi correre"], box: "la prima volta?", sub: "Non serve resistere|fino allo sfinimento", pos: "alto", tagY: "sotto" },
+    cover: { shiftY: -0.22, frame: 110, kicker: "Dubbi di chi inizia", lines: ["Quanto devi correre", "la prima volta?"] },
+    tema: "Le prime uscite: camminata, qualche minuto di corsa facile, poi 20-30 minuti alternando corsa e camminata con il naso come guida; sforzo 3-4 su 10, carico graduale. Daniele non dà un numero per «la prima volta».",
+    didascalia: `Quanto devi correre la prima volta? Non serve resistere fino allo sfinimento: si parte per gradi.
+
+La corsa non è un test di resistenza: è un dialogo tra te e il tuo corpo. Quando inizi il tuo obiettivo non è la velocità, è costruire resistenza e insegnare al corpo a gestire l'energia.
+
+Come fare:
+- Se oggi sei fermo, comincia camminando: almeno 10 minuti respirando solo dal naso.
+- Poi inserisci qualche minuto di corsa facile. Facile vuol dire che respirare dal naso basta.
+- Quando inizi a correre: un'uscita di 20 o 30 minuti respirando solo dal naso. Ogni volta che senti di perdere il controllo, cammina. Quando torni a respirare con calma, riparti.
+- Lo sforzo giusto, su una scala da 1 a 10, sta tra 3 e 4: non devi mai avere la sensazione di essere in difficoltà.
+- Aumenta il carico gradualmente e non strafare all'inizio.
+
+Questa alternanza di corsa e camminata è l'allenamento perfetto per costruire capacità aerobica. Il corpo si allena per gradi, non per forza di volontà.
+
+Salva il reel e provalo alla prossima uscita. ${CTA}
+
+#correrenaturale #corsa #running #iniziareacorrere #respirazione`,
+  },
+  {
+    id: "LC23-camminare", fps: 30, frames: 210, tipo: "Dubbi di chi inizia", giorno: "Mar Educativo", fonte: "YTCN 38, Longevità, YTCN 51 e YTCN 31", cta: "PERCORSO",
+    props: { bg: bg(23), lines: ["Se cammini durante la corsa"], box: "stai sbagliando?", sub: "Quando alternare|corsa e camminata", pos: "alto" },
+    cover: { shiftY: -0.18, frame: 100, kicker: "Dubbi di chi inizia", lines: ["Se cammini durante la corsa", "stai sbagliando?"] },
+    tema: "La camminata non è una sconfitta ma «uno strumento potentissimo»: si cammina quando il naso non basta più o si perde il controllo del respiro, si riparte quando il respiro torna calmo. «Non è debolezza, è intelligenza biologica».",
+    didascalia: `Se cammini durante la corsa stai sbagliando? No. Camminare è uno strumento, non una sconfitta.
+
+Molti considerano la camminata una sconfitta. La verità è che camminare è uno strumento potentissimo per migliorare la resistenza, ridurre il carico e costruire una base solida.
+
+Quando alternare corsa e camminata:
+- Quando il naso non basta più. Il naso è il limitatore naturale dell'essere umano: se mentre corri non riesci a respirare solo dal naso, molto probabilmente stai andando troppo forte. Rallenta o cammina.
+- Quando senti di perdere il controllo del respiro: cammina, e quando torni a respirare con calma riparti.
+- All'inizio: alterna qualche minuto di corsa a qualche minuto di camminata, in base al tuo livello di partenza.
+- A inizio uscita: un breve periodo di camminata o di corsa molto leggera prepara tendini, articolazioni e muscoli.
+
+Questa alternanza è l'allenamento perfetto per costruire capacità aerobica. Rallentare o camminare non è debolezza: è intelligenza biologica.
+
+Mandalo a chi si vergogna di camminare. ${CTA}
+
+#correrenaturale #corsa #running #camminata #respirazione`,
+  },
+  {
+    id: "LC24-risultati", fps: 30, frames: 210, tipo: "Dubbi di chi inizia", giorno: "Mar Educativo", fonte: "YTCN 38, YTCN 51, YTCN 30, YTCN 31, YTCN 33 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(24), lines: ["Quanto tempo serve"], box: "per vedere i risultati?", sub: "Le prime settimane|di adattamento", pos: "alto", tagY: "sotto" },
+    cover: { shiftY: -0.25, frame: 60, kicker: "Dubbi di chi inizia", lines: ["Quanto tempo serve", "per vedere i risultati?"] },
+    tema: "I tempi dei risultati: alcuni benefici arrivano subito, «in poco tempo» si corre più lontano se si impara a respirare e rallentare, il corpo da corsa non si costruisce in due settimane; contano costanza e regolarità. Daniele non dà un numero di settimane.",
+    didascalia: `Quanto tempo serve per vedere i risultati? Alcune cose arrivano subito, altre si costruiscono nel tempo.
+
+Subito. Alcuni benefici della corsa arrivano fin da subito. Gli effetti sul cervello, per esempio, si manifestano in tempi diversi: immediati, a breve termine e a lungo termine.
+
+In poco tempo. Se impari a respirare, a rallentare e ad ascoltare il tuo corpo, in poco tempo correrai più lontano, con più energia e meno sforzo.
+
+Nel tempo. Un corpo pronto per i tuoi obiettivi non si costruisce in una settimana, in due settimane o in 20 giorni. E i danni fatti in anni non si risolvono in due settimane: servono pazienza e costanza. I tendini restano allenabili per tutta la vita, se rispetti i tempi biologici.
+
+Che cosa conta di più? La regolarità. Il nostro corpo è come un orologio: più siamo costanti, più ci adattiamo e miglioriamo. Non importa cosa fai oggi o domani: conta cosa fai ogni settimana, ogni mese e ogni anno.
+
+Datti tempo, sii paziente e goditi il viaggio. La corsa, quella vera, si costruisce nel tempo.
+
+Salva il reel per i giorni in cui hai fretta. ${CTA}
+
+#correrenaturale #corsa #running #costanza #allenamento`,
+  },
+  {
+    id: "LC25-lentamente", fps: 30, frames: 210, tipo: "Dubbi di chi inizia", giorno: "Mar Educativo", fonte: "YTCN 38, YTCN 51, YTCN 32, YTCN 31 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(25), lines: ["Corri troppo lentamente?"], box: "Non è un problema", sub: "Perché il ritmo non è tutto", pos: "alto" },
+    cover: { shiftY: -0.12, frame: 30, kicker: "Dubbi di chi inizia", lines: ["Corri troppo lentamente?", "Non è un problema"] },
+    tema: "Perché andare piano non è un problema: la maggior parte corre troppo forte, il 70-80 % dell'allenamento va nelle marce aerobiche, la velocità arriva dopo. Con la precisazione di Daniele: un lento «attivo, consapevole e di qualità», non piano tanto per fare.",
+    didascalia: `Corri troppo lentamente? Non è un problema. Il ritmo non è tutto.
+
+Molti pensano che per migliorare bisogna spingere di più. In realtà bisogna imparare a correre più piano.
+
+Perché:
+1. La maggior parte delle persone corre sempre troppo forte, anche quando dovrebbe rigenerarsi. E così il corpo non migliora, anzi accumula solo stress.
+2. Per diventare più efficiente devi dedicare la maggior parte del tempo a intensità basse: almeno il 70-80 % dell'allenamento. Così alleni il motore aerobico e costruisci resistenza vera e duratura.
+3. Gestire le intensità non vuol dire andare a un passo al chilometro: quel giorno puoi essere stanco, aver dormito poco, avere lo stress alto.
+4. La velocità arriva dopo: mano a mano aumenterà, ma in modo sostenibile e sano.
+
+Attenzione: non si parla di correre piano tanto per fare. Si parla di un lento attivo, consapevole e di qualità, in cui riesci a respirare con il naso senza andare in affanno.
+
+Non avere né paura né vergogna nell'andare piano e nel migliorare al tuo ritmo. Correre bene non significa necessariamente andare forte: significa andare lontano ed essere sostenibili.
+
+Mandalo a chi si sente sempre l'ultimo del gruppo. ${CTA}
+
+#correrenaturale #corsa #running #corsalenta #allenamento`,
+  },
+  {
+    id: "LC26-naso", fps: 25, frames: 170, tipo: "Dubbi durante la corsa", giorno: "Gio Pratico", fonte: "YTCN 51, YTCN 38 e YTCN 26", cta: "PERCORSO",
+    props: { bg: bg(26), lines: ["Devi respirare"], box: "solo dal naso?", sub: "Come respirare quando corri", pos: "alto" },
+    cover: { shiftY: -0.1, frame: 60, kicker: "Dubbi durante la corsa", lines: ["Devi respirare", "solo dal naso?"] },
+    tema: "La respirazione nasale nella corsa facile: perché il naso (filtro e regolatore del ritmo), che cosa fare se viene voglia di aprire la bocca, il «naso bianco» e i tre esercizi con i numeri. Daniele non dice quando è giusto aprire la bocca.",
+    didascalia: `Devi respirare solo dal naso? Nella corsa facile sì. Ecco come respirare quando corri.
+
+Il naso è il filtro e il regolatore naturale del respiro: ti obbliga a mantenere un ritmo sostenibile, ti aiuta a usare l'ossigeno in modo efficiente, stimola il diaframma e calma il sistema nervoso.
+
+Come fare:
+- Durante la corsa chiudi la bocca. Se ti viene voglia di aprirla, rallenta o cammina: così il corpo impara mano a mano a trovare il suo ritmo naturale.
+- Se riesci a respirare esclusivamente dal naso, in modo fluido e senza sforzo, sei nel range aerobico giusto.
+- Naso bianco: respira dal naso facendo meno rumore possibile.
+- Parti sempre a un'intensità bassa e costante, senza andare in affanno fin da subito.
+
+Tre esercizi per allenare il respiro:
+1. Respirazione nasale controllata: bocca chiusa, inspira dal naso per 3 o 4 secondi ed espira dal naso per 4 o 5 secondi. Fai 10 respiri così.
+2. Pause respiratorie: dopo una normale espirazione trattieni il respiro per qualche secondo, poi riprendi a respirare dal naso. 5 o 10 volte, senza forzare.
+3. Respirazione ritmica: cammina o corri piano respirando dal naso, inspira per 3 passi ed espira per 4.
+
+All'inizio può risultare difficile, soprattutto se non sei abituato. Ma puoi allenare la respirazione proprio come alleni i muscoli. Non serve spingere di più, serve respirare meglio.
+
+Salva il reel e prova gli esercizi oggi. ${CTA}
+
+#correrenaturale #corsa #running #respirazione #respirazionenasale`,
+  },
+  {
+    id: "LC27-fianco", fps: 25, frames: 135, tipo: "Dubbi durante la corsa", giorno: "Mer Problem/Solution", fonte: "nessun video: Daniele non ne parla", cta: "PERCORSO",
+    props: { bg: bg(27), lines: ["Ti punge il fianco"], box: "mentre corri?", sub: "Perché succede e cosa puoi fare", pos: "alto" },
+    cover: { shiftY: -0.1, frame: 40, kicker: "Dubbi durante la corsa", lines: ["Ti punge il fianco", "mentre corri?"] },
+    tema: "DIDASCALIA DA SCRIVERE: in nessuno dei video trascritti Daniele parla della fitta al fianco (né del perché, né di che cosa fare). Video e copertina sono pronti; serve una risposta o un video di Daniele sul tema.",
+    didascalia: "",
+  },
+  {
+    id: "LC28-gambe", fps: 25, frames: 140, tipo: "Dubbi durante la corsa", giorno: "Mer Problem/Solution", fonte: "YTCN 51, YTCN 30, YTCN 26, YTCN 38 e YTCN 36", cta: "PERCORSO",
+    props: { bg: bg(28), lines: ["Gambe pesanti"], box: "dopo pochi minuti?", sub: "Le possibili cause|da conoscere", pos: "alto" },
+    cover: { shiftY: -0.05, frame: 90, kicker: "Dubbi durante la corsa", lines: ["Gambe pesanti", "dopo pochi minuti?"] },
+    tema: "Le cause della fatica che arriva nei primi minuti secondo Daniele: partenza troppo veloce, rigidità e riscaldamento, carburante, recupero, sonno e stress, tensione inutile. Daniele non usa mai l'espressione «gambe pesanti»: parla di fatica precoce.",
+    didascalia: `Gambe pesanti dopo pochi minuti? Quando la fatica arriva subito, le cause possibili sono diverse. Eccole.
+
+1. Parti troppo veloce. Se parti troppo veloce il respiro si scompone, il cervello va in allarme e ti ferma. È come far girare un motore in quinta appena lo accendi: non regge.
+2. Sei rigido. Dopo una notte di riposo muscoli e articolazioni possono essere più rigidi e meno pronti: al mattino serve un riscaldamento più lungo.
+3. Salti il riscaldamento. Un breve periodo di camminata o di corsa molto leggera prepara tendini, articolazioni e muscoli, ed eviti di sprecare energia per scaldarti nei primi chilometri.
+4. Il carburante. Al mattino presto i livelli di glicogeno sono ridotti: se non sei abituato a correre a digiuno puoi avere una sensazione di affaticamento precoce.
+5. Il recupero. Se non recuperi, la fatica si accumula. E contano anche il sonno e lo stress: ci sono giorni in cui sei stanco o hai dormito poco.
+6. La tensione inutile. Più ti contrai, più consumi energia inutilmente.
+
+La fatica non è solo una questione di gambe, ma di come gestisci il carburante che hai dentro.
+
+Ti ci ritrovi? Salva il reel e alla prossima uscita parti più piano. ${CTA}
+
+#correrenaturale #corsa #running #fatica #riscaldamento`,
+  },
+  {
+    id: "LC29-bocca", fps: 30, frames: 189, tipo: "Dubbi durante la corsa", giorno: "Mer Problem/Solution", fonte: "YTCN 38, Longevità e YTCN 51", cta: "PERCORSO",
+    props: { bg: bg(29), lines: ["Corri sempre"], box: "con la bocca aperta?", sub: "Respirazione e intensità|della corsa", pos: "alto", tagY: "sotto" },
+    cover: { shiftY: -0.3, frame: 100, kicker: "Dubbi durante la corsa", lines: ["Corri sempre", "con la bocca aperta?"] },
+    tema: "Il respiro come indicatore dell'intensità: se serve aprire la bocca l'intensità è troppo alta per la zona aerobica; che cosa fare (rallentare o camminare) e lo sforzo percepito 3-4 su 10.",
+    didascalia: `Corri sempre con la bocca aperta? Il respiro ti sta dicendo a che intensità stai correndo.
+
+Se durante la corsa riesci a respirare esclusivamente dal naso, in modo fluido e senza sforzo, sei nel range aerobico giusto. Appena senti il bisogno di aprire la bocca, significa che stai chiedendo troppo al tuo corpo: l'intensità si sta alzando troppo.
+
+Che cosa vuol dire, in pratica:
+- Il fiatone non è solamente un segno che non sei ben allenato: molto spesso è un segno che stai correndo fuori controllo.
+- Correre troppo forte, con la bocca aperta e col fiatone, stressa un sistema che non è pronto.
+- Il naso è il limitatore naturale dell'essere umano: ti obbliga a mantenere un ritmo sostenibile.
+
+Che cosa fare:
+- Chiudi la bocca. Se ti viene voglia di aprirla, rallenta o cammina.
+- Usa anche lo sforzo percepito: su una scala da 1 a 10 la corsa a bassa intensità sta tra 3 e 4. Devi sentire di poter correre così praticamente all'infinito.
+
+Non servono orologi né tabelle complicate: all'inizio la cosa più importante è l'ascolto del tuo corpo.
+
+Mandalo a chi corre sempre col fiatone. ${CTA}
+
+#correrenaturale #corsa #running #respirazione #fiatone`,
+  },
+  {
+    id: "LC30-sudore", fps: 30, frames: 210, tipo: "Dubbi durante la corsa", giorno: "Mer Problem/Solution", fonte: "YTCN 26, YTCN 30, YTCN 32 e YTCN 38", cta: "PERCORSO",
+    props: { bg: bg(30), lines: ["Sudi tantissimo"], box: "quando corri?", sub: "Sudare di più significa|allenarsi meglio?", pos: "alto", tagY: 1532 },
+    cover: { shiftY: -0.2, frame: 20, kicker: "Dubbi durante la corsa", lines: ["Sudi tantissimo", "quando corri?"] },
+    tema: "Il sudore visto da Daniele: spesso ci si veste troppo (il brivido iniziale, gli strati che traspirano), l'idratazione; allenarsi meglio non vuol dire fare più fatica. Daniele parla di sudore solo nel video sul freddo e non risponde alla domanda «sudare di più = allenarsi meglio?».",
+    didascalia: `Sudi tantissimo quando corri? Prima di tutto guarda come ti vesti.
+
+Troppo spesso ci vestiamo in modo eccessivo, pensando che più strati significhino più calore e più comfort. In realtà è uno degli errori più comuni, e può trasformare la corsa in un incubo di sudore e disagio.
+
+Che cosa fare:
+- Parti con una leggera sensazione di freddo: dopo i primi 5-10 minuti il corpo inizia a riscaldarsi naturalmente. Quel piccolo brivido iniziale è il segnale che ti sei vestito nel modo giusto.
+- A contatto con la pelle, una base traspirante: mantiene il calore senza bloccare il sudore.
+- Sopra, uno strato leggero che trattiene il calore ma permette al corpo di traspirare.
+- Idratati adeguatamente, soprattutto al mattino, quando il corpo è naturalmente più disidratato.
+
+E allenarsi meglio? Non vuol dire fare più fatica. Non serve spingere al massimo né fare allenamenti distruttivi: nella corsa a bassa intensità non devi mai avere la sensazione di essere in difficoltà.
+
+Salva il reel per la prossima uscita. ${CTA}
+
+#correrenaturale #corsa #running #allenamento #abbigliamentorunning`,
+  },
+  {
+    id: "LC31-cuore", fps: 25, frames: 123, tipo: "Dubbi durante la corsa", giorno: "Mar Educativo", fonte: "YTCN 38, YTCN 51, YTCN 31 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(31), lines: ["Il cuore batte"], box: "troppo veloce?", sub: "Come interpretare|la frequenza cardiaca", pos: "alto" },
+    cover: { shiftY: -0.1, frame: 40, kicker: "Dubbi durante la corsa", lines: ["Il cuore batte", "troppo veloce?"] },
+    tema: "La frequenza cardiaca secondo Daniele: «una bussola», non un parametro preciso da seguire; prima vengono il respiro dal naso e lo sforzo percepito; allenandosi bene si tiene lo stesso ritmo con un battito più basso. Daniele non dà numeri né zone in battiti.",
+    didascalia: `Il cuore batte troppo veloce? Ecco come interpretare la frequenza cardiaca.
+
+Ti capita di iniziare a correre e dopo pochi minuti senti il cuore in gola e pensi «non sono fatto per correre»? Sbagliato. Non è il tuo corpo che non è adatto: è che nessuno ti ha mai insegnato a respirare nel modo giusto.
+
+Come leggere il battito:
+- La frequenza cardiaca è una bussola, non un parametro così preciso da seguire.
+- Un cardiofrequenzimetro può aiutarti, ma all'inizio la cosa più importante è l'ascolto del tuo corpo.
+- Lo strumento principale è il respiro: se riesci a respirare solo dal naso, in modo fluido e senza sforzo, sei nel range aerobico giusto. Se senti il bisogno di aprire la bocca, l'intensità si sta alzando troppo.
+- Il secondo strumento è lo sforzo percepito: su una scala da 1 a 10, la corsa a bassa intensità sta tra 3 e 4.
+
+E con il tempo? La corsa rafforza il muscolo cardiaco e lo rende più capace di pompare sangue con meno sforzo. Allenandoti nel modo giusto puoi mantenere lo stesso ritmo con un battito cardiaco più basso.
+
+Più sviluppi questa capacità di ascolto, più sarà il tuo corpo a guidarti, senza bisogno di numeri o dispositivi esterni.
+
+Salva il reel e alla prossima uscita ascolta il respiro. ${CTA}
+
+#correrenaturale #corsa #running #frequenzacardiaca #respirazione`,
+  },
+  {
+    id: "LC32-quantevolte", fps: 30, frames: 210, tipo: "Dubbi sull'allenamento", giorno: "Gio Pratico", fonte: "YTCN 33, YTCN 28, YTCN 30, YTCN 38 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(32), lines: ["Quante volte a settimana"], box: "dovresti correre?", sub: "La frequenza giusta|per i tuoi obiettivi", pos: "alto", tagY: "sotto" },
+    cover: { shiftY: -0.25, frame: 60, kicker: "Dubbi sull'allenamento", lines: ["Quante volte a settimana", "dovresti correre?"] },
+    tema: "Quante uscite a settimana: due o tre fanno già una grande differenza, 4-5 se si riesce e senza stressarsi; anche 10 minuti, meglio almeno 30; conta la regolarità. Daniele non distingue la frequenza in base all'obiettivo.",
+    didascalia: `Quante volte a settimana dovresti correre? Ecco la frequenza giusta per creare un'abitudine sostenibile.
+
+La costanza è la chiave: anche correre due o tre volte a settimana può fare una grande differenza. Poi, se riesci, punta a 4-5 sessioni, ma senza stressarti. L'obiettivo è creare un'abitudine sostenibile.
+
+E per quanto tempo?
+- Anche solo 10 minuti di corsa possono avere effetti positivi sul tuo cervello.
+- Se puoi, prova a raggiungere almeno 30 minuti per massimizzare i benefici.
+- Se non riesci a dedicarti un'ora, prediligi allenamenti più brevi: puoi anche spezzare l'allenamento in due sessioni da 30 minuti o in tre da 20.
+
+Attenzione a un errore diffuso: pensare che per correre meglio servano per forza più uscite e più chilometri. Aumentando il carico aumentano anche i problemi. Il volume si aumenta gradualmente, con criterio.
+
+La regolarità è tutto: il nostro corpo è come un orologio, più siamo costanti più ci adattiamo e miglioriamo. Non importa cosa fai oggi o domani: conta cosa fai ogni settimana, ogni mese e ogni anno.
+
+Salva il reel e organizza la tua settimana. ${CTA}
+
+#correrenaturale #corsa #running #costanza #allenamento`,
+  },
+  {
+    id: "LC33-digiorni", fps: 30, frames: 210, tipo: "Dubbi sull'allenamento", giorno: "Gio Pratico", fonte: "YTCN 38, YTCN 33, YTCN 32, YTCN 51 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(33), lines: ["Puoi correre"], box: "due giorni di fila?", sub: "Quando recuperare|e quando allenarti", pos: "alto" },
+    cover: { shiftY: -0.2, frame: 10, kicker: "Dubbi sull'allenamento", lines: ["Puoi correre", "due giorni di fila?"] },
+    tema: "Recupero e allenamento: più del calendario contano l'intensità e l'ascolto del corpo (sonno, stanchezza, stress), la corsa rigenerante, il carico graduale. Daniele non dice mai sì o no ai due giorni di fila.",
+    didascalia: `Puoi correre due giorni di fila? Più del calendario contano l'intensità e l'ascolto del corpo.
+
+Allenarsi vuol dire anche imparare a capire quando bisogna recuperare. Una tabella non sa come hai dormito, se sei stanco, se quel giorno hai avuto stress. Tu sì.
+
+Che cosa guardare:
+- L'intensità. La maggior parte delle persone corre sempre troppo forte, anche quando dovrebbe stare in fase di rigenerazione. E così il corpo non migliora, anzi accumula solo stress.
+- La corsa rigenerante. Un'intensità bassa, in cui respiri con il naso senza andare in affanno e resti dentro sensazioni comode: serve a rigenerarti e ad aumentare l'energia.
+- Come stai dopo. La corsa serve ad avere più energia, non meno: non a correre e poi sentirti spossato.
+- Il carico. Aumenta progressivamente il volume delle uscite, ascoltando il tuo corpo.
+
+Se non recuperi, la fatica si accumula e rallenti i progressi. Il corpo si allena per gradi, non per forza di volontà.
+
+Salva il reel per la prossima settimana di allenamenti. ${CTA}
+
+#correrenaturale #corsa #running #recupero #allenamento`,
+  },
+  {
+    id: "LC34-palestra", fps: 30, frames: 210, tipo: "Dubbi sull'allenamento", giorno: "Mar Educativo", fonte: "webinar del 17/11, YTCN 38, YTCN 32 e Longevità", cta: "PERCORSO",
+    props: { bg: bg(34), lines: ["Fare palestra"], box: "peggiora la corsa?", sub: "Come combinare|forza e resistenza", pos: "alto" },
+    cover: { shiftY: -0.12, frame: 100, kicker: "Dubbi sull'allenamento", lines: ["Fare palestra", "peggiora la corsa?"] },
+    tema: "Forza e corsa: serve un «corpo da corsa» (forza funzionale, elasticità dei tendini, mobilità, piede), integrato con tecnica e allenamento; esercizi semplici e attività complementari. Daniele non dice se la palestra peggiora la corsa né come distribuire le sedute.",
+    didascalia: `Fare palestra peggiora la corsa? La forza serve: conta che sia pensata per la corsa e integrata con il resto.
+
+Non basta saper correre: bisogna anche avere un corpo che possa permettersi di farlo. E quel corpo non si costruisce semplicemente andando in palestra a fare dei pesi.
+
+Come combinare forza e corsa:
+1. Lavora su un corpo da corsa: forza funzionale, elasticità dei tendini, mobilità articolare, piede.
+2. Integra. Se segui una tabella, qualcuno ti parla di tecnica e qualcun altro ti allena in palestra senza che i percorsi si parlino, le parti rischiano di andare in contrasto.
+3. Usa esercizi semplici. Lo squat completo, talloni a terra, per 30 secondi. I saltelli sul posto con il metronomo, per rendere più elastico il tendine d'Achille.
+4. Aggiungi attività complementari come bici e nuoto, che stimolano il sistema aerobico senza sovraccaricare articolazioni e muscoli.
+
+Un corpo forte e libero nei movimenti consuma meno energia per mantenersi stabile e ben allineato. Non parliamo di bodybuilding: parliamo di muscoli che funzionano.
+
+Mandalo a chi alterna corsa e palestra. ${CTA}
+
+#correrenaturale #corsa #running #forza #mobilita`,
+  },
+  {
+    id: "LC35-uguale", fps: 25, frames: 128, tipo: "Dubbi sull'allenamento", giorno: "Mer Problem/Solution", fonte: "YTCN 38, YTCN 32 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(35), lines: ["Corri sempre uguale"], box: "ma non migliori?", sub: "Forse stai ripetendo sempre|lo stesso allenamento", pos: "alto" },
+    cover: { shiftY: -0.1, frame: 60, kicker: "Dubbi sull'allenamento", lines: ["Corri sempre uguale", "ma non migliori?"] },
+    tema: "Il problema: si corre da anni e non si migliora. La risposta di Daniele: si corre sempre troppo forte, sempre nella stessa marcia, e si è saltata la fase «allenarsi per correre»; servono le marce (70-80 % aerobico) e il lavoro sulla tecnica. Chiusura: prima imparare a correre più lentamente.",
+    didascalia: `Corri sempre uguale ma non migliori? Forse stai correndo sempre nella stessa marcia.
+
+Corri da anni, l'orologio ti dice qualsiasi cosa, i miglioramenti ogni tanto ci sono e ogni tanto no. Ecco che cosa può esserci dietro.
+
+1. Corri sempre troppo forte. La maggior parte delle persone lo fa, anche quando dovrebbe rigenerarsi. E così il corpo non migliora, anzi accumula solo stress.
+2. Pensi che basti correre per migliorare. Prima bisogna allenarsi per correre: tecnica, preparazione del corpo, gestione delle intensità. Poi si corre per allenarsi.
+3. Pensi che per migliorare servano più chilometri, più uscite, più fatica. Aumentando il carico, però, aumentano anche i problemi.
+
+Che cosa fare:
+- Impara a usare le marce: corsa rigenerante, corsa aerobica in zona 2, corsa aerobica intensiva.
+- Dedica almeno il 70-80 % del tuo allenamento alle marce aerobiche.
+- Solo con una base aerobica solida puoi introdurre sessioni più intense, e solo se il tuo corpo è pronto a sostenerle.
+- Lavora sulla tecnica: non si impara una volta sola.
+
+Per correre meglio, più a lungo e più forte, devi prima imparare a correre più lentamente.
+
+Mandalo a chi corre da anni sempre allo stesso modo. ${CTA}
+
+#correrenaturale #corsa #running #allenamento #tecnicadicorsa`,
+  },
+  {
+    id: "LC36-riposo", fps: 30, frames: 180, tipo: "Dubbi sull'allenamento", giorno: "Gio Pratico", fonte: "YTCN 38, YTCN 26, YTCN 31, YTCN 33 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(36), lines: ["Il giorno dopo la corsa"], box: "devi riposare?", sub: "Come capire quando recuperare", pos: "alto", tagY: 1540 },
+    cover: { shiftY: -0.15, frame: 60, kicker: "Dubbi sull'allenamento", lines: ["Il giorno dopo la corsa", "devi riposare?"] },
+    tema: "Come capire quando recuperare: come si sta dopo la corsa, sonno, stanchezza e stress, respiro e sforzo percepito; che cosa aiuta (corsa rigenerante, squat naturale, sonno). Daniele non dice sì o no al riposo del giorno dopo e non elenca segnali precisi.",
+    didascalia: `Il giorno dopo la corsa devi riposare? Ecco come capire quando recuperare.
+
+Più del calendario conta l'ascolto del corpo: allenarsi vuol dire anche imparare a capire quando bisogna recuperare.
+
+Da che cosa capirlo:
+- Da come stai dopo la corsa. La corsa serve ad avere più energia, non meno: non a correre e poi sentirti spossato.
+- Da come hai dormito, da quanto sei stanco, da quanto stress hai avuto: una tabella non lo sa, tu sì.
+- Dal respiro e dallo sforzo percepito: sono loro a dirti a che intensità stai lavorando.
+
+Che cosa aiuta il recupero:
+- La corsa rigenerante: bassa intensità, respirando dal naso, dentro sensazioni comode.
+- Pochi minuti dopo la corsa: bastano 3-4 minuti di squat naturale.
+- Il sonno: la corsa aerobica aumenta il tempo trascorso nel sonno profondo, essenziale per il recupero fisico e mentale.
+
+Se non recuperi, la fatica si accumula e rallenti i progressi.
+
+Salva il reel e chiediti come stai dopo la prossima corsa. ${CTA}
+
+#correrenaturale #corsa #running #recupero #riposo`,
+  },
+  {
+    id: "LC37-scarpe", fps: 30, frames: 210, tipo: "Attrezzatura", giorno: "Gio Pratico", fonte: "nessun video sul «quando»: nel webinar del 17/11 Daniele parla solo di scarpe e piede", cta: "PERCORSO",
+    props: { bg: bg(37), lines: ["Quando cambiare"], box: "le scarpe da corsa?", sub: "I segnali da non ignorare", pos: "alto" },
+    cover: { shiftY: -0.1, frame: 100, kicker: "Attrezzatura", lines: ["Quando cambiare", "le scarpe da corsa?"] },
+    tema: "DIDASCALIA DA SCRIVERE: Daniele non dice mai quando cambiare le scarpe né quali segnali guardare. Sulle scarpe dice solo (webinar) che servono scarpe da corsa buone e comode ma «conta quello che ci mettete dentro»: se il piede non funziona la scarpa non salva. Video e copertina sono pronti.",
+    didascalia: "",
+  },
+  {
+    id: "LC38-terreno", fps: 30, frames: 210, tipo: "Dove correre", giorno: "Gio Pratico", fonte: "nessun video: Daniele non confronta mai i terreni", cta: "PERCORSO",
+    props: { bg: bg(38), lines: ["Meglio asfalto"], box: "o sterrato?", sub: "Come scegliere dove correre", pos: "alto" },
+    cover: { shiftY: -0.2, frame: 60, kicker: "Dove correre", lines: ["Meglio asfalto", "o sterrato?"] },
+    tema: "DIDASCALIA DA SCRIVERE: nei video Daniele non nomina mai asfalto, sterrato, erba o tapis roulant e non dà criteri per scegliere dove correre. Dice solo che l'impatto con il terreno va saputo sfruttare e non subito (YTCN 31). Video e copertina sono pronti.",
+    didascalia: "",
+  },
+  {
+    id: "LC39-pioggia", fps: 30, frames: 210, tipo: "Condizioni esterne", giorno: "Gio Pratico", fonte: "nessun video: Daniele non parla mai di pioggia (solo di freddo e vento, YTCN 26)", cta: "PERCORSO",
+    props: { bg: bg(39), lines: ["Piove e devi correre?"], box: "Puoi farlo in sicurezza", sub: "Le attenzioni da avere|quando piove", pos: "alto" },
+    cover: { shiftY: -0.15, frame: 200, kicker: "Condizioni esterne", lines: ["Piove e devi correre?", "Puoi farlo in sicurezza"] },
+    tema: "DIDASCALIA DA SCRIVERE: in nessun video Daniele parla di correre con la pioggia o sul bagnato; esiste solo il video sul freddo (strati, antivento e idrorepellente, mani e testa coperte). Il video di sfondo non mostra pioggia. Video e copertina sono pronti.",
+    didascalia: "",
+  },
+  {
+    id: "LC40-gps", fps: 30, frames: 210, tipo: "Attrezzatura", giorno: "Mar Educativo", fonte: "YTCN 38 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(40), lines: ["Puoi migliorare"], box: "senza GPS?", sub: "Imparare ad ascoltare|il proprio corpo", pos: "alto", tagY: 1532 },
+    cover: { shiftY: -0.2, frame: 120, kicker: "Attrezzatura", lines: ["Puoi migliorare", "senza GPS?"] },
+    tema: "La «dashboard interna»: non servono orologi o tabelle complicate, all'inizio conta l'ascolto del corpo con due strumenti, respirazione nasale e sforzo percepito (3-4 su 10); la frequenza cardiaca è una bussola. Daniele non dice che l'orologio è inutile.",
+    didascalia: `Puoi migliorare senza GPS? Non servono orologi: serve imparare ad ascoltare il proprio corpo.
+
+Non servono orologi, cardiofrequenzimetri o tabelle complicate. All'inizio la cosa più importante è l'ascolto del corpo: nel metodo Correre Naturale si chiama dashboard interna.
+
+I due strumenti:
+1. La respirazione nasale. Se riesci a respirare esclusivamente dal naso, in modo fluido e senza sforzo, sei nel range aerobico giusto. Appena senti il bisogno di aprire la bocca, l'intensità si sta alzando troppo.
+2. Lo sforzo percepito. Su una scala da 1 a 10, la corsa a bassa intensità sta tra 3 e 4: devi sentire di poter correre così praticamente all'infinito.
+
+Perché non basta un numero:
+- Una tabella, un'app o un orologio non sanno come hai dormito, se sei stanco, se hai avuto stress.
+- Gestire le intensità non vuol dire andare a un passo al chilometro.
+- La frequenza cardiaca è una bussola, non un parametro così preciso da seguire.
+
+Un cardiofrequenzimetro può aiutarti. Ma più sviluppi questa capacità di ascolto, più sarà il tuo corpo a guidarti, senza bisogno di numeri o dispositivi esterni.
+
+Salva il reel e alla prossima uscita prova senza guardare l'orologio. ${CTA}
+
+#correrenaturale #corsa #running #ascoltodelcorpo #respirazione`,
+  },
+  {
+    id: "LC41-digiuno", fps: 30, frames: 210, tipo: "Mito da sfatare", giorno: "Lun Scientifico", fonte: "YTCN 30, YTCN 38, YTCN 32, YTCN 31 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(41), lines: ["Correre a digiuno"], box: "fa dimagrire di più?", sub: "Cosa succede davvero|al tuo organismo", pos: "alto" },
+    cover: { shiftY: -0.2, frame: 60, kicker: "Mito da sfatare", lines: ["Correre a digiuno", "fa dimagrire di più?"] },
+    tema: "Che cosa succede a digiuno (glicogeno ridotto, affaticamento precoce se non si è abituati) e da che cosa dipende l'uso dei grassi: dall'intensità, non dal digiuno; flessibilità metabolica. Daniele non dice mai se a digiuno si dimagrisce di più.",
+    didascalia: `Correre a digiuno fa dimagrire di più? Ecco cosa succede davvero al tuo organismo: il carburante che usi dipende dall'intensità.
+
+A digiuno. Al mattino presto il corpo ha livelli di glicogeno ridotti e potrebbe non avere abbastanza energia disponibile, soprattutto se si corre a digiuno. Se non sei abituato, questo può portare a una sensazione di affaticamento precoce o a performance inferiori, soprattutto se cerchi intensità elevate.
+
+I grassi. Nella camminata e nella corsa lenta il corpo dovrebbe usare soprattutto i grassi, la fonte di energia più abbondante e stabile. Mano a mano che l'intensità si alza passa sempre di più ai carboidrati.
+
+Che cosa vuol dire per te:
+- Allenarti nelle marce aerobiche aumenta la capacità del corpo di usare i grassi come fonte di energia primaria.
+- Se lavori sulla forma fisica, più vai forte peggio è.
+- La corsa brucia molte calorie, ma non è solo il bruciare calorie a essere potente: è come le bruci.
+- Non vuol dire rinunciare ai carboidrati: vuol dire migliorare la flessibilità metabolica, cioè la capacità di cambiare marcia tra grassi e zuccheri senza crisi energetiche.
+
+E dopo l'allenamento: idratati adeguatamente e pianifica un pasto equilibrato.
+
+Tu corri a digiuno? Scrivilo nei commenti. ${CTA}
+
+#correrenaturale #corsa #running #corsaadigiuno #energia`,
+  },
+  {
+    id: "LC42-eta", fps: 30, frames: 210, tipo: "Mito da sfatare", giorno: "Lun Scientifico", fonte: "Longevità, YTCN 33, YTCN 31 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(42), lines: ["A 50 anni"], box: "è tardi per iniziare?", sub: "La corsa non ha|un'età di partenza", pos: "alto", tagY: 1532 },
+    cover: { shiftY: -0.2, frame: 60, kicker: "Mito da sfatare", lines: ["A 50 anni", "è tardi per iniziare?"] },
+    tema: "«Non c'è un limite di età»: non si smette di correre perché si invecchia, si invecchia perché si smette di correre; gli studi citati da Daniele (mitocondri, ippocampo sopra i 60 anni, tendini allenabili a vita), l'allieva tornata a correre a 70 anni e da dove cominciare. Daniele non dice mai «50 anni»: i suoi esempi sono a 60 e 70.",
+    didascalia: `A 50 anni è tardi per iniziare? No: non c'è un limite di età.
+
+Non si smette di correre perché si invecchia. Si invecchia perché si smette di correre, e perché si smette di muoversi. Il corpo può restare attivo e in salute molto più a lungo di quanto di solito gli permettiamo.
+
+Che cosa dice la ricerca:
+- Gli anziani che avevano mantenuto per anni un'attività di endurance avevano mitocondri paragonabili a quelli dei giovani.
+- In adulti sopra i 60 anni, correre regolarmente per sei mesi può aumentare il volume dell'ippocampo, migliorando memoria e capacità cognitive.
+- I tendini restano allenabili per tutta la vita, se rispetti i tempi biologici.
+
+E l'esperienza: tra gli allievi di Correre Naturale c'è chi a 70 anni è tornata a correre e oggi prepara una mezza maratona.
+
+Da dove partire:
+1. Esci e cammina almeno 10 minuti respirando solo dal naso.
+2. Se già cammini, inserisci qualche minuto di corsa facile. Se il naso non basta, torni a camminare.
+3. Aumenta il carico gradualmente. Senza fretta e senza ascoltare l'ego.
+
+Non farti dire che ormai sei da buttare via: hai davanti ancora tanto.
+
+Mandalo a chi pensa che sia troppo tardi. ${CTA}
+
+#correrenaturale #corsa #running #longevita #iniziareacorrere`,
+  },
   // --- 22/12: tre titoli nuovi dati da Ross (numerazione sua: LC43-LC45); didascalie sempre e solo con parole di Daniele ---
   {
     id: "LC43-stretching", fps: 30, frames: 210, tipo: "Domande e risposte", giorno: "Mar Educativo", fonte: "YTCN 26 e YTCN 30", cta: "PERCORSO",

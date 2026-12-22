@@ -2,7 +2,7 @@
 Da ogni sorgente pulito (niente scritte, Daniele non parla) prende uno o più tratti e li porta a 1080x1920 senza audio:
 public/caption/bg/<ID>.mp4. I tratti stanno in src/cn/capBg.json (uno per reel):
   { "id": "LC1-…", "fps": 30, "pezzi": [ { "src": "drone_inv", "da": 7.5, "dur": 7, "vel": 1, "zoom": 1, "cx": 0.5, "cy": 0.5, "cx1": 0.5 } ] }
-vel 0.5 = rallentatore vero (solo con sorgenti a 50/60 fotogrammi); zoom > 1 stringe il ritaglio attorno a (cx, cy) in frazioni
+vel 0.5 = rallentatore vero (solo con sorgenti a 50/60 fotogrammi; con "fluido": true un rallentamento leggero anche a 30); zoom > 1 stringe il ritaglio attorno a (cx, cy) in frazioni
 del fotogramma; cx1 (facoltativo) sposta il ritaglio in orizzontale da cx a cx1 lungo il pezzo (riprese larghe del drone).
 Uso: python3 scripts/cap_bg.py [ID …]   (senza ID li rifà tutti)"""
 import json, os, subprocess, sys
@@ -24,7 +24,9 @@ def piece(p, fps, out):
     def x(c): return min(max(c * iw - cw / 2, 0), iw - cw)
     x0, x1 = x(cx), x(p.get("cx1", cx))
     xe = f"{x0:.1f}" if abs(x1 - x0) < 1 else f"{x0:.1f}+({x1 - x0:.1f})*t/{dur}"
-    vf = f"crop={cw:.0f}:{ch:.0f}:{xe}:{y:.0f},scale=1080:1920:flags=lanczos,setpts=(PTS-STARTPTS)/{vel},fps={fps},format=yuv420p"
+    # "fluido": rallentamento leggero di una ripresa a 30 fotogrammi quasi ferma: fotogrammi intermedi sfumati invece che duplicati
+    rate = f"minterpolate=fps={fps}:mi_mode=blend" if p.get("fluido") else f"fps={fps}"
+    vf = f"crop={cw:.0f}:{ch:.0f}:{xe}:{y:.0f},scale=1080:1920:flags=lanczos,setpts=(PTS-STARTPTS)/{vel},{rate},format=yuv420p"
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", str(p["da"]), "-t", str(dur), "-i", f, "-an", "-vf", vf,
                     "-c:v", "libx264", "-crf", "14", "-preset", "medium", out], check=True)
 
