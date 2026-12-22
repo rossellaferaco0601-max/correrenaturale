@@ -25,7 +25,8 @@ def piece(p, fps, out):
     x0, x1 = x(cx), x(p.get("cx1", cx))
     xe = f"{x0:.1f}" if abs(x1 - x0) < 1 else f"{x0:.1f}+({x1 - x0:.1f})*t/{dur}"
     # "fluido": rallentamento leggero di una ripresa a 30 fotogrammi quasi ferma: fotogrammi intermedi sfumati invece che duplicati
-    rate = f"minterpolate=fps={fps}:mi_mode=blend" if p.get("fluido") else f"fps={fps}"
+    # (l'ultimo fotogramma dell'interpolazione esce nero: si toglie)
+    rate = f"minterpolate=fps={fps}:mi_mode=blend,trim=end_frame={int(dur / vel * fps) - 2}" if p.get("fluido") else f"fps={fps}"
     vf = f"crop={cw:.0f}:{ch:.0f}:{xe}:{y:.0f},scale=1080:1920:flags=lanczos,setpts=(PTS-STARTPTS)/{vel},{rate},format=yuv420p"
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", str(p["da"]), "-t", str(dur), "-i", f, "-an", "-vf", vf,
                     "-c:v", "libx264", "-crf", "14", "-preset", "medium", out], check=True)

@@ -753,8 +753,8 @@ Mandalo a chi corre da anni sempre allo stesso modo. ${CTA}
 #correrenaturale #corsa #running #allenamento #tecnicadicorsa`,
   },
   {
-    id: "LC36-riposo", fps: 30, frames: 180, tipo: "Dubbi sull'allenamento", giorno: "Gio Pratico", fonte: "YTCN 38, YTCN 26, YTCN 31, YTCN 33 e webinar del 17/11", cta: "PERCORSO",
-    props: { bg: bg(36), lines: ["Il giorno dopo la corsa"], box: "devi riposare?", sub: "Come capire quando recuperare", pos: "alto", tagY: 1540 },
+    id: "LC36-riposo", fps: 30, frames: 167, tipo: "Dubbi sull'allenamento", giorno: "Gio Pratico", fonte: "YTCN 38, YTCN 26, YTCN 31, YTCN 33 e webinar del 17/11", cta: "PERCORSO",
+    props: { bg: bg(36), lines: ["Il giorno dopo la corsa"], box: "devi riposare?", sub: "Come capire quando recuperare", pos: "alto", tagY: "sotto" },
     cover: { shiftY: -0.15, frame: 60, kicker: "Dubbi sull'allenamento", lines: ["Il giorno dopo la corsa", "devi riposare?"] },
     tema: "Come capire quando recuperare: come si sta dopo la corsa, sonno, stanchezza e stress, respiro e sforzo percepito; che cosa aiuta (corsa rigenerante, squat naturale, sonno). Daniele non dice sì o no al riposo del giorno dopo e non elenca segnali precisi.",
     didascalia: `Il giorno dopo la corsa devi riposare? Ecco come capire quando recuperare.

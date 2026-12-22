@@ -34,7 +34,7 @@
   {"id": "LC33", "fps": 30, "pezzi": [{"src": "drone_inv", "da": 21.6, "dur": 7}]},
   {"id": "LC34", "fps": 30, "pezzi": [{"src": "plank", "da": 17, "dur": 7, "cx": 0.35, "cx1": 0.78, "cy": 0.5}]},
   {"id": "LC35", "fps": 25, "pezzi": [{"src": "mot7_150391", "da": 3.5, "dur": 2.6, "vel": 0.5}]},
-  {"id": "LC36", "fps": 30, "pezzi": [{"src": "bacino3", "da": 26.35, "dur": 4.0, "vel": 0.7, "fluido": true, "zoom": 1.4, "cx": 0.6, "cy": 0.5}]},
+  {"id": "LC36", "fps": 30, "pezzi": [{"src": "bacino3", "da": 26.5, "dur": 3.85, "vel": 0.68, "fluido": true, "zoom": 1.4, "cx": 0.6, "cy": 0.5}]},
   {"id": "LC37", "fps": 30, "pezzi": [{"src": "corsa0", "da": 5, "dur": 3.5, "vel": 0.5, "zoom": 2.0, "cx": 0.54, "cy": 0.62}]},
   {"id": "LC38", "fps": 30, "pezzi": [{"src": "dji44", "da": 41, "dur": 7, "zoom": 1.7, "cx": 0.52, "cx1": 0.55, "cy": 0.44}]},
   {"id": "LC39", "fps": 30, "pezzi": [{"src": "drone_inv", "da": 49.6, "dur": 7}]},
