@@ -59,3 +59,5 @@ video-engine/work/web17/*.png
 # serie LC «Leggi la caption» (21/12): sorgenti dal Drive e ritagli (si rifanno con scripts/cap_bg.py), reference di terzi
 video-engine/public/caption/
 video-engine/work/ref2112/
+# reel «tecnica di corsa» (T1): sfondi tagliati dalle riprese della serie LC (si rifanno con ffmpeg, vedi Forma.tsx)
+video-engine/public/forma/
