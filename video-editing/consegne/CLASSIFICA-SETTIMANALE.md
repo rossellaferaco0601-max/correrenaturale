@@ -7,6 +7,14 @@ Schema di Ross (9/11): **Lunedì Scientifico** (cosa dice la ricerca, autorevole
 Regola: a ogni consegna di nuovi reel, aggiornare questa tabella (giorno, descrizione del tema, CTA finale) e riportarla in chat.
 Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching personalizzato, tranne WORKSHOP (date del prossimo workshop dal vivo) e, dal 21/11, STRATI e CIRCUITO (guide da scaricare della serie G).
 
+
+## Tecnica di corsa «punto per punto» (serie T, dal 23/12)
+
+Reel muti con Daniele che corre di profilo al rallentatore e le scritte agganciate al corpo, sul modello di una reference mandata da Ross («si riprenda il più possibile l'animazione come nel video di reference»). I testi vengono solo da ciò che dice Daniele.
+
+**T1 Le 7 fondamenta · Martedì Educativo · CTA PERCORSO (da confermare)** (v1, 23/12)
+Le sette fondamenta della corsa secondo natura mostrate sul corpo di Daniele mentre corre in pista: postura allineata (testa, bacino e piedi sulla stessa linea), ritmo di 170-180 passi al minuto, spalle rilassate, piede sotto il baricentro, sguardo all'orizzonte, braccia compatte, parabola («avanzi, non saltelli»). Due fermo immagine con avvicinamento su appoggio e postura, riepilogo finale e cartello «Segui per altri consigli sulla corsa». 19 secondi, senza voce e senza musica; il contenuto completo sta nella didascalia.
+
 ## Reel «Leggi la caption» (serie LC, 45 reel, dal 21/12; LC21-LC45 «i dubbi dei runner» il 22/12)
 
 **LC1 lento · Gio Pratico · CTA PERCORSO**

@@ -1004,3 +1004,18 @@ Richiesta di Ross (con la registrazione di un reel di un altro profilo: corsa di
 - Il manuale «Come correre bene» e la guida «Manutenzione totale del corridore» come file NON sono sul Drive collegato (23/12): se servono le parole esatte, Ross li deve mettere sul Drive.
 - **Ripresa**: la più nitida per il corpo intero è la pista al rallentatore vero (`mot7_150391`, 50 fotogrammi al secondo), non il 4K sulla strada bianca (Daniele lì è alto 340 px su 2160). Via il tratto con gli striscioni degli sponsor di `mot7_149916`.
 - **Tecnica**: punti di tutto il corpo con `scripts/ai/pose_run.py` (il riquadro segue il corridore), composizione `T1-fondamenta` in `src/cn/Forma.tsx`: una fondamenta alla volta (numero e nome nel riquadro del kit, una riga da 64 px, il segno sul corpo), la linea della postura salta la testa, la freccia dello sguardo parte davanti al viso. Fogli di prova in `out/chk/forma/`.
+
+### 2026-12-23 (seguito) · T1 «Le 7 fondamenta»: «si riprenda il più possibile l'animazione come nel video di reference»
+Ross ha approvato le sette scritte e il titolo e ha chiesto una cosa sola: **l'animazione deve seguire il più possibile quella della reference**. La prova con una fondamenta alla volta e il blocco grande in alto è stata scartata. La v1 consegnata segue la scaletta della reference (studiata a 4 fotogrammi al secondo):
+- titolo grande dal fotogramma 0 («Correre bene» a mano + riquadro «LE 7 FONDAMENTA»), che dopo un secondo si rimpicciolisce e resta in alto per tutto il reel (sparisce solo nei fermo immagine);
+- inquadratura larga: le scritte entrano una alla volta e **si sommano** attorno al corpo, ognuna con il suo segno agganciato al corpo (freccia dello sguardo, freccia verso l'alto, punto sulla spalla, linee sul braccio, linea dalle anche a terra);
+- due **fermo immagine con avvicinamento**: l'appoggio (linea bianca tratteggiata del baricentro + linea verde dell'appoggio) e la postura (testa, bacino e piedi sulla stessa linea);
+- di nuovo in movimento: ritmo (un anello a ogni arrivo a terra) e parabola (linea dritta e onda sopra la testa, come il «low bounce» della reference);
+- riepilogo con tutte le scritte e cartello finale «Segui per altri consigli sulla corsa» sul busto.
+Dalla reference si prende l'animazione, **non le indicazioni tecniche**: le scritte restano quelle di Daniele.
+- **Riprese**: nelle riprese al rallentatore in pista Daniele è di profilo pieno solo nei primi 3 secondi circa; dopo, la cinepresa lo prende di tre quarti da dietro. I fermo immagine e le scritte si mettono solo dove è di profilo. Ripresa principale `mot7_149916` (Daniele più grande), `mot7_150391` come seconda inquadratura.
+- **Volto libero anche con le linee**: nessun segno passa sulla testa (la freccia dello sguardo parte davanti al viso, la linea della postura parte sotto il collo e ha un punto sopra il capo).
+- **Scritte**: Saira Condensed nero maiuscolo da 64 px con bordo verde scuro, numero della fondamenta in un quadratino; ognuna resta a schermo più di un secondo; niente a destra di x 950 sotto y 1150.
+- **Didascalia**: solo parole di Daniele (video del manuale «Come correre bene», webinar del 17/11, sintesi ufficiale del metodo). Chiusura con PERCORSO come nella serie LC perché Ross non ha indicato la parola: da confermare (alternativa proposta: il manuale «Come correre bene»).
+- Strumenti: `scripts/ai/pose_run.py` (punti del corpo), `scripts/forma_bg.py` (sfondo con i fermo immagine + punti), `src/cn/Forma.tsx` (composizioni `T1-fondamenta` e `T1-fondamenta-copertina`).
+

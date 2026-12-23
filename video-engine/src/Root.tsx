@@ -4,7 +4,7 @@ import { CNReel, reelDuration } from "./cn/CNReel";
 import { REELS } from "./cn/reels51";
 import { CNCover } from "./cn/CNCover";
 import { Cap, CapCover } from "./cn/Cap";
-import { Forma } from "./cn/Forma";
+import { Forma, FormaCover, FORMA_FRAMES } from "./cn/Forma";
 import { CAP_REELS } from "./cn/reelsCap";
 import { Quad4, QUAD_FRAMES } from "./cn/Quad4";
 import { Vest, VEST_FPS, VEST_FRAMES } from "./cn/Vest";
@@ -65,17 +65,10 @@ export const RemotionRoot: React.FC = () => (
       <Composition key={`${r.id}-copertina`} id={`${r.id}-copertina`} component={CapCover} width={1080} height={1920} fps={r.fps} durationInFrames={1} defaultProps={{ master: r.props.bg, ...r.cover }} />,
     ])}
     {/* «Le 7 fondamenta» (23/12): Daniele di profilo al rallentatore, segni agganciati al corpo (src/cn/Forma.tsx, punti da scripts/ai/pose_run.py) */}
-    <Composition id="T1-fondamenta" component={Forma} width={1080} height={1920} fps={25} durationInFrames={303} defaultProps={{
-      bg: "forma/a.mp4", pose: "a", zoom: 1.35, footY: 1590, kicker: "Correre bene", title: "Le 7 fondamenta", titleHint: "della corsa secondo natura", recapAt: 11.3,
-      items: [
-        { at: 0.8, dur: 1.5, kind: "postura", name: "Postura", hint: "Testa, bacino e piedi in linea" },
-        { at: 2.3, dur: 1.5, kind: "ritmo", name: "Ritmo", hint: "170-180 passi al minuto" },
-        { at: 3.8, dur: 1.5, kind: "relax", name: "Relax", hint: "Spalle e mani senza tensione" },
-        { at: 5.3, dur: 1.5, kind: "appoggio", name: "Appoggio", hint: "Il piede sotto il baricentro" },
-        { at: 6.8, dur: 1.5, kind: "testa", name: "Testa", hint: "Sguardo all'orizzonte" },
-        { at: 8.3, dur: 1.5, kind: "braccia", name: "Braccia", hint: "Compatte, vicine al corpo" },
-        { at: 9.8, dur: 1.5, kind: "parabola", name: "Parabola", hint: "Avanzi, non saltelli in alto" },
-      ] }} />
+    <Composition id="T1-fondamenta" component={Forma} width={1080} height={1920} fps={25} durationInFrames={FORMA_FRAMES} defaultProps={{
+      bg: "forma/t1.mp4", zoom: 1.25, zoomMove: 1.43, footY: 1590, kicker: "Correre bene", title: "Le 7 fondamenta", follow: ["Segui per altri", "consigli sulla corsa"] }} />
+    <Composition id="T1-fondamenta-copertina" component={FormaCover} width={1080} height={1920} fps={25} durationInFrames={1} defaultProps={{
+      bg: "forma/t1.mp4", frame: 60, zoom: 1.7, cx: 470, cy: 900, kicker: "Tecnica di corsa", lines: ["Correre bene:", "le 7 fondamenta"] }} />
     <Composition id="G13-quattro-copertina" component={CNCover} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ master: "ytcn26/masters/G4-casa.mp4", frame: 868, kicker: "Correre al freddo", lines: ["4 esercizi per", "scaldarti in casa"], accent: "scaldarti in casa" }} />
     {LONGS.map((r) => (
       <Composition key={r.id} id={r.id} component={CNLong} durationInFrames={longDuration(r.props)} width={1920} height={1080} fps={30} defaultProps={r.props} />
