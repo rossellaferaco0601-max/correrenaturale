@@ -1035,3 +1035,10 @@ Richiesta: «adesso realizza questi reel. I primi quattro (2, 5, 8, 10) hanno il
 - **Copertine**: i titoli di copertina li ho accorciati io dalle frasi di Ross (da confermare).
 - Strumenti: `src/cn/reelsS.ts` (dati), `src/cn/capBg.json` con `fot` = numero esatto di fotogrammi per pezzo, `SERIE=S npx tsx scripts/cap_out.ts fogli|consegna v1` (cartelle `out/storie` e `video-editing/consegne/storie`).
 
+### 2026-12-23 (sera) · S8 v2: «DEVE ESSERE PIÙ DINAMICO»
+Ross, vista la v1 (sei frasi da 3 secondi): «Deve essere più dinamico! Possiamo rendere il reel più ricco, inserendo altre frasi che rappresentano i classici commenti di familiari e conoscenti, ma senza trasformarli in antagonisti. L'idea è far immedesimare chi guarda: "Quante volte me lo sono sentito dire?". Manterrei un tono realistico, con un crescendo narrativo». Ha dato lei le dieci scene con i testi (torta, caffè ×3, runner ×5, finale) e un consiglio di copy: non troppe frasi solo su età e dolori, alternare pregiudizi, paure e convinzioni limitanti.
+- **Regole che ne escono per i reel a frasi**: 3 secondi a frase sono troppi per le frasi brevi. I commenti stanno a schermo 1,5-2 secondi (mai meno di 1,5), uno stacco e un'inquadratura diversa per ogni frase, ritmo che accelera (2,0 → 1,8 → 1,6 → 1,5 s) e poi si allarga sulle frasi di svolta (3,3 s, 2,8 s) e sul finale (4,4 s). Ogni inquadratura ha un avvicinamento lento (`push` 7%) e i commenti entrano con un colpo e una leggera inclinazione alternata (`tilt` ±2°): movimento senza effetti invadenti.
+- I commenti non sono «cattivi»: stessa grafica delle altre frasi, niente rosso, niente icone.
+- Finale come scritto da Ross: «Correre si può imparare» + riga piccola «Con il giusto metodo, rispettando i tuoi tempi e il tuo corpo.» + cartellino «Leggi la caption» (in basso, lontano dal volto).
+- S8 v2: 22,4 s, dieci scene (`F8` in `src/cn/reelsS.ts`); la tazzina è la stessa clip in tre ritagli e momenti diversi; cinque riprese diverse di Daniele. Didascalia invariata. Copertina: resta il titolo del reel («Te l'avevo detto che correre fa male»), che però nella v2 non compare più a schermo: detto a Ross.
+

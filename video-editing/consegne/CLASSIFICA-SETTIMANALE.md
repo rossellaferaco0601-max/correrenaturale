@@ -19,8 +19,8 @@ Il problema: «cammino senza problemi, mi fa male solo quando corro». La rispos
 **S5 Sto bene, poi le scale · Venerdì Conversione · CTA DOLORE** (v1, 23/12)
 Il problema: dire «sto bene» a casa, al gruppo e a se stessi per non sentirsi dire di smettere, e poi fare le scale. La risposta: finché si dice «sto bene» nessuno può aiutare; qui non si risponde «smetti e basta», si chiede da quanto va avanti, quando arriva e cosa si è già provato. Chiusura: «Qui puoi dire la verità. Scrivici DOLORE».
 
-**S8 Te l'avevo detto · Mercoledì Problem/Solution · CTA DOLORE** (v1, 23/12)
-Il problema: le frasi di famiglia durante le feste («Te l'avevo detto che correre fa male», «Alla tua età, poi», «Vai in piscina, che è meglio»), che arrivano proprio quando il ginocchio fa male davvero. La risposta: smettere non è l'unica risposta; per nuotare e per sciare si prendono lezioni, per correre ti danno un paio di scarpe e ti dicono «vai». Chiusura: «Correre si può imparare. Leggi la caption».
+**S8 Te l'avevo detto · Mercoledì Problem/Solution · CTA DOLORE** (v2, 23/12)
+Il problema: i commenti classici di familiari e conoscenti, uno dopo l'altro e sempre più rapidi («Alla tua età, poi…», «Ma chi te lo fa fare?», «Con quel ginocchio, meglio evitare», «Non hai più vent'anni!», «E se ti fai male?», «Non sarebbe meglio fare una passeggiata?», «Ma sei sicuro che faccia per te?»), finché a forza di sentirlo dire inizi a dubitare anche tu. La risposta: non devi dimostrare niente a nessuno. Chiusura: «Correre si può imparare», con il giusto metodo, rispettando i tuoi tempi e il tuo corpo, e «Leggi la caption». 22 secondi, dieci scene.
 
 **S10 Fiatone dopo 5 minuti · Giovedì Pratico · CTA CORRO** (v1, 23/12)
 Il problema: dopo 5 minuti il fiatone e il pensiero «non fa per me», mentre intorno sembrano tutti a loro agio. La risposta: non manca il talento, molto spesso si parte troppo forte; la prova è riuscire a dire una frase intera, altrimenti si rallenta, anche fino a camminare. Chiusura: nella didascalia lo schema cammino e corsa (5 minuti di cammino, poi 1 minuto di corsa e 2 di cammino per 6 volte).

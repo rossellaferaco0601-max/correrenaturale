@@ -29,13 +29,19 @@ const F5: Frase[] = [
   { at: 10, pos: "alto", rows: ["Lo dici a te,", "perché senza corsa", { b: "non sai stare" }] },
   { at: 13, pos: "basso", rows: ["Qui puoi dire", "la verità.", { t: "Scrivici", b: "DOLORE" }] },
 ];
+// S8 v2 (Ross 23/12: «deve essere più dinamico», dieci scene con i commenti classici di familiari e conoscenti, in crescendo):
+// uno stacco per frase, sempre più rapidi, poi il tempo si allarga sulle ultime tre scene
 const F8: Frase[] = [
-  { at: 0, pos: "alto", rows: ["«Te l'avevo detto", "che correre", { b: "fa male.»" }] },
-  { at: 3, pos: "alto", rows: [{ b: "«Alla tua età, poi.»" }] },
-  { at: 6, pos: "alto", rows: ["«Vai in piscina,", { b: "che è meglio.»" }] },
-  { at: 9, pos: "alto", rows: ["E tu zitto.", "Perché oggi il ginocchio", { b: "ti fa male davvero" }] },
-  { at: 12, pos: "alto", rows: ["Ma smettere non è", { b: "l'unica risposta" }] },
-  { at: 15, pos: "alto", rows: ["Correre", { b: "si può imparare" }], tag: true },
+  { at: 0, pos: "alto", tilt: -2, rows: ["«Alla tua età,", { b: "poi…»" }] },
+  { at: 2, pos: "alto", tilt: 2, rows: ["«Ma chi te lo", { b: "fa fare?»" }] },
+  { at: 3.8, pos: "alto", tilt: -2, rows: ["«Con quel ginocchio,", { b: "meglio evitare.»" }] },
+  { at: 5.6, pos: "alto", tilt: 2, rows: ["«Non hai più", { b: "vent'anni!»" }] },
+  { at: 7.2, pos: "alto", tilt: -2, rows: ["«E se", { b: "ti fai male?»" }] },
+  { at: 8.72, pos: "basso", tilt: 2, rows: ["«Non sarebbe meglio", { b: "fare una passeggiata?»" }] },
+  { at: 10.32, pos: "basso", tilt: -2, rows: ["«Ma sei sicuro", { b: "che faccia per te?»" }] },
+  { at: 11.92, pos: "basso", rows: ["E così, a forza", "di sentirlo dire,", { b: "inizi a dubitare anche tu" }] },
+  { at: 15.2, pos: "alto", rows: ["Ma non devi", "dimostrare niente", { b: "a nessuno" }] },
+  { at: 18, pos: "alto", rows: ["Correre", { b: "si può imparare" }], sub: ["Con il giusto metodo, rispettando", "i tuoi tempi e il tuo corpo."], tag: true, tagY: 1500 },
 ];
 const F10: Frase[] = [
   { at: 0, pos: "basso", rows: ["Dopo 5 minuti", "hai il fiatone e pensi:", { b: "non fa per me" }] },
@@ -86,10 +92,10 @@ Se fai fatica anche a camminare o il ginocchio è gonfio, il primo passo è il m
 #correrenaturale #corsa #running #doloreginocchio #runneritalia`,
   },
   {
-    id: "S8-famiglia", comp: "frasi", fps: 25, frames: 475, tipo: "Testo a schermo", giorno: "Mer Problem/Solution", fonte: "testi di Ross", cta: "DOLORE",
-    props: frasi(8, F8), fogli: mid(F8, 25, 19),
-    cover: { frame: 330, shiftY: -0.1, kicker: "A tavola, in famiglia", lines: ["«Te l'avevo detto", "che correre fa male»"] },
-    tema: "Il problema: le frasi di famiglia durante le feste («Te l'avevo detto che correre fa male», «Alla tua età, poi», «Vai in piscina, che è meglio»), che arrivano proprio quando il ginocchio fa male davvero. La risposta: smettere non è l'unica risposta; per nuotare e per sciare si prendono lezioni, per correre ti danno un paio di scarpe e ti dicono «vai». Chiusura: «Correre si può imparare».",
+    id: "S8-famiglia", comp: "frasi", fps: 25, frames: 560, tipo: "Testo a schermo", giorno: "Mer Problem/Solution", fonte: "testi di Ross", cta: "DOLORE",
+    props: { ...frasi(8, F8), push: 0.07 }, fogli: mid(F8, 25, 22.4),
+    cover: { frame: 470, shiftY: -0.1, kicker: "A tavola, in famiglia", lines: ["«Te l'avevo detto", "che correre fa male»"] },
+    tema: "Il problema: i commenti classici di familiari e conoscenti, uno dopo l'altro («Alla tua età, poi…», «Ma chi te lo fa fare?», «Con quel ginocchio, meglio evitare», «Non hai più vent'anni!», «E se ti fai male?», «Non sarebbe meglio fare una passeggiata?», «Ma sei sicuro che faccia per te?»), finché a forza di sentirlo dire inizi a dubitare anche tu. La risposta: non devi dimostrare niente a nessuno. Chiusura: «Correre si può imparare», con il giusto metodo, rispettando i tuoi tempi e il tuo corpo.",
     didascalia: `Con le feste in arrivo, questa frase la sentirai almeno una volta.
 
 La dicono per affetto. E fa male lo stesso, perché arriva proprio quando non hai argomenti per rispondere.
