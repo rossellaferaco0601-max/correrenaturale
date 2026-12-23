@@ -8,7 +8,13 @@ import { renderStill, renderMedia, selectComposition, openBrowser } from "@remot
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync, copyFileSync, rmSync } from "node:fs";
 import path from "node:path";
-import { CAP_REELS } from "../src/cn/reelsCap";
+import { CAP_REELS as LC } from "../src/cn/reelsCap";
+import { S_REELS } from "../src/cn/reelsS";
+
+// SERIE=S: serie «storie del runner» (src/cn/reelsS.ts), cartelle out/storie e video-editing/consegne/storie
+const S = process.env.SERIE === "S";
+const CAP_REELS: any[] = S ? S_REELS : LC;
+const DIR = S ? "storie" : "caption", CHK = S ? "out/chk/storie" : "out/chk/cap/st";
 
 const [mode, ...rest] = process.argv.slice(2);
 const ver = mode === "consegna" ? rest.shift()! : "";
@@ -16,7 +22,7 @@ const reels = rest.length ? CAP_REELS.filter((r) => rest.includes(r.id) || rest.
 const ff = (...a: string[]) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", "error", "-y", ...a]);
 
 (async () => {
-  if (mode === "schede") {   // schede per la dashboard, nel formato fisso (riga in grassetto + un paragrafo)
+  if (mode === "schede" && !S) {   // schede per la dashboard, nel formato fisso (riga in grassetto + un paragrafo)
     const righe = CAP_REELS.map((r) => `**${r.id.replace("-", " ")} · ${r.giorno} · CTA ${r.cta}**\n${r.tipo} (da ${r.fonte}). Titolo a schermo: «${[...r.props.lines, r.props.box].join(" ")}». ${r.tema}\n`);
     writeFileSync("../video-editing/consegne/caption/SCHEDE.md", `## Reel «Leggi la caption» (serie LC, ${CAP_REELS.length} reel, dal 21/12; LC21-LC45 «i dubbi dei runner» il 22/12)\n\n${righe.join("\n")}`);
     console.log("schede scritte:", CAP_REELS.length); process.exit(0);
@@ -28,20 +34,20 @@ const ff = (...a: string[]) => execFileSync("ffmpeg", ["-nostdin", "-loglevel", 
     await renderStill({ composition, serveUrl, output, frame: Math.min(frame, composition.durationInFrames - 1), imageFormat: "jpeg", jpegQuality: 92, scale, puppeteerInstance: browser, logLevel: "error" });
   };
   if (mode === "fogli") {
-    mkdirSync("out/chk/cap/st", { recursive: true });
+    mkdirSync(CHK, { recursive: true });
     for (const r of reels) {
-      const fr = [0, Math.round(r.frames / 2), r.frames - 1], files: string[] = [];
-      for (let i = 0; i < 3; i++) { const o = `out/chk/cap/st/_${r.id}_${i}.jpg`; await still(r.id, fr[i], o, 0.375); files.push(o); }
-      const c = `out/chk/cap/st/_${r.id}_c.jpg`; await still(`${r.id}-copertina`, 0, c, 0.375); files.push(c);
-      ff(...files.flatMap((f) => ["-i", f]), "-filter_complex", "hstack=inputs=4", "-q:v", "3", `out/chk/cap/st/${r.id}.jpg`);
+      const fr: number[] = r.fogli ?? [0, Math.round(r.frames / 2), r.frames - 1], files: string[] = [];
+      for (let i = 0; i < fr.length; i++) { const o = `${CHK}/_${r.id}_${i}.jpg`; await still(r.id, fr[i], o, 0.375); files.push(o); }
+      const c = `${CHK}/_${r.id}_c.jpg`; await still(`${r.id}-copertina`, 0, c, 0.375); files.push(c);
+      ff(...files.flatMap((f) => ["-i", f]), "-filter_complex", `hstack=inputs=${files.length}`, "-q:v", "3", `${CHK}/${r.id}.jpg`);
       files.forEach((f) => rmSync(f)); console.log("foglio", r.id);
     }
   } else if (mode === "consegna") {
-    const OUT = "out/caption/consegna", DOC = "../video-editing/consegne/caption";
-    mkdirSync(OUT, { recursive: true }); mkdirSync(DOC, { recursive: true }); mkdirSync("out/caption/raw", { recursive: true });
+    const OUT = `out/${DIR}/consegna`, DOC = `../video-editing/consegne/${DIR}`;
+    mkdirSync(OUT, { recursive: true }); mkdirSync(DOC, { recursive: true }); mkdirSync(`out/${DIR}/raw`, { recursive: true });
     for (const r of reels) {
       const composition = await selectComposition({ serveUrl, id: r.id, puppeteerInstance: browser });
-      const raw = `out/caption/raw/${r.id}.mp4`, fin = `${OUT}/${r.id}_${ver}.mp4`;
+      const raw = `out/${DIR}/raw/${r.id}.mp4`, fin = `${OUT}/${r.id}_${ver}.mp4`;
       await renderMedia({ composition, serveUrl, codec: "h264", crf: 16, muted: true, outputLocation: raw, puppeteerInstance: browser, logLevel: "error", concurrency: 2 });
       // traccia audio silenziosa: alcuni telefoni e Instagram trattano male i file senza audio
       ff("-i", raw, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", fin);

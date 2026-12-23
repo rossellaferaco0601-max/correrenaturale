@@ -54,7 +54,7 @@ export const Cap: React.FC<CapProps> = ({ bg, lines, box, sub, pos, top, tagY, t
   const t = frame / fps;
   const size = Math.min(...lines.map((l) => fit(l, 980, 112)));
   const boxSize = Math.max(64, fit(box, 900, 96));
-  const subs = sub.split("|");
+  const subs = sub ? sub.split("|") : [];
   const blockH = lines.length * size + boxSize + 34 + 24 + subs.length * SUB_LH;
   const y0 = top ?? (pos === "alto" ? 236 : 1464 - blockH);
   // il riquadro «respira» una volta al secondo e mezzo; nel primo e nell'ultimo mezzo secondo sta fermo (giunzione del ciclo pulita)

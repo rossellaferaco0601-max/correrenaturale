@@ -6,6 +6,8 @@ import { CNCover } from "./cn/CNCover";
 import { Cap, CapCover } from "./cn/Cap";
 import { Forma, FormaCover, FORMA_FRAMES } from "./cn/Forma";
 import { CAP_REELS } from "./cn/reelsCap";
+import { Frasi } from "./cn/Frasi";
+import { S_REELS } from "./cn/reelsS";
 import { Quad4, QUAD_FRAMES } from "./cn/Quad4";
 import { Vest, VEST_FPS, VEST_FRAMES } from "./cn/Vest";
 import { CNLong, longDuration } from "./cn/CNLong";
@@ -62,6 +64,11 @@ export const RemotionRoot: React.FC = () => (
     {/* serie LC · «Leggi la caption» (21/12): video muto di 7 s + titolo; il contenuto è nella didascalia (src/cn/reelsCap.ts) */}
     {CAP_REELS.flatMap((r) => [
       <Composition key={r.id} id={r.id} component={Cap} width={1080} height={1920} fps={r.fps} durationInFrames={r.frames} defaultProps={r.props} />,
+      <Composition key={`${r.id}-copertina`} id={`${r.id}-copertina`} component={CapCover} width={1080} height={1920} fps={r.fps} durationInFrames={1} defaultProps={{ master: r.props.bg, ...r.cover }} />,
+    ])}
+    {/* serie S · «storie del runner» (23/12): testi di Ross; quattro reel a frasi (src/cn/Frasi.tsx) e tre «leggi la caption» (src/cn/reelsS.ts) */}
+    {S_REELS.flatMap((r) => [
+      <Composition key={r.id} id={r.id} component={(r.comp === "cap" ? Cap : Frasi) as React.FC<any>} width={1080} height={1920} fps={r.fps} durationInFrames={r.frames} defaultProps={r.props as any} />,
       <Composition key={`${r.id}-copertina`} id={`${r.id}-copertina`} component={CapCover} width={1080} height={1920} fps={r.fps} durationInFrames={1} defaultProps={{ master: r.props.bg, ...r.cover }} />,
     ])}
     {/* «Le 7 fondamenta» (23/12): Daniele di profilo al rallentatore, segni agganciati al corpo (src/cn/Forma.tsx, punti da scripts/ai/pose_run.py) */}

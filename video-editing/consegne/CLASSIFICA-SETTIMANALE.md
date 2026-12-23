@@ -8,6 +8,32 @@ Regola: a ogni consegna di nuovi reel, aggiornare questa tabella (giorno, descri
 Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching personalizzato, tranne WORKSHOP (date del prossimo workshop dal vivo) e, dal 21/11, STRATI e CIRCUITO (guide da scaricare della serie G).
 
 
+
+## Storie del runner (serie S, 23/12): testi, tempi e didascalie di Ross
+
+Quattro reel con le frasi a schermo (17-19 secondi) e tre «leggi la caption» (7 secondi), tutti muti; sotto le riprese di Daniele e, per scale, tavola e tazzina, clip gratuite senza persone. Parole da commentare: DOLORE e CORRO.
+
+**S2 Cammino senza problemi · Mercoledì Problem/Solution · CTA DOLORE** (v1, 23/12)
+Il problema: «cammino senza problemi, mi fa male solo quando corro». La risposta: camminando c'è sempre almeno un piede a terra, correndo a ogni passo si atterra su una gamba sola, migliaia di volte in una sola uscita; quello che camminando non si sente, correndo si fa sentire. Chiusura: «Non te lo stai inventando. Leggi la caption», con la prova del video di lato per vedere dove tocca terra il piede.
+
+**S5 Sto bene, poi le scale · Venerdì Conversione · CTA DOLORE** (v1, 23/12)
+Il problema: dire «sto bene» a casa, al gruppo e a se stessi per non sentirsi dire di smettere, e poi fare le scale. La risposta: finché si dice «sto bene» nessuno può aiutare; qui non si risponde «smetti e basta», si chiede da quanto va avanti, quando arriva e cosa si è già provato. Chiusura: «Qui puoi dire la verità. Scrivici DOLORE».
+
+**S8 Te l'avevo detto · Mercoledì Problem/Solution · CTA DOLORE** (v1, 23/12)
+Il problema: le frasi di famiglia durante le feste («Te l'avevo detto che correre fa male», «Alla tua età, poi», «Vai in piscina, che è meglio»), che arrivano proprio quando il ginocchio fa male davvero. La risposta: smettere non è l'unica risposta; per nuotare e per sciare si prendono lezioni, per correre ti danno un paio di scarpe e ti dicono «vai». Chiusura: «Correre si può imparare. Leggi la caption».
+
+**S10 Fiatone dopo 5 minuti · Giovedì Pratico · CTA CORRO** (v1, 23/12)
+Il problema: dopo 5 minuti il fiatone e il pensiero «non fa per me», mentre intorno sembrano tutti a loro agio. La risposta: non manca il talento, molto spesso si parte troppo forte; la prova è riuscire a dire una frase intera, altrimenti si rallenta, anche fino a camminare. Chiusura: nella didascalia lo schema cammino e corsa (5 minuti di cammino, poi 1 minuto di corsa e 2 di cammino per 6 volte).
+
+**S3 A che chilometro · Giovedì Pratico · CTA DOLORE** (v1, 23/12)
+Leggi la caption. Il problema: sapere già a che chilometro arriverà il dolore e correre aspettandolo. La risposta: quel chilometro è un'informazione; guardare cosa cambia lì, fermarsi un po' prima, camminare due minuti, ripartire piano e segnarsi com'è andata. Chiusura: «A che chilometro arriva il tuo? Scrivici DOLORE e il numero».
+
+**S6 Paura di smettere · Venerdì Conversione · CTA DOLORE** (v1, 23/12)
+Leggi la caption. Il problema: non è il dolore a fare paura, è l'idea che qualcuno dica «basta così»; così si rimanda la visita. La risposta: un dolore che torna merita di essere capito, non temuto, e capirlo presto lascia più possibilità. Chiusura: «Cosa ti mancherebbe di più, se dovessi smettere?» e DOLORE per parlarne.
+
+**S13 A 50 anni · Martedì Educativo · CTA CORRO** (v1, 23/12)
+Leggi la caption. Il problema: a 50 anni la vergogna di farsi vedere correre. La risposta: quasi nessuno guarda, e a 50 anni non si è in ritardo: due uscite a settimana, cammino e corsa alternati, un giorno di riposo tra un'uscita e l'altra. Chiusura: «A che età hai iniziato, o vorresti iniziare?» e CORRO per una mano a partire.
+
 ## Tecnica di corsa «punto per punto» (serie T, dal 23/12)
 
 Reel muti con Daniele che corre di profilo al rallentatore e le scritte agganciate al corpo, sul modello di una reference mandata da Ross («si riprenda il più possibile l'animazione come nel video di reference»). I testi vengono solo da ciò che dice Daniele.

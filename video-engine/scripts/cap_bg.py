@@ -28,7 +28,9 @@ def piece(p, fps, out):
     # (l'ultimo fotogramma dell'interpolazione esce nero: si toglie)
     rate = f"minterpolate=fps={fps}:mi_mode=blend,trim=end_frame={int(dur / vel * fps) - 2}" if p.get("fluido") else f"fps={fps}"
     vf = f"crop={cw:.0f}:{ch:.0f}:{xe}:{y:.0f},scale=1080:1920:flags=lanczos,setpts=(PTS-STARTPTS)/{vel},{rate},format=yuv420p"
-    subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", str(p["da"]), "-t", str(dur), "-i", f, "-an", "-vf", vf,
+    # "fot": numero esatto di fotogrammi del pezzo (reel a più inquadrature: gli stacchi cadono dove cambiano le scritte)
+    n = ["-frames:v", str(p["fot"])] if p.get("fot") else []
+    subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-ss", str(p["da"]), "-t", str(dur), "-i", f, "-an", "-vf", vf, *n,
                     "-c:v", "libx264", "-crf", "14", "-preset", "medium", out], check=True)
 
 cfg = json.load(open(os.path.join(ROOT, "src", "cn", "capBg.json")))
@@ -41,7 +43,8 @@ for r in cfg:
     if len(parts) == 1: os.replace(parts[0], final)
     else:
         lst = os.path.join(OUT, f"_{r['id']}.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
-        subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", final], check=True)
+        subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-r", str(r["fps"]), final] if any(p.get("fot") for p in r["pezzi"])
+                       else ["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", final], check=True)
         for p in parts + [lst]: os.remove(p)
     n = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", final], capture_output=True, text=True).stdout.strip()
     print(r["id"], r["fps"], "fps", n, "fotogrammi", round(int(n) / r["fps"], 2), "s")

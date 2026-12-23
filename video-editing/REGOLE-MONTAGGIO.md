@@ -1019,3 +1019,19 @@ Dalla reference si prende l'animazione, **non le indicazioni tecniche**: le scri
 - **Didascalia**: solo parole di Daniele (video del manuale «Come correre bene», webinar del 17/11, sintesi ufficiale del metodo). Chiusura con PERCORSO come nella serie LC perché Ross non ha indicato la parola: da confermare (alternativa proposta: il manuale «Come correre bene»).
 - Strumenti: `scripts/ai/pose_run.py` (punti del corpo), `scripts/forma_bg.py` (sfondo con i fermo immagine + punti), `src/cn/Forma.tsx` (composizioni `T1-fondamenta` e `T1-fondamenta-copertina`).
 
+### 2026-12-23 · Serie S «storie del runner»: sette reel con testi, tempi e didascalie scritti da Ross
+Richiesta: «adesso realizza questi reel. I primi quattro (2, 5, 8, 10) hanno il testo a schermo. Gli ultimi tre (3, 6, 13) rimandano alla caption». Per ognuno Ross ha dato titolo, frasi a schermo con i secondi, immagini suggerite, didascalia completa, parola da commentare (DOLORE oppure CORRO) e hashtag.
+- **I testi di Ross non si riscrivono.** Frasi a schermo: le sue, divise in righe con la riga chiave nel riquadro (si toglie solo il punto finale della frase). Didascalie: parola per parola (solo gli elenchi con il trattino al posto dell'asterisco). In questa serie la regola «didascalie solo con parole di Daniele» non si applica: i testi li ha scritti lei.
+- **Reel a frasi (S2, S5, S8, S10)**, `src/cn/Frasi.tsx`: 17-19 secondi, muto, una frase alla volta nei tempi di Ross; ogni frase cambia insieme allo stacco (taglio netto) e resta a schermo almeno 3 secondi. Stessa grafica della serie LC (Saira Condensed nero maiuscolo, riga chiave nel riquadro verde chiaro, velo verde scuro, cartellino «Leggi la caption» dove la frase lo dice). La prima frase c'è tutta dal fotogramma 0.
+- **Reel «leggi la caption» (S3, S6, S13)**: 7 secondi, stesso componente della serie LC, senza riga piccola sotto il titolo (Ross: «in piccolo, sotto: leggi la caption» = il cartellino).
+- **Immagini**: Ross suggeriva scene che Daniele non ha girato (piedi che scendono le scale, mano sul corrimano, scarpe all'ingresso, tavola in famiglia, persona piegata con le mani sulle ginocchia). Vale la regola del 3/11 («mai stock di altre persone»): si usano le riprese di Daniele e, per gli OGGETTI, clip gratuite di Mixkit senza persone con licenza «Mixkit Stock Video Free License» (n. 3094 scale di un palazzo, n. 42150 tavola delle feste nei primi 6 secondi prima che entrino le mani, n. 100251 tazzina). Le clip con «Restricted License» non si usano. Mixkit limita le ricerche (errore 429 dopo una ventina di pagine): non si insiste.
+  - S2: camminata di Daniele di lato (ripresa `plank`, 4,0-5,8 s, rallentata) ritagliata dal petto in giù, poi gambe in corsa di lato (`mot7_158774`) a velocità reale e al rallentatore.
+  - S5: scale (Mixkit), Daniele di spalle in pista, seduto sul prato, in corsa verso la camera.
+  - S8: tavola e tazzina (Mixkit), poi Daniele che corre rilassato di profilo al rallentatore.
+  - S10: non c'è una ripresa di Daniele piegato dal fiatone: corsa frontale, di spalle, da lontano dal drone, poi rallentatore e camminata.
+  - S3 drone da dietro sulla strada bianca; S6 seduto sul prato (rallentato); S13 di spalle in pista.
+- **Volto libero**: ogni frase sta in alto o in basso secondo l'inquadratura; la camminata è ritagliata sotto il collo (il primo ritaglio lasciava il mento sotto il velo: rifatto).
+- **Fotogramma nero in coda** ai pezzi rallentati con `fluido` quando il tratto arriva alla fine del sorgente: `blackdetect` non lo vede (dura un fotogramma), si controlla con `blackframe` e si accorcia il reel (S6: 204 fotogrammi).
+- **Copertine**: i titoli di copertina li ho accorciati io dalle frasi di Ross (da confermare).
+- Strumenti: `src/cn/reelsS.ts` (dati), `src/cn/capBg.json` con `fot` = numero esatto di fotogrammi per pezzo, `SERIE=S npx tsx scripts/cap_out.ts fogli|consegna v1` (cartelle `out/storie` e `video-editing/consegne/storie`).
+
