@@ -1041,4 +1041,5 @@ Ross, vista la v1 (sei frasi da 3 secondi): «Deve essere più dinamico! Possiam
 - I commenti non sono «cattivi»: stessa grafica delle altre frasi, niente rosso, niente icone.
 - Finale come scritto da Ross: «Correre si può imparare» + riga piccola «Con il giusto metodo, rispettando i tuoi tempi e il tuo corpo.» + cartellino «Leggi la caption» (in basso, lontano dal volto).
 - S8 v2: 22,4 s, dieci scene (`F8` in `src/cn/reelsS.ts`); la tazzina è la stessa clip in tre ritagli e momenti diversi; cinque riprese diverse di Daniele. Didascalia invariata. Copertina: resta il titolo del reel («Te l'avevo detto che correre fa male»), che però nella v2 non compare più a schermo: detto a Ross.
+- **Casella 23 del calendario dell'Avvento** consegnata a Ross in chat (23/12 sera; la 22 non è stata chiesta): `consegne/avvento/avvento-23*.mp4` e `.png`, tre video muti (casa 9,5 s, apertura 6,1 s, regalo 8,0 s), stesso schema. Riquadro dello sportello con `--bordo 0.45298 0.29862 0.85298 0.69862` (tre render a 5400 px, circa 9 minuti in tutto), poi `avvento_assets.py pilota 23` e `avvento_giorno.sh 23`.
 
