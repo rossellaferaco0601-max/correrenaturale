@@ -27,7 +27,7 @@ const c01 = (x: number) => Math.min(1, Math.max(0, x));
 const pad = (n: number) => String(n).padStart(2, "0");
 const mix = (a: number[], b: number[], t: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * c01(t))).join(",")})`;
 /** tempi (fotogrammi a 30 fps) della casella del giorno */
-const T = { dollyA: 8 + HOLD, dollyB: 72 + HOLD, glowA: 54 + HOLD, openA: 80 + HOLD, openB: 114 + HOLD, flyA: 104 + HOLD, flash: 128 + HOLD, still: 150 + HOLD };
+export const T = { dollyA: 8 + HOLD, dollyB: 72 + HOLD, glowA: 54 + HOLD, openA: 80 + HOLD, openB: 114 + HOLD, flyA: 104 + HOLD, flash: 128 + HOLD, still: 150 + HOLD };
 
 /* ---------- la camera: avvicinamento esponenziale (velocità percepita costante) con partenza e arrivo dolci, poi un filo di spinta
    continua e infine il tuffo nella luce. Ritorna lo zoom e il punto della veduta che sta al centro dello schermo ---------- */
@@ -42,7 +42,7 @@ const camera = (f: number, d: Door) => {
 };
 
 /* ---------- lucine del filo che respirano (sopra il render, in coordinate della veduta) ---------- */
-const Bulbs: React.FC<{ t: number }> = ({ t }) => (
+export const Bulbs: React.FC<{ t: number }> = ({ t }) => (
   <>
     {BULBS.map(([x, y], i) => {
       const k = 0.5 + 0.5 * Math.sin(t * 6.283 * (0.35 + random(`bf${i}`) * 0.4) + random(`bp${i}`) * 6.283);
@@ -53,7 +53,7 @@ const Bulbs: React.FC<{ t: number }> = ({ t }) => (
 );
 
 /* ---------- il vano dietro lo sportello: una scatolina di legno crema vista di fronte, che la luce riempie ---------- */
-const Cavity: React.FC<{ d: Door; L: number }> = ({ d, L }) => {
+export const Cavity: React.FC<{ d: Door; L: number }> = ({ d, L }) => {
   const k = Math.min(d.w, d.h) * 0.24, w = d.w + 1, h = d.h + 1, wood = [150, 144, 118], lit = [255, 240, 190];
   const sh = (m: number) => mix(wood.map((v) => v * m), lit.map((v) => v * (0.62 + 0.38 * m / 0.6)), L * 0.9);
   return (
@@ -97,7 +97,7 @@ const SwingDoor: React.FC<{ n: number; rect: { x: number; y: number; w: number; 
 
 /* ---------- schermata del regalo: stesso mondo della casetta (luci sfocate), riquadro VUOTO e fermo ---------- */
 const TW: number[][] = [[112, 470, 34, 0], [962, 430, 40, 1], [156, 580, 22, 2], [920, 566, 24, 0], [44, 900, 30, 1], [1036, 1010, 30, 0], [44, 1300, 26, 2], [1038, 1380, 28, 1], [150, 1730, 30, 0], [930, 1716, 34, 1], [540, 1806, 26, 2]];
-const GiftScreen: React.FC<{ n: number; f: number }> = ({ n, f }) => {
+export const GiftScreen: React.FC<{ n: number; f: number }> = ({ n, f }) => {
   const { fps } = useVideoConfig();
   const t = f / fps, B = GIFT_BOX, a = T.flash;
   const still = f >= T.still;
@@ -139,7 +139,7 @@ const GiftScreen: React.FC<{ n: number; f: number }> = ({ n, f }) => {
 };
 
 /* scintille che escono dallo sportello (semi fissi) */
-const SPARKS = Array.from({ length: 18 }, (_, i) => ({ ang: random(`sa${i}`) * 6.283, v: 260 + random(`sv${i}`) * 520, size: 26 + random(`ss${i}`) * 40, col: [C.cream, C.lime, C.light, C.azz][i % 4], d: random(`sd${i}`) * 9 }));
+export const SPARKS = Array.from({ length: 18 }, (_, i) => ({ ang: random(`sa${i}`) * 6.283, v: 260 + random(`sv${i}`) * 520, size: 26 + random(`ss${i}`) * 40, col: [C.cream, C.lime, C.light, C.azz][i % 4], d: random(`sd${i}`) * 9 }));
 
 /* =====================================================================================================================
    B) LA CASELLA DEL GIORNO

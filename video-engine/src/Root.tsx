@@ -16,6 +16,7 @@ import { RSReel, rsDuration } from "./rs/RSReel";
 import rsDemo from "./rs/demo.json";
 import { AV } from "./avvento/Avvento";
 import { AvventoCasa, AvventoLancio, AvventoPost, CASA } from "./avvento/Casetta";
+import { AvventoNatale } from "./avvento/Natale";
 import { CtaPercorso, ctaPercorsoFrames } from "./cn/CtaPercorso";
 import { Quaderno, quadernoFrames } from "./cn/Quaderno";
 
@@ -36,6 +37,10 @@ export const RemotionRoot: React.FC = () => (
       <Composition key={`avva${i}`} id={`Avvento-${String(i + 1).padStart(2, "0")}-apertura`} component={AvventoCasa} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.OPEN_FRAMES} defaultProps={{ n: i + 1, part: "apertura" as const }} />,
       <Composition key={`avvr${i}`} id={`Avvento-${String(i + 1).padStart(2, "0")}-regalo`} component={AvventoCasa} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.GIFT_FRAMES} defaultProps={{ n: i + 1, part: "regalo" as const }} />,
     ])}
+    {/* casella 25 (Natale): la casetta ha 24 sportelli, si aprono tutti insieme */}
+    <Composition id="Avvento-25" component={AvventoNatale} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.DAY_FRAMES} defaultProps={{ part: "tutto" as const }} />
+    <Composition id="Avvento-25-apertura" component={AvventoNatale} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.OPEN_FRAMES} defaultProps={{ part: "apertura" as const }} />
+    <Composition id="Avvento-25-regalo" component={AvventoNatale} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.GIFT_FRAMES} defaultProps={{ part: "regalo" as const }} />
     {/* reel della sola CTA «PERCORSO», generico, per le testimonianze (9/12) */}
     <Composition id="CTA-percorso" component={CtaPercorso} durationInFrames={ctaPercorsoFrames} width={1080} height={1920} fps={30} />
     {/* reel «quaderno» (14/12): frase a matita su un quaderno, sfondi veri che cambiano ogni decimo di secondo; `cover` = copertina */}

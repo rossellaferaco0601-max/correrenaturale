@@ -40,6 +40,18 @@ if sys.argv[1] == "pilota":
     if os.path.exists(os.path.join(WK, "p_sfondo.png")):
         Image.open(os.path.join(WK, "p_sfondo.png")).convert("RGB").resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(9)).save(os.path.join(PUB, "sfondo.jpg"), quality=90)
     print("pilota fatto:", n, riq.size, box)
+elif sys.argv[1] == "natale":
+    # casella 25 (Natale, 25/12): la casetta ha 24 sportelli, quindi si aprono TUTTI insieme a veduta intera. Servono il fronte di ogni sportello
+    # (ritaglio PICCOLO della veduta: con l'immagine intera dentro ogni sportello un fotogramma del render usciva senza sportello) e i numeri che si
+    # accendono, presi dalla veduta (il numero è l'unica cosa chiara dello sportello; il pomello lime ha il blu basso e resta fuori)
+    import numpy as np
+    v = np.asarray(Image.open(os.path.join(PUB, "veduta.jpg")).convert("RGB")).astype(np.int16); S = v.shape[1] / W
+    for n, d in json.load(open(os.path.join(ROOT, "src", "avvento", "casa.json")))["doors"].items():
+        x, y, w, h = round(d["x"] * S), round(d["y"] * S), round(d["w"] * S), round(d["h"] * S)
+        Image.fromarray(v[y:y + h, x:x + w].astype(np.uint8)).save(os.path.join(PUB, f"nat_sportello_{int(n):02d}.jpg"), quality=93, subsampling=0)
+        a = np.clip((v[y:y + h, x:x + w].min(2) - 105) * (255 / 60), 0, 255).astype(np.uint8)
+        Image.merge("RGBA", [Image.new("L", (w, h), 255)] * 3 + [Image.fromarray(a).filter(ImageFilter.GaussianBlur(0.6))]).save(os.path.join(PUB, f"nat_numero_{int(n):02d}.png"), optimize=True)
+    print("natale: 24 sportelli e 24 numeri")
 elif sys.argv[1] == "post":   # solo l'immagine del post fisso (render 4:5 + sagoma)
     clean("casa_post", 6).save(os.path.join(PUB, "casa_post.jpg"), quality=94, subsampling=0); print("post fatto")
 elif sys.argv[1] == "base":
