@@ -51,6 +51,13 @@ elif sys.argv[1] == "natale":
         Image.fromarray(v[y:y + h, x:x + w].astype(np.uint8)).save(os.path.join(PUB, f"nat_sportello_{int(n):02d}.jpg"), quality=93, subsampling=0)
         a = np.clip((v[y:y + h, x:x + w].min(2) - 105) * (255 / 60), 0, 255).astype(np.uint8)
         Image.merge("RGBA", [Image.new("L", (w, h), 255)] * 3 + [Image.fromarray(a).filter(ImageFilter.GaussianBlur(0.6))]).save(os.path.join(PUB, f"nat_numero_{int(n):02d}.png"), optimize=True)
+    # la casetta SOLA (trasparente attorno): nel reel del 26/12 le teste di Daniele spuntano da DIETRO il tetto (src/avvento/Reel25.tsx)
+    mp = os.path.join(WK, "p_veduta_matte.png")
+    if os.path.exists(mp):
+        mt = Image.open(mp).convert("RGBA").split()[3].resize((v.shape[1], v.shape[0]), Image.BILINEAR).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
+        box = mt.point(lambda a: 255 if a > 8 else 0).getbbox(); rgb = Image.fromarray(v.astype(np.uint8)); rgb.putalpha(mt)
+        rgb.crop(box).save(os.path.join(PUB, "nat_casa.png"), optimize=True)
+        json.dump({"x": box[0] / S, "y": box[1] / S, "w": (box[2] - box[0]) / S, "h": (box[3] - box[1]) / S}, open(os.path.join(ROOT, "src", "avvento", "casa_sola.json"), "w"))
     print("natale: 24 sportelli e 24 numeri")
 elif sys.argv[1] == "post":   # solo l'immagine del post fisso (render 4:5 + sagoma)
     clean("casa_post", 6).save(os.path.join(PUB, "casa_post.jpg"), quality=94, subsampling=0); print("post fatto")

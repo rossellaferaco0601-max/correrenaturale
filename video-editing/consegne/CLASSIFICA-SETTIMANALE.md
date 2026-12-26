@@ -9,6 +9,11 @@ Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching
 
 
 
+## Calendario dell'Avvento · reel della casella 25 (26/12)
+
+**A25 regalo · Sab Conversione · CTA REGALO**
+Reel muto a testi, copione di Ross in sette scene, con la casetta del calendario e le teste animate di Daniele. Il gancio: «Ehi, ehi, ehi! Aspetta! Ti sei perso qualcosa!». Il problema: ieri, tra panettoni, pranzi e parenti, quasi nessuno ha aperto la 25ª casella. La risposta: una seconda possibilità, perché il regalo di ieri era il coaching personalizzato di Correre Naturale a un prezzo speciale di lancio, riservato ai primi 25 runner; fa per te se vuoi iniziare, migliorare la tecnica, raggiungere un obiettivo o smettere di improvvisare. Chiusura: «Quest'anno fai un regalo anche alla tua corsa», commenta REGALO.
+
 ## Storie del runner (serie S, 23/12): testi, tempi e didascalie di Ross
 
 Quattro reel con le frasi a schermo (17-19 secondi) e tre «leggi la caption» (7 secondi), tutti muti; sotto le riprese di Daniele e, per scale, tavola e tazzina, clip gratuite senza persone. Parole da commentare: DOLORE e CORRO.

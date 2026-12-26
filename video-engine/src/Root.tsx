@@ -17,6 +17,7 @@ import rsDemo from "./rs/demo.json";
 import { AV } from "./avvento/Avvento";
 import { AvventoCasa, AvventoLancio, AvventoPost, CASA } from "./avvento/Casetta";
 import { AvventoNatale } from "./avvento/Natale";
+import { Reel25, REEL25_FRAMES } from "./avvento/Reel25";
 import { CtaPercorso, ctaPercorsoFrames } from "./cn/CtaPercorso";
 import { Quaderno, quadernoFrames } from "./cn/Quaderno";
 
@@ -41,6 +42,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Avvento-25" component={AvventoNatale} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.DAY_FRAMES} defaultProps={{ part: "tutto" as const }} />
     <Composition id="Avvento-25-apertura" component={AvventoNatale} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.OPEN_FRAMES} defaultProps={{ part: "apertura" as const }} />
     <Composition id="Avvento-25-regalo" component={AvventoNatale} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={CASA.GIFT_FRAMES} defaultProps={{ part: "regalo" as const }} />
+    {/* reel del 26/12 «Ti sei perso qualcosa!»: la casella 25 riaperta, con le teste animate di Daniele (copione di Ross) */}
+    <Composition id="A25-regalo" component={Reel25} width={AV.W} height={AV.H} fps={AV.FPS} durationInFrames={REEL25_FRAMES} />
     {/* reel della sola CTA «PERCORSO», generico, per le testimonianze (9/12) */}
     <Composition id="CTA-percorso" component={CtaPercorso} durationInFrames={ctaPercorsoFrames} width={1080} height={1920} fps={30} />
     {/* reel «quaderno» (14/12): frase a matita su un quaderno, sfondi veri che cambiano ogni decimo di secondo; `cover` = copertina */}

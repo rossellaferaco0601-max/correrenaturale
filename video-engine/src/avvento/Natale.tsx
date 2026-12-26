@@ -37,7 +37,7 @@ const camera = (f: number) => {
    verticali, ognuna con la sua larghezza e altezza; retro e spessore sono poligoni. */
 const P = 2400, STRIPS = 14;
 const pr = (X: number, Y: number, Z: number) => { const k = P / (P - Z); return [W / 2 + (X - W / 2) * k, H / 2 + (Y - H / 2) * k, k]; };
-const Door25: React.FC<{ n: number; d: Door; z: number; sx: number; sy: number; deg: number; glow: number; L: number }> = ({ n, d, z, sx, sy, deg, glow, L }) => {
+export const Door25: React.FC<{ n: number; d: Door; z: number; sx: number; sy: number; deg: number; glow: number; L: number }> = ({ n, d, z, sx, sy, deg, glow, L }) => {
   const w = d.w * z, h = d.h * z, th = (deg * Math.PI) / 180, co = Math.cos(th), si = Math.sin(th), front = deg < 90;
   const at = (u: number, v: number) => pr(sx + u * w * co, sy + v * h, u * w * si);      // u lungo lo sportello dal cardine, v dall'alto
   const pts = (q: number[][]) => q.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
