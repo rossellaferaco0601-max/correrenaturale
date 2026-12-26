@@ -37,7 +37,7 @@ const camera = (f: number) => {
    verticali, ognuna con la sua larghezza e altezza; retro e spessore sono poligoni. */
 const P = 2400, STRIPS = 14;
 const pr = (X: number, Y: number, Z: number) => { const k = P / (P - Z); return [W / 2 + (X - W / 2) * k, H / 2 + (Y - H / 2) * k, k]; };
-export const Door25: React.FC<{ n: number; d: Door; z: number; sx: number; sy: number; deg: number; glow: number; L: number }> = ({ n, d, z, sx, sy, deg, glow, L }) => {
+export const Door25: React.FC<{ n: number; d: Door; z: number; sx: number; sy: number; deg: number; glow: number; L: number; rgb?: [string, string] }> = ({ n, d, z, sx, sy, deg, glow, L, rgb = ["149,255,0", "190,255,90"] }) => {
   const w = d.w * z, h = d.h * z, th = (deg * Math.PI) / 180, co = Math.cos(th), si = Math.sin(th), front = deg < 90;
   const at = (u: number, v: number) => pr(sx + u * w * co, sy + v * h, u * w * si);      // u lungo lo sportello dal cardine, v dall'alto
   const pts = (q: number[][]) => q.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
@@ -56,7 +56,7 @@ export const Door25: React.FC<{ n: number; d: Door; z: number; sx: number; sy: n
           </div>
         );
       }) : null}
-      {glow > 0 && front && wFace > 2 ? <Img decoding="sync" src={staticFile(`avvento/casa/nat_numero_${pad(n)}.png`)} style={{ position: "absolute", left: sx, top: mid[1], width: wFace, height: h * mid[2], opacity: glow * c01(co * 1.6), filter: `drop-shadow(0 0 ${h * 0.03}px rgba(149,255,0,0.95)) drop-shadow(0 0 ${h * 0.1}px rgba(149,255,0,0.75)) drop-shadow(0 0 ${h * 0.22}px rgba(190,255,90,0.5))` }} /> : null}
+      {glow > 0 && front && wFace > 2 ? <Img decoding="sync" src={staticFile(`avvento/casa/nat_numero_${pad(n)}.png`)} style={{ position: "absolute", left: sx, top: mid[1], width: wFace, height: h * mid[2], opacity: glow * c01(co * 1.6), filter: `drop-shadow(0 0 ${h * 0.03}px rgba(${rgb[0]},0.95)) drop-shadow(0 0 ${h * 0.1}px rgba(${rgb[0]},0.75)) drop-shadow(0 0 ${h * 0.22}px rgba(${rgb[1]},0.5))` }} /> : null}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", left: 0, top: 0 }}>
         {!front ? (
           <>

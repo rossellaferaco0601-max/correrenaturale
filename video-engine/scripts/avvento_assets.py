@@ -57,6 +57,14 @@ elif sys.argv[1] == "natale":
         mt = Image.open(mp).convert("RGBA").split()[3].resize((v.shape[1], v.shape[0]), Image.BILINEAR).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
         box = mt.point(lambda a: 255 if a > 8 else 0).getbbox(); rgb = Image.fromarray(v.astype(np.uint8)); rgb.putalpha(mt)
         rgb.crop(box).save(os.path.join(PUB, "nat_casa.png"), optimize=True)
+        # la stessa casetta come ADESIVO del brand kit (bordo bianco di 14 px della veduta), per la v2 del reel
+        m = int(14 * S); al = np.pad(np.asarray(mt)[box[1]:box[3], box[0]:box[2]], m)
+        # bordo = sagoma allargata in tondo: sfocatura della sagoma piena e soglia bassa (1,67 sigma ≈ 13 px della veduta)
+        edge = Image.fromarray(((al > 127) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(m * 0.56)).point(lambda a: 255 if a > 12 else 0).filter(ImageFilter.GaussianBlur(1.5))
+        al = al.astype(np.float32) / 255; edge = np.asarray(edge).astype(np.float32) / 255
+        col = np.pad(v[box[1]:box[3], box[0]:box[2]].astype(np.float32), ((m, m), (m, m), (0, 0)), constant_values=255)
+        col = col * al[..., None] + 255.0 * (1 - al[..., None])
+        Image.fromarray(np.dstack([col, np.maximum(al, edge) * 255]).astype(np.uint8), "RGBA").save(os.path.join(PUB, "nat_casa_adesivo.png"), optimize=True)
         json.dump({"x": box[0] / S, "y": box[1] / S, "w": (box[2] - box[0]) / S, "h": (box[3] - box[1]) / S}, open(os.path.join(ROOT, "src", "avvento", "casa_sola.json"), "w"))
     print("natale: 24 sportelli e 24 numeri")
 elif sys.argv[1] == "post":   # solo l'immagine del post fisso (render 4:5 + sagoma)
