@@ -9,6 +9,11 @@ Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching
 
 
 
+## Fine anno · «Il vero traguardo» (27/12)
+
+**Y1 traguardo · Ven Conversione · CTA PERCORSO**
+Reel muto di 10 secondi da una reference di Ross: una frase grande, sempre a schermo, sopra i volti di nove allievi delle testimonianze che sorridono (Massimiliano, Giulia, Mattia, Laura, Taddeo, Daniela, Giancarlo, Franco, Davide), poco più di un secondo l'uno. La frase: «Il vero traguardo è sapere quante persone sono più felici e più in salute grazie al lavoro di quest'anno». La didascalia riprende sei frasi dette dagli allievi nelle testimonianze e chiude con «Vuoi che il prossimo sorriso sia il tuo? Commenta PERCORSO».
+
 ## Calendario dell'Avvento · reel della casella 25 (26/12)
 
 **A25 regalo · Sab Conversione · CTA REGALO**

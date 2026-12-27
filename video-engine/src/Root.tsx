@@ -4,6 +4,7 @@ import { CNReel, reelDuration } from "./cn/CNReel";
 import { REELS } from "./cn/reels51";
 import { CNCover } from "./cn/CNCover";
 import { Cap, CapCover } from "./cn/Cap";
+import { Flex, FlexCover, FLEX } from "./cn/Flex";
 import { Forma, FormaCover, FORMA_FRAMES } from "./cn/Forma";
 import { CAP_REELS } from "./cn/reelsCap";
 import { Frasi } from "./cn/Frasi";
@@ -69,6 +70,9 @@ export const RemotionRoot: React.FC = () => (
       ] }} />
     ))}
     <Composition id="G14-vestirsi-copertina" component={CNCover} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ master: "ytcn26/vest/bg.mp4", frame: 36, shiftY: -0.2, kicker: "Correre al freddo", lines: ["Come vestirsi", "a strati"], accent: "a strati" }} />
+    {/* Y1 · «Il vero traguardo» (27/12): una frase sopra i volti degli allievi delle testimonianze (src/cn/Flex.tsx, scripts/flex_bg.sh) */}
+    <Composition id="Y1-traguardo" component={Flex} width={1080} height={1920} fps={FLEX.FPS} durationInFrames={FLEX.FRAMES} />
+    <Composition id="Y1-traguardo-copertina" component={FlexCover} width={1080} height={1920} fps={FLEX.FPS} durationInFrames={1} />
     {/* serie LC · «Leggi la caption» (21/12): video muto di 7 s + titolo; il contenuto è nella didascalia (src/cn/reelsCap.ts) */}
     {CAP_REELS.flatMap((r) => [
       <Composition key={r.id} id={r.id} component={Cap} width={1080} height={1920} fps={r.fps} durationInFrames={r.frames} defaultProps={r.props} />,
