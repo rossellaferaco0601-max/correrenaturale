@@ -1087,3 +1087,13 @@ Ross, vista la v1 (sei frasi da 3 secondi): «Deve essere più dinamico! Possiam
 - **Regola**: in un reel che lancia una guida, le frasi a schermo vengono dalla guida, non dalla reference: della reference si tiene il formato. Prima di scrivere i testi serve la guida (PDF da Ross): la pagina `go.correrenaturale.com` non si apre da qui.
 - La parola GUIDA resta da confermare (nell'ultima pagina la guida usa PIANO, ma per il coaching personalizzato).
 - **28/12 sera, correzione di Ross sul v2**: «mettile scritte più in alto e la copertina della guida molto più grande» → **v3**: titolo a y 300 e quattro righe da y 480 (prima 640 e 900, sempre sotto i 220 px della zona sicura); copertina della guida larga 380 px (prima 124), con bordo bianco, che sporge sopra il cartoncino; nel cartoncino tre righe a destra della copertina («SCARICA LA GUIDA», «GRATUITA», «Commenta GUIDA»). Frasi, tempi e sfondo invariati. **Regola**: quando un reel lancia una guida, la copertina della guida si deve VEDERE bene (almeno un terzo della larghezza dello schermo), non una miniatura.
+
+## 2026-12-28 sera · Stories per rilanciare il reel Y2 e la guida 2027
+- **Richiesta di Ross**: «fai stories per rilanciare reel» (subito dopo il v3 di Y2).
+- **Fatte quattro stories da 6 s, mute** (`consegne/guida2027/stories/guida2027_storiaN.mp4`, più il fotogramma finale `.jpg` per chi le vuole ferme), grafica del brand kit, testi presi dalla guida «Il 2027, corriamolo bene»:
+  1. **Gancio**, sullo stesso video del reel: «Il 2027 sta arrivando.» · «Parti con tanto entusiasmo. Ti dai obiettivi enormi. Poi arriva febbraio…» · «E i buoni propositi?» (sotto resta spazio per un sondaggio).
+  2. **Il problema dei buoni propositi** (pag. 2): troppo forte / troppo presto / solo motivazione → «Non ti manca la volontà. Ti manca un metodo.»
+  3. **Nuovo reel**: «4 cose da portarti nel 2027», il reel che gira dentro un cartoncino, «guardalo e commenta GUIDA».
+  4. **La guida**: «Guida gratuita · Il 2027, corriamolo bene.», copertina grande, «dentro trovi: 3 percorsi, 5 errori, il primo mese, il manifesto», «Scrivici GUIDA in direct».
+- **Regole per le stories grafiche** (diverse dalle stories «spezzoni con sottotitoli»): niente sopra y 250 (barra del profilo) e niente sotto y 1570 (campo di risposta); niente logo (c'è già il nome del profilo); nelle stories la parola chiave si scrive in direct («Scrivici GUIDA in direct»), nel reel si commenta; lasciare zone vuote dove Ross mette gli adesivi di Instagram (sondaggio, link).
+- Strumenti: `src/cn/StoriesGuida.tsx` (composizioni `ST2027-1…4`); per riusare i segni del brand kit sono stati esportati `DarkBg`, `PaperBg`, `Box`, `Hand`, `Tape` da `src/avvento/Reel25.tsx`.

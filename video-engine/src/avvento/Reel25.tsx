@@ -71,14 +71,14 @@ const Sticker: React.FC<{ name: string; x: number; y: number; w: number; rot?: n
 const pop = (f: number, at: number, to = 1e9) => Math.max(0, sp(f, at, 9, 150, 0.7) - sp(f, to - 8, 22, 200, 0.6));
 
 /* ---------- fondi del kit ---------- */
-const DarkBg: React.FC = () => (
+export const DarkBg: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: KIT.deep }}>
     <AbsoluteFill style={{ backgroundImage: CARTA, backgroundSize: "cover", opacity: 0.5, mixBlendMode: "multiply" }} />
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, rgba(73,118,46,0.6) 0%, rgba(73,118,46,0.2) 48%, rgba(10,26,5,0.5) 100%)" }} />
   </AbsoluteFill>
 );
 /** carta con il «muro di parole» in grigio chiaro che scorre piano */
-const PaperBg: React.FC<{ f: number; word: string }> = ({ f, word }) => (
+export const PaperBg: React.FC<{ f: number; word: string }> = ({ f, word }) => (
   <AbsoluteFill style={{ backgroundColor: KIT.paper, overflow: "hidden" }}>
     <AbsoluteFill style={{ backgroundImage: CARTA, backgroundSize: "cover" }} />
     {Array.from({ length: 11 }, (_, i) => (
@@ -88,13 +88,13 @@ const PaperBg: React.FC<{ f: number; word: string }> = ({ f, word }) => (
 );
 
 /* ---------- segni del kit ---------- */
-const Box: React.FC<{ children: React.ReactNode; size: number; green?: boolean; rot?: number; k?: number; edge?: string }> = ({ children, size, green = false, rot = -1.5, k = 1, edge = "rgba(255,255,255,0.92)" }) => (
+export const Box: React.FC<{ children: React.ReactNode; size: number; green?: boolean; rot?: number; k?: number; edge?: string }> = ({ children, size, green = false, rot = -1.5, k = 1, edge = "rgba(255,255,255,0.92)" }) => (
   <span style={{ display: "inline-block", background: green ? KIT.green : KIT.mint, color: green ? "#fff" : KIT.deep, fontFamily: SAIRA, fontWeight: 900, fontSize: size, lineHeight: 1, padding: `${size * 0.02}px ${size * 0.22}px ${size * 0.1}px`, border: `4px solid ${edge}`, textTransform: "uppercase", transform: `rotate(${rot}deg) scale(${k})`, boxShadow: "0 8px 20px rgba(0,0,0,0.3)", whiteSpace: "nowrap", textShadow: "none" }}>{children}</span>
 );
-const Hand: React.FC<{ children: React.ReactNode; size: number; color: string; rot?: number }> = ({ children, size, color, rot = -2.5 }) => (
+export const Hand: React.FC<{ children: React.ReactNode; size: number; color: string; rot?: number }> = ({ children, size, color, rot = -2.5 }) => (
   <div style={{ fontFamily: HAND, fontSize: size, lineHeight: 1.1, color, WebkitTextStroke: `2px ${color}`, transform: `rotate(${rot}deg)`, whiteSpace: "nowrap" }}>{children}</div>
 );
-const Tape: React.FC<{ left: number; top?: number; rot?: number; w?: number }> = ({ left, top = -18, rot = -5, w = 130 }) => (
+export const Tape: React.FC<{ left: number; top?: number; rot?: number; w?: number }> = ({ left, top = -18, rot = -5, w = 130 }) => (
   <div style={{ position: "absolute", left, top, width: w, height: 36, transform: `rotate(${rot}deg)`, backgroundColor: "rgba(212,255,186,0.9)", boxShadow: "0 2px 5px rgba(0,0,0,0.18)" }} />
 );
 /** righe di titolo in Saira nero maiuscolo; [tra quadre] = parola chiave nel riquadro verde chiaro */
