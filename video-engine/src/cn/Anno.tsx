@@ -23,10 +23,10 @@ const fade = (f: number, at: number, d = 10) => interpolate(f, [at, at + d], [0,
 
 const Texts: React.FC<{ f: number }> = ({ f }) => (
   <>
-    <div style={{ position: "absolute", left: 0, width: 1080, top: 640, textAlign: "center", fontFamily: BARLOW, fontSize: 72, lineHeight: "96px", fontWeight: 400, color: "#fff", textShadow: SH, whiteSpace: "nowrap" }}>
+    <div style={{ position: "absolute", left: 0, width: 1080, top: 300, textAlign: "center", fontFamily: BARLOW, fontSize: 72, lineHeight: "96px", fontWeight: 400, color: "#fff", textShadow: SH, whiteSpace: "nowrap" }}>
       Il <span style={{ fontWeight: 800, fontSize: 92 }}>2027</span> sta arrivando.
     </div>
-    <div style={{ position: "absolute", left: 0, width: 1080, top: 900, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 0, width: 1080, top: 480, display: "flex", justifyContent: "center" }}>
       <div style={{ fontFamily: BARLOW, fontSize: 64, lineHeight: "88px", color: "#fff", textShadow: SH, whiteSpace: "nowrap" }}>
         {ROWS.map(([v, r], i) => {
           const k = fade(f, AT[i]);
@@ -41,16 +41,22 @@ const Texts: React.FC<{ f: number }> = ({ f }) => (
   </>
 );
 
+// v3 (Ross: «scritte più in alto e la copertina della guida molto più grande»): titolo a y 300 e righe a y 480 (sotto i 220 px della
+// zona sicura); la copertina è larga 380 px (prima 124) e sporge sopra il cartoncino, che ora ha tre righe a destra della copertina.
 const Banner: React.FC<{ f: number; word: string }> = ({ f, word }) => {
   const k = fade(f, BAN, 12);
   const pulse = 1 + 0.045 * Math.max(0, Math.sin(((f - BAN - 20) / 30) * Math.PI * 1.4)) * (f > BAN + 20 && f < ANNO.FRAMES - 12 ? 1 : 0);
   return (
-    <div style={{ position: "absolute", left: 50, top: 1424 + (1 - k) * 60, width: 880, height: 196, opacity: k, backgroundColor: KIT.paper, backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", borderRadius: 18, boxShadow: "0 3px 0 rgba(24,31,34,0.18), 0 18px 40px rgba(0,0,0,0.55)" }}>
-      <Img src={staticFile("cn/guide/guida2027.jpg")} style={{ position: "absolute", left: 30, top: 10, width: 124, height: 176, borderRadius: 6, transform: "rotate(-5deg)", boxShadow: "0 6px 16px rgba(0,0,0,0.4)" }} />
-      <div style={{ position: "absolute", left: 180, top: 24, fontFamily: SAIRA, fontWeight: 900, fontSize: 64, lineHeight: "72px", color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>Scarica la guida gratuita</div>
-      <div style={{ position: "absolute", left: 180, top: 104, display: "flex", alignItems: "center", gap: 16, fontFamily: SAIRA }}>
-        <div style={{ fontWeight: 700, fontSize: 66, lineHeight: "76px", color: KIT.deep }}>Commenta</div>
-        <div style={{ background: KIT.green, color: "#fff", fontWeight: 900, fontSize: 68, lineHeight: "76px", padding: "0 20px 4px", borderRadius: 12, transform: `scale(${pulse})` }}>{word}</div>
+    <div style={{ position: "absolute", left: 40, top: 1050 + (1 - k) * 70, width: 900, height: 570, opacity: k }}>
+      <div style={{ position: "absolute", left: 0, top: 292, width: 900, height: 278, backgroundColor: KIT.paper, backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", borderRadius: 18, boxShadow: "0 3px 0 rgba(24,31,34,0.18), 0 18px 40px rgba(0,0,0,0.55)" }} />
+      <Img src={staticFile("cn/guide/guida2027.jpg")} style={{ position: "absolute", left: 34, top: 8, width: 380, height: 538, borderRadius: 10, border: "6px solid #fff", boxSizing: "border-box", transform: "rotate(-4deg)", boxShadow: "0 14px 34px rgba(0,0,0,0.55)" }} />
+      <div style={{ position: "absolute", left: 444, top: 310, fontFamily: SAIRA, whiteSpace: "nowrap" }}>
+        <div style={{ fontWeight: 900, fontSize: 64, lineHeight: "76px", color: KIT.ink, textTransform: "uppercase" }}>Scarica la guida</div>
+        <div style={{ fontWeight: 900, fontSize: 64, lineHeight: "76px", color: KIT.green, textTransform: "uppercase" }}>gratuita</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 6 }}>
+          <div style={{ fontWeight: 700, fontSize: 64, lineHeight: "76px", color: KIT.deep }}>Commenta</div>
+          <div style={{ background: KIT.green, color: "#fff", fontWeight: 900, fontSize: 66, lineHeight: "76px", padding: "0 16px 4px", borderRadius: 12, transform: `scale(${pulse})` }}>{word}</div>
+        </div>
       </div>
     </div>
   );
@@ -73,7 +79,7 @@ export const AnnoCover: React.FC<{ word?: string }> = ({ word = "GUIDA" }) => (
   <AbsoluteFill style={{ background: "#000" }}>
     <OffthreadVideo src={staticFile("flex/anno_bg.mp4")} muted startFrom={250} style={{ width: 1080, height: 1920 }} />
     <AbsoluteFill style={{ background: "rgba(0,0,0,0.28)" }} />
-    <Img src={staticFile("avvento/logo-bianco.png")} style={{ position: "absolute", left: 415, top: 300, width: 250, height: (250 * 398) / 900 }} />
+    <Img src={staticFile("avvento/logo-bianco.png")} style={{ position: "absolute", left: 415, top: 870, width: 250, height: (250 * 398) / 900 }} />
     <Texts f={ANNO.FRAMES} />
     <Banner f={BAN + 12} word={word} />
   </AbsoluteFill>
