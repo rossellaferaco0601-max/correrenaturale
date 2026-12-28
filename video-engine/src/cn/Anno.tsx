@@ -14,7 +14,9 @@ loadBarlow("normal", { weights: ["400", "800"], subsets: ["latin"] });
 loadSaira("normal", { weights: ["700", "900"], subsets: ["latin"] });
 const BARLOW = "'Barlow', sans-serif", SAIRA = "'Saira Condensed', sans-serif";
 export const ANNO = { FRAMES: 300, FPS: 30 };
-const ROWS: [string, string][] = [["elimina", "le persone negative."], ["dimentica", "il passato."], ["accetta", "i tuoi errori."], ["ricomincia", "la tua vita."]];
+// v2 (Ross: «le scritte sulle cose da fare devono essere inerenti alla guida»): le quattro righe vengono dal «manifesto del runner
+// naturale» della guida «Il 2027, corriamolo bene» (pag. 10), messe all'imperativo come nell'originale
+const ROWS: [string, string][] = [["corri", "meglio, non più forte."], ["ascolta", "il corpo."], ["rispetta", "i tuoi tempi."], ["affidati", "a un metodo."]];
 const AT = [36, 72, 108, 144], BAN = 186;                    // una riga ogni 1,2 s; banner a 6,2 s, resta 3,8 s
 const SH = "0 2px 14px rgba(0,0,0,0.75), 0 0 4px rgba(0,0,0,0.6)";
 const fade = (f: number, at: number, d = 10) => interpolate(f, [at, at + d], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -43,12 +45,10 @@ const Banner: React.FC<{ f: number; word: string }> = ({ f, word }) => {
   const k = fade(f, BAN, 12);
   const pulse = 1 + 0.045 * Math.max(0, Math.sin(((f - BAN - 20) / 30) * Math.PI * 1.4)) * (f > BAN + 20 && f < ANNO.FRAMES - 12 ? 1 : 0);
   return (
-    <div style={{ position: "absolute", left: 60, top: 1424 + (1 - k) * 60, width: 850, height: 196, opacity: k, backgroundColor: KIT.paper, backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", borderRadius: 18, boxShadow: "0 3px 0 rgba(24,31,34,0.18), 0 18px 40px rgba(0,0,0,0.55)" }}>
-      <div style={{ position: "absolute", left: 28, top: 38, width: 120, height: 120, borderRadius: 60, background: KIT.green, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <svg width="70" height="70" viewBox="0 0 70 70"><path d="M35 8 V44 M19 30 L35 46 L51 30 M12 60 H58" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none" /></svg>
-      </div>
-      <div style={{ position: "absolute", left: 176, top: 14, fontFamily: SAIRA, fontWeight: 900, fontSize: 82, lineHeight: "86px", color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>Scarica la guida</div>
-      <div style={{ position: "absolute", left: 176, top: 104, display: "flex", alignItems: "center", gap: 16, fontFamily: SAIRA }}>
+    <div style={{ position: "absolute", left: 50, top: 1424 + (1 - k) * 60, width: 880, height: 196, opacity: k, backgroundColor: KIT.paper, backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", borderRadius: 18, boxShadow: "0 3px 0 rgba(24,31,34,0.18), 0 18px 40px rgba(0,0,0,0.55)" }}>
+      <Img src={staticFile("cn/guide/guida2027.jpg")} style={{ position: "absolute", left: 30, top: 10, width: 124, height: 176, borderRadius: 6, transform: "rotate(-5deg)", boxShadow: "0 6px 16px rgba(0,0,0,0.4)" }} />
+      <div style={{ position: "absolute", left: 180, top: 24, fontFamily: SAIRA, fontWeight: 900, fontSize: 64, lineHeight: "72px", color: KIT.ink, textTransform: "uppercase", whiteSpace: "nowrap" }}>Scarica la guida gratuita</div>
+      <div style={{ position: "absolute", left: 180, top: 104, display: "flex", alignItems: "center", gap: 16, fontFamily: SAIRA }}>
         <div style={{ fontWeight: 700, fontSize: 66, lineHeight: "76px", color: KIT.deep }}>Commenta</div>
         <div style={{ background: KIT.green, color: "#fff", fontWeight: 900, fontSize: 68, lineHeight: "76px", padding: "0 20px 4px", borderRadius: 12, transform: `scale(${pulse})` }}>{word}</div>
       </div>

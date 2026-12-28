@@ -12,7 +12,7 @@ Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching
 ## Fine anno · lancio della guida 2027 (28/12)
 
 **Y2 2027 · Ven Conversione · CTA GUIDA**
-Reel muto di 10 secondi da una reference di Ross, stesso formato dell'originale in italiano: Daniele che corre di spalle ripreso dal drone, in penombra, con scritte bianche piccole. In alto «Il 2027 sta arrivando.», poi quattro righe che entrano una alla volta: «elimina le persone negative.», «dimentica il passato.», «accetta i tuoi errori.», «ricomincia la tua vita.». Chiusura: banner «Scarica la guida · Commenta GUIDA» per la guida della pagina go.correrenaturale.com/guida-2027.
+Reel muto di 10 secondi da una reference di Ross, stesso formato dell'originale in italiano: Daniele che corre di spalle ripreso dal drone, in penombra, con scritte bianche piccole. In alto «Il 2027 sta arrivando.», poi quattro righe che entrano una alla volta, prese dal manifesto della guida: «corri meglio, non più forte.», «ascolta il corpo.», «rispetta i tuoi tempi.», «affidati a un metodo.». Chiusura: banner con la copertina della guida «Il 2027, corriamolo bene», «Scarica la guida gratuita · Commenta GUIDA». Versione in consegna: v2.
 
 ## Fine anno · «Il vero traguardo» (27/12)
 
