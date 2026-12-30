@@ -14,6 +14,11 @@ Tutte le CTA «Commenta …» rimandano in DM alle info sui percorsi di coaching
 **Y2 2027 · Ven Conversione · CTA GUIDA**
 Reel muto di 10 secondi da una reference di Ross, stesso formato dell'originale in italiano: Daniele che corre di spalle ripreso dal drone, in penombra, con scritte bianche piccole. In alto «Il 2027 sta arrivando.», poi quattro righe che entrano una alla volta, prese dal manifesto della guida: «corri meglio, non più forte.», «ascolta il corpo.», «rispetta i tuoi tempi.», «affidati a un metodo.». Chiusura: banner con la copertina della guida «Il 2027, corriamolo bene», «Scarica la guida gratuita · Commenta GUIDA». Versione in consegna: v3 (scritte più in alto, copertina della guida grande).
 
+## Reel di Daniele · «3 motivi per cui torni a casa distrutto» (30/12)
+
+**V1 tremotivi · Mer Problem/Solution · CTA PERCORSO**
+Il problema: dopo una corsa torni a casa distrutto, e non stai meglio di quando sei partito. La risposta: i tre motivi di Daniele, in ordine: non sai correre bene (rischi di farti male, sei inefficiente e inefficace), non hai costruito un corpo da corsa (piedi poco elastici, mobili e forti; mobilità di caviglia e anche; forza funzionale di muscoli, tendini e legamenti), e solo come terzo non sai allenarti (tabella a un passo non aerobico oppure a caso: sempre troppo veloce, con il fiatone, invece di una corsa lenta che rigenera). Chiusura: «la corsa dovrebbe farti bene al corpo, non lasciarti distrutto», riepilogo dei tre motivi e invito «Vuoi tornare a casa rigenerato? Commenta PERCORSO» per il coaching personalizzato. Apertura chiesta da Daniele: i due modi di respirare uno a fianco all'altro con «2 modi di approcciare la corsa». Durata 2 min 34 s, discorso intero senza tagli.
+
 ## Fine anno · «Il vero traguardo» (27/12)
 
 **Y1 traguardo · Ven Conversione · CTA PERCORSO**

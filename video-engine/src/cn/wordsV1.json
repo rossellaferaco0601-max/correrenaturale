@@ -1,0 +1,2258 @@
+[
+ {
+  "text": " Ci",
+  "startMs": 760,
+  "endMs": 840,
+  "timestampMs": 800,
+  "confidence": 0.830305814743042,
+  "whisperStartMs": 400
+ },
+ {
+  "text": " sono",
+  "startMs": 900,
+  "endMs": 1160,
+  "timestampMs": 1030,
+  "confidence": 0.9999169111251831,
+  "whisperStartMs": 860
+ },
+ {
+  "text": " tre",
+  "startMs": 1960,
+  "endMs": 2120,
+  "timestampMs": 2040,
+  "confidence": 0.9835166335105896,
+  "whisperStartMs": 1160
+ },
+ {
+  "text": " motivi",
+  "startMs": 2220,
+  "endMs": 2620,
+  "timestampMs": 2420,
+  "confidence": 0.9998341202735901,
+  "whisperStartMs": 2120
+ },
+ {
+  "text": " per",
+  "startMs": 3320,
+  "endMs": 3480,
+  "timestampMs": 3400,
+  "confidence": 0.9987768530845642,
+  "whisperStartMs": 2720
+ },
+ {
+  "text": " cui",
+  "startMs": 3560,
+  "endMs": 3860,
+  "timestampMs": 3710,
+  "confidence": 0.9999828338623047,
+  "whisperStartMs": 3480
+ },
+ {
+  "text": " dopo",
+  "startMs": 4520,
+  "endMs": 4720,
+  "timestampMs": 4620,
+  "confidence": 0.9082165956497192,
+  "whisperStartMs": 3880
+ },
+ {
+  "text": " una",
+  "startMs": 4780,
+  "endMs": 4860,
+  "timestampMs": 4820,
+  "confidence": 0.9999217987060547,
+  "whisperStartMs": 4680
+ },
+ {
+  "text": " corsa",
+  "startMs": 4940,
+  "endMs": 5360,
+  "timestampMs": 5150,
+  "confidence": 0.9997690618038177,
+  "whisperStartMs": 4880
+ },
+ {
+  "text": " torni",
+  "startMs": 5640,
+  "endMs": 5860,
+  "timestampMs": 5750,
+  "confidence": 0.9969753623008728,
+  "whisperStartMs": 5340
+ },
+ {
+  "text": " a",
+  "startMs": 5900,
+  "endMs": 5940,
+  "timestampMs": 5920,
+  "confidence": 0.9999555349349976,
+  "whisperStartMs": 5880
+ },
+ {
+  "text": " casa",
+  "startMs": 5980,
+  "endMs": 6160,
+  "timestampMs": 6070,
+  "confidence": 0.9998468160629272,
+  "whisperStartMs": 5980
+ },
+ {
+  "text": " distrutto.",
+  "startMs": 6220,
+  "endMs": 6720,
+  "timestampMs": 6470,
+  "confidence": 0.9991175134976705,
+  "whisperStartMs": 6140
+ },
+ {
+  "text": " Il",
+  "startMs": 7800,
+  "endMs": 7880,
+  "timestampMs": 7840,
+  "confidence": 0.9986873269081116,
+  "whisperStartMs": 7140
+ },
+ {
+  "text": " primo,",
+  "startMs": 7940,
+  "endMs": 8300,
+  "timestampMs": 8120,
+  "confidence": 0.9999104738235474,
+  "whisperStartMs": 7900
+ },
+ {
+  "text": " molto",
+  "startMs": 9860,
+  "endMs": 10060,
+  "timestampMs": 9960,
+  "confidence": 0.99985671043396,
+  "whisperStartMs": 9200
+ },
+ {
+  "text": " probabilmente",
+  "startMs": 10120,
+  "endMs": 10780,
+  "timestampMs": 10450,
+  "confidence": 0.999965488910675,
+  "whisperStartMs": 10040
+ },
+ {
+  "text": " non",
+  "startMs": 11220,
+  "endMs": 11340,
+  "timestampMs": 11280,
+  "confidence": 0.9606408476829529,
+  "whisperStartMs": 10800
+ },
+ {
+  "text": " sai",
+  "startMs": 11380,
+  "endMs": 11520,
+  "timestampMs": 11450,
+  "confidence": 0.9988548755645752,
+  "whisperStartMs": 11320
+ },
+ {
+  "text": " correre",
+  "startMs": 11580,
+  "endMs": 11920,
+  "timestampMs": 11750,
+  "confidence": 0.9998826682567596,
+  "whisperStartMs": 11520
+ },
+ {
+  "text": " bene",
+  "startMs": 12000,
+  "endMs": 12260,
+  "timestampMs": 12130,
+  "confidence": 0.9999418258666992,
+  "whisperStartMs": 11920
+ },
+ {
+  "text": " e",
+  "startMs": 13100,
+  "endMs": 13140,
+  "timestampMs": 13110,
+  "confidence": 0.5488570928573608,
+  "whisperStartMs": 12240
+ },
+ {
+  "text": " come",
+  "startMs": 13160,
+  "endMs": 13300,
+  "timestampMs": 13230,
+  "confidence": 0.9929758310317993,
+  "whisperStartMs": 13140
+ },
+ {
+  "text": " tutte",
+  "startMs": 13360,
+  "endMs": 13540,
+  "timestampMs": 13450,
+  "confidence": 0.9998823404312134,
+  "whisperStartMs": 13300
+ },
+ {
+  "text": " le",
+  "startMs": 13600,
+  "endMs": 13660,
+  "timestampMs": 13630,
+  "confidence": 0.9999717473983765,
+  "whisperStartMs": 13520
+ },
+ {
+  "text": " cose",
+  "startMs": 13700,
+  "endMs": 14040,
+  "timestampMs": 13870,
+  "confidence": 0.9999538660049438,
+  "whisperStartMs": 13660
+ },
+ {
+  "text": " se",
+  "startMs": 14380,
+  "endMs": 14460,
+  "timestampMs": 14420,
+  "confidence": 0.6665949821472168,
+  "whisperStartMs": 14000
+ },
+ {
+  "text": " non",
+  "startMs": 14500,
+  "endMs": 14680,
+  "timestampMs": 14590,
+  "confidence": 0.9998427629470825,
+  "whisperStartMs": 14460
+ },
+ {
+  "text": " sai",
+  "startMs": 15800,
+  "endMs": 15940,
+  "timestampMs": 15870,
+  "confidence": 0.9988633394241333,
+  "whisperStartMs": 14720
+ },
+ {
+  "text": " farle",
+  "startMs": 16000,
+  "endMs": 16239,
+  "timestampMs": 16119,
+  "confidence": 0.9995616376399994,
+  "whisperStartMs": 15940
+ },
+ {
+  "text": " correttamente",
+  "startMs": 16300,
+  "endMs": 17000,
+  "timestampMs": 16650,
+  "confidence": 0.9998568892478943,
+  "whisperStartMs": 16239
+ },
+ {
+  "text": " non",
+  "startMs": 17400,
+  "endMs": 17500,
+  "timestampMs": 17450,
+  "confidence": 0.9821474552154541,
+  "whisperStartMs": 16980
+ },
+ {
+  "text": " solo",
+  "startMs": 17540,
+  "endMs": 17680,
+  "timestampMs": 17610,
+  "confidence": 0.9978359341621399,
+  "whisperStartMs": 17480
+ },
+ {
+  "text": " rischi",
+  "startMs": 17760,
+  "endMs": 18060,
+  "timestampMs": 17910,
+  "confidence": 0.9994156360626221,
+  "whisperStartMs": 17680
+ },
+ {
+  "text": " di",
+  "startMs": 18800,
+  "endMs": 18860,
+  "timestampMs": 18830,
+  "confidence": 0.9998726844787598,
+  "whisperStartMs": 18040
+ },
+ {
+  "text": " farti",
+  "startMs": 18900,
+  "endMs": 19180,
+  "timestampMs": 19040,
+  "confidence": 0.9996302425861359,
+  "whisperStartMs": 18860
+ },
+ {
+  "text": " male,",
+  "startMs": 19220,
+  "endMs": 19440,
+  "timestampMs": 19330,
+  "confidence": 0.9999120235443115,
+  "whisperStartMs": 19220
+ },
+ {
+  "text": " quello",
+  "startMs": 19520,
+  "endMs": 19680,
+  "timestampMs": 19600,
+  "confidence": 0.9600605964660645,
+  "whisperStartMs": 19520
+ },
+ {
+  "text": " è",
+  "startMs": 19700,
+  "endMs": 19740,
+  "timestampMs": 19710,
+  "confidence": 0.9994409680366516,
+  "whisperStartMs": 19660
+ },
+ {
+  "text": " un",
+  "startMs": 19760,
+  "endMs": 19800,
+  "timestampMs": 19780,
+  "confidence": 0.9999232292175293,
+  "whisperStartMs": 19780
+ },
+ {
+  "text": " gran",
+  "startMs": 19840,
+  "endMs": 19980,
+  "timestampMs": 19910,
+  "confidence": 0.997247040271759,
+  "whisperStartMs": 19820
+ },
+ {
+  "text": " rischio,",
+  "startMs": 20020,
+  "endMs": 20420,
+  "timestampMs": 20220,
+  "confidence": 0.9998958706855774,
+  "whisperStartMs": 19940
+ },
+ {
+  "text": " ma",
+  "startMs": 20740,
+  "endMs": 20840,
+  "timestampMs": 20790,
+  "confidence": 0.7011319398880005,
+  "whisperStartMs": 20420
+ },
+ {
+  "text": " rischi",
+  "startMs": 21920,
+  "endMs": 22180,
+  "timestampMs": 22050,
+  "confidence": 0.9663259983062744,
+  "whisperStartMs": 20900
+ },
+ {
+  "text": " anche",
+  "startMs": 22260,
+  "endMs": 22460,
+  "timestampMs": 22360,
+  "confidence": 0.9998310804367065,
+  "whisperStartMs": 22180
+ },
+ {
+  "text": " di",
+  "startMs": 22500,
+  "endMs": 22600,
+  "timestampMs": 22550,
+  "confidence": 0.9999589920043945,
+  "whisperStartMs": 22420
+ },
+ {
+  "text": " essere",
+  "startMs": 23660,
+  "endMs": 23960,
+  "timestampMs": 23810,
+  "confidence": 0.9998866319656372,
+  "whisperStartMs": 22640
+ },
+ {
+  "text": " inefficiente,",
+  "startMs": 24240,
+  "endMs": 25020,
+  "timestampMs": 24630,
+  "confidence": 0.9705028235912323,
+  "whisperStartMs": 23940
+ },
+ {
+  "text": " oltre",
+  "startMs": 26040,
+  "endMs": 26220,
+  "timestampMs": 26130,
+  "confidence": 0.9999092022577921,
+  "whisperStartMs": 25520
+ },
+ {
+  "text": " che",
+  "startMs": 26280,
+  "endMs": 26340,
+  "timestampMs": 26310,
+  "confidence": 0.9998363256454468,
+  "whisperStartMs": 26240
+ },
+ {
+  "text": " inefficace,",
+  "startMs": 26400,
+  "endMs": 27000,
+  "timestampMs": 26700,
+  "confidence": 0.9937066038449606,
+  "whisperStartMs": 26360
+ },
+ {
+  "text": " quindi",
+  "startMs": 27100,
+  "endMs": 27440,
+  "timestampMs": 27270,
+  "confidence": 0.7228335738182068,
+  "whisperStartMs": 27100
+ },
+ {
+  "text": " torni",
+  "startMs": 28620,
+  "endMs": 28820,
+  "timestampMs": 28720,
+  "confidence": 0.994978666305542,
+  "whisperStartMs": 27460
+ },
+ {
+  "text": " a",
+  "startMs": 28860,
+  "endMs": 28900,
+  "timestampMs": 28870,
+  "confidence": 0.9999905824661255,
+  "whisperStartMs": 28840
+ },
+ {
+  "text": " casa",
+  "startMs": 28920,
+  "endMs": 29180,
+  "timestampMs": 29050,
+  "confidence": 0.9998414516448975,
+  "whisperStartMs": 28960
+ },
+ {
+  "text": " che",
+  "startMs": 29240,
+  "endMs": 29300,
+  "timestampMs": 29270,
+  "confidence": 0.990013599395752,
+  "whisperStartMs": 29160
+ },
+ {
+  "text": " ti",
+  "startMs": 29360,
+  "endMs": 29420,
+  "timestampMs": 29390,
+  "confidence": 0.999897837638855,
+  "whisperStartMs": 29320
+ },
+ {
+  "text": " sei",
+  "startMs": 29480,
+  "endMs": 29600,
+  "timestampMs": 29540,
+  "confidence": 0.9998443126678467,
+  "whisperStartMs": 29440
+ },
+ {
+  "text": " massacrato",
+  "startMs": 29680,
+  "endMs": 30460,
+  "timestampMs": 30070,
+  "confidence": 0.9990634322166443,
+  "whisperStartMs": 29600
+ },
+ {
+  "text": " invece",
+  "startMs": 31420,
+  "endMs": 31680,
+  "timestampMs": 31550,
+  "confidence": 0.9037672877311707,
+  "whisperStartMs": 30460
+ },
+ {
+  "text": " di",
+  "startMs": 31740,
+  "endMs": 31820,
+  "timestampMs": 31780,
+  "confidence": 0.9999847412109375,
+  "whisperStartMs": 31580
+ },
+ {
+  "text": " esserti",
+  "startMs": 32800,
+  "endMs": 33100,
+  "timestampMs": 32950,
+  "confidence": 0.9983057777086893,
+  "whisperStartMs": 31880
+ },
+ {
+  "text": " fatto",
+  "startMs": 33160,
+  "endMs": 33380,
+  "timestampMs": 33270,
+  "confidence": 0.9998986721038818,
+  "whisperStartMs": 33140
+ },
+ {
+  "text": " bene,",
+  "startMs": 33420,
+  "endMs": 33640,
+  "timestampMs": 33530,
+  "confidence": 0.9999837875366211,
+  "whisperStartMs": 33340
+ },
+ {
+  "text": " perché",
+  "startMs": 33680,
+  "endMs": 33840,
+  "timestampMs": 33760,
+  "confidence": 0.9985363483428955,
+  "whisperStartMs": 33720
+ },
+ {
+  "text": " la",
+  "startMs": 33880,
+  "endMs": 33940,
+  "timestampMs": 33910,
+  "confidence": 0.9999309778213501,
+  "whisperStartMs": 33820
+ },
+ {
+  "text": " corsa",
+  "startMs": 33960,
+  "endMs": 34160,
+  "timestampMs": 34060,
+  "confidence": 0.9986391663551331,
+  "whisperStartMs": 33940
+ },
+ {
+  "text": " dovrebbe",
+  "startMs": 34220,
+  "endMs": 34480,
+  "timestampMs": 34350,
+  "confidence": 0.9999546408653259,
+  "whisperStartMs": 34140
+ },
+ {
+  "text": " farti",
+  "startMs": 34540,
+  "endMs": 34820,
+  "timestampMs": 34680,
+  "confidence": 0.9995168149471283,
+  "whisperStartMs": 34480
+ },
+ {
+  "text": " bene",
+  "startMs": 35180,
+  "endMs": 35440,
+  "timestampMs": 35310,
+  "confidence": 0.9999395608901978,
+  "whisperStartMs": 34900
+ },
+ {
+  "text": " al",
+  "startMs": 35520,
+  "endMs": 35560,
+  "timestampMs": 35540,
+  "confidence": 0.9994613528251648,
+  "whisperStartMs": 35440
+ },
+ {
+  "text": " corpo,",
+  "startMs": 35620,
+  "endMs": 35980,
+  "timestampMs": 35800,
+  "confidence": 0.9999030828475952,
+  "whisperStartMs": 35600
+ },
+ {
+  "text": " non",
+  "startMs": 36660,
+  "endMs": 36760,
+  "timestampMs": 36710,
+  "confidence": 0.9998190999031067,
+  "whisperStartMs": 36360
+ },
+ {
+  "text": " lasciarti",
+  "startMs": 36800,
+  "endMs": 37160,
+  "timestampMs": 36980,
+  "confidence": 0.9996261298656464,
+  "whisperStartMs": 36740
+ },
+ {
+  "text": " distrutto.",
+  "startMs": 37220,
+  "endMs": 37700,
+  "timestampMs": 37460,
+  "confidence": 0.9995813369750977,
+  "whisperStartMs": 37160
+ },
+ {
+  "text": " Il",
+  "startMs": 38540,
+  "endMs": 38600,
+  "timestampMs": 38570,
+  "confidence": 0.9990135431289673,
+  "whisperStartMs": 37980
+ },
+ {
+  "text": " secondo",
+  "startMs": 38660,
+  "endMs": 38960,
+  "timestampMs": 38810,
+  "confidence": 0.9998444318771362,
+  "whisperStartMs": 38620
+ },
+ {
+  "text": " motivo",
+  "startMs": 39020,
+  "endMs": 39360,
+  "timestampMs": 39190,
+  "confidence": 0.9999771118164062,
+  "whisperStartMs": 38940
+ },
+ {
+  "text": " è",
+  "startMs": 40460,
+  "endMs": 40500,
+  "timestampMs": 40470,
+  "confidence": 0.9997172951698303,
+  "whisperStartMs": 39320
+ },
+ {
+  "text": " che",
+  "startMs": 40540,
+  "endMs": 40620,
+  "timestampMs": 40580,
+  "confidence": 0.9999871253967285,
+  "whisperStartMs": 40520
+ },
+ {
+  "text": " probabilmente",
+  "startMs": 40700,
+  "endMs": 41440,
+  "timestampMs": 41070,
+  "confidence": 0.9996272623538971,
+  "whisperStartMs": 40620
+ },
+ {
+  "text": " non",
+  "startMs": 41780,
+  "endMs": 41860,
+  "timestampMs": 41820,
+  "confidence": 0.9999594688415527,
+  "whisperStartMs": 41440
+ },
+ {
+  "text": " hai",
+  "startMs": 41920,
+  "endMs": 42080,
+  "timestampMs": 42000,
+  "confidence": 0.9996272325515747,
+  "whisperStartMs": 41860
+ },
+ {
+  "text": " costruito",
+  "startMs": 42880,
+  "endMs": 43340,
+  "timestampMs": 43110,
+  "confidence": 0.9999178250630697,
+  "whisperStartMs": 42120
+ },
+ {
+  "text": " un",
+  "startMs": 43380,
+  "endMs": 43440,
+  "timestampMs": 43410,
+  "confidence": 0.9999268054962158,
+  "whisperStartMs": 43320
+ },
+ {
+  "text": " corpo",
+  "startMs": 43460,
+  "endMs": 43680,
+  "timestampMs": 43570,
+  "confidence": 0.9998438358306885,
+  "whisperStartMs": 43440
+ },
+ {
+  "text": " da",
+  "startMs": 43720,
+  "endMs": 43780,
+  "timestampMs": 43750,
+  "confidence": 0.996928870677948,
+  "whisperStartMs": 43680
+ },
+ {
+  "text": " corsa.",
+  "startMs": 43840,
+  "endMs": 44180,
+  "timestampMs": 44010,
+  "confidence": 0.999891072511673,
+  "whisperStartMs": 43800
+ },
+ {
+  "text": " Che",
+  "startMs": 44420,
+  "endMs": 44500,
+  "timestampMs": 44460,
+  "confidence": 0.3833831250667572,
+  "whisperStartMs": 44180
+ },
+ {
+  "text": " cosa",
+  "startMs": 44580,
+  "endMs": 44780,
+  "timestampMs": 44680,
+  "confidence": 0.9997640252113342,
+  "whisperStartMs": 44500
+ },
+ {
+  "text": " intendo?",
+  "startMs": 44840,
+  "endMs": 45260,
+  "timestampMs": 45050,
+  "confidence": 0.9997636675834656,
+  "whisperStartMs": 44760
+ },
+ {
+  "text": " I",
+  "startMs": 46060,
+  "endMs": 46100,
+  "timestampMs": 46080,
+  "confidence": 0.9974623918533325,
+  "whisperStartMs": 45500
+ },
+ {
+  "text": " piedi,",
+  "startMs": 46120,
+  "endMs": 46440,
+  "timestampMs": 46280,
+  "confidence": 0.9999687075614929,
+  "whisperStartMs": 46100
+ },
+ {
+  "text": " per",
+  "startMs": 46820,
+  "endMs": 46940,
+  "timestampMs": 46880,
+  "confidence": 0.9999167919158936,
+  "whisperStartMs": 46620
+ },
+ {
+  "text": " esempio,",
+  "startMs": 46980,
+  "endMs": 47420,
+  "timestampMs": 47200,
+  "confidence": 0.9999892711639404,
+  "whisperStartMs": 46940
+ },
+ {
+  "text": " la",
+  "startMs": 48180,
+  "endMs": 48240,
+  "timestampMs": 48210,
+  "confidence": 0.9992214441299438,
+  "whisperStartMs": 48100
+ },
+ {
+  "text": " maggior",
+  "startMs": 48280,
+  "endMs": 48480,
+  "timestampMs": 48380,
+  "confidence": 0.9999660849571228,
+  "whisperStartMs": 48240
+ },
+ {
+  "text": " parte",
+  "startMs": 48520,
+  "endMs": 48760,
+  "timestampMs": 48640,
+  "confidence": 0.9999581575393677,
+  "whisperStartMs": 48480
+ },
+ {
+  "text": " delle",
+  "startMs": 48780,
+  "endMs": 48920,
+  "timestampMs": 48850,
+  "confidence": 0.999943733215332,
+  "whisperStartMs": 48740
+ },
+ {
+  "text": " persone",
+  "startMs": 48960,
+  "endMs": 49360,
+  "timestampMs": 49160,
+  "confidence": 0.9999657869338989,
+  "whisperStartMs": 48900
+ },
+ {
+  "text": " non",
+  "startMs": 50380,
+  "endMs": 50500,
+  "timestampMs": 50440,
+  "confidence": 0.9995794892311096,
+  "whisperStartMs": 49320
+ },
+ {
+  "text": " se",
+  "startMs": 50560,
+  "endMs": 50620,
+  "timestampMs": 50590,
+  "confidence": 0.9999321699142456,
+  "whisperStartMs": 50480
+ },
+ {
+  "text": " ne",
+  "startMs": 50660,
+  "endMs": 50700,
+  "timestampMs": 50680,
+  "confidence": 0.9999399185180664,
+  "whisperStartMs": 50620
+ },
+ {
+  "text": " prende",
+  "startMs": 50760,
+  "endMs": 50980,
+  "timestampMs": 50870,
+  "confidence": 0.9997989535331726,
+  "whisperStartMs": 50720
+ },
+ {
+  "text": " cura,",
+  "startMs": 51060,
+  "endMs": 51280,
+  "timestampMs": 51170,
+  "confidence": 0.9999565482139587,
+  "whisperStartMs": 51020
+ },
+ {
+  "text": " non",
+  "startMs": 52200,
+  "endMs": 52320,
+  "timestampMs": 52260,
+  "confidence": 0.9999301433563232,
+  "whisperStartMs": 52200
+ },
+ {
+  "text": " li",
+  "startMs": 52360,
+  "endMs": 52420,
+  "timestampMs": 52390,
+  "confidence": 0.9886618852615356,
+  "whisperStartMs": 52300
+ },
+ {
+  "text": " allena,",
+  "startMs": 52460,
+  "endMs": 52780,
+  "timestampMs": 52620,
+  "confidence": 0.9973130822181702,
+  "whisperStartMs": 52420
+ },
+ {
+  "text": " non",
+  "startMs": 53780,
+  "endMs": 53860,
+  "timestampMs": 53820,
+  "confidence": 0.9994507431983948,
+  "whisperStartMs": 53240
+ },
+ {
+  "text": " gli",
+  "startMs": 53880,
+  "endMs": 53960,
+  "timestampMs": 53920,
+  "confidence": 0.9050248265266418,
+  "whisperStartMs": 53860
+ },
+ {
+  "text": " fa",
+  "startMs": 54000,
+  "endMs": 54060,
+  "timestampMs": 54030,
+  "confidence": 0.9991400241851807,
+  "whisperStartMs": 53960
+ },
+ {
+  "text": " manutenzione,",
+  "startMs": 54120,
+  "endMs": 54780,
+  "timestampMs": 54450,
+  "confidence": 0.9997163017590841,
+  "whisperStartMs": 54080
+ },
+ {
+  "text": " e",
+  "startMs": 55040,
+  "endMs": 55080,
+  "timestampMs": 55050,
+  "confidence": 0.9972794651985168,
+  "whisperStartMs": 54920
+ },
+ {
+  "text": " quindi",
+  "startMs": 55120,
+  "endMs": 55440,
+  "timestampMs": 55280,
+  "confidence": 0.9999483823776245,
+  "whisperStartMs": 55080
+ },
+ {
+  "text": " abbiamo",
+  "startMs": 56300,
+  "endMs": 56520,
+  "timestampMs": 56410,
+  "confidence": 0.999416708946228,
+  "whisperStartMs": 55440
+ },
+ {
+  "text": " piedi",
+  "startMs": 56600,
+  "endMs": 56900,
+  "timestampMs": 56750,
+  "confidence": 0.9989314377307892,
+  "whisperStartMs": 56500
+ },
+ {
+  "text": " poco",
+  "startMs": 57180,
+  "endMs": 57360,
+  "timestampMs": 57270,
+  "confidence": 0.999852180480957,
+  "whisperStartMs": 56980
+ },
+ {
+  "text": " elastici,",
+  "startMs": 57400,
+  "endMs": 57920,
+  "timestampMs": 57660,
+  "confidence": 0.9997232258319855,
+  "whisperStartMs": 57340
+ },
+ {
+  "text": " poco",
+  "startMs": 58700,
+  "endMs": 58880,
+  "timestampMs": 58790,
+  "confidence": 0.999669075012207,
+  "whisperStartMs": 58680
+ },
+ {
+  "text": " mobili,",
+  "startMs": 58940,
+  "endMs": 59240,
+  "timestampMs": 59090,
+  "confidence": 0.9988104104995728,
+  "whisperStartMs": 58860
+ },
+ {
+  "text": " poco",
+  "startMs": 59320,
+  "endMs": 59500,
+  "timestampMs": 59410,
+  "confidence": 0.9997031092643738,
+  "whisperStartMs": 59320
+ },
+ {
+  "text": " forti.",
+  "startMs": 59560,
+  "endMs": 59900,
+  "timestampMs": 59730,
+  "confidence": 0.9997718036174774,
+  "whisperStartMs": 59460
+ },
+ {
+  "text": " La",
+  "startMs": 61400,
+  "endMs": 61460,
+  "timestampMs": 61430,
+  "confidence": 0.998234748840332,
+  "whisperStartMs": 60740
+ },
+ {
+  "text": " mobilità",
+  "startMs": 61500,
+  "endMs": 61900,
+  "timestampMs": 61700,
+  "confidence": 0.9997831881046295,
+  "whisperStartMs": 61460
+ },
+ {
+  "text": " articolare,",
+  "startMs": 62380,
+  "endMs": 63000,
+  "timestampMs": 62690,
+  "confidence": 0.9994727373123169,
+  "whisperStartMs": 61960
+ },
+ {
+  "text": " per",
+  "startMs": 63820,
+  "endMs": 63900,
+  "timestampMs": 63860,
+  "confidence": 0.9998766183853149,
+  "whisperStartMs": 63220
+ },
+ {
+  "text": " esempio,",
+  "startMs": 63960,
+  "endMs": 64200,
+  "timestampMs": 64080,
+  "confidence": 0.9999786615371704,
+  "whisperStartMs": 63900
+ },
+ {
+  "text": " della",
+  "startMs": 64239,
+  "endMs": 64379,
+  "timestampMs": 64309,
+  "confidence": 0.9984959363937378,
+  "whisperStartMs": 64260
+ },
+ {
+  "text": " caviglia,",
+  "startMs": 64400,
+  "endMs": 64800,
+  "timestampMs": 64600,
+  "confidence": 0.9967077573140463,
+  "whisperStartMs": 64360
+ },
+ {
+  "text": " delle",
+  "startMs": 65960,
+  "endMs": 66140,
+  "timestampMs": 66050,
+  "confidence": 0.9981818199157715,
+  "whisperStartMs": 65940
+ },
+ {
+  "text": " anche,",
+  "startMs": 66240,
+  "endMs": 66540,
+  "timestampMs": 66390,
+  "confidence": 0.9511536359786987,
+  "whisperStartMs": 66120
+ },
+ {
+  "text": " la",
+  "startMs": 67620,
+  "endMs": 67680,
+  "timestampMs": 67650,
+  "confidence": 0.9995506405830383,
+  "whisperStartMs": 67060
+ },
+ {
+  "text": " forza",
+  "startMs": 67720,
+  "endMs": 68000,
+  "timestampMs": 67860,
+  "confidence": 0.9998781383037567,
+  "whisperStartMs": 67680
+ },
+ {
+  "text": " funzionale",
+  "startMs": 68060,
+  "endMs": 68500,
+  "timestampMs": 68280,
+  "confidence": 0.9994308948516846,
+  "whisperStartMs": 68000
+ },
+ {
+  "text": " dei",
+  "startMs": 68540,
+  "endMs": 68640,
+  "timestampMs": 68590,
+  "confidence": 0.9994414448738098,
+  "whisperStartMs": 68500
+ },
+ {
+  "text": " muscoli,",
+  "startMs": 68660,
+  "endMs": 69100,
+  "timestampMs": 68880,
+  "confidence": 0.9998590350151062,
+  "whisperStartMs": 68640
+ },
+ {
+  "text": " i",
+  "startMs": 70300,
+  "endMs": 70340,
+  "timestampMs": 70310,
+  "confidence": 0.9981971383094788,
+  "whisperStartMs": 69920
+ },
+ {
+  "text": " tendini,",
+  "startMs": 70400,
+  "endMs": 70920,
+  "timestampMs": 70660,
+  "confidence": 0.9994994103908539,
+  "whisperStartMs": 70360
+ },
+ {
+  "text": " i",
+  "startMs": 71980,
+  "endMs": 72020,
+  "timestampMs": 71990,
+  "confidence": 0.9964740872383118,
+  "whisperStartMs": 71720
+ },
+ {
+  "text": " legamenti,",
+  "startMs": 72080,
+  "endMs": 72680,
+  "timestampMs": 72380,
+  "confidence": 0.9995517134666443,
+  "whisperStartMs": 72040
+ },
+ {
+  "text": " insomma,",
+  "startMs": 72760,
+  "endMs": 73140,
+  "timestampMs": 72950,
+  "confidence": 0.7505993247032166,
+  "whisperStartMs": 72700
+ },
+ {
+  "text": " un",
+  "startMs": 73460,
+  "endMs": 73520,
+  "timestampMs": 73490,
+  "confidence": 0.9986070990562439,
+  "whisperStartMs": 73480
+ },
+ {
+  "text": " corpo",
+  "startMs": 73560,
+  "endMs": 73940,
+  "timestampMs": 73750,
+  "confidence": 0.9999302625656128,
+  "whisperStartMs": 73520
+ },
+ {
+  "text": " che",
+  "startMs": 74780,
+  "endMs": 74860,
+  "timestampMs": 74820,
+  "confidence": 0.9987770915031433,
+  "whisperStartMs": 73900
+ },
+ {
+  "text": " possa",
+  "startMs": 74920,
+  "endMs": 75140,
+  "timestampMs": 75030,
+  "confidence": 0.9998883008956909,
+  "whisperStartMs": 74880
+ },
+ {
+  "text": " permettersi",
+  "startMs": 75200,
+  "endMs": 75740,
+  "timestampMs": 75470,
+  "confidence": 0.9839538733164469,
+  "whisperStartMs": 75140
+ },
+ {
+  "text": " di",
+  "startMs": 75920,
+  "endMs": 76000,
+  "timestampMs": 75960,
+  "confidence": 0.9999607801437378,
+  "whisperStartMs": 75800
+ },
+ {
+  "text": " correre",
+  "startMs": 76080,
+  "endMs": 76520,
+  "timestampMs": 76300,
+  "confidence": 0.9998970925807953,
+  "whisperStartMs": 76020
+ },
+ {
+  "text": " senza",
+  "startMs": 77540,
+  "endMs": 77800,
+  "timestampMs": 77670,
+  "confidence": 0.9813936948776245,
+  "whisperStartMs": 76540
+ },
+ {
+  "text": " farsi",
+  "startMs": 77860,
+  "endMs": 78100,
+  "timestampMs": 77980,
+  "confidence": 0.9970965385437012,
+  "whisperStartMs": 77740
+ },
+ {
+  "text": " male",
+  "startMs": 78160,
+  "endMs": 78400,
+  "timestampMs": 78280,
+  "confidence": 0.9999549388885498,
+  "whisperStartMs": 78100
+ },
+ {
+  "text": " e",
+  "startMs": 79520,
+  "endMs": 79560,
+  "timestampMs": 79530,
+  "confidence": 0.9440816044807434,
+  "whisperStartMs": 78400
+ },
+ {
+  "text": " anche",
+  "startMs": 79620,
+  "endMs": 79880,
+  "timestampMs": 79750,
+  "confidence": 0.999782145023346,
+  "whisperStartMs": 79580
+ },
+ {
+  "text": " in",
+  "startMs": 81200,
+  "endMs": 81260,
+  "timestampMs": 81230,
+  "confidence": 0.9994321465492249,
+  "whisperStartMs": 79880
+ },
+ {
+  "text": " un",
+  "startMs": 81280,
+  "endMs": 81320,
+  "timestampMs": 81300,
+  "confidence": 0.996862530708313,
+  "whisperStartMs": 81260
+ },
+ {
+  "text": " modo",
+  "startMs": 81360,
+  "endMs": 81480,
+  "timestampMs": 81420,
+  "confidence": 0.9997648596763611,
+  "whisperStartMs": 81340
+ },
+ {
+  "text": " armonico,",
+  "startMs": 81520,
+  "endMs": 81960,
+  "timestampMs": 81740,
+  "confidence": 0.9995647867520651,
+  "whisperStartMs": 81460
+ },
+ {
+  "text": " cioè",
+  "startMs": 82240,
+  "endMs": 82400,
+  "timestampMs": 82320,
+  "confidence": 0.9969616532325745,
+  "whisperStartMs": 82260
+ },
+ {
+  "text": " che",
+  "startMs": 82640,
+  "endMs": 82700,
+  "timestampMs": 82670,
+  "confidence": 0.9932492971420288,
+  "whisperStartMs": 82380
+ },
+ {
+  "text": " non",
+  "startMs": 82720,
+  "endMs": 82800,
+  "timestampMs": 82760,
+  "confidence": 0.9999765157699585,
+  "whisperStartMs": 82700
+ },
+ {
+  "text": " ti",
+  "startMs": 82840,
+  "endMs": 82880,
+  "timestampMs": 82860,
+  "confidence": 0.9997144341468811,
+  "whisperStartMs": 82800
+ },
+ {
+  "text": " lasci",
+  "startMs": 82940,
+  "endMs": 83120,
+  "timestampMs": 83030,
+  "confidence": 0.9901520609855652,
+  "whisperStartMs": 82880
+ },
+ {
+  "text": " distrutto.",
+  "startMs": 83160,
+  "endMs": 83600,
+  "timestampMs": 83380,
+  "confidence": 0.9995048642158508,
+  "whisperStartMs": 83080
+ },
+ {
+  "text": " E",
+  "startMs": 84440,
+  "endMs": 84480,
+  "timestampMs": 84450,
+  "confidence": 0.9826511740684509,
+  "whisperStartMs": 84480
+ },
+ {
+  "text": " terzo,",
+  "startMs": 84580,
+  "endMs": 85180,
+  "timestampMs": 84880,
+  "confidence": 0.998734176158905,
+  "whisperStartMs": 84520
+ },
+ {
+  "text": " arriva",
+  "startMs": 85660,
+  "endMs": 85940,
+  "timestampMs": 85800,
+  "confidence": 0.9994100630283356,
+  "whisperStartMs": 85460
+ },
+ {
+  "text": " solo",
+  "startMs": 86020,
+  "endMs": 86300,
+  "timestampMs": 86160,
+  "confidence": 0.9994327425956726,
+  "whisperStartMs": 85940
+ },
+ {
+  "text": " come",
+  "startMs": 87000,
+  "endMs": 87180,
+  "timestampMs": 87090,
+  "confidence": 0.9977540373802185,
+  "whisperStartMs": 86280
+ },
+ {
+  "text": " terzo",
+  "startMs": 87280,
+  "endMs": 87800,
+  "timestampMs": 87540,
+  "confidence": 0.9994511604309082,
+  "whisperStartMs": 87200
+ },
+ {
+  "text": " il",
+  "startMs": 88220,
+  "endMs": 88280,
+  "timestampMs": 88250,
+  "confidence": 0.8841362595558167,
+  "whisperStartMs": 87820
+ },
+ {
+  "text": " non",
+  "startMs": 88340,
+  "endMs": 88480,
+  "timestampMs": 88410,
+  "confidence": 0.9998725652694702,
+  "whisperStartMs": 88300
+ },
+ {
+  "text": " sapersi",
+  "startMs": 88540,
+  "endMs": 89040,
+  "timestampMs": 88790,
+  "confidence": 0.9854785998662313,
+  "whisperStartMs": 88460
+ },
+ {
+  "text": " allenare.",
+  "startMs": 89100,
+  "endMs": 89620,
+  "timestampMs": 89360,
+  "confidence": 0.9996168315410614,
+  "whisperStartMs": 89060
+ },
+ {
+  "text": " Perché?",
+  "startMs": 90620,
+  "endMs": 90980,
+  "timestampMs": 90800,
+  "confidence": 0.5597813725471497,
+  "whisperStartMs": 90360
+ },
+ {
+  "text": " Perché",
+  "startMs": 92240,
+  "endMs": 92420,
+  "timestampMs": 92330,
+  "confidence": 0.9990800619125366,
+  "whisperStartMs": 91800
+ },
+ {
+  "text": " la",
+  "startMs": 92480,
+  "endMs": 92520,
+  "timestampMs": 92500,
+  "confidence": 0.9991487264633179,
+  "whisperStartMs": 92380
+ },
+ {
+  "text": " maggior",
+  "startMs": 92560,
+  "endMs": 92740,
+  "timestampMs": 92650,
+  "confidence": 0.9999337196350098,
+  "whisperStartMs": 92520
+ },
+ {
+  "text": " parte",
+  "startMs": 92800,
+  "endMs": 93020,
+  "timestampMs": 92910,
+  "confidence": 0.9999741315841675,
+  "whisperStartMs": 92740
+ },
+ {
+  "text": " dei",
+  "startMs": 93060,
+  "endMs": 93140,
+  "timestampMs": 93100,
+  "confidence": 0.9934309124946594,
+  "whisperStartMs": 93020
+ },
+ {
+  "text": " corridori",
+  "startMs": 93180,
+  "endMs": 93620,
+  "timestampMs": 93400,
+  "confidence": 0.9892174899578094,
+  "whisperStartMs": 93160
+ },
+ {
+  "text": " esce",
+  "startMs": 93680,
+  "endMs": 94000,
+  "timestampMs": 93840,
+  "confidence": 0.9942490458488464,
+  "whisperStartMs": 93580
+ },
+ {
+  "text": " o",
+  "startMs": 94940,
+  "endMs": 94980,
+  "timestampMs": 94950,
+  "confidence": 0.7827559113502502,
+  "whisperStartMs": 94060
+ },
+ {
+  "text": " segue",
+  "startMs": 95020,
+  "endMs": 95200,
+  "timestampMs": 95110,
+  "confidence": 0.4847332239151001,
+  "whisperStartMs": 95000
+ },
+ {
+  "text": " una",
+  "startMs": 95240,
+  "endMs": 95320,
+  "timestampMs": 95280,
+  "confidence": 0.9993218183517456,
+  "whisperStartMs": 95160
+ },
+ {
+  "text": " tabella,",
+  "startMs": 95360,
+  "endMs": 95720,
+  "timestampMs": 95540,
+  "confidence": 0.9988573789596558,
+  "whisperStartMs": 95340
+ },
+ {
+  "text": " andando",
+  "startMs": 97840,
+  "endMs": 98200,
+  "timestampMs": 98020,
+  "confidence": 0.9992987513542175,
+  "whisperStartMs": 95940
+ },
+ {
+  "text": " a",
+  "startMs": 99160,
+  "endMs": 99200,
+  "timestampMs": 99180,
+  "confidence": 0.9969323873519897,
+  "whisperStartMs": 98200
+ },
+ {
+  "text": " un",
+  "startMs": 99240,
+  "endMs": 99300,
+  "timestampMs": 99270,
+  "confidence": 0.9999352693557739,
+  "whisperStartMs": 99200
+ },
+ {
+  "text": " passo",
+  "startMs": 99340,
+  "endMs": 99600,
+  "timestampMs": 99470,
+  "confidence": 0.9998230338096619,
+  "whisperStartMs": 99300
+ },
+ {
+  "text": " al",
+  "startMs": 99640,
+  "endMs": 99700,
+  "timestampMs": 99670,
+  "confidence": 0.999595582485199,
+  "whisperStartMs": 99580
+ },
+ {
+  "text": " chilometro",
+  "startMs": 99740,
+  "endMs": 100180,
+  "timestampMs": 99960,
+  "confidence": 0.9935637911160787,
+  "whisperStartMs": 99720
+ },
+ {
+  "text": " che",
+  "startMs": 100220,
+  "endMs": 100280,
+  "timestampMs": 100250,
+  "confidence": 0.9967581629753113,
+  "whisperStartMs": 100180
+ },
+ {
+  "text": " neanche",
+  "startMs": 100340,
+  "endMs": 100580,
+  "timestampMs": 100460,
+  "confidence": 0.9989455342292786,
+  "whisperStartMs": 100300
+ },
+ {
+  "text": " può",
+  "startMs": 100640,
+  "endMs": 100720,
+  "timestampMs": 100680,
+  "confidence": 0.999786913394928,
+  "whisperStartMs": 100560
+ },
+ {
+  "text": " permettersi",
+  "startMs": 100800,
+  "endMs": 101460,
+  "timestampMs": 101130,
+  "confidence": 0.9964874982833862,
+  "whisperStartMs": 100740
+ },
+ {
+  "text": " in",
+  "startMs": 102300,
+  "endMs": 102340,
+  "timestampMs": 102320,
+  "confidence": 0.9740022420883179,
+  "whisperStartMs": 101540
+ },
+ {
+  "text": " modo",
+  "startMs": 102380,
+  "endMs": 102560,
+  "timestampMs": 102470,
+  "confidence": 0.9999358654022217,
+  "whisperStartMs": 102360
+ },
+ {
+  "text": " aerobico,",
+  "startMs": 102620,
+  "endMs": 103140,
+  "timestampMs": 102880,
+  "confidence": 0.9990695714950562,
+  "whisperStartMs": 102560
+ },
+ {
+  "text": " oppure",
+  "startMs": 104000,
+  "endMs": 104260,
+  "timestampMs": 104130,
+  "confidence": 0.9997157454490662,
+  "whisperStartMs": 103560
+ },
+ {
+  "text": " va",
+  "startMs": 104320,
+  "endMs": 104380,
+  "timestampMs": 104350,
+  "confidence": 0.9987102746963501,
+  "whisperStartMs": 104260
+ },
+ {
+  "text": " a",
+  "startMs": 104440,
+  "endMs": 104480,
+  "timestampMs": 104450,
+  "confidence": 0.999755322933197,
+  "whisperStartMs": 104400
+ },
+ {
+  "text": " caso,",
+  "startMs": 104520,
+  "endMs": 104940,
+  "timestampMs": 104730,
+  "confidence": 0.9981800317764282,
+  "whisperStartMs": 104560
+ },
+ {
+  "text": " e",
+  "startMs": 105960,
+  "endMs": 106000,
+  "timestampMs": 105970,
+  "confidence": 0.9981369972229004,
+  "whisperStartMs": 105400
+ },
+ {
+  "text": " andando",
+  "startMs": 106040,
+  "endMs": 106280,
+  "timestampMs": 106160,
+  "confidence": 0.9997099339962006,
+  "whisperStartMs": 106020
+ },
+ {
+  "text": " a",
+  "startMs": 106320,
+  "endMs": 106360,
+  "timestampMs": 106330,
+  "confidence": 0.9999898672103882,
+  "whisperStartMs": 106280
+ },
+ {
+  "text": " caso",
+  "startMs": 106400,
+  "endMs": 106680,
+  "timestampMs": 106540,
+  "confidence": 0.9990686774253845,
+  "whisperStartMs": 106360
+ },
+ {
+  "text": " molto",
+  "startMs": 106740,
+  "endMs": 106920,
+  "timestampMs": 106830,
+  "confidence": 0.9543386101722717,
+  "whisperStartMs": 106660
+ },
+ {
+  "text": " spesso",
+  "startMs": 106980,
+  "endMs": 107280,
+  "timestampMs": 107130,
+  "confidence": 0.9998563230037689,
+  "whisperStartMs": 106880
+ },
+ {
+  "text": " si",
+  "startMs": 107340,
+  "endMs": 107380,
+  "timestampMs": 107360,
+  "confidence": 0.9993706345558167,
+  "whisperStartMs": 107260
+ },
+ {
+  "text": " va",
+  "startMs": 107420,
+  "endMs": 107500,
+  "timestampMs": 107460,
+  "confidence": 0.9943417310714722,
+  "whisperStartMs": 107400
+ },
+ {
+  "text": " sempre",
+  "startMs": 107560,
+  "endMs": 107820,
+  "timestampMs": 107690,
+  "confidence": 0.9974678754806519,
+  "whisperStartMs": 107500
+ },
+ {
+  "text": " troppo",
+  "startMs": 107960,
+  "endMs": 108320,
+  "timestampMs": 108140,
+  "confidence": 0.9995230138301849,
+  "whisperStartMs": 107800
+ },
+ {
+  "text": " più",
+  "startMs": 108400,
+  "endMs": 108480,
+  "timestampMs": 108440,
+  "confidence": 0.9998408555984497,
+  "whisperStartMs": 108320
+ },
+ {
+  "text": " veloci",
+  "startMs": 108560,
+  "endMs": 108980,
+  "timestampMs": 108770,
+  "confidence": 0.9957075317700704,
+  "whisperStartMs": 108500
+ },
+ {
+  "text": " di",
+  "startMs": 109840,
+  "endMs": 109880,
+  "timestampMs": 109860,
+  "confidence": 0.9986037611961365,
+  "whisperStartMs": 109020
+ },
+ {
+  "text": " quello",
+  "startMs": 109920,
+  "endMs": 110100,
+  "timestampMs": 110010,
+  "confidence": 0.9994562268257141,
+  "whisperStartMs": 109900
+ },
+ {
+  "text": " che",
+  "startMs": 110120,
+  "endMs": 110200,
+  "timestampMs": 110160,
+  "confidence": 0.9999698400497437,
+  "whisperStartMs": 110080
+ },
+ {
+  "text": " si",
+  "startMs": 110240,
+  "endMs": 110300,
+  "timestampMs": 110270,
+  "confidence": 0.9998117089271545,
+  "whisperStartMs": 110200
+ },
+ {
+  "text": " potrebbe",
+  "startMs": 110360,
+  "endMs": 110660,
+  "timestampMs": 110510,
+  "confidence": 0.9999382495880127,
+  "whisperStartMs": 110320
+ },
+ {
+  "text": " andare.",
+  "startMs": 110700,
+  "endMs": 111020,
+  "timestampMs": 110860,
+  "confidence": 0.9998365640640259,
+  "whisperStartMs": 110640
+ },
+ {
+  "text": " Quindi,",
+  "startMs": 111100,
+  "endMs": 111340,
+  "timestampMs": 111220,
+  "confidence": 0.5281323194503784,
+  "whisperStartMs": 110960
+ },
+ {
+  "text": " siamo",
+  "startMs": 113260,
+  "endMs": 113440,
+  "timestampMs": 113350,
+  "confidence": 0.9972326159477234,
+  "whisperStartMs": 111680
+ },
+ {
+  "text": " con",
+  "startMs": 113480,
+  "endMs": 113580,
+  "timestampMs": 113530,
+  "confidence": 0.9986990690231323,
+  "whisperStartMs": 113420
+ },
+ {
+  "text": " il",
+  "startMs": 113640,
+  "endMs": 113700,
+  "timestampMs": 113670,
+  "confidence": 0.9986854195594788,
+  "whisperStartMs": 113600
+ },
+ {
+  "text": " fiatone,",
+  "startMs": 113740,
+  "endMs": 114160,
+  "timestampMs": 113950,
+  "confidence": 0.9563606381416321,
+  "whisperStartMs": 113740
+ },
+ {
+  "text": " invece",
+  "startMs": 115080,
+  "endMs": 115300,
+  "timestampMs": 115190,
+  "confidence": 0.999387264251709,
+  "whisperStartMs": 114600
+ },
+ {
+  "text": " di",
+  "startMs": 115340,
+  "endMs": 115400,
+  "timestampMs": 115370,
+  "confidence": 0.9999202489852905,
+  "whisperStartMs": 115240
+ },
+ {
+  "text": " goderci",
+  "startMs": 115440,
+  "endMs": 115900,
+  "timestampMs": 115670,
+  "confidence": 0.9083457787831625,
+  "whisperStartMs": 115420
+ },
+ {
+  "text": " una",
+  "startMs": 116520,
+  "endMs": 116700,
+  "timestampMs": 116610,
+  "confidence": 0.9458155035972595,
+  "whisperStartMs": 115920
+ },
+ {
+  "text": " bella",
+  "startMs": 116760,
+  "endMs": 117060,
+  "timestampMs": 116910,
+  "confidence": 0.9999387860298157,
+  "whisperStartMs": 116680
+ },
+ {
+  "text": " corsa,",
+  "startMs": 117120,
+  "endMs": 117540,
+  "timestampMs": 117330,
+  "confidence": 0.9996391534805298,
+  "whisperStartMs": 117060
+ },
+ {
+  "text": " veramente",
+  "startMs": 118560,
+  "endMs": 119060,
+  "timestampMs": 118810,
+  "confidence": 0.999757707118988,
+  "whisperStartMs": 117940
+ },
+ {
+  "text": " lenta,",
+  "startMs": 119120,
+  "endMs": 119500,
+  "timestampMs": 119310,
+  "confidence": 0.9998692572116852,
+  "whisperStartMs": 118880
+ },
+ {
+  "text": " che",
+  "startMs": 120440,
+  "endMs": 120520,
+  "timestampMs": 120480,
+  "confidence": 0.9998661279678345,
+  "whisperStartMs": 120040
+ },
+ {
+  "text": " ci",
+  "startMs": 120560,
+  "endMs": 120660,
+  "timestampMs": 120610,
+  "confidence": 0.9999276399612427,
+  "whisperStartMs": 120520
+ },
+ {
+  "text": " rigeneri",
+  "startMs": 120700,
+  "endMs": 121240,
+  "timestampMs": 120970,
+  "confidence": 0.9974721670150757,
+  "whisperStartMs": 120720
+ },
+ {
+  "text": " pienamente",
+  "startMs": 122360,
+  "endMs": 122900,
+  "timestampMs": 122630,
+  "confidence": 0.7922557890415192,
+  "whisperStartMs": 121280
+ },
+ {
+  "text": " aerobica.",
+  "startMs": 122940,
+  "endMs": 123360,
+  "timestampMs": 123150,
+  "confidence": 0.9982332388559977,
+  "whisperStartMs": 122880
+ },
+ {
+  "text": " E",
+  "startMs": 124380,
+  "endMs": 124420,
+  "timestampMs": 124390,
+  "confidence": 0.9900750517845154,
+  "whisperStartMs": 123980
+ },
+ {
+  "text": " per",
+  "startMs": 124460,
+  "endMs": 124700,
+  "timestampMs": 124580,
+  "confidence": 0.9981788396835327,
+  "whisperStartMs": 124420
+ },
+ {
+  "text": " sapersi",
+  "startMs": 125160,
+  "endMs": 125540,
+  "timestampMs": 125350,
+  "confidence": 0.9987264076868693,
+  "whisperStartMs": 124740
+ },
+ {
+  "text": " allenare",
+  "startMs": 125600,
+  "endMs": 126020,
+  "timestampMs": 125810,
+  "confidence": 0.9998806416988373,
+  "whisperStartMs": 125560
+ },
+ {
+  "text": " bisogna",
+  "startMs": 126740,
+  "endMs": 127000,
+  "timestampMs": 126870,
+  "confidence": 0.8497909307479858,
+  "whisperStartMs": 126060
+ },
+ {
+  "text": " imparare",
+  "startMs": 127020,
+  "endMs": 127300,
+  "timestampMs": 127160,
+  "confidence": 0.998553991317749,
+  "whisperStartMs": 127000
+ },
+ {
+  "text": " ad",
+  "startMs": 127340,
+  "endMs": 127400,
+  "timestampMs": 127370,
+  "confidence": 0.9931656718254089,
+  "whisperStartMs": 127300
+ },
+ {
+  "text": " ascoltarsi,",
+  "startMs": 127440,
+  "endMs": 128120,
+  "timestampMs": 127780,
+  "confidence": 0.9986761411031088,
+  "whisperStartMs": 127440
+ },
+ {
+  "text": " a",
+  "startMs": 128180,
+  "endMs": 128220,
+  "timestampMs": 128189,
+  "confidence": 0.9882043600082397,
+  "whisperStartMs": 128180
+ },
+ {
+  "text": " gestire",
+  "startMs": 128259,
+  "endMs": 128560,
+  "timestampMs": 128409,
+  "confidence": 0.999860554933548,
+  "whisperStartMs": 128240
+ },
+ {
+  "text": " l",
+  "startMs": 128600,
+  "endMs": 128640,
+  "timestampMs": 128610,
+  "confidence": 0.9072980284690857,
+  "whisperStartMs": 128539
+ },
+ {
+  "text": "'intensità.",
+  "startMs": 128639,
+  "endMs": 129139,
+  "timestampMs": 128889,
+  "confidence": 0.9994140267372131,
+  "whisperStartMs": 128660
+ },
+ {
+  "text": " E",
+  "startMs": 130080,
+  "endMs": 130120,
+  "timestampMs": 130090,
+  "confidence": 0.3228316307067871,
+  "whisperStartMs": 129660
+ },
+ {
+  "text": " questi",
+  "startMs": 130160,
+  "endMs": 130360,
+  "timestampMs": 130260,
+  "confidence": 0.9991828799247742,
+  "whisperStartMs": 130139
+ },
+ {
+  "text": " sono",
+  "startMs": 130400,
+  "endMs": 130520,
+  "timestampMs": 130460,
+  "confidence": 0.9999061822891235,
+  "whisperStartMs": 130340
+ },
+ {
+  "text": " i",
+  "startMs": 130560,
+  "endMs": 130600,
+  "timestampMs": 130570,
+  "confidence": 0.9987151622772217,
+  "whisperStartMs": 130500
+ },
+ {
+  "text": " tre",
+  "startMs": 130620,
+  "endMs": 130720,
+  "timestampMs": 130670,
+  "confidence": 0.978261411190033,
+  "whisperStartMs": 130620
+ },
+ {
+  "text": " motivi",
+  "startMs": 130820,
+  "endMs": 131160,
+  "timestampMs": 130990,
+  "confidence": 0.9994368851184845,
+  "whisperStartMs": 130740
+ },
+ {
+  "text": " principali",
+  "startMs": 131600,
+  "endMs": 132320,
+  "timestampMs": 131960,
+  "confidence": 0.9968115091323853,
+  "whisperStartMs": 131280
+ },
+ {
+  "text": " per",
+  "startMs": 133160,
+  "endMs": 133260,
+  "timestampMs": 133210,
+  "confidence": 0.9141333699226379,
+  "whisperStartMs": 132340
+ },
+ {
+  "text": " cui",
+  "startMs": 133300,
+  "endMs": 133480,
+  "timestampMs": 133390,
+  "confidence": 0.9999693632125854,
+  "whisperStartMs": 133280
+ },
+ {
+  "text": " la",
+  "startMs": 133720,
+  "endMs": 133780,
+  "timestampMs": 133750,
+  "confidence": 0.9993454813957214,
+  "whisperStartMs": 133460
+ },
+ {
+  "text": " maggior",
+  "startMs": 133800,
+  "endMs": 133980,
+  "timestampMs": 133890,
+  "confidence": 0.9999499917030334,
+  "whisperStartMs": 133760
+ },
+ {
+  "text": " parte",
+  "startMs": 134020,
+  "endMs": 134220,
+  "timestampMs": 134120,
+  "confidence": 0.9999387264251709,
+  "whisperStartMs": 133980
+ },
+ {
+  "text": " delle",
+  "startMs": 134240,
+  "endMs": 134380,
+  "timestampMs": 134310,
+  "confidence": 0.9996077418327332,
+  "whisperStartMs": 134220
+ },
+ {
+  "text": " persone",
+  "startMs": 134400,
+  "endMs": 134760,
+  "timestampMs": 134580,
+  "confidence": 0.9998708963394165,
+  "whisperStartMs": 134360
+ },
+ {
+  "text": " torna",
+  "startMs": 136020,
+  "endMs": 136240,
+  "timestampMs": 136130,
+  "confidence": 0.9849966466426849,
+  "whisperStartMs": 134760
+ },
+ {
+  "text": " a",
+  "startMs": 136260,
+  "endMs": 136300,
+  "timestampMs": 136280,
+  "confidence": 0.9999057054519653,
+  "whisperStartMs": 136240
+ },
+ {
+  "text": " casa",
+  "startMs": 136340,
+  "endMs": 136500,
+  "timestampMs": 136420,
+  "confidence": 0.9994681477546692,
+  "whisperStartMs": 136360
+ },
+ {
+  "text": " da",
+  "startMs": 136540,
+  "endMs": 136600,
+  "timestampMs": 136570,
+  "confidence": 0.36406806111335754,
+  "whisperStartMs": 136500
+ },
+ {
+  "text": " una",
+  "startMs": 136640,
+  "endMs": 136720,
+  "timestampMs": 136680,
+  "confidence": 0.9996153116226196,
+  "whisperStartMs": 136620
+ },
+ {
+  "text": " corsa",
+  "startMs": 136760,
+  "endMs": 137100,
+  "timestampMs": 136930,
+  "confidence": 0.999276727437973,
+  "whisperStartMs": 136720
+ },
+ {
+  "text": " e",
+  "startMs": 137860,
+  "endMs": 137900,
+  "timestampMs": 137870,
+  "confidence": 0.8924124836921692,
+  "whisperStartMs": 137100
+ },
+ {
+  "text": " non",
+  "startMs": 137920,
+  "endMs": 138000,
+  "timestampMs": 137960,
+  "confidence": 0.9996588230133057,
+  "whisperStartMs": 137900
+ },
+ {
+  "text": " sta",
+  "startMs": 138060,
+  "endMs": 138160,
+  "timestampMs": 138110,
+  "confidence": 0.999601423740387,
+  "whisperStartMs": 138020
+ },
+ {
+  "text": " meglio",
+  "startMs": 138260,
+  "endMs": 138600,
+  "timestampMs": 138430,
+  "confidence": 0.9997912049293518,
+  "whisperStartMs": 138180
+ },
+ {
+  "text": " di",
+  "startMs": 139080,
+  "endMs": 139140,
+  "timestampMs": 139110,
+  "confidence": 0.9994664788246155,
+  "whisperStartMs": 138560
+ },
+ {
+  "text": " quando",
+  "startMs": 139180,
+  "endMs": 139360,
+  "timestampMs": 139270,
+  "confidence": 0.999569833278656,
+  "whisperStartMs": 139160
+ },
+ {
+  "text": " è",
+  "startMs": 139400,
+  "endMs": 139440,
+  "timestampMs": 139410,
+  "confidence": 0.999869704246521,
+  "whisperStartMs": 139360
+ },
+ {
+  "text": " partita.",
+  "startMs": 139480,
+  "endMs": 139840,
+  "timestampMs": 139660,
+  "confidence": 0.9998850226402283,
+  "whisperStartMs": 139440
+ },
+ {
+  "text": " Anzi,",
+  "startMs": 140640,
+  "endMs": 140880,
+  "timestampMs": 140760,
+  "confidence": 0.9996667206287384,
+  "whisperStartMs": 140400
+ },
+ {
+  "text": " spesso",
+  "startMs": 140940,
+  "endMs": 141300,
+  "timestampMs": 141120,
+  "confidence": 0.9996578991413116,
+  "whisperStartMs": 140980
+ },
+ {
+  "text": " è",
+  "startMs": 142300,
+  "endMs": 142340,
+  "timestampMs": 142310,
+  "confidence": 0.9635931253433228,
+  "whisperStartMs": 141300
+ },
+ {
+  "text": " distrutta.",
+  "startMs": 142360,
+  "endMs": 142780,
+  "timestampMs": 142570,
+  "confidence": 0.9989940126736959,
+  "whisperStartMs": 142320
+ }
+]

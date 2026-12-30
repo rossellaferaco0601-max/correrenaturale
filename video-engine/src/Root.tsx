@@ -7,6 +7,7 @@ import { Cap, CapCover } from "./cn/Cap";
 import { Flex, FlexCover, FLEX } from "./cn/Flex";
 import { Anno, AnnoCover, ANNO } from "./cn/Anno";
 import { Story1, Story2, Story3, Story4, ST } from "./cn/StoriesGuida";
+import { Tre, TreCover, TRE } from "./cn/Tre";
 import { Forma, FormaCover, FORMA_FRAMES } from "./cn/Forma";
 import { CAP_REELS } from "./cn/reelsCap";
 import { Frasi } from "./cn/Frasi";
@@ -78,6 +79,9 @@ export const RemotionRoot: React.FC = () => (
     {/* Y2 · «Il 2027 sta arrivando» (28/12): reference tradotta, scritte pulite sopra Daniele di spalle + banner «scarica la guida» (src/cn/Anno.tsx, scripts/anno_bg.sh) */}
     <Composition id="Y2-2027" component={Anno} width={1080} height={1920} fps={ANNO.FPS} durationInFrames={ANNO.FRAMES} defaultProps={{ word: "GUIDA" }} />
     <Composition id="Y2-2027-copertina" component={AnnoCover} width={1080} height={1920} fps={ANNO.FPS} durationInFrames={1} defaultProps={{ word: "GUIDA" }} />
+    {/* V1 · «3 motivi per cui torni a casa distrutto» (30/12): autoscatti in corsa di Daniele, video nel riquadro + lavagna (src/cn/Tre.tsx, scripts/tre_bg.sh) */}
+    <Composition id="V1-tremotivi" component={Tre} width={1080} height={1920} fps={TRE.FPS} durationInFrames={TRE.FRAMES} />
+    <Composition id="V1-tremotivi-copertina" component={TreCover} width={1080} height={1920} fps={TRE.FPS} durationInFrames={1} />
     {/* stories per rilanciare il reel Y2 e la guida 2027 (28/12, src/cn/StoriesGuida.tsx) */}
     {[Story1, Story2, Story3, Story4].map((C, i) => <Composition key={`st2027-${i + 1}`} id={`ST2027-${i + 1}`} component={C} width={1080} height={1920} fps={ST.FPS} durationInFrames={ST.FRAMES} />)}
     {/* serie LC · «Leggi la caption» (21/12): video muto di 7 s + titolo; il contenuto è nella didascalia (src/cn/reelsCap.ts) */}
