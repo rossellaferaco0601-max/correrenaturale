@@ -7,6 +7,7 @@ import { Sfx } from "./Elements11";
 import type { RWord } from "./timeline";
 import raw from "./wordsV1.json";
 import poseT1 from "./poses/forma_t1.json";
+import breve from "./treBreve.json";
 
 /* V1 · «3 motivi per cui torni a casa distrutto» (Ross 30/12: tre video dal telefono di Daniele, «usa la nuova grafica, effetti e
    animazioni, deve essere spettacolare»; Daniele: «un hook dove i due modi diversi di respirare erano uno a fianco all'altro con scritto
@@ -20,33 +21,65 @@ import poseT1 from "./poses/forma_t1.json";
    Tutte le scritte sono parole di Daniele in questo video. Niente musica; pochi suoni bassi, uno per grafica. Volto sempre libero.
    Tempi: `A(s)` = fotogramma del reel per il secondo `s` del video originale (parole allineate con cn_align.py in wordsV1.json). */
 const SAIRA = "'Saira Condensed', sans-serif", BARLOW = "'Barlow', sans-serif";
-const FPS = 30, T0 = 0.45, TALK = 92;                       // il discorso parte a 92 fotogrammi (dopo l'apertura)
-const A = (s: number) => TALK + Math.round((s - T0) * FPS);
-const CTA_AT = A(143.1), CTA_F = 240;
-export const TRE = { FPS, FRAMES: CTA_AT + CTA_F, TALK, COVER_SRC: 4172 };
+const FPS = 30, T0 = 0.45, CTA_F = 240;
 const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const sp = (f: number, at: number, damping = 13, stiffness = 150, mass = 0.7) => spring({ frame: f - at, fps: FPS, config: { damping, stiffness, mass } });
 const c01 = (v: number) => Math.min(1, Math.max(0, v));
 /** finestra di una scena: `e` = entrata a molla (0→1), `o` = opacità (con uscita in 7 fotogrammi) */
-const win = (f: number, a: number, b: number) => (f < a || f > b + 7 ? null : { e: sp(f, a), o: Math.min(c01((f - a) / 4), interpolate(f, [b, b + 7], [1, 0], CL)), l: f - a });
+const win = (f: number, a: number, b: number) => (f < a || f > b + 7 || b - a < 12 ? null : { e: sp(f, a), o: Math.min(c01((f - a) / 4), interpolate(f, [b, b + 7], [1, 0], CL)), l: f - a });
 const big = (size: number, color: string): React.CSSProperties => ({ fontFamily: SAIRA, fontWeight: 900, fontSize: size, lineHeight: 1.04, color, textTransform: "uppercase", whiteSpace: "nowrap" });
 const rise = (e: number, dy = 34): React.CSSProperties => ({ opacity: c01(e * 1.7), transform: `translateY(${(1 - e) * dy}px)` });
 
-/* ---------- parole → sottotitoli ---------- */
+/* ---------- linea del tempo di una versione ----------
+   Versione intera: il discorso è tutto (talk.mp4 parte a T0). Versione BREVE (sotto il minuto, Ross 30/12): solo i pezzi di
+   treBreve.json (scripts/tre_breve.py); `A(s)` porta ogni secondo del video originale al suo fotogramma nel reel (un momento
+   tagliato cade sull'inizio del pezzo successivo: le scene tagliate diventano lunghe zero e spariscono), `kept(s)` dice se c'è. */
+type Tone = "paper" | "dark";
 type Cap = { text: string; startMs: number; endMs: number };
-const WORDS: RWord[] = (() => {
-  const out: RWord[] = [];
+const mkTL = (o: { breve: boolean; talk: number; segs?: number[][]; end?: number; ctaK: number; video: string; voice: string }) => {
+  const segs = o.segs;
+  const cut = (s: number) => {
+    if (!segs) return (s - T0) * FPS;
+    const n = s * FPS;
+    let acc = 0;
+    for (const [a, b] of segs) { if (n < a) return acc; if (n < b) return acc + (n - a); acc += b - a; }
+    return acc;
+  };
+  const A = (s: number) => o.talk + Math.round(cut(s));
+  const kept = (s: number) => !segs || segs.some(([a, b]) => s * FPS >= a && s * FPS < b);
+  const B = o.breve;
+  const ctaAt = B ? o.talk + (breve as { speech: number }).speech + 14 : A(o.end ?? 0);
+  const words: RWord[] = [];
   (raw as Cap[]).forEach((w) => {
+    if (!kept((w.startMs + w.endMs) / 2000)) return;
     const t = w.text.trim();
-    if (t.startsWith("'") && out.length) { out[out.length - 1].text += t; out[out.length - 1].end = A(w.endMs / 1000); return; }
-    out.push({ text: t === "rigeneri" ? "rigeneri," : t, start: A(w.startMs / 1000), end: A(w.endMs / 1000) });
+    if (t.startsWith("'") && words.length) { words[words.length - 1].text += t; words[words.length - 1].end = A(w.endMs / 1000); return; }
+    words.push({ text: t === "rigeneri" ? "rigeneri," : t, start: A(w.startMs / 1000), end: Math.max(A(w.startMs / 1000) + 1, A(w.endMs / 1000)) });
   });
-  return out;
-})();
-const PAGES = paginate(WORDS, 3, 22);
-const Subs: React.FC<{ f: number }> = ({ f }) => {
-  if (f >= CTA_AT) return null;
-  const page = PAGES.find((p) => f >= p.start && f < p.end);
+  const cards: { a: number; b: number; tone: Tone; word: string }[] = [
+    { a: A(7.5), b: A(33.55), tone: "paper", word: "correre bene" },
+    { a: A(38.3), b: A(72.7), tone: "dark", word: "" },
+    { a: A(84.2), b: B ? 1e7 : A(123.9), tone: "paper", word: "allenarsi" },
+    ...(B ? [] : [{ a: A(129.75), b: A(140.4), tone: "dark" as Tone, word: "" }]),
+  ];
+  const sfx = [
+    { frame: o.talk - 6, file: "whoosh", vol: 0.08 },                 // la carta dell'apertura che si sfila
+    ...([[7.8, "pop", 0.08], [24.24, "tick", 0.07], [29.68, "impatto", 0.06], [38.54, "pop", 0.08], [46.0, "swish", 0.07], [64.4, "blip", 0.07],
+      [84.44, "pop", 0.08], [100.8, "zip", 0.06], [113.74, "scatto", 0.07], [130.6, "tick", 0.07]] as [number, string, number][])
+      .filter(([t]) => kept(t)).map(([t, file, vol]) => ({ frame: A(t), file, vol })),
+    { frame: ctaAt, file: "whoosh", vol: 0.07 }, { frame: ctaAt + Math.round(152 / o.ctaK), file: "click", vol: 0.3 },
+  ];
+  return { B, talk: o.talk, A, kept, ctaAt, ctaK: o.ctaK, frames: ctaAt + Math.round(CTA_F / o.ctaK), video: o.video, voice: o.voice, pages: paginate(words, 3, 22), cards, sfx };
+};
+type TL = ReturnType<typeof mkTL>;
+const LONG = mkTL({ breve: false, talk: 92, end: 143.1, ctaK: 1, video: "respiro/talk.mp4", voice: "respiro/voce.m4a" });   // il discorso parte a 92 fotogrammi
+const SHORT = mkTL({ breve: true, talk: 75, segs: (breve as { segs: number[][] }).segs, ctaK: 1.6, video: "respiro/talk_breve.mp4", voice: "respiro/voce_breve.m4a" });
+export const TRE = { FPS, FRAMES: LONG.frames, FRAMES_BREVE: SHORT.frames, TALK: LONG.talk, COVER_SRC: 4172 };
+
+/* ---------- sottotitoli ---------- */
+const Subs: React.FC<{ f: number; T: TL }> = ({ f, T }) => {
+  if (f >= T.ctaAt) return null;
+  const page = T.pages.find((p) => f >= p.start && f < p.end);
   if (!page) return null;
   return (
     <div style={{ position: "absolute", left: 0, width: 1080, top: 1512, height: 100, display: "flex", justifyContent: "center", alignItems: "center" }}>
@@ -58,16 +91,9 @@ const Subs: React.FC<{ f: number }> = ({ f }) => {
 };
 
 /* ---------- le due impaginazioni ---------- */
-type Tone = "paper" | "dark";
-const CARDS: { a: number; b: number; tone: Tone; word: string }[] = [
-  { a: A(7.5), b: A(33.55), tone: "paper", word: "correre bene" },
-  { a: A(38.3), b: A(72.7), tone: "dark", word: "" },
-  { a: A(84.2), b: A(123.9), tone: "paper", word: "allenarsi" },
-  { a: A(129.75), b: A(140.4), tone: "dark", word: "" },
-];
 const soft = (f: number, at: number) => spring({ frame: f - at, fps: FPS, config: { damping: 17, stiffness: 120, mass: 0.85 } });
-const cardK = (f: number) => c01(CARDS.reduce((s, c) => s + soft(f, c.a) - soft(f, c.b), 0));
-const cardNow = (f: number) => CARDS.findIndex((c) => f >= c.a - 6 && f <= c.b + 30);
+const cardK = (f: number, T: TL) => c01(T.cards.reduce((s, c) => s + soft(f, c.a) - soft(f, c.b), 0));
+const cardNow = (f: number, T: TL) => T.cards.findIndex((c) => f >= c.a - 6 && f <= c.b + 30);
 
 /* ---------- segni ---------- */
 const Tag: React.FC<{ children: React.ReactNode; size: number; rot?: number; k?: number }> = ({ children, size, rot = 1.5, k = 1 }) => (
@@ -165,12 +191,12 @@ const Breath: React.FC<{ f: number; a: number; b: number; src: string }> = ({ f,
 const Panel: React.FC<{ children: React.ReactNode; o: number; style?: React.CSSProperties }> = ({ children, o, style }) => (
   <div style={{ position: "absolute", left: 60, top: 1040, width: 900, height: 430, opacity: o, ...style }}>{children}</div>
 );
-const Scenes: React.FC<{ f: number }> = ({ f }) => {
-  const INK = KIT.ink;
+const Scenes: React.FC<{ f: number; T: TL }> = ({ f, T }) => {
+  const INK = KIT.ink, A = T.A, B = T.B;       // nella versione breve alcune scene durano fino alla successiva: ogni scritta resta almeno 1 s
   const out: React.ReactNode[] = [];
   let w;
   /* ---- motivo 1 · non sai correre bene (carta) ---- */
-  if ((w = win(f, A(9.7), A(13.0)))) out.push(
+  if ((w = win(f, A(9.7), A(B ? 29.4 : 13.0)))) out.push(
     <Panel key="1a" o={w.o}>
       <div style={{ ...rise(sp(f, A(9.86))) }}><Hand size={70} color={INK} rot={-2}>molto probabilmente…</Hand></div>
       <div style={{ ...big(132, INK), marginTop: 26, ...rise(sp(f, A(11.22))) }}>non sai</div>
@@ -198,7 +224,7 @@ const Scenes: React.FC<{ f: number }> = ({ f }) => {
         </div>
       ))}
     </Panel>);
-  if ((w = win(f, A(27.3), A(33.5)))) {
+  if ((w = win(f, A(B ? 29.4 : 27.3), A(33.5)))) {
     const strike = c01((f - A(33.42)) / 8);
     out.push(
       <Panel key="1d" o={w.o}>
@@ -206,7 +232,7 @@ const Scenes: React.FC<{ f: number }> = ({ f }) => {
         <div style={{ marginTop: 24, opacity: c01(sp(f, A(29.68)) * 2) }}><Tag size={150} rot={-2} k={1.5 - 0.5 * sp(f, A(29.68), 9, 170, 0.7)}>massacrato</Tag></div>
         <div style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 30, ...rise(sp(f, A(31.42))) }}>
           <Hand size={70} color={INK} rot={-2}>invece di</Hand>
-          <span style={{ position: "relative", opacity: c01(sp(f, A(32.8)) * 2) }}>
+          <span style={{ position: "relative", opacity: c01(sp(f, A(B ? 31.9 : 32.8)) * 2) }}>
             <Box size={96} rot={1}>fatto bene</Box>
             <svg width={460} height={90} viewBox="0 0 460 90" style={{ position: "absolute", left: -14, top: 8, overflow: "visible" }}><path d="M6 56 C 120 30, 300 62, 452 30" fill="none" stroke={INK} strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - strike} /></svg>
           </span>
@@ -218,7 +244,7 @@ const Scenes: React.FC<{ f: number }> = ({ f }) => {
     <Panel key="2a" o={w.o}>
       <div style={{ ...big(104, "#fff"), ...rise(sp(f, A(41.78))) }}>non hai costruito</div>
       <div style={{ marginTop: 10, ...rise(sp(f, A(43.38)), 0) }}><Box size={118} k={0.7 + 0.3 * sp(f, A(43.38))}>un corpo da corsa</Box></div>
-      <div style={{ marginTop: 34, ...rise(sp(f, A(44.42))) }}><Hand size={72} color={KIT.mint} rot={-2}>che cosa intendo?</Hand></div>
+      {T.kept(44.42) ? <div style={{ marginTop: 34, ...rise(sp(f, A(44.42))) }}><Hand size={72} color={KIT.mint} rot={-2}>che cosa intendo?</Hand></div> : null}
     </Panel>);
   if ((w = win(f, A(46.0), A(54.95)))) out.push(
     <Panel key="2b" o={w.o}>
@@ -261,7 +287,7 @@ const Scenes: React.FC<{ f: number }> = ({ f }) => {
       </div>
     </Panel>);
   /* ---- motivo 3 · il non sapersi allenare (carta) ---- */
-  if ((w = win(f, A(85.6), A(90.3)))) out.push(
+  if ((w = win(f, A(85.6), A(B ? 113.7 : 90.3)))) out.push(
     <Panel key="3a" o={w.o}>
       <div style={rise(sp(f, A(85.66)))}><Hand size={70} color={INK} rot={-2}>arriva solo come terzo…</Hand></div>
       <div style={{ ...big(132, INK), marginTop: 26, ...rise(sp(f, A(88.34))) }}>non sapersi</div>
@@ -304,12 +330,12 @@ const Scenes: React.FC<{ f: number }> = ({ f }) => {
         </div>
       </Panel>);
   }
-  if ((w = win(f, A(113.0), A(115.0)))) out.push(
+  if ((w = win(f, A(B ? 113.7 : 113.0), A(B ? 116.4 : 115.0)))) out.push(
     <Panel key="3d" o={w.o}>
       <div style={{ ...big(96, INK), marginTop: 60, ...rise(sp(f, A(113.26))) }}>siamo con il</div>
       <div style={{ marginTop: 10, opacity: c01(sp(f, A(113.74)) * 2) }}><Tag size={168} rot={-2} k={1.5 - 0.5 * sp(f, A(113.74), 9, 170, 0.7)}>fiatone</Tag></div>
     </Panel>);
-  if ((w = win(f, A(115.08), A(123.8)))) out.push(
+  if ((w = win(f, A(B ? 116.4 : 115.08), A(B ? 130 : 123.8)))) out.push(
     <Panel key="3e" o={w.o}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 20, ...rise(sp(f, A(115.08))) }}><Hand size={72} color={INK} rot={-3}>invece di goderci…</Hand></div>
       <div style={{ ...big(104, INK), marginTop: 14, ...rise(sp(f, A(116.52))) }}>una bella corsa</div>
@@ -342,8 +368,9 @@ const FULLW: { a: number; b: number; t: string; kind: "mint" | "green" | "ink" }
   { a: 127.34, b: 128.12, t: "ascoltarsi", kind: "mint" }, { a: 128.2, b: 129.6, t: "gestire l'intensità", kind: "green" },
   { a: 142.3, b: 143.0, t: "distrutta", kind: "ink" },
 ];
-const FullWord: React.FC<{ f: number }> = ({ f }) => {
-  const it = FULLW.find((x) => f >= A(x.a) && f <= A(x.b) + 7);
+const FullWord: React.FC<{ f: number; T: TL }> = ({ f, T }) => {
+  const A = T.A;
+  const it = FULLW.find((x) => T.kept(x.a) && A(x.b) - A(x.a) >= 24 && f >= A(x.a) && f <= A(x.b) + 7);
   if (!it) return null;
   const e = sp(f, A(it.a), 10, 170, 0.6), o = interpolate(f, [A(it.b), A(it.b) + 7], [1, 0], CL);
   return (
@@ -354,7 +381,8 @@ const FullWord: React.FC<{ f: number }> = ({ f }) => {
 };
 
 /* ---------- apertura: i due modi di respirare uno a fianco all'altro ---------- */
-const Hook: React.FC<{ f: number }> = ({ f }) => {
+const Hook: React.FC<{ f: number; T: TL }> = ({ f, T }) => {
+  const TALK = T.talk;
   if (f > TALK + 18) return null;
   const out = interpolate(f, [TALK - 4, TALK + 16], [0, 1], { ...CL, easing: Easing.bezier(0.6, 0, 0.3, 1) });
   const card = (left: number, rot: number, src: string, label: React.ReactNode, at: number) => (
@@ -379,8 +407,8 @@ const Hook: React.FC<{ f: number }> = ({ f }) => {
 };
 
 /* ---------- invito finale: foglio di carta che sale ---------- */
-const Cta: React.FC<{ f: number }> = ({ f }) => {
-  const l = f - CTA_AT;
+const Cta: React.FC<{ f: number; T: TL }> = ({ f, T }) => {
+  const l = (f - T.ctaAt) * T.ctaK;              // versione breve: stessa animazione, più svelta
   if (l < 0) return null;
   const up = interpolate(l, [0, 22], [0, 1], { ...CL, easing: Easing.bezier(0.3, 0, 0.12, 1) });
   const tap = l > 150 ? 1 - 0.06 * Math.max(0, 1 - Math.abs(l - 156) / 6) : 1;
@@ -406,19 +434,14 @@ const Cta: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const SFX = [
-  { frame: TALK - 6, file: "whoosh", vol: 0.08 },                    // la carta dell'apertura che si sfila
-  { frame: A(7.8), file: "pop", vol: 0.08 }, { frame: A(24.24), file: "tick", vol: 0.07 }, { frame: A(29.68), file: "impatto", vol: 0.06 },
-  { frame: A(38.54), file: "pop", vol: 0.08 }, { frame: A(45.9), file: "swish", vol: 0.07 }, { frame: A(64.4), file: "blip", vol: 0.07 },
-  { frame: A(84.44), file: "pop", vol: 0.08 }, { frame: A(100.8), file: "zip", vol: 0.06 }, { frame: A(113.74), file: "scatto", vol: 0.07 },
-  { frame: A(130.6), file: "tick", vol: 0.07 }, { frame: CTA_AT, file: "whoosh", vol: 0.07 }, { frame: CTA_AT + 152, file: "click", vol: 0.3 },
-];
-
-export const Tre: React.FC = () => {
+const TreBase: React.FC<{ T: TL }> = ({ T }) => {
   const f = useCurrentFrame();
-  const k = cardK(f), ci = cardNow(f), cur = ci >= 0 ? CARDS[ci] : null;
+  const A = T.A, TALK = T.talk, CTA_AT = T.ctaAt;
+  const k = cardK(f, T), ci = cardNow(f, T), cur = ci >= 0 ? T.cards[ci] : null;
   const side = c01((k - 0.55) / 0.35);
   const vw = 1080 - 520 * k, vh = 1920 - 1144 * k;
+  const marks = ([[46.06, "piedi"], [64.24, "caviglia"], [65.96, "anche"], [68.54, "gambe"]] as [number, Mark][]).filter(([t]) => T.kept(t)).map(([t, kind]) => ({ at: A(t), kind }));
+  const fade = T.B ? [-10, 6] : [-4, 16];
   return (
     <AbsoluteFill style={{ background: KIT.deep }}>
       {cur?.tone === "paper" ? <PaperBg f={f} word={cur.word} /> : <DarkBg />}
@@ -427,30 +450,33 @@ export const Tre: React.FC = () => {
         <AbsoluteFill style={{ opacity: side }}>
           {ci === 0 ? <Numeral f={f} at={A(7.8)} n="1" tone="paper" /> : null}
           {ci === 1 && f < A(45.9) ? <Numeral f={f} at={A(38.54)} n="2" tone="dark" /> : null}
-          {ci === 1 ? <Runner f={f} at={A(45.9)} marks={[{ at: A(46.06), kind: "piedi" }, { at: A(64.24), kind: "caviglia" }, { at: A(65.96), kind: "anche" }, { at: A(68.54), kind: "gambe" }]} /> : null}
+          {ci === 1 ? <Runner f={f} at={A(45.9)} marks={marks} /> : null}
           {ci === 2 && f < A(112.9) ? <Numeral f={f} at={A(84.44)} n="3" tone="paper" /> : null}
           {ci === 2 ? <Breath f={f} a={A(112.9)} b={A(115.05)} src="respiro/fiatone.mp4" /> : null}
-          {ci === 2 ? <Breath f={f} a={A(115.05)} b={A(124.5)} src="respiro/calmo.mp4" /> : null}
+          {ci === 2 ? <Breath f={f} a={A(115.05)} b={T.B ? 1e7 : A(124.5)} src="respiro/calmo.mp4" /> : null}
           {ci === 3 ? <Numeral f={f} at={A(130.0)} n="3" tone="dark" label="motivi" /> : null}
-          <Scenes f={f} />
+          <Scenes f={f} T={T} />
         </AbsoluteFill>
       ) : null}
       {/* il discorso: a tutto schermo oppure nel riquadro (si vede il 78% alto del fotogramma: tutto il viso) */}
       <Sequence from={TALK} layout="none">
         <div style={{ position: "absolute", left: 50 * k, top: 236 * k, width: vw, height: vh, overflow: "hidden", borderRadius: 28 * k, border: `${8 * k}px solid #fff`, boxSizing: "border-box", transform: `rotate(${-2 * k}deg)`, boxShadow: `0 20px 46px rgba(0,0,0,${0.5 * k})`, background: "#000" }}>
-          <OffthreadVideo src={staticFile("respiro/talk.mp4")} muted style={{ display: "block", width: vw - 16 * k, height: ((vw - 16 * k) * 16) / 9, maxWidth: "none" }} />
+          <OffthreadVideo src={staticFile(T.video)} muted style={{ display: "block", width: vw - 16 * k, height: ((vw - 16 * k) * 16) / 9, maxWidth: "none" }} />
         </div>
       </Sequence>
-      {f >= TALK && f < CTA_AT && k < 0.05 ? <FullWord f={f} /> : null}
-      <Hook f={f} />
-      {f >= TALK + 6 ? <Subs f={f} /> : null}
-      <Cta f={f} />
+      {f >= TALK && f < CTA_AT && k < 0.05 ? <FullWord f={f} T={T} /> : null}
+      <Hook f={f} T={T} />
+      {f >= TALK + 6 ? <Subs f={f} T={T} /> : null}
+      <Cta f={f} T={T} />
       <Sequence from={0} durationInFrames={TALK + 10} layout="none"><Audio src={staticFile("respiro/fiatone.m4a")} volume={(fr) => interpolate(fr, [0, 8, TALK - 12, TALK + 6], [0, 1, 1, 0], CL)} /></Sequence>
-      <Sequence from={TALK} layout="none"><Audio src={staticFile("respiro/voce.m4a")} volume={(fr) => interpolate(fr, [CTA_AT - TALK - 4, CTA_AT - TALK + 16], [1, 0], CL)} /></Sequence>
-      <Sfx list={SFX} />
+      <Sequence from={TALK} layout="none"><Audio src={staticFile(T.voice)} volume={(fr) => interpolate(fr, [CTA_AT - TALK + fade[0], CTA_AT - TALK + fade[1]], [1, 0], CL)} /></Sequence>
+      <Sfx list={T.sfx} />
     </AbsoluteFill>
   );
 };
+export const Tre: React.FC = () => <TreBase T={LONG} />;
+/** versione sotto il minuto: stesse grafiche, solo le frasi essenziali dei tre motivi e pause accorciate */
+export const TreBreve: React.FC = () => <TreBase T={SHORT} />;
 
 /** copertina: stessa impaginazione del reel (carta, Daniele nel cartoncino con il viso intero), titolo sotto, logo */
 export const TreCover: React.FC = () => (

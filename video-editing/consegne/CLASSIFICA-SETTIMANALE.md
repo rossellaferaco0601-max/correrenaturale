@@ -19,6 +19,9 @@ Reel muto di 10 secondi da una reference di Ross, stesso formato dell'originale 
 **V1 tremotivi · Mer Problem/Solution · CTA PERCORSO**
 Il problema: dopo una corsa torni a casa distrutto, e non stai meglio di quando sei partito. La risposta: i tre motivi di Daniele, in ordine: non sai correre bene (rischi di farti male, sei inefficiente e inefficace), non hai costruito un corpo da corsa (piedi poco elastici, mobili e forti; mobilità di caviglia e anche; forza funzionale di muscoli, tendini e legamenti), e solo come terzo non sai allenarti (tabella a un passo non aerobico oppure a caso: sempre troppo veloce, con il fiatone, invece di una corsa lenta che rigenera). Chiusura: «la corsa dovrebbe farti bene al corpo, non lasciarti distrutto», riepilogo dei tre motivi e invito «Vuoi tornare a casa rigenerato? Commenta PERCORSO» per il coaching personalizzato. Apertura chiesta da Daniele: i due modi di respirare uno a fianco all'altro con «2 modi di approcciare la corsa». Durata 2 min 34 s, discorso intero senza tagli.
 
+**V1 tremotivi breve · Mer Problem/Solution · CTA PERCORSO**
+Versione sotto il minuto (56 s) dello stesso reel, stessa apertura e stesse grafiche. Il problema: torni a casa distrutto dopo una corsa. La risposta: i tre motivi con una sola frase ciascuno: non sai correre bene («torni a casa che ti sei massacrato invece di esserti fatto bene»), non hai costruito un corpo da corsa (i piedi: nessuno se ne prende cura, sono poco elastici, poco mobili, poco forti), e solo come terzo non sai allenarti (fiatone invece di una corsa lenta, aerobica, che rigenera). Chiusura: invito «Vuoi tornare a casa rigenerato? Commenta PERCORSO» per il coaching personalizzato.
+
 ## Fine anno · «Il vero traguardo» (27/12)
 
 **Y1 traguardo · Ven Conversione · CTA PERCORSO**
