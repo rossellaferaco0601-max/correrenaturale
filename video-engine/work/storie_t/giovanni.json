@@ -1,0 +1,41 @@
+{
+ "t_giovanni": {
+  "src": "public/testimonianze/T7-bilancio.mp4",
+  "words": "work/storie_t/T7-bilancio_parole.json",
+  "reel": "T7-bilancio",
+  "stories": [
+   [
+    [
+     0.0,
+     10.33
+    ]
+   ],
+   [
+    [
+     10.33,
+     28.73
+    ]
+   ],
+   [
+    [
+     28.73,
+     55.2
+    ]
+   ],
+   [
+    [
+     55.2,
+     66.9
+    ]
+   ]
+  ],
+  "tag": {
+   "1": [
+    0.4,
+    4.4,
+    "Giovanni",
+    "bilancio di metà percorso"
+   ]
+  }
+ }
+}

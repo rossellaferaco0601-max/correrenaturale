@@ -56,6 +56,13 @@ for name, v in cuts.items():
         ass = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
                f"Style: ig,Inter,50,&H00FFFFFF,&H00FFFFFF,{BOX},{BOX},-1,0,0,0,100,100,0,0,3,14,0,2,70,70,440,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
         for s, e, t in lines_of(words, ranges): ass += f"Dialogue: 0,{ts(s)},{ts(e)},ig,,0,0,0,,{t}\n"
+        # cartellino del nome (facoltativo, «tag» nei tagli: {"1": [inizio, fine, "Nome", "riga sotto"]}): sopra i sottotitoli, sotto il mento
+        tg = v.get("tag", {}).get(str(k + 1))
+        if tg:
+            ass = ass.replace("\n\n[Events]", "\nStyle: tag,Inter,64,&H000A0F0B,&H000A0F0B,&H0000FF95,&H0000FF95,-1,0,0,0,100,100,0,0,3,16,0,2,70,70,600,1\n"
+                              "Style: tagsub,Inter,40,&H00FFFFFF,&H00FFFFFF,&H002E7649,&H002E7649,-1,0,0,0,100,100,0,0,3,12,0,2,70,70,548,1\n\n[Events]")
+            ass += f"Dialogue: 1,{ts(tg[0])},{ts(tg[1])},tag,,0,0,0,,{{\\fad(150,200)}}{tg[2]}\n"
+            if len(tg) > 3: ass += f"Dialogue: 1,{ts(tg[0])},{ts(tg[1])},tagsub,,0,0,0,,{{\\fad(150,200)}}{tg[3]}\n"
         open(base + ".ass", "w").write(ass)
         run(["ffmpeg", "-loglevel", "error", "-y", "-i", base + ".mp4", "-vf", f"subtitles={base}.ass", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", base + "_sottotitoli.mp4"])
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", base + ".mp4"], capture_output=True, text=True).stdout)
