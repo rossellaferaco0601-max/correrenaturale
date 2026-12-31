@@ -14,7 +14,7 @@ import faces from "./respiroFace.json";
    volto (centro del viso da respiroFace.json, misurato con YuNet), così resta sempre intero; il fondo è lo stesso video a grandezza piena e sfocato, e il video
    all'80% ci sfuma dentro negli ultimi 215 px (mai una riga dove finisce). Le parole dei due lati stanno sotto il mento (righe a y 960/1050); da y 1150 in giù niente oltre x 950 (pulsanti).
    Due composizioni: `V1-tremotivi-split` (versione breve: apertura divisa, poi l'autoscatto a tutto schermo con le parole sotto
-   il mento, e lo schermo diviso che torna su «fiatone / una bella corsa») e `LC46-duemodi` (7 s, muto: solo il confronto). */
+   il mento, e lo schermo diviso che torna su «fiatone / una bella corsa») e `LC46-duemodi` (10,4 s, con il respiro vero dei due spezzoni: solo il confronto). */
 const SAIRA = "'Saira Condensed', sans-serif", BARLOW = "'Barlow', sans-serif";
 const SHADOW = "0 4px 20px rgba(0,0,0,0.6)";
 const CW = 864, CH = 1536, R1 = 965, R2 = 1055;
@@ -74,9 +74,11 @@ const Word: React.FC<{ f: number; at: number; until?: number; side: "l" | "r"; y
 };
 
 /* =====================  LC46 · solo il confronto, poi «Leggi la caption» (7 s, muto)  ===================== */
-export const DUO = { FRAMES: 210 };
-const L_SEG: Seg[] = [{ a: 0, b: 400, from: 6 }];                                  // calmo: 0,2 s → 7,2 s (mento sempre alto)
-const R_SEG: Seg[] = [{ a: 0, b: 70, from: 30 }, { a: 70, b: 400, from: 24 }];     // fiatone: mai oltre 6,2 s (poi passa un'altra persona); lo stacco cade mentre la striscia è in ombra
+export const DUO = { FRAMES: 312 };      // 10,4 s (Ross 31/12: «deve durare almeno 10 secondi»)
+/* pezzi dei due spezzoni: ogni stacco cade mentre quella striscia è in ombra. Calmo: solo 0,2 s → 7,0 s (mento sempre alto).
+   Fiatone: MAI oltre 6,3 s: dopo passa un'altra persona sullo sfondo e a 7 s entra anche nel ritaglio che segue il viso (visto sui fotogrammi). */
+const L_SEG: Seg[] = [{ a: 0, b: 170, from: 6 }, { a: 170, b: 400, from: 60 }];
+const R_SEG: Seg[] = [{ a: 0, b: 124, from: 30 }, { a: 124, b: 400, from: 0 }];
 const LcTag: React.FC<{ f: number; at: number }> = ({ f, at }) => {
   const k = sp(f, at, 11, 170, 0.6), bob = 10 * Math.abs(Math.sin(((f - at) / 30) * Math.PI * 1.3));
   return (
@@ -92,19 +94,29 @@ const LcTag: React.FC<{ f: number; at: number }> = ({ f, at }) => {
   );
 };
 /** prima si guarda a sinistra (la destra va in ombra), poi a destra, poi tutte e due con la parola finale e il cartellino */
+const duoFocus = (f: number) => -soft(f, 14) + 2 * soft(f, 128) - soft(f, 232);        // 0 → -1 → 1 → 0
+/* audio del reel (Ross 31/12: «devi mettere audio del respiro»): il respiro VERO di ogni spezzone, in sincrono con la sua striscia;
+   si sente il lato illuminato (l'altro resta appena sotto), tutti e due nel finale. Nessun suono aggiunto. */
+const duoVol = (f: number, side: 1 | -1, cut: number) => (1 - 0.88 * c01(side * duoFocus(f))) * interpolate(f, [0, 6, DUO.FRAMES - 12, DUO.FRAMES - 1], [0, 1, 1, 0], CL) * interpolate(f, [cut - 6, cut, cut + 6], [1, 0, 1], CL);
 export const DuoCaption: React.FC = () => {
   const f = useCurrentFrame();
-  const focus = -soft(f, 14) + 2 * soft(f, 80) - soft(f, 145);        // 0 → -1 → 1 → 0
+  const focus = duoFocus(f);
   return (
     <Duo f={f} left={L_SEG} right={R_SEG} focus={focus}>
+      {L_SEG.map((g, i) => (
+        <Sequence key={"l" + i} from={g.a} durationInFrames={g.b - g.a} layout="none"><Audio src={staticFile("respiro/calmo_lc.m4a")} startFrom={g.from} volume={(fr) => duoVol(fr + g.a, 1, L_SEG[1].a)} /></Sequence>
+      ))}
+      {R_SEG.map((g, i) => (
+        <Sequence key={"r" + i} from={g.a} durationInFrames={g.b - g.a} layout="none"><Audio src={staticFile("respiro/fiatone_lc.m4a")} startFrom={g.from} volume={(fr) => duoVol(fr + g.a, -1, R_SEG[1].a)} /></Sequence>
+      ))}
       <Title f={f} />
-      <Word f={f} at={20} until={143} side="l" y={R1} t="dal naso" />
-      <Word f={f} at={44} until={143} side="l" y={R2} t="corsa lenta" kind="green" />
-      <Word f={f} at={86} until={143} side="r" y={R1} t="bocca aperta" kind="ink" />
-      <Word f={f} at={110} until={143} side="r" y={R2} t="fiatone" kind="ink" />
-      <Word f={f} at={150} side="l" y={R1 + 40} t="ti rigenera" size={76} />
-      <Word f={f} at={156} side="r" y={R1 + 40} t="ti distrugge" kind="ink" size={76} />
-      <LcTag f={f} at={164} />
+      <Word f={f} at={24} until={228} side="l" y={R1} t="dal naso" />
+      <Word f={f} at={58} until={228} side="l" y={R2} t="corsa lenta" kind="green" />
+      <Word f={f} at={138} until={228} side="r" y={R1} t="bocca aperta" kind="ink" />
+      <Word f={f} at={170} until={228} side="r" y={R2} t="fiatone" kind="ink" />
+      <Word f={f} at={238} side="l" y={R1 + 40} t="ti rigenera" size={76} />
+      <Word f={f} at={246} side="r" y={R1 + 40} t="ti distrugge" kind="ink" size={76} />
+      <LcTag f={f} at={258} />
     </Duo>
   );
 };
