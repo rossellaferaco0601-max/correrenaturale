@@ -11,8 +11,8 @@ import faces from "./respiroFace.json";
    le scritte e i sottotitoli in basso e togli i suoni che hai aggiunto». Quindi: le due strisce partono dal bordo ALTO dello schermo,
    niente fascia; titolo, parole e sottotitoli stanno tutti in basso, sopra una sfumatura scura; nessun suono aggiunto.
    I volti dei due spezzoni sono larghi quasi quanto mezza inquadratura: ogni spezzone è all'80% (864x1536: di più il viso esce, misurato) e il ritaglio SEGUE il
-   volto (centro del viso da respiroFace.json, misurato con YuNet), così resta sempre intero; sotto i 1536 px continua lo stesso video specchiato e sfocato
-   (maglia), sotto una sfumatura leggera. Le parole dei due lati stanno sotto il mento (righe a y 960/1050); da y 1150 in giù niente oltre x 950 (pulsanti).
+   volto (centro del viso da respiroFace.json, misurato con YuNet), così resta sempre intero; il fondo è lo stesso video a grandezza piena e sfocato, e il video
+   all'80% ci sfuma dentro negli ultimi 215 px (mai una riga dove finisce). Le parole dei due lati stanno sotto il mento (righe a y 960/1050); da y 1150 in giù niente oltre x 950 (pulsanti).
    Due composizioni: `V1-tremotivi-split` (versione breve: apertura divisa, poi l'autoscatto a tutto schermo con le parole sotto
    il mento, e lo schermo diviso che torna su «fiatone / una bella corsa») e `LC46-duemodi` (7 s, muto: solo il confronto). */
 const SAIRA = "'Saira Condensed', sans-serif", BARLOW = "'Barlow', sans-serif";
@@ -36,8 +36,9 @@ const Strip: React.FC<{ f: number; side: Side; x: number; segs: Seg[]; dim: numb
   return (
     <div style={{ position: "absolute", left: x, top: 0, width: 540, height: 1920, overflow: "hidden", background: "#000" }}>
       <Sequence from={g.a} durationInFrames={g.b - g.a} layout="none">
-        <OffthreadVideo src={staticFile(`respiro/${side}.mp4`)} muted startFrom={g.from} style={{ position: "absolute", left, top: CH - 2, width: CW, height: CH, maxWidth: "none", transform: "scaleY(-1)", filter: "blur(10px)" }} />
-        <OffthreadVideo src={staticFile(`respiro/${side}.mp4`)} muted startFrom={g.from} style={{ position: "absolute", left, top: 0, width: CW, height: CH, maxWidth: "none" }} />
+        {/* sotto: lo stesso video a grandezza piena e sfocato (in basso c'è la maglia); sopra: il video all'80% che sfuma dentro, senza riga */}
+        <OffthreadVideo src={staticFile(`respiro/${side}.mp4`)} muted startFrom={g.from} style={{ position: "absolute", left: left * 1.25 - 40, top: -40, width: 1160, height: 2000, maxWidth: "none", objectFit: "fill", filter: "blur(26px)" }} />
+        <OffthreadVideo src={staticFile(`respiro/${side}.mp4`)} muted startFrom={g.from} style={{ position: "absolute", left, top: 0, width: CW, height: CH, maxWidth: "none", WebkitMaskImage: "linear-gradient(180deg, #000 0%, #000 86%, rgba(0,0,0,0) 100%)", maskImage: "linear-gradient(180deg, #000 0%, #000 86%, rgba(0,0,0,0) 100%)" }} />
       </Sequence>
       <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: 1920, background: `rgba(8,20,4,${0.68 * dim})` }} />
     </div>
