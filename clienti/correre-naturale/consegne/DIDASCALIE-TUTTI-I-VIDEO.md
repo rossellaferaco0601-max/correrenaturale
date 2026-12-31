@@ -703,19 +703,21 @@ Vuoi iniziare il tuo percorso? Commenta PERCORSO e ti mando tutte le info sui pe
 ### T7 Davide (bilancio di metà percorso)
 
 ```
-Coaching di corsa, bilancio di metà percorso: cosa cambia nel corpo e nella testa.
+Coaching di corsa, bilancio di metà percorso: cosa cambia nel corpo e nella testa dopo sei mesi.
 
 «Se so che il mio corpo, da 10 che pensavo potesse fare, sa fare 100, la mia mente ora sa che può fare 3000, 10.000.»
 
-Bilancio di metà percorso: estremamente positivo, per aspetti che vanno molto al di là della corsa. È un percorso che ti forma a 360 gradi, come persona.
+Sei mesi di percorso con Correre Naturale®, e il bilancio è «estremamente positivo, per aspetti che vanno molto al di là della corsa». È un percorso che ti forma a 360 gradi, come persona, e che ti fa ripensare molti degli schemi che negli anni, inevitabilmente, ti sei costruito.
 
-Ha imparato a gestire meglio la condizione fisica e a riconoscere i segnali del corpo. E ha scoperto possibilità nuove: nella corsa, nella vita quotidiana, nel lavoro, nelle ambizioni.
+Il primo cambiamento è nel corpo. Ha imparato a gestire molto meglio la sua condizione fisica e a riconoscere i segnali che il corpo gli manda, i suoi feedback: oggi è molto più consapevole di sé dal punto di vista fisico.
 
-«È tutto un processo di tasselli che si mettono in fila: come le tessere del domino, si può sempre mirare a qualcosina di più.»
+Ma la vera differenza, dice, l'ha fatta il lavoro sulla consapevolezza mentale: conoscere i propri limiti e scoprire ogni volta dove sta l'asticella, sempre in modo sostenibile e con criterio. Così ha scoperto possibilità nuove nella corsa, nella vita quotidiana, nel lavoro e nelle ambizioni. Cose a cui fino a qualche mese fa non avrebbe nemmeno pensato, e a cui oggi sa di poter ambire, perché ha un corpo in grado di sostenerlo e una mente che risponde di conseguenza.
 
-Vuoi iniziare il tuo percorso? Commenta PERCORSO e ti mando tutte le info sui percorsi di coaching personalizzato di Correre Naturale®.
+«È tutto un processo di tasselli che si mettono in fila: come le tessere del domino, ne cade sempre una più grande, e si può sempre mirare a qualcosina di più.»
 
-#correrenaturale #testimonianza #coachingcorsa #crescitapersonale #mentalità #segnalidelcorpo #metodocorrerenaturale #corsa #running #runningitalia
+Vuoi scrivere anche tu la tua storia? Commenta PERCORSO e ti mando tutte le info sui percorsi di coaching personalizzato di Correre Naturale®.
+
+#correrenaturale #testimonianza #coachingcorsa #crescitapersonale #mentalità #consapevolezza #segnalidelcorpo #metodocorrerenaturale #corsa #running #runningitalia
 ```
 
 ### T8 Giulia (il primo trail)
