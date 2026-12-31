@@ -9,6 +9,7 @@ import { Anno, AnnoCover, ANNO } from "./cn/Anno";
 import { Story1, Story2, Story3, Story4, ST } from "./cn/StoriesGuida";
 import { Tre, TreBreve, TreCover, TRE } from "./cn/Tre";
 import { TreCine } from "./cn/TreCine";
+import { TreSplit, DuoCaption, DuoCover, DUO } from "./cn/TreSplit";
 import { Forma, FormaCover, FORMA_FRAMES } from "./cn/Forma";
 import { CAP_REELS } from "./cn/reelsCap";
 import { Frasi } from "./cn/Frasi";
@@ -84,6 +85,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="V1-tremotivi" component={Tre} width={1080} height={1920} fps={TRE.FPS} durationInFrames={TRE.FRAMES} />
     <Composition id="V1-tremotivi-breve" component={TreBreve} width={1080} height={1920} fps={TRE.FPS} durationInFrames={TRE.FRAMES_BREVE} />
     <Composition id="V1-tremotivi-cine" component={TreCine} width={1080} height={1920} fps={TRE.FPS} durationInFrames={TRE.FRAMES_BREVE} />
+    <Composition id="V1-tremotivi-split" component={TreSplit} width={1080} height={1920} fps={TRE.FPS} durationInFrames={TRE.FRAMES_BREVE} />
+    <Composition id="LC46-duemodi" component={DuoCaption} width={1080} height={1920} fps={30} durationInFrames={DUO.FRAMES} />
+    <Composition id="LC46-duemodi-copertina" component={DuoCover} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="V1-tremotivi-copertina" component={TreCover} width={1080} height={1920} fps={TRE.FPS} durationInFrames={1} />
     {/* stories per rilanciare il reel Y2 e la guida 2027 (28/12, src/cn/StoriesGuida.tsx) */}
     {[Story1, Story2, Story3, Story4].map((C, i) => <Composition key={`st2027-${i + 1}`} id={`ST2027-${i + 1}`} component={C} width={1080} height={1920} fps={ST.FPS} durationInFrames={ST.FRAMES} />)}
