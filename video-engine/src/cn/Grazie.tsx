@@ -11,13 +11,13 @@ import { big, c01, sp } from "./Tre";
    · scena 1 (0-4 s): nove volti a stacchi veloci + la frase d'apertura;
    · scena 2 (4-24 s): nove allievi da 2,2 s, ognuno con il suo traguardo; l'ultimo è la riga di Ross;
    · scena 3 (24-32 s): due sorrisi e i runner che corrono via sul prato + «Ma il traguardo più bello, anche quest'anno, è stato
-     accompagnarvi a raggiungere i vostri.»;
+     accompagnarvi a raggiungere i vostri» + «traguardi» nel riquadro sotto (correzione di Ross: la parola mancava);
    · scena 4 (32-35 s): logo + «Grazie per aver corso insieme a noi. Ci vediamo nel 2027.»
    Gli spezzoni hanno i sottotitoli dentro (a y≈1440): li copre il velo verde scuro che sale dal basso, pieno da y 1360. Volti sempre
    liberi: le scritte stanno da y 1080 in giù, dentro lo spazio sicuro dei reel (y 220-1480, x 40-940). Muto: niente parlato, niente
    sottotitoli, nessun suono aggiunto; la musica la mette Ross. Niente nomi degli allievi. */
 export const GRAZIE = { FPS: 30, FRAMES: 1050, S2: 120, S3: 720, S4: 960 };
-const VEIL = "12,30,8", CX = 490;
+const VEIL = "12,30,8", CX = 540;   // scritte CENTRATE sullo schermo (Ross 31/12), larghe al massimo 800 px: così restano entro x 940
 const HOOK: [string, string] = ["Nel 2026 avete raggiunto", "tanti traguardi"];
 const GOALS: [string, string][] = [
   ["Una sei ore", "da 50 km"], ["Il primo", "trail"], ["Una mezza maratona", "a 60 anni"], ["Niente più", "infortuni"], ["Una gara finita", "stando bene"],
@@ -26,10 +26,10 @@ const GOALS: [string, string][] = [
 const CLIP = 66;
 const SHADOW = "0 4px 18px rgba(0,0,0,0.65)";
 
-const Two: React.FC<{ f: number; at: number; a: string; b: string; size?: number; boxSize?: number }> = ({ f, at, a, b, size = 92, boxSize = 88 }) => {
+const Two: React.FC<{ f: number; at: number; a: string; b: string; size?: number; boxSize?: number }> = ({ f, at, a, b, size = 84, boxSize = 84 }) => {
   const e = sp(f, at, 12, 170, 0.6), e2 = sp(f, at + 4, 12, 170, 0.6);
   return (
-    <div style={{ position: "absolute", left: CX - 450, width: 900, top: 1196, textAlign: "center" }}>
+    <div style={{ position: "absolute", left: CX - 400, width: 800, top: 1200, textAlign: "center" }}>
       <div style={{ ...big(size, "#fff"), textShadow: SHADOW, opacity: c01(e * 2.5), transform: `translateY(${26 * (1 - e)}px)` }}>{a}</div>
       <div style={{ marginTop: 14, opacity: c01(e2 * 2.5) }}><Box size={boxSize} rot={-1.5} k={0.8 + 0.2 * e2}>{b}</Box></div>
     </div>
@@ -61,7 +61,7 @@ export const Grazie: React.FC = () => {
       <Bg f={f} />
       {/* velo verde scuro che sale dal basso: pieno da y 1360 (copre i sottotitoli che gli spezzoni hanno dentro) */}
       <div style={{ position: "absolute", left: 0, top: 960, width: 1080, height: 960, background: `linear-gradient(180deg, rgba(${VEIL},0) 0px, rgba(${VEIL},0.5) 130px, rgba(${VEIL},0.9) 250px, rgba(${VEIL},1) 400px, rgba(${VEIL},1) 100%)` }} />
-      {f < S2 ? <Two f={f} at={-30} a={HOOK[0]} b={HOOK[1]} size={84} boxSize={104} /> : null}
+      {f < S2 ? <Two f={f} at={-30} a={HOOK[0]} b={HOOK[1]} size={76} boxSize={100} /> : null}
       {f >= S2 && f < S3 ? (
         <>
           <Two key={i2} f={f} at={S2 + i2 * CLIP} a={GOALS[i2][0]} b={GOALS[i2][1]} />
@@ -72,13 +72,14 @@ export const Grazie: React.FC = () => {
         </>
       ) : null}
       {f >= S3 && f < S4 + 10 ? (() => {
-        const e = sp(f, S3, 14, 150, 0.7), e2 = sp(f, S3 + 34, 12, 170, 0.6), e3 = sp(f, S3 + 70, 13, 160, 0.7);
+        const e = sp(f, S3, 14, 150, 0.7), e2 = sp(f, S3 + 34, 12, 170, 0.6), e3 = sp(f, S3 + 64, 12, 170, 0.6), e4 = sp(f, S3 + 80, 13, 160, 0.7);
         return (
-          <div style={{ position: "absolute", left: CX - 450, width: 900, top: 1078, textAlign: "center", opacity: 1 - c01(end * 3) }}>
-            <div style={{ ...big(80, "#fff"), textShadow: SHADOW, opacity: c01(e * 2.5), transform: `translateY(${24 * (1 - e)}px)` }}>Ma il traguardo più bello,</div>
-            <div style={{ display: "inline-block", marginTop: 2, opacity: c01(e * 2.5) }}><Hand size={68} color={KIT.mint} rot={-2}>anche quest'anno,</Hand></div>
-            <div style={{ ...big(80, "#fff"), textShadow: SHADOW, marginTop: 4, opacity: c01(e2 * 2.5), transform: `translateY(${24 * (1 - e2)}px)` }}>è stato accompagnarvi</div>
-            <div style={{ marginTop: 14, opacity: c01(e3 * 2.5) }}><Box size={84} rot={-1.5} k={0.8 + 0.2 * e3}>a raggiungere i vostri</Box></div>
+          <div style={{ position: "absolute", left: CX - 400, width: 800, top: 1022, textAlign: "center", opacity: 1 - c01(end * 3) }}>
+            <div style={{ ...big(72, "#fff"), textShadow: SHADOW, opacity: c01(e * 2.5), transform: `translateY(${24 * (1 - e)}px)` }}>Ma il traguardo più bello,</div>
+            <div style={{ display: "inline-block", marginTop: 2, opacity: c01(e * 2.5) }}><Hand size={66} color={KIT.mint} rot={-2}>anche quest'anno,</Hand></div>
+            <div style={{ ...big(72, "#fff"), textShadow: SHADOW, marginTop: 4, opacity: c01(e2 * 2.5), transform: `translateY(${24 * (1 - e2)}px)` }}>è stato accompagnarvi</div>
+            <div style={{ ...big(72, "#fff"), textShadow: SHADOW, marginTop: 2, opacity: c01(e3 * 2.5), transform: `translateY(${24 * (1 - e3)}px)` }}>a raggiungere i vostri</div>
+            <div style={{ marginTop: 12, opacity: c01(e4 * 2.5) }}><Box size={96} rot={-1.5} k={0.8 + 0.2 * e4}>traguardi</Box></div>
           </div>
         );
       })() : null}
@@ -89,10 +90,10 @@ export const Grazie: React.FC = () => {
           {(() => { const a = sp(f, S4 + 6, 13, 150, 0.7), b = sp(f, S4 + 16, 13, 160, 0.7), c = sp(f, S4 + 28, 12, 170, 0.6); return (
             <>
               <Img src={staticFile("avvento/logo-bianco.png")} style={{ position: "absolute", left: CX - 230, top: 470, width: 460, opacity: c01(a * 2), transform: `scale(${0.85 + 0.15 * a})` }} />
-              <div style={{ position: "absolute", left: CX - 450, width: 900, top: 800, textAlign: "center" }}>
-                <div style={{ ...big(100, "#fff"), opacity: c01(b * 2.5), transform: `translateY(${26 * (1 - b)}px)` }}>Grazie per aver corso<br />insieme a noi</div>
+              <div style={{ position: "absolute", left: CX - 400, width: 800, top: 800, textAlign: "center" }}>
+                <div style={{ ...big(90, "#fff"), opacity: c01(b * 2.5), transform: `translateY(${26 * (1 - b)}px)` }}>Grazie per aver corso<br />insieme a noi</div>
                 <div style={{ marginTop: 40, display: "flex", justifyContent: "center", alignItems: "center", gap: 20, opacity: c01(c * 2.5) }}>
-                  <span style={{ ...big(84, "#fff") }}>Ci vediamo nel</span><Box size={100} rot={-2} k={0.8 + 0.2 * c}>2027</Box>
+                  <span style={{ ...big(78, "#fff") }}>Ci vediamo nel</span><Box size={92} rot={-2} k={0.8 + 0.2 * c}>2027</Box>
                 </div>
                 <div style={{ marginTop: 56, fontFamily: "'Barlow', sans-serif", fontWeight: 600, fontSize: 64, color: KIT.mint, opacity: c01(c * 2) }}>@correrenaturale</div>
               </div>
