@@ -2,21 +2,22 @@ import React from "react";
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from "remotion";
 import { KIT } from "./Elements57";
 import { Box, DarkBg, Hand } from "../avvento/Reel25";
-import { Sfx } from "./Elements11";
 import { SHORT as T, Subs, Tag, CL, big, rise, sp, c01, soft } from "./Tre";
 import faces from "./respiroFace.json";
 
 /* SCHERMO DIVISO IN DUE con i due modi di respirare (Ross 31/12: «all'inizio lo schermo semplicemente diviso in due con i due modi
    di respirare» + «un altro video solo con i due modi di respirare a confronto con delle parole descrittive e poi la scritta leggi la
-   caption»). Niente cartoncini: due strisce affiancate a tutta altezza sotto una fascia con il titolo, una riga bianca in mezzo.
-   I volti dei due spezzoni sono larghi quasi quanto mezza inquadratura: ogni spezzone è al 70% (756x1344) e il ritaglio SEGUE il
-   volto (centro del viso da respiroFace.json, misurato con YuNet), così resta sempre intero. Le parole stanno sotto il mento
-   (righe a y 1450/1548); quando ci sono i sottotitoli le parole vanno nella fascia in alto; a destra niente oltre x 950 (pulsanti).
+   caption»). Correzione di Ross sulla prima versione (31/12): «non mi piace la banda verde sopra, fai tutto video a tutto schermo e
+   le scritte e i sottotitoli in basso e togli i suoni che hai aggiunto». Quindi: le due strisce partono dal bordo ALTO dello schermo,
+   niente fascia; titolo, parole e sottotitoli stanno tutti in basso, sopra una sfumatura scura; nessun suono aggiunto.
+   I volti dei due spezzoni sono larghi quasi quanto mezza inquadratura: ogni spezzone è all'80% (864x1536: di più il viso esce, misurato) e il ritaglio SEGUE il
+   volto (centro del viso da respiroFace.json, misurato con YuNet), così resta sempre intero; sotto i 1536 px continua lo stesso video specchiato e sfocato
+   (maglia), sotto una sfumatura leggera. Le parole dei due lati stanno sotto il mento (righe a y 960/1050); da y 1150 in giù niente oltre x 950 (pulsanti).
    Due composizioni: `V1-tremotivi-split` (versione breve: apertura divisa, poi l'autoscatto a tutto schermo con le parole sotto
    il mento, e lo schermo diviso che torna su «fiatone / una bella corsa») e `LC46-duemodi` (7 s, muto: solo il confronto). */
 const SAIRA = "'Saira Condensed', sans-serif", BARLOW = "'Barlow', sans-serif";
 const SHADOW = "0 4px 20px rgba(0,0,0,0.6)";
-const BAND = 576, CW = 756, CH = 1344;
+const CW = 864, CH = 1536, R1 = 965, R2 = 1055;
 type Side = "calmo" | "fiatone";
 /** centro del viso (frazione della larghezza) al secondo `t` dello spezzone, quasi senza smussatura: il ritaglio deve stargli dietro */
 const faceX = (side: Side, t: number) => {
@@ -33,38 +34,39 @@ const Strip: React.FC<{ f: number; side: Side; x: number; segs: Seg[]; dim: numb
   const t = (g.from + (f - g.a)) / 30;
   const left = Math.max(540 - CW, Math.min(0, 270 - faceX(side, t) * CW));
   return (
-    <div style={{ position: "absolute", left: x, top: BAND, width: 540, height: CH, overflow: "hidden", background: "#000" }}>
+    <div style={{ position: "absolute", left: x, top: 0, width: 540, height: 1920, overflow: "hidden", background: "#000" }}>
       <Sequence from={g.a} durationInFrames={g.b - g.a} layout="none">
+        <OffthreadVideo src={staticFile(`respiro/${side}.mp4`)} muted startFrom={g.from} style={{ position: "absolute", left, top: CH - 2, width: CW, height: CH, maxWidth: "none", transform: "scaleY(-1)", filter: "blur(10px)" }} />
         <OffthreadVideo src={staticFile(`respiro/${side}.mp4`)} muted startFrom={g.from} style={{ position: "absolute", left, top: 0, width: CW, height: CH, maxWidth: "none" }} />
       </Sequence>
-      <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: CH, background: `rgba(8,20,4,${0.68 * dim})` }} />
-      <div style={{ position: "absolute", left: 0, top: CH - 620, width: 540, height: 620, background: "linear-gradient(180deg, rgba(10,26,5,0) 0%, rgba(10,26,5,0.5) 45%, rgba(10,26,5,0.92) 100%)" }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: 540, height: 1920, background: `rgba(8,20,4,${0.68 * dim})` }} />
     </div>
   );
 };
 /** lo schermo diviso: fascia del titolo, due strisce, riga in mezzo. `focus`: -1 = si guarda a sinistra, 1 = a destra, 0 = tutte e due */
 const Duo: React.FC<{ f: number; left: Seg[]; right: Seg[]; focus: number; children?: React.ReactNode }> = ({ f, left, right, focus, children }) => (
-  <AbsoluteFill>
-    <DarkBg />
+  <AbsoluteFill style={{ background: "#0a1a05" }}>
     <Strip f={f} side="calmo" x={0} segs={left} dim={c01(focus)} />
     <Strip f={f} side="fiatone" x={540} segs={right} dim={c01(-focus)} />
-    <div style={{ position: "absolute", left: 537, top: BAND, width: 6, height: CH, background: "#fff", boxShadow: "0 0 14px rgba(0,0,0,0.5)" }} />
-    <div style={{ position: "absolute", left: 0, top: BAND - 3, width: 1080, height: 6, background: "#fff" }} />
+    <div style={{ position: "absolute", left: 537, top: 0, width: 6, height: 1920, background: "linear-gradient(180deg, #fff 0%, #fff 70%, rgba(255,255,255,0) 86%)" }} />
+    {/* sfumatura in basso: stacca titolo, parole e sottotitoli senza fare una fascia */}
+    <div style={{ position: "absolute", left: 0, top: 1040, width: 1080, height: 880, background: "linear-gradient(180deg, rgba(6,12,4,0) 0%, rgba(6,12,4,0.36) 26%, rgba(6,12,4,0.58) 55%, rgba(6,12,4,0.72) 80%, rgba(6,12,4,0.8) 100%)" }} />
     {children}
   </AbsoluteFill>
 );
-const Title: React.FC<{ f: number }> = ({ f }) => (
-  <div style={{ position: "absolute", left: 0, width: 1080, top: 236, textAlign: "center" }}>
-    <div style={{ ...big(150, "#fff"), textShadow: SHADOW }}>2 modi di</div>
-    <div style={{ marginTop: 8 }}><Box size={108} k={1 + 0.03 * Math.max(0, Math.sin(((f - 24) / 30) * Math.PI * 1.4))}>approcciare la corsa</Box></div>
+/** titolo in basso (centrato un po' a sinistra: a destra, da y 1150, ci sono i pulsanti) */
+const Title: React.FC<{ f: number; top?: number }> = ({ f, top = 1190 }) => (
+  <div style={{ position: "absolute", left: 0, width: 1010, top, textAlign: "center" }}>
+    <div style={{ ...big(132, "#fff"), textShadow: SHADOW }}>2 modi di</div>
+    <div style={{ marginTop: 8 }}><Box size={86} k={1 + 0.03 * Math.max(0, Math.sin(((f - 24) / 30) * Math.PI * 1.4))}>approcciare la corsa</Box></div>
   </div>
 );
-/** parola sotto il mento di una striscia: a sinistra centrata nella striscia, a destra allineata a sinistra (mai oltre x 950) */
-const Word: React.FC<{ f: number; at: number; until?: number; side: "l" | "r"; y: number; t: string; kind?: "mint" | "green" | "ink"; size?: number }> = ({ f, at, until = 1e9, side, y, t, kind = "mint", size = 64 }) => {
+/** parola sotto il mento di una striscia, centrata nella striscia */
+const Word: React.FC<{ f: number; at: number; until?: number; side: "l" | "r"; y: number; t: string; kind?: "mint" | "green" | "ink"; size?: number }> = ({ f, at, until = 1e9, side, y, t, kind = "mint", size = 68 }) => {
   if (f < at || f > until + 5) return null;
   const e = sp(f, at, 11, 170, 0.6), o = interpolate(f, [until, until + 5], [1, 0], CL);
   return (
-    <div style={{ position: "absolute", left: side === "l" ? 0 : 562, width: side === "l" ? 540 : 400, top: y, textAlign: side === "l" ? "center" : "left", opacity: o * c01(e * 2) }}>
+    <div style={{ position: "absolute", left: side === "l" ? 0 : 540, width: 540, top: y, textAlign: "center", opacity: o * c01(e * 2) }}>
       {kind === "ink" ? <Tag size={size} rot={side === "l" ? -1.5 : 1.5} k={0.75 + 0.25 * e}>{t}</Tag> : <Box size={size} green={kind === "green"} rot={side === "l" ? -1.5 : 1.5} k={0.75 + 0.25 * e}>{t}</Box>}
     </div>
   );
@@ -77,7 +79,7 @@ const R_SEG: Seg[] = [{ a: 0, b: 70, from: 30 }, { a: 70, b: 400, from: 24 }];  
 const LcTag: React.FC<{ f: number; at: number }> = ({ f, at }) => {
   const k = sp(f, at, 11, 170, 0.6), bob = 10 * Math.abs(Math.sin(((f - at) / 30) * Math.PI * 1.3));
   return (
-    <div style={{ position: "absolute", left: 180, width: 600, top: 1548, display: "flex", justifyContent: "center", opacity: c01(k * 2.5), transform: `rotate(2deg) scale(${0.7 + 0.3 * k})` }}>
+    <div style={{ position: "absolute", left: 205, width: 600, top: 1500, display: "flex", justifyContent: "center", opacity: c01(k * 2.5), transform: `rotate(2deg) scale(${0.7 + 0.3 * k})` }}>
       <div style={{ position: "relative", display: "flex", alignItems: "center", gap: 18, backgroundColor: KIT.paper, backgroundImage: `url(${staticFile("cn/brand/carta.jpg")})`, backgroundSize: "cover", color: KIT.ink, fontFamily: SAIRA, fontWeight: 900, fontSize: 68, lineHeight: 1, padding: "12px 28px 16px 32px", borderRadius: 8, textTransform: "uppercase", boxShadow: "0 3px 0 rgba(24,31,34,0.12), 0 12px 28px rgba(0,0,0,0.5)", whiteSpace: "nowrap" }}>
         <div style={{ position: "absolute", left: 26, top: -17, width: 112, height: 32, transform: "rotate(-5deg)", backgroundColor: "rgba(212,255,186,0.88)", boxShadow: "0 2px 5px rgba(0,0,0,0.18)" }} />
         <span>Leggi la caption</span>
@@ -95,12 +97,12 @@ export const DuoCaption: React.FC = () => {
   return (
     <Duo f={f} left={L_SEG} right={R_SEG} focus={focus}>
       <Title f={f} />
-      <Word f={f} at={20} until={143} side="l" y={1450} t="dal naso" />
-      <Word f={f} at={44} until={143} side="l" y={1548} t="corsa lenta" kind="green" />
-      <Word f={f} at={86} until={143} side="r" y={1450} t="bocca aperta" kind="ink" />
-      <Word f={f} at={110} until={143} side="r" y={1548} t="fiatone" kind="ink" />
-      <Word f={f} at={150} side="l" y={1450} t="ti rigenera" />
-      <Word f={f} at={156} side="r" y={1450} t="ti distrugge" kind="ink" />
+      <Word f={f} at={20} until={143} side="l" y={R1} t="dal naso" />
+      <Word f={f} at={44} until={143} side="l" y={R2} t="corsa lenta" kind="green" />
+      <Word f={f} at={86} until={143} side="r" y={R1} t="bocca aperta" kind="ink" />
+      <Word f={f} at={110} until={143} side="r" y={R2} t="fiatone" kind="ink" />
+      <Word f={f} at={150} side="l" y={R1 + 40} t="ti rigenera" size={76} />
+      <Word f={f} at={156} side="r" y={R1 + 40} t="ti distrugge" kind="ink" size={76} />
       <LcTag f={f} at={164} />
     </Duo>
   );
@@ -108,9 +110,9 @@ export const DuoCaption: React.FC = () => {
 export const DuoCover: React.FC = () => (
   <Duo f={40} left={[{ a: 0, b: 400, from: 80 }]} right={[{ a: 0, b: 400, from: 30 }]} focus={0}>
     <Title f={24} />
-    <Word f={200} at={0} side="l" y={1450} t="ti rigenera" />
-    <Word f={200} at={0} side="r" y={1450} t="ti distrugge" kind="ink" />
-    <Img src={staticFile("avvento/logo-bianco.png")} style={{ position: "absolute", left: 420, top: 1556, width: 240 }} />
+    <Word f={200} at={0} side="l" y={R1 + 40} t="ti rigenera" size={76} />
+    <Word f={200} at={0} side="r" y={R1 + 40} t="ti distrugge" kind="ink" size={76} />
+    <Img src={staticFile("avvento/logo-bianco.png")} style={{ position: "absolute", left: 385, top: 1486, width: 240 }} />
   </Duo>
 );
 
@@ -171,11 +173,6 @@ const Cta: React.FC<{ f: number }> = ({ f }) => {
     </AbsoluteFill>
   );
 };
-const SFX = [
-  { frame: A(9.86), file: "pop", vol: 0.08 }, { frame: A(29.2), file: "impatto", vol: 0.06 }, { frame: A(41.78), file: "pop", vol: 0.08 },
-  { frame: A(46.12), file: "swish", vol: 0.07 }, { frame: A(85.5), file: "pop", vol: 0.08 }, { frame: BACK, file: "scatto", vol: 0.07 },
-  { frame: CTA, file: "whoosh", vol: 0.07 }, { frame: CTA + Math.round(152 / T.ctaK), file: "click", vol: 0.3 },
-];
 export const TreSplit: React.FC = () => {
   const f = useCurrentFrame();
   const back = f >= BACK;
@@ -191,26 +188,26 @@ export const TreSplit: React.FC = () => {
       {/* apertura: lo schermo diviso in due, poi stacco netto sul video */}
       {f < TALK ? (
         <Duo f={f} left={H_L} right={H_R} focus={0}>
-          <Title f={f} />
-          <Word f={f} at={14} side="l" y={1450} t="ti rigenera" size={72} />
-          <Word f={f} at={28} side="r" y={1450} t="ti distrugge" kind="ink" size={64} />
+          <Title f={f} top={1230} />
+          <Word f={f} at={14} side="l" y={R1 + 40} t="ti rigenera" size={76} />
+          <Word f={f} at={28} side="r" y={R1 + 40} t="ti distrugge" kind="ink" size={76} />
         </Duo>
       ) : null}
       {/* lo schermo diviso torna: prima il fiatone (a destra), poi la corsa lenta (a sinistra) */}
       {back ? (
         <Duo f={f} left={B_L} right={B_R} focus={f < CALM ? 1 : 1 - 2 * soft(f, CALM)}>
           {f < CALM ? (
-            <div style={{ position: "absolute", left: 0, width: 1080, top: 262, textAlign: "center" }}>
+            <div style={{ position: "absolute", left: 0, width: 1010, top: 1150, textAlign: "center" }}>
               <div style={{ display: "inline-block", ...rise(sp(f, BACK + 2)) }}><Hand size={80} color={KIT.mint} rot={-3}>siamo con il…</Hand></div>
-              <div style={{ ...big(190, "#fff"), textShadow: SHADOW, marginTop: 4, opacity: c01(sp(f, A(113.74)) * 2), transform: `scale(${1.4 - 0.4 * sp(f, A(113.74), 9, 170, 0.7)})` }}>fiatone</div>
+              <div style={{ ...big(200, "#fff"), textShadow: SHADOW, marginTop: 6, opacity: c01(sp(f, A(113.74)) * 2), transform: `scale(${1.4 - 0.4 * sp(f, A(113.74), 9, 170, 0.7)})` }}>fiatone</div>
             </div>
           ) : (
-            <div style={{ position: "absolute", left: 0, width: 1080, top: 240, textAlign: "center" }}>
+            <div style={{ position: "absolute", left: 0, width: 1010, top: 1140, textAlign: "center" }}>
               <div style={{ display: "inline-block", ...rise(sp(f, CALM + 2)) }}><Hand size={72} color={KIT.mint} rot={-3}>invece di goderci…</Hand></div>
-              <div style={{ ...big(112, "#fff"), textShadow: SHADOW, marginTop: 6, ...rise(sp(f, A(116.52))) }}>una bella corsa</div>
-              <div style={{ display: "flex", justifyContent: "center", gap: 22, marginTop: 16 }}>
+              <div style={{ ...big(116, "#fff"), textShadow: SHADOW, marginTop: 6, ...rise(sp(f, A(116.52))) }}>una bella corsa</div>
+              <div style={{ display: "flex", justifyContent: "center", gap: 20, marginTop: 18 }}>
                 {([["lenta", 119.12, false], ["che rigenera", 120.7, true], ["aerobica", 122.94, false]] as [string, number, boolean][]).map(([t, at, g], i) => (
-                  <span key={i} style={{ opacity: c01(sp(f, A(at)) * 2) }}><Box size={72} green={g} rot={i % 2 ? 1.5 : -1.5} k={0.7 + 0.3 * sp(f, A(at), 10, 170, 0.6)}>{t}</Box></span>
+                  <span key={i} style={{ opacity: c01(sp(f, A(at)) * 2) }}><Box size={70} green={g} rot={i % 2 ? 1.5 : -1.5} k={0.7 + 0.3 * sp(f, A(at), 10, 170, 0.6)}>{t}</Box></span>
                 ))}
               </div>
             </div>
@@ -221,7 +218,6 @@ export const TreSplit: React.FC = () => {
       <Cta f={f} />
       <Sequence from={0} durationInFrames={TALK} layout="none"><Audio src={staticFile("respiro/fiatone.m4a")} volume={(fr) => interpolate(fr, [0, 8, TALK - 8, TALK], [0, 1, 1, 0], CL)} /></Sequence>
       <Sequence from={TALK} layout="none"><Audio src={staticFile(T.voice)} volume={(fr) => interpolate(fr, [CTA - TALK - 10, CTA - TALK + 6], [1, 0], CL)} /></Sequence>
-      <Sfx list={SFX} />
     </AbsoluteFill>
   );
 };
