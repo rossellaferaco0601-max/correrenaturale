@@ -22,6 +22,9 @@ Il problema: dopo una corsa torni a casa distrutto, e non stai meglio di quando 
 **V1 tremotivi breve · Mer Problem/Solution · CTA PERCORSO**
 Versione sotto il minuto (56 s) dello stesso reel, stessa apertura e stesse grafiche. Il problema: torni a casa distrutto dopo una corsa. La risposta: i tre motivi con una sola frase ciascuno: non sai correre bene («torni a casa che ti sei massacrato invece di esserti fatto bene»), non hai costruito un corpo da corsa (i piedi: nessuno se ne prende cura, sono poco elastici, poco mobili, poco forti), e solo come terzo non sai allenarti (fiatone invece di una corsa lenta, aerobica, che rigenera). Chiusura: invito «Vuoi tornare a casa rigenerato? Commenta PERCORSO» per il coaching personalizzato.
 
+**V1 tremotivi breve cine · Mer Problem/Solution · CTA PERCORSO**
+Stesso taglio e stesse parole della versione breve (56 s), con un altro montaggio: video sempre a tutto schermo e la voce di Daniele sopra riprese vere di lui che corre. Il problema: torni a casa distrutto dopo una corsa. La risposta: i tre motivi, ognuno aperto dal numero grande sul video (di spalle sulla pista, in curva, dal drone): non sai correre bene, non hai costruito un corpo da corsa (i piedi da vicino, poi i cerchi sui piedi e le linee sulle gambe di Daniele di profilo), non sai allenarti (il fiatone contro la corsa lenta, aerobica, che rigenera, con la pista dall'alto). Chiusura: invito «Vuoi tornare a casa rigenerato? Commenta PERCORSO» sul verde scuro, per il coaching personalizzato. È un'alternativa alla versione breve su carta: se ne pubblica una sola.
+
 ## Fine anno · «Il vero traguardo» (27/12)
 
 **Y1 traguardo · Ven Conversione · CTA PERCORSO**

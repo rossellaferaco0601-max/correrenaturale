@@ -21,14 +21,14 @@ import breve from "./treBreve.json";
    Tutte le scritte sono parole di Daniele in questo video. Niente musica; pochi suoni bassi, uno per grafica. Volto sempre libero.
    Tempi: `A(s)` = fotogramma del reel per il secondo `s` del video originale (parole allineate con cn_align.py in wordsV1.json). */
 const SAIRA = "'Saira Condensed', sans-serif", BARLOW = "'Barlow', sans-serif";
-const FPS = 30, T0 = 0.45, CTA_F = 240;
-const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const sp = (f: number, at: number, damping = 13, stiffness = 150, mass = 0.7) => spring({ frame: f - at, fps: FPS, config: { damping, stiffness, mass } });
-const c01 = (v: number) => Math.min(1, Math.max(0, v));
+export const FPS = 30, T0 = 0.45, CTA_F = 240;
+export const CL = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const sp = (f: number, at: number, damping = 13, stiffness = 150, mass = 0.7) => spring({ frame: f - at, fps: FPS, config: { damping, stiffness, mass } });
+export const c01 = (v: number) => Math.min(1, Math.max(0, v));
 /** finestra di una scena: `e` = entrata a molla (0→1), `o` = opacità (con uscita in 7 fotogrammi) */
 const win = (f: number, a: number, b: number) => (f < a || f > b + 7 || b - a < 12 ? null : { e: sp(f, a), o: Math.min(c01((f - a) / 4), interpolate(f, [b, b + 7], [1, 0], CL)), l: f - a });
-const big = (size: number, color: string): React.CSSProperties => ({ fontFamily: SAIRA, fontWeight: 900, fontSize: size, lineHeight: 1.04, color, textTransform: "uppercase", whiteSpace: "nowrap" });
-const rise = (e: number, dy = 34): React.CSSProperties => ({ opacity: c01(e * 1.7), transform: `translateY(${(1 - e) * dy}px)` });
+export const big = (size: number, color: string): React.CSSProperties => ({ fontFamily: SAIRA, fontWeight: 900, fontSize: size, lineHeight: 1.04, color, textTransform: "uppercase", whiteSpace: "nowrap" });
+export const rise = (e: number, dy = 34): React.CSSProperties => ({ opacity: c01(e * 1.7), transform: `translateY(${(1 - e) * dy}px)` });
 
 /* ---------- linea del tempo di una versione ----------
    Versione intera: il discorso è tutto (talk.mp4 parte a T0). Versione BREVE (sotto il minuto, Ross 30/12): solo i pezzi di
@@ -71,13 +71,13 @@ const mkTL = (o: { breve: boolean; talk: number; segs?: number[][]; end?: number
   ];
   return { B, talk: o.talk, A, kept, ctaAt, ctaK: o.ctaK, frames: ctaAt + Math.round(CTA_F / o.ctaK), video: o.video, voice: o.voice, pages: paginate(words, 3, 22), cards, sfx };
 };
-type TL = ReturnType<typeof mkTL>;
+export type TL = ReturnType<typeof mkTL>;
 const LONG = mkTL({ breve: false, talk: 92, end: 143.1, ctaK: 1, video: "respiro/talk.mp4", voice: "respiro/voce.m4a" });   // il discorso parte a 92 fotogrammi
-const SHORT = mkTL({ breve: true, talk: 75, segs: (breve as { segs: number[][] }).segs, ctaK: 1.6, video: "respiro/talk_breve.mp4", voice: "respiro/voce_breve.m4a" });
+export const SHORT = mkTL({ breve: true, talk: 75, segs: (breve as { segs: number[][] }).segs, ctaK: 1.6, video: "respiro/talk_breve.mp4", voice: "respiro/voce_breve.m4a" });
 export const TRE = { FPS, FRAMES: LONG.frames, FRAMES_BREVE: SHORT.frames, TALK: LONG.talk, COVER_SRC: 4172 };
 
 /* ---------- sottotitoli ---------- */
-const Subs: React.FC<{ f: number; T: TL }> = ({ f, T }) => {
+export const Subs: React.FC<{ f: number; T: TL }> = ({ f, T }) => {
   if (f >= T.ctaAt) return null;
   const page = T.pages.find((p) => f >= p.start && f < p.end);
   if (!page) return null;
@@ -91,22 +91,22 @@ const Subs: React.FC<{ f: number; T: TL }> = ({ f, T }) => {
 };
 
 /* ---------- le due impaginazioni ---------- */
-const soft = (f: number, at: number) => spring({ frame: f - at, fps: FPS, config: { damping: 17, stiffness: 120, mass: 0.85 } });
+export const soft = (f: number, at: number) => spring({ frame: f - at, fps: FPS, config: { damping: 17, stiffness: 120, mass: 0.85 } });
 const cardK = (f: number, T: TL) => c01(T.cards.reduce((s, c) => s + soft(f, c.a) - soft(f, c.b), 0));
 const cardNow = (f: number, T: TL) => T.cards.findIndex((c) => f >= c.a - 6 && f <= c.b + 30);
 
 /* ---------- segni ---------- */
-const Tag: React.FC<{ children: React.ReactNode; size: number; rot?: number; k?: number }> = ({ children, size, rot = 1.5, k = 1 }) => (
+export const Tag: React.FC<{ children: React.ReactNode; size: number; rot?: number; k?: number }> = ({ children, size, rot = 1.5, k = 1 }) => (
   <span style={{ display: "inline-block", background: KIT.ink, color: "#fff", fontFamily: SAIRA, fontWeight: 900, fontSize: size, lineHeight: 1, padding: `${size * 0.02}px ${size * 0.22}px ${size * 0.1}px`, border: "4px solid rgba(255,255,255,0.92)", textTransform: "uppercase", transform: `rotate(${rot}deg) scale(${k})`, boxShadow: "0 8px 20px rgba(0,0,0,0.3)", whiteSpace: "nowrap" }}>{children}</span>
 );
-const Cross: React.FC<{ k: number; color: string; size?: number }> = ({ k, color, size = 62 }) => (
+export const Cross: React.FC<{ k: number; color: string; size?: number }> = ({ k, color, size = 62 }) => (
   <svg width={size} height={size} viewBox="0 0 70 70" style={{ flex: "0 0 auto", overflow: "visible" }}>
     <path d="M10 10 C 26 26, 44 46, 60 62" fill="none" stroke={color} strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - c01(k * 2)} />
     <path d="M60 8 C 44 28, 26 46, 10 62" fill="none" stroke={color} strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - c01(k * 2 - 1)} />
   </svg>
 );
 /** barra che si scarica: piena finché non arriva la parola, poi scende a `low` */
-const Meter: React.FC<{ f: number; at: number; w: number; low?: number; tone: Tone }> = ({ f, at, w, low = 0.16, tone }) => {
+export const Meter: React.FC<{ f: number; at: number; w: number; low?: number; tone: Tone }> = ({ f, at, w, low = 0.16, tone }) => {
   const lvl = 1 - (1 - low) * c01(soft(f, at));
   return (
     <div style={{ width: w, height: 46, borderRadius: 23, border: `5px solid ${tone === "dark" ? "#fff" : KIT.ink}`, boxSizing: "border-box", overflow: "hidden", background: tone === "dark" ? "rgba(255,255,255,0.08)" : "rgba(24,31,34,0.06)" }}>
@@ -143,7 +143,7 @@ const Numeral: React.FC<{ f: number; at: number; n: string; tone: Tone; label?: 
   );
 };
 type PF = { p: number[][]; cx: number };
-const POSE = (poseT1 as unknown as { frames: PF[] }).frames;
+export const POSE = (poseT1 as unknown as { frames: PF[] }).frames;
 const RUN_LOOP = 126, RS = 0.826, RY = 572;                  // 105 fotogrammi a 25/s = sei appoggi: il ciclo si richiude sullo stesso piede
 type Mark = "piedi" | "caviglia" | "anche" | "gambe";
 /** Daniele VERO di profilo (public/forma/t1.mp4, pista): il ritaglio lo segue, il segno è agganciato ai punti del corpo */
