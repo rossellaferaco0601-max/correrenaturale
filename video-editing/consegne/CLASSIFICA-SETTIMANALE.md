@@ -31,6 +31,11 @@ Terza alternativa della versione breve (56 s, stesse parole). Apertura con lo sc
 **LC46 duemodi · Mar Educativo · CTA PERCORSO**
 Reel «Leggi la caption» di 10 secondi, con il respiro vero di Daniele come audio (v3), fatto solo con i due spezzoni del respiro girati da lui. Titolo a schermo, in basso: «2 modi di approcciare la corsa». Lo schermo è diviso in due, con il video fino in cima (v2): prima si illumina il respiro tranquillo («dal naso», «corsa lenta»), poi il fiatone («bocca aperta», «fiatone»), infine tutti e due con «ti rigenera» e «ti distrugge» e il cartellino «Leggi la caption». La didascalia spiega i due modi e il test della bocca chiusa (stesso contenuto di LC1 e del discorso dei tre motivi), chiude con «la corsa dovrebbe farti bene al corpo, non lasciarti distrutto» e invita a commentare PERCORSO.
 
+## Reel-infografica · «Corsa: miti e verità» (31/12)
+
+**MV1 miti · Mar Educativo · CTA GUIDA**
+Reel-infografica di 13 secondi, muto, sul modello della reference «miti e verità» mandata da Ross: in alto Daniele che corre di profilo in pista, sotto un foglio di carta con la tabella. A sinistra i cinque miti («Correre rovina le ginocchia», «Prima o poi ti fai male», «Devi andare sempre forte», «Senza dolori non migliori», «Basta uscire a correre»), a destra le verità che arrivano una alla volta con una fotina vera di Daniele (chi corre bene ha meno dolori, farsi male non è inevitabile, 70-80% di corsa facile, conta la costanza, la differenza la fa come corri). Riga «mandalo a chi ha il dubbio» e banner «Commenta GUIDA e ricevi la guida». La didascalia spiega i cinque punti con le parole di Daniele e invita a commentare GUIDA per la guida «Il 2027, corriamolo bene».
+
 ## Fine anno · «Il vero traguardo» (27/12)
 
 **Y1 traguardo · Ven Conversione · CTA PERCORSO**
