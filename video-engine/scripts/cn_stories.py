@@ -61,8 +61,8 @@ for name, v in cuts.items():
         if tg:
             ass = ass.replace("\n\n[Events]", "\nStyle: tag,Inter,64,&H000A0F0B,&H000A0F0B,&H0000FF95,&H0000FF95,-1,0,0,0,100,100,0,0,3,16,0,2,70,70,600,1\n"
                               "Style: tagsub,Inter,40,&H00FFFFFF,&H00FFFFFF,&H002E7649,&H002E7649,-1,0,0,0,100,100,0,0,3,12,0,2,70,70,548,1\n\n[Events]")
-            ass += f"Dialogue: 1,{ts(tg[0])},{ts(tg[1])},tag,,0,0,0,,{{\\fad(150,200)}}{tg[2]}\n"
-            if len(tg) > 3: ass += f"Dialogue: 1,{ts(tg[0])},{ts(tg[1])},tagsub,,0,0,0,,{{\\fad(150,200)}}{tg[3]}\n"
+            ass += f"Dialogue: 1,{ts(tg[0])},{ts(tg[1])},tag,,0,0,0,,{{\\an2\\pos(540,1296)\\fad(150,200)}}{tg[2]}\n"
+            if len(tg) > 3: ass += f"Dialogue: 1,{ts(tg[0])},{ts(tg[1])},tagsub,,0,0,0,,{{\\an8\\pos(540,1318)\\fad(150,200)}}{tg[3]}\n"
         open(base + ".ass", "w").write(ass)
         run(["ffmpeg", "-loglevel", "error", "-y", "-i", base + ".mp4", "-vf", f"subtitles={base}.ass", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", base + "_sottotitoli.mp4"])
         d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", base + ".mp4"], capture_output=True, text=True).stdout)
