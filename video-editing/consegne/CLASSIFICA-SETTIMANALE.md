@@ -36,6 +36,11 @@ Reel «Leggi la caption» di 10 secondi, con il respiro vero di Daniele come aud
 **MV1 miti · Mar Educativo · CTA GUIDA**
 Reel-infografica di 13 secondi, muto, sul modello della reference «miti e verità» mandata da Ross (v2). Sfondo: Daniele che corre di profilo in pista, a tutto schermo, con il volto libero sopra il titolo. Sopra, tutta insieme dal primo fotogramma, la tabella: a sinistra i cinque miti («Correre rovina le ginocchia», «Prima o poi ti fai male», «Devi andare sempre forte», «Senza dolori non migliori», «Basta uscire a correre»), a destra le verità con un mini-video vero di Daniele (meno dolori se corri bene, non è inevitabile, 70-80% di corsa facile, conta la costanza, la differenza è come corri). Le frecce scorrono e un'onda passa riga per riga mettendo la spunta. Riga «mandalo a chi ha il dubbio» e banner con la copertina della guida: «Commenta GUIDA e ricevi la guida gratuita». La didascalia spiega i cinque punti con le parole di Daniele e invita a commentare GUIDA per la guida «Il 2027, corriamolo bene».
 
+## Fine anno · «Grazie per aver corso insieme a noi» (31/12)
+
+**Y3 grazie · Ven Conversione · CTA domanda («Qual è stato il tuo traguardo del 2026?»)**
+Reel muto di 35 secondi con gli spezzoni di tutte e nove le testimonianze, sulla struttura scritta da Ross. Apertura: nove volti a stacchi veloci e la frase «Nel 2026 avete raggiunto tanti traguardi». Il cuore: nove allievi, uno ogni due secondi, ognuno con il suo traguardo vero (una sei ore da 50 km, il primo trail, una mezza maratona a 60 anni, niente più infortuni, una gara finita stando bene, dagli infortuni ad amare la corsa, correre senza l'ansia del cronometro, la costanza che mancava, un cambiamento nella propria corsa). Il messaggio finale, sopra due sorrisi e i runner che corrono via sul prato: «Ma il traguardo più bello, anche quest'anno, è stato accompagnarvi a raggiungere i vostri». Chiusura sul verde con il logo: «Grazie per aver corso insieme a noi. Ci vediamo nel 2027». Senza musica (la mette Ross, che cresce sul messaggio finale).
+
 ## Fine anno · «Il vero traguardo» (27/12)
 
 **Y1 traguardo · Ven Conversione · CTA PERCORSO**

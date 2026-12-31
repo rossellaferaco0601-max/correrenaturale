@@ -11,6 +11,7 @@ import { Tre, TreBreve, TreCover, TRE } from "./cn/Tre";
 import { TreCine } from "./cn/TreCine";
 import { TreSplit, DuoCaption, DuoCover, DUO } from "./cn/TreSplit";
 import { Miti, MITI } from "./cn/Miti";
+import { Grazie, GrazieCover, GRAZIE } from "./cn/Grazie";
 import { Forma, FormaCover, FORMA_FRAMES } from "./cn/Forma";
 import { CAP_REELS } from "./cn/reelsCap";
 import { Frasi } from "./cn/Frasi";
@@ -91,6 +92,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LC46-duemodi-copertina" component={DuoCover} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="MV1-miti" component={Miti} width={1080} height={1920} fps={30} durationInFrames={MITI.FRAMES} defaultProps={{ word: "GUIDA" }} />
     <Composition id="MV1-miti-immagine" component={Miti} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{ word: "GUIDA", still: true }} />
+    <Composition id="Y3-grazie" component={Grazie} width={1080} height={1920} fps={30} durationInFrames={GRAZIE.FRAMES} />
+    <Composition id="Y3-grazie-copertina" component={GrazieCover} width={1080} height={1920} fps={30} durationInFrames={1} />
     <Composition id="V1-tremotivi-copertina" component={TreCover} width={1080} height={1920} fps={TRE.FPS} durationInFrames={1} />
     {/* stories per rilanciare il reel Y2 e la guida 2027 (28/12, src/cn/StoriesGuida.tsx) */}
     {[Story1, Story2, Story3, Story4].map((C, i) => <Composition key={`st2027-${i + 1}`} id={`ST2027-${i + 1}`} component={C} width={1080} height={1920} fps={ST.FPS} durationInFrames={ST.FRAMES} />)}
